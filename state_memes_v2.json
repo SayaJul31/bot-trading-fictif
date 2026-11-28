@@ -4,7 +4,7 @@
   "ATbAsdCwrhhVg23DRnWpjqx6kx7ivoK5o8ysNmu1pump": {
    "sym": "BITCOINU",
    "entry": 0.00130089,
-   "last": 0.00130089,
+   "last": 0.00116,
    "peak": 0.00130089,
    "cost": 45.4588186995088,
    "t": 1795860639.4429998,
@@ -45,6 +45,12 @@
   {
    "day": "2026-11-28 10:10",
    "equity": 909.18,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-28 13:31",
+   "equity": 904.25,
    "reserve": 0.0,
    "positions": 1
   }
@@ -229,7 +235,26 @@
   "ArrsHWAybe2qPLwMFpmcxf5GaT19ZQJ7bnPSyKhJFsEt": 1795860639.4429998,
   "9QWaXqTJ8VxKwbxP3T36vdpXDv1SPEEEUCzxhm8Mpump": 1795860639.4429998,
   "F3HApvwPahFZmmAMQ8Vp4yqzFs2bihT9mjm2NwGKpump": 1795860639.4429998,
-  "9sogyryhrdDKjZvizHPsevJ4GEGzN76Y2bGpF5WEpump": 1795860639.4429998
+  "9sogyryhrdDKjZvizHPsevJ4GEGzN76Y2bGpF5WEpump": 1795860639.4429998,
+  "8yUDvFWAHXBXSdgcRJZ7cWtFb1DZ1dwaQeYhb7kEpump": 1795872708.267076,
+  "4qnvryLCPUQ1kLZMsK44Ra2H19tRGzijbbhfDmSLpump": 1795872708.267076,
+  "3V8dPY9yH4TSHm11fx6Po7XJ8xPzSjcf8W9Q3QhXpump": 1795872708.267076,
+  "ANxUJcRwevw9xcWMQNrwgpzcdeSgXzNq6hLUxGG3pump": 1795872708.267076,
+  "Crx6zQNJhkN4wJpUsUTnTKyYXEP5ChcSeoULzfQiMz3q": 1795872708.267076,
+  "G4meLXkHyXQatVU4yk9jEiamRVN3CBB3akHzRketpump": 1795872708.267076,
+  "57uooyjwYX2kpSGN3QnBLWAwk4KMZYbkp5e8f7i7pump": 1795872708.267076,
+  "2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump": 1795872708.267076,
+  "4newt1R5fGEoCKdf9XBgiR6B43iacmnVAR2d4Wt8pump": 1795872708.267076,
+  "GhgALX7p6wNbxBsyrWiyN4UEw4mddux85fSzLdpJpump": 1795872708.267076,
+  "Cek7GapLWHSraLUd3wXdoGmX1mkYpVf3vPeREcTipump": 1795872708.267076,
+  "DT5hmUppUXvcziVxoAkLk6sjNJU8G9fqyXmGPx75pump": 1795872708.267076,
+  "3rVr2RBzEXXKf1cVvZ6HBvFg2XmBK4iMgZv9q9q4pump": 1795872708.267076,
+  "3JfzkFiB95EY8ZvE3TtsKQcQ4Sf2M1SMzZKu1JNwkoqw": 1795872708.267076,
+  "A6tuVRQaWWkXoPzE7SQry3YK995tJVt4NdgduQuBpump": 1795872708.267076,
+  "28GQ3Mg66RGTA47jVvukvdfhKXgrYJ7rRF4zoNhipump": 1795872708.267076,
+  "155ENqUMyzFwCnPYLpPqydUtddq9cocPkiah8WeF2dp": 1795872708.267076,
+  "GHwNfVmhqEYyzumjbJpoh647zb9RNkrFNMkfdsCeS1MG": 1795872708.267076,
+  "F1aGWw6nDzqVYig3zpkALMgwX6PpoDRjfjoyShYdpump": 1795872708.267076
  },
  "reserve": 0.0
 }

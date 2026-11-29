@@ -19,7 +19,8 @@ for s in syms:
     if not isinstance(k,list) or len(k)<200: continue
     c=pd.Series([float(x[4]) for x in k[:-1]]); v=pd.Series([float(x[7]) for x in k[:-1]])
     m=zlema(c,12)-zlema(c,26); g=m.ewm(span=9,adjust=False).mean(); tr=zlema(c,120)
-    sig[s]=dict(c=c,buy=bool(m.iloc[-1]>g.iloc[-1] and m.iloc[-2]<=g.iloc[-2] and v.tail(30*bpd).mean()*bpd>20e6 and v.iloc[-1]>v.rolling(20).mean().iloc[-1]*1.2),
+    bar=k[-2][0]; fresh=st.setdefault("bar",{}).get(s)!=bar; st["bar"][s]=bar
+    sig[s]=dict(c=c,buy=fresh and bool(m.iloc[-1]>g.iloc[-1] and m.iloc[-2]<=g.iloc[-2] and v.tail(30*bpd).mean()*bpd>20e6 and v.iloc[-1]>v.rolling(20).mean().iloc[-1]*1.2),
         sell=bool((m.iloc[-1]<g.iloc[-1] and m.iloc[-2]>=g.iloc[-2]) or c.iloc[-1]<tr.iloc[-1]))
 b=sig["BTCUSDT"]["c"]; ok=b.iloc[-1]>b.rolling(120).mean().iloc[-1]
 targets=[s for s in st["pos"] if not sig.get(s,{}).get("sell")]

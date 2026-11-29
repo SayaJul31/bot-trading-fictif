@@ -119,6 +119,11 @@ def alert(key, kind, emoji, title, text, url="", urgent=False, cooldown=3 * 3600
             return
         st["cool"][key] = now
     a = dict(kind=kind, emoji=emoji, title=title, text=text, url=url)
+    try:
+        with open(os.path.join(DATA, "log.jsonl"), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(dict(a, t=now, urgent=urgent), ensure_ascii=False) + "\n")
+    except Exception:
+        pass
     log(f"ALERTE {'URGENTE ' if urgent else ''}{title} | {text}")
     if urgent:
         send(f"🚨 {title}", [a])
@@ -415,6 +420,10 @@ def loop():
                     batch, st["digest"] = st["digest"], []
                 st["last_digest"] = time.time()
                 send(f"🔔 {len(batch)} alerte(s) de l'heure", batch, "Regroupement horaire. Les urgences partent a part, tout de suite.")
+            lp = os.path.join(DATA, "log.jsonl")
+            if os.path.exists(lp) and os.path.getsize(lp) > 400000:
+                keep = open(lp, encoding="utf-8").read().splitlines()[-500:]
+                open(lp, "w", encoding="utf-8").write("\n".join(keep) + "\n")
             cut = time.time() - 14 * 86400
             with lock:
                 st["seen"] = {k: v for k, v in st["seen"].items() if v > cut}

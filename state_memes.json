@@ -4,7 +4,7 @@
   "6wypr7QfYzmN3aQ7JnCXLgBWCQZDJ2uGGHuw3Kq7pump": {
    "sym": "KarenBench",
    "entry": 0.00165933,
-   "last": 0.005039,
+   "last": 0.004524,
    "peak": 0.005039,
    "cost": 12.831273741281278,
    "t": 1795911992.426397,
@@ -706,6 +706,11 @@
   {
    "day": "2026-11-29 17:40",
    "equity": 491.51,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-29 18:10",
+   "equity": 487.53,
    "positions": 1
   }
  ],
@@ -2541,6 +2546,8 @@
   "5uuSiadvZCPZtCzy78ufJD8yw1hxH2JEDp1ychUHpump": 1795974027.7524242,
   "DNczfaEFbVxfET9QFg8dpnqzgBW4dgmNkKwZRabDpump": 1795974027.7524242,
   "4yAu5h3i1uvNjbobpJkLrHzUJ9otPeJT5TTB82RBpump": 1795974027.7524242,
-  "21XSKT9rWSgcHdvVxLdkatDfRJsjSu7RhNYDMuwLqC37": 1795974027.7524242
+  "21XSKT9rWSgcHdvVxLdkatDfRJsjSu7RhNYDMuwLqC37": 1795974027.7524242,
+  "6KR6dDCF6EVNG5SngWJoNJzUq1HxAi5UgzhtD83npump": 1795975850.2399101,
+  "4sSGH3GMUvj2ZKjZFVpdGaomxdnF3GfF7xHDsT4spump": 1795975850.2399101
  }
 }

@@ -4,7 +4,7 @@
   "6wypr7QfYzmN3aQ7JnCXLgBWCQZDJ2uGGHuw3Kq7pump": {
    "sym": "KarenBench",
    "entry": 0.00165933,
-   "last": 0.004524,
+   "last": 0.004445,
    "peak": 0.005149,
    "cost": 29.525484399521698,
    "t": 1795911993.7160707,
@@ -101,6 +101,12 @@
   {
    "day": "2026-11-29 18:10",
    "equity": 941.21,
+   "reserve": 11.06,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-29 18:12",
+   "equity": 939.81,
    "reserve": 11.06,
    "positions": 1
   }

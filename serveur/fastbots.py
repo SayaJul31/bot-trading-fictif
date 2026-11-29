@@ -41,6 +41,8 @@ def sync():
 
 
 def main():
+    me = os.path.abspath(__file__)
+    born = os.path.getmtime(me)
     nxt = {}
     last_sync = 0
     while True:
@@ -61,6 +63,9 @@ def main():
                 sync()
             except Exception as e:
                 log(f"synchro: {e!r}")
+            if os.path.getmtime(me) != born:
+                log("nouvelle version du programme : redemarrage")
+                raise SystemExit(0)
         time.sleep(15)
 
 

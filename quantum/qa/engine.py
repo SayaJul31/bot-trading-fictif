@@ -178,9 +178,18 @@ class Engine:
         avg15 = sum(u for _, u in self.liq_all) / 24 if self.liq_all else 0
         if btc and btc.new_bar:
             reg, info = detect(btc, l15, avg15)
-            if reg != self.regime:
+            self.regime_info = info
+            if reg == self.regime:
+                self.pending = None
+            elif reg == "panique" or self.regime == "chauffe":
                 self.pf.log("REGIME", "", "", reg, json.dumps(info))
-            self.regime, self.regime_info = reg, info
+                self.regime, self.pending = reg, None
+            else:
+                if not getattr(self, "pending", None) or self.pending[0] != reg:
+                    self.pending = (reg, now)
+                elif now - self.pending[1] >= 1800:   # le nouveau regime doit durer 30 min
+                    self.pf.log("REGIME", "", "", reg, json.dumps(info))
+                    self.regime, self.pending = reg, None
         ref_now = now - self.last_ref > CFG["ref_every"]
         cands = []
         for s in self.syms.values():

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tableau de bord simple et lisible (style des e-mails). Se met a jour tout seul."""
-import os, json, csv, html, base64, time, re, imaplib, email, threading, datetime, sys
+import os, json, csv, html, base64, time, re, imaplib, email, threading, datetime, sys, hmac, hashlib, urllib.parse
 from email.header import decode_header, make_header
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
@@ -294,28 +294,78 @@ a{{color:{B}}}
 <div class=sub style="text-align:center;margin:14px">La page se met à jour toute seule chaque minute.</div></div></body></html>"""
 
 
+LOGIN = """<!doctype html><html lang=fr><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Mon QG">
+<title>Mon QG</title><style>
+body{margin:0;background:#0f1720;color:#e8edf2;font:17px/1.45 -apple-system,system-ui,sans-serif}
+.box{max-width:360px;margin:16vh auto 0;padding:24px;background:#18222d;border-radius:18px}
+h1{font-size:24px;margin:0 0 18px;text-align:center}
+label{display:block;font-size:14px;color:#9fb0c0;margin:12px 0 6px}
+input{width:100%;box-sizing:border-box;font-size:18px;padding:13px;border-radius:12px;border:1px solid #2c3a48;background:#0f1720;color:#fff}
+button{width:100%;margin-top:20px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:#2ea36b;color:#fff}
+.err{background:#e0574c;color:#fff;padding:10px;border-radius:10px;margin-bottom:8px;text-align:center}
+.sub{font-size:13px;color:#9fb0c0;text-align:center;margin-top:14px}
+</style></head><body><form class=box method=post action=/login autocomplete=on>
+<h1>🏠 Mon QG</h1>%ERR%
+<label for=u>Identifiant</label><input id=u name=username autocomplete=username value=julien autocapitalize=none autocorrect=off>
+<label for=p>Mot de passe</label><input id=p name=password type=password autocomplete=current-password autofocus>
+<button type=submit>Entrer</button>
+<div class=sub>Tu restes connecté 1 an sur cet appareil.</div></form></body></html>"""
+
+
+def token():
+    return hmac.new(PWD.encode(), b"mon-qg-v1", hashlib.sha256).hexdigest()
+
+
 class Hnd(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def do_GET(self):
-        auth = self.headers.get("Authorization", "")
-        ok = auth == "Basic " + base64.b64encode(f"julien:{PWD}".encode()).decode()
-        if not PWD or not ok:
-            self.send_response(401)
-            self.send_header("WWW-Authenticate", 'Basic realm="Mon QG"')
-            self.end_headers()
-            return
-        try:
-            body = page().encode()
-            self.send_response(200)
-        except Exception as e:
-            body = f"Erreur : {esc(repr(e))}".encode()
-            self.send_response(500)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+    def logged(self):
+        if not PWD:
+            return False
+        for part in self.headers.get("Cookie", "").split(";"):
+            k, _, v = part.strip().partition("=")
+            if k == "qg" and hmac.compare_digest(v, token()):
+                return True
+        return False
+
+    def send(self, code, body, ctype="text/html; charset=utf-8", extra=()):
+        self.send_response(code)
+        for k, v in extra:
+            self.send_header(k, v)
+        self.send_header("Content-Type", ctype)
         self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def login_page(self, err=""):
+        msg = '<div class=err>Mot de passe incorrect</div>' if err else ""
+        self.send(200, LOGIN.replace("%ERR%", msg).encode())
+
+    def do_POST(self):
+        if self.path != "/login":
+            return self.send(404, b"")
+        n = min(int(self.headers.get("Content-Length", 0) or 0), 4096)
+        f = urllib.parse.parse_qs(self.rfile.read(n).decode(errors="ignore"))
+        pw = f.get("password", [""])[0]
+        if PWD and hmac.compare_digest(pw.encode(), PWD.encode()):
+            ck = f"qg={token()}; Max-Age=31536000; Path=/; HttpOnly; SameSite=Lax"
+            return self.send(303, b"", extra=[("Set-Cookie", ck), ("Location", "/")])
+        time.sleep(2)
+        self.login_page(err=True)
+
+    def do_GET(self):
+        if self.path.startswith("/logout"):
+            return self.send(303, b"", extra=[("Set-Cookie", "qg=; Max-Age=0; Path=/"), ("Location", "/")])
+        if not self.logged():
+            return self.login_page()
+        try:
+            self.send(200, page().encode())
+        except Exception as e:
+            self.send(500, f"Erreur : {esc(repr(e))}".encode())
 
 
 def watcher(srv):

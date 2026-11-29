@@ -265,7 +265,7 @@ def alerts_card():
 
 
 def page():
-    services = [("quantum-alpha", "Quantum Alpha"), ("alertes", "Alertes"), ("fastbots", "Bots rapides")]
+    services = [("quantum-alpha", "Quantum Alpha"), ("alertes", "Alertes"), ("fastbots", "Bots rapides"), ("veille", "Veille promos")]
     down = [lbl for s, lbl in services if svc(s) != "active"]
     if down:
         banner = f'<div class=banner style="background:{R}">⚠️ À l\'arrêt : {", ".join(down)}</div>'

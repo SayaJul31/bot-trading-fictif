@@ -19,9 +19,6 @@ jobs:
       - run: pip install pandas numpy requests
       - run: |
           python bot_zl_tf.py 4h || true
-          python bot_memes.py || true
-          python bot_memes_v2.py || true
-          python bot_memes_safe.py || true
           python bot_vol4h.py || true
           python bot.py || true
           python bot_momentum.py || true

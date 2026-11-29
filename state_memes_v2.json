@@ -4,8 +4,8 @@
   "6wypr7QfYzmN3aQ7JnCXLgBWCQZDJ2uGGHuw3Kq7pump": {
    "sym": "KarenBench",
    "entry": 0.00165933,
-   "last": 0.004307,
-   "peak": 0.004307,
+   "last": 0.005149,
+   "peak": 0.005149,
    "cost": 29.525484399521698,
    "t": 1795911993.7160707,
    "url": "https://dexscreener.com/solana/8ghu9seox3skwthdmdz9glnr8tasbszjfycmfxztyuyl",
@@ -89,6 +89,12 @@
   {
    "day": "2026-11-29 10:57",
    "equity": 937.35,
+   "reserve": 11.06,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-29 17:40",
+   "equity": 952.33,
    "reserve": 11.06,
    "positions": 1
   }
@@ -455,7 +461,24 @@
   "BsCzUwmr94gtM4yXNVKu4TP222Q5G72GYhepiwPbpump": 1795949868.930751,
   "EFh1pGkpXq3E9veT35KLPNMZ4qFiDnr5UHoX9pJipump": 1795949868.930751,
   "3WwgHiKLjk9BaaxP4iHjcvyhnJGXKvdthh48N9hSpump": 1795949868.930751,
-  "8xve5cvJqtX9YLmSemHKYMpzisMLZ1u7bM13KaxdiLdo": 1795949868.930751
+  "8xve5cvJqtX9YLmSemHKYMpzisMLZ1u7bM13KaxdiLdo": 1795949868.930751,
+  "9CpKSjqL3dgfoZoiWKLo3cJZdAEHTHVL2m1XsSqxsbXd": 1795974029.0410366,
+  "6oJ9Vsbm2b54rPNKc8zGGKkGHZNVAQVSLymVLtDbpump": 1795974029.0410366,
+  "9nHXX4nT7pMcsK7giozxpvuAx7h2pRYxJFXEBdSTpump": 1795974029.0410366,
+  "8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump": 1795974029.0410366,
+  "3M26msBkokfckpvkbkRWP9m2ypo9jkx7hJz8mDc2pump": 1795974029.0410366,
+  "22xfCgu2A8mp8q7YjppsiChfHuvSJZPtSDEJbnWxpump": 1795974029.0410366,
+  "BUibSxGktetYyN6eZBEh9xYLcXvKj7vXGMK4MctsSTNK": 1795974029.0410366,
+  "28KXiRnu15osVQCoLapCu92s5SNjAFCntLiuxccxpump": 1795974029.0410366,
+  "ApbWKBATE8CiXM17uzVchBcp6Uxxqis3Vxvg2wmhQPoJ": 1795974029.0410366,
+  "CCWqcug1wyo7gegA48LUqecSjkRPw2fKtSi7Uyyypump": 1795974029.0410366,
+  "5ku8vp7KXxAfCDiucGGanQeTuaQCCAdEDD5cQfbaUD4i": 1795974029.0410366,
+  "2G4vA1FGL2AuzP7V7zBLuv135KqinKqbRzCX92XxS6Py": 1795974029.0410366,
+  "E22worgDgsRDPZKu9yfpyn8kuBTyTf3aKVAaBH8fpump": 1795974029.0410366,
+  "EHJMZdc43u4dcQ9uDcUv5VuB9podCoPhx8PDtByzpump": 1795974029.0410366,
+  "5uuSiadvZCPZtCzy78ufJD8yw1hxH2JEDp1ychUHpump": 1795974029.0410366,
+  "DNczfaEFbVxfET9QFg8dpnqzgBW4dgmNkKwZRabDpump": 1795974029.0410366,
+  "21XSKT9rWSgcHdvVxLdkatDfRJsjSu7RhNYDMuwLqC37": 1795974029.0410366
  },
  "reserve": 11.058964995269127
 }

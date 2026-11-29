@@ -107,7 +107,7 @@ def fetch_mails():
         since = (datetime.date.today() - datetime.timedelta(days=9)).strftime("%d-%b-%Y")
         typ, data = M.search(None, "SINCE", since, "FROM", u)
         ids = data[0].split()[-400:]
-        latest = {}
+        latest, found = {}, []
         for i in range(0, len(ids), 100):
             chunk = b",".join(ids[i:i + 100])
             typ, hd = M.fetch(chunk, "(BODY.PEEK[HEADER.FIELDS (SUBJECT DATE)])")
@@ -120,23 +120,43 @@ def fetch_mails():
                 for key, emo, label in TASKS:
                     if key.lower() in subj.lower() and "serveur oracle" not in subj.lower():
                         latest[key] = (mid, subj, h.get("Date"))
+                        found.append((mid, key, emo, label, subj, h.get("Date")))
+                        break
+        bodies = cache.setdefault("bodies", {})
+
+        def body_of(mid, date):
+            k = mid.decode()
+            if k not in bodies:
+                typ, full = M.fetch(mid, "(BODY.PEEK[])")
+                msg = email.message_from_bytes(full[0][1])
+                h, t = parts(msg)
+                h = re.sub(r"(?is)<(script|style|iframe|object|embed)[^>]*>.*?</\1>", "", h)
+                h = re.sub(r"(?i)\son\w+\s*=", " data-x=", h)
+                lines = [l.strip() for l in t.splitlines() if l.strip() and not l.strip().startswith(("http", "-" * 3))]
+                summary = " ".join(lines[1:4])[:220] if len(lines) > 1 else ""
+                try:
+                    ts = email.utils.parsedate_to_datetime(date).timestamp()
+                except Exception:
+                    ts = time.time()
+                bodies[k] = (h, summary, ts)
+            return bodies[k]
+
+        hist = []
+        for mid, key, emo, label, subj, date in found[-120:]:
+            h, summary, ts = body_of(mid, date)
+            hist.append(dict(key=key, emo=emo, label=label, subj=subj, ts=ts, html=h, summary=summary))
+        keep = {m.decode() for m, *_ in found[-120:]}
+        for k in list(bodies):
+            if k not in keep:
+                del bodies[k]
+        cache["hist"] = hist
         out = []
         for key, emo, label in TASKS:
             if key not in latest:
                 out.append(dict(key=key, emo=emo, label=label, none=True))
                 continue
             mid, subj, date = latest[key]
-            typ, full = M.fetch(mid, "(BODY.PEEK[])")
-            msg = email.message_from_bytes(full[0][1])
-            h, t = parts(msg)
-            h = re.sub(r"(?is)<(script|style|iframe|object|embed)[^>]*>.*?</\1>", "", h)
-            h = re.sub(r"(?i)\son\w+\s*=", " data-x=", h)
-            lines = [l.strip() for l in t.splitlines() if l.strip() and not l.strip().startswith(("http", "-" * 3))]
-            summary = " ".join(lines[1:4])[:220] if len(lines) > 1 else ""
-            try:
-                ts = email.utils.parsedate_to_datetime(date).timestamp()
-            except Exception:
-                ts = time.time()
+            h, summary, ts = body_of(mid, date)
             out.append(dict(key=key, emo=emo, label=label, subj=subj, ts=ts, html=h, summary=summary))
         cache.update(mails=out, at=time.time(), err="")
     finally:
@@ -270,8 +290,15 @@ def page():
     if not mails:
         mails = f'<div class=line>⏳ Chargement des rapports… {esc(cache["err"])}</div>'
     tasks_card = f'<div class=card><div class=t>📬 Mes rapports</div>{mails}</div>'
+    return shell(f'''<h1>🏠 Mon QG</h1>{banner}{qa_card(qa)}{bots_card}{alerts_card()}{tasks_card}
+<a class=histbtn href="/historique">🗂️ Voir l\'historique des 7 derniers jours</a>
+<div class=sub style="text-align:center;margin:14px">La page se met à jour toute seule chaque minute.</div>''')
+
+
+
+def shell(inner, refresh=60):
     return f"""<!doctype html><html lang=fr><head><meta charset=utf-8>
-<meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=refresh content=60>
+<meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=refresh content={refresh}>
 <meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Mon QG">
 <title>Mon QG</title><style>
 body{{margin:0;background:#0f1720;color:#e8edf2;font:16px/1.45 -apple-system,system-ui,sans-serif}}
@@ -290,8 +317,66 @@ h1{{font-size:22px;margin:6px 4px 10px}}
 .more{{color:{B};font-size:13px;margin-top:4px}} details[open] .more{{display:none}}
 .mail{{background:#fff;color:#222;border-radius:10px;margin-top:10px;overflow-x:auto;padding:4px}}
 a{{color:{B}}}
-</style></head><body><div class=wrap><h1>🏠 Mon QG</h1>{banner}{qa_card(qa)}{bots_card}{alerts_card()}{tasks_card}
-<div class=sub style="text-align:center;margin:14px">La page se met à jour toute seule chaque minute.</div></div></body></html>"""
+.histbtn{{display:block;text-align:center;background:#1f2b38;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:14px;margin:4px 0 12px}}
+.day{{font-size:17px;font-weight:800;margin:18px 4px 8px;color:#fff}}
+</style></head><body><div class=wrap>{inner}</div></body></html>"""
+
+
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
+
+def day_label(d):
+    today = datetime.date.today()
+    if d == today:
+        return "Aujourd'hui"
+    if d == today - datetime.timedelta(days=1):
+        return "Hier"
+    return f"{JOURS[d.weekday()].capitalize()} {d.day} {MOIS[d.month - 1]}"
+
+
+def hist_page():
+    lim = time.time() - 7 * 86400
+    days = {}
+    for m in cache.get("hist", []):
+        if m["ts"] >= lim:
+            days.setdefault(datetime.date.fromtimestamp(m["ts"]), []).append(("r", m["ts"], m))
+    try:
+        for l in open(ALOG, encoding="utf-8").read().splitlines():
+            try:
+                al = json.loads(l)
+            except Exception:
+                continue
+            t = al.get("t", 0)
+            if t >= lim:
+                days.setdefault(datetime.date.fromtimestamp(t), []).append(("a", t, al))
+    except Exception:
+        pass
+    out = ""
+    for d in sorted(days, reverse=True):
+        items = sorted(days[d], key=lambda x: -x[1])
+        reps = [x for x in items if x[0] == "r"]
+        als = [x for x in items if x[0] == "a"]
+        out += f'<div class=day>📅 {day_label(d)}</div><div class=card>'
+        for _, t, m in reps:
+            out += (f'<details class=task><summary><div class=tt>{m["emo"]} {esc(m["label"])} <span class=sub>· {datetime.datetime.fromtimestamp(t):%H:%M}</span></div>'
+                    f'<div class=sub>{esc(m["summary"])}</div><div class=more>Lire le rapport ▾</div></summary>'
+                    f'<div class=mail>{m["html"]}</div></details>')
+        if als:
+            rows = ""
+            for _, t, al in als:
+                col = {"hausse": G, "baisse": R, "alerte": O}.get(al.get("kind"), B)
+                link = f' <a href="{esc(al["url"])}">voir</a>' if al.get("url") else ""
+                rows += (f'<div class=al style="border-left:4px solid {col}"><b>{esc(al.get("emoji", ""))} {esc(al.get("title", ""))}</b>'
+                         f'<div class=sub>{esc(al.get("text", ""))}{link} · {datetime.datetime.fromtimestamp(t):%H:%M}</div></div>')
+            out += f'<details class=task><summary><div class=tt>🚨 {len(als)} alerte{"s" if len(als) > 1 else ""}</div><div class=more>Voir les alertes ▾</div></summary>{rows}</details>'
+        if not reps and not als:
+            out += '<div class=sub>Rien ce jour-là.</div>'
+        out += "</div>"
+    if not out:
+        out = f'<div class=card>⏳ Chargement… {esc(cache.get("err", ""))}</div>'
+    return shell(f'<h1>🗂️ Historique</h1><a class=histbtn href="/">← Retour à Mon QG</a>'
+                 f'<div class=sub style="margin:0 4px 6px">Tous tes rapports et alertes des 7 derniers jours. Tout reste aussi dans ton Gmail.</div>{out}', refresh=300)
 
 
 LOGIN = """<!doctype html><html lang=fr><head><meta charset=utf-8>
@@ -363,7 +448,7 @@ class Hnd(BaseHTTPRequestHandler):
         if not self.logged():
             return self.login_page()
         try:
-            self.send(200, page().encode())
+            self.send(200, (hist_page() if self.path.startswith("/historique") else page()).encode())
         except Exception as e:
             self.send(500, f"Erreur : {esc(repr(e))}".encode())
 

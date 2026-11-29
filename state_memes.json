@@ -1,14 +1,23 @@
 {
- "cash": 950.0,
+ "cash": 900.1435142886785,
  "pos": {
   "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT": {
    "sym": "STEADY",
    "entry": 0.000597606,
-   "last": 0.0005603,
+   "last": 0.0005633,
    "peak": 0.0008054,
    "cost": 50.0,
    "t": 1795976093.6494732,
    "url": "https://dexscreener.com/solana/fa2wage4wktwygtpmkaxsegnyze7anje4byzzlhymtka"
+  },
+  "569Mcff7sfW4C1JryZN67YUYjNfE6zMhX1Sx4co8pump": {
+   "sym": "GROKTIMUS",
+   "entry": 0.0006158369999999999,
+   "last": 0.0006158369999999999,
+   "peak": 0.0006158369999999999,
+   "cost": 49.85648571132151,
+   "t": 1795995702.8462908,
+   "url": "https://dexscreener.com/solana/2ubbthuhap2oqd9619skz3nqcfxwsflqyn4mopnyqzjf"
   }
  },
  "history": [
@@ -636,6 +645,26 @@
    "day": "2026-11-29 23:31",
    "equity": 996.88,
    "positions": 1
+  },
+  {
+   "day": "2026-11-29 23:34",
+   "equity": 996.82,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-29 23:36",
+   "equity": 996.9,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-29 23:39",
+   "equity": 997.22,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-29 23:41",
+   "equity": 997.13,
+   "positions": 2
   }
  ],
  "trades": [
@@ -645,6 +674,13 @@
    "sym": "STEADY",
    "price": 0.000597606,
    "amount": 50.0
+  },
+  {
+   "day": "2026-11-29 23:41",
+   "side": "ACHAT",
+   "sym": "GROKTIMUS",
+   "price": 0.0006158369999999999,
+   "amount": 49.86
   }
  ],
  "seen": {
@@ -825,6 +861,8 @@
   "BmtFA8CuW6FPW6JYnfdmC2V3YSaWAe9j4iSsP6Cppump": 1795994344.6423934,
   "4BoHVjBbBrPWCyiAEuqgMv3bHDcupk9NmgPJ1MSEvaRi": 1795994344.6423934,
   "eyQ3pBUJrM4nUzNQqoY6yoGvjDyJFGEtDinvibncSBB": 1795994784.0285516,
-  "EGDvFynTkZzq4XN5hVMd4WrbPDTZafvhMbmqf6SSpump": 1795994962.5330832
+  "EGDvFynTkZzq4XN5hVMd4WrbPDTZafvhMbmqf6SSpump": 1795994962.5330832,
+  "AFDaGYQ9ZBhrkdjusNjMbYTzKB4DNFGnbCygeQH6pump": 1795995581.2398994,
+  "569Mcff7sfW4C1JryZN67YUYjNfE6zMhX1Sx4co8pump": 1795995702.8462908
  }
 }

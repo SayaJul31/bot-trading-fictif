@@ -4,8 +4,8 @@
   "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT": {
    "sym": "STEADY",
    "entry": 0.000597606,
-   "last": 0.0007212,
-   "peak": 0.0007854,
+   "last": 0.0007646,
+   "peak": 0.0008054,
    "cost": 50.0,
    "t": 1795976094.1471052,
    "url": "https://dexscreener.com/solana/fa2wage4wktwygtpmkaxsegnyze7anje4byzzlhymtka"
@@ -233,6 +233,30 @@
    "equity": 1010.34,
    "reserve": 0.0,
    "positions": 1
+  },
+  {
+   "day": "2026-11-29 19:48",
+   "equity": 1017.39,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-29 19:50",
+   "equity": 1012.64,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-29 19:53",
+   "equity": 1013.85,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-29 19:55",
+   "equity": 1013.97,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -348,7 +372,15 @@
   "28Knq7JJezTtxU1eYMKLgQLRzEarkozMvzDxxrntpump": 1795979995.442617,
   "NeroU5kwTkVbr59pJkKfGpvXXWZadeSdxS5EbSXNXcU": 1795980295.5258,
   "BsPbxnyZPayRQmHDjb97vAmfHK3L2MhkRSSzKxdcpump": 1795980597.7468565,
-  "7ecSKqwuqn5FrY7e4XB2hcPfhdp4xJJMbPaFLNpypump": 1795981512.6480825
+  "7ecSKqwuqn5FrY7e4XB2hcPfhdp4xJJMbPaFLNpypump": 1795981512.6480825,
+  "AdYMcUXF6weBiz4GiFuko2B5NLEH1qnk6qGfg91Xx4tE": 1795981708.6559286,
+  "DL1K4HEdJy9ACFMEchHC6RDRpNM9PRvULJi34mxyzhub": 1795981708.6559286,
+  "GnfuzBEKQG7bZ5nvFnUsrWydLzjL9Vd5zE5zW91Y5xQ7": 1795981708.6559286,
+  "3odXCntonFC75Z1wLCbPMvp6jfijbDYEtz1rYevcPyCE": 1795981708.6559286,
+  "EV4Xmnmp2DgDB1bwgutqrFQwnmTqE6mJ5Zmfjd5fyAqx": 1795981708.6559286,
+  "2QQzyjQBfsLxy9wCTtdRtCN47SZRUvVTy1hADuLopump": 1795981708.6559286,
+  "4XLuePpK96xanNtnbx5HXrNTW6a83VnemZjvdutmpump": 1795981708.6559286,
+  "Bgs8dz7hYBU6LbtPfojcWbBCuTxnKyivRRMNZU37pump": 1795981708.6559286
  },
  "reserve": 0.0
 }

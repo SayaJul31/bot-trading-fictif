@@ -1,53 +1,333 @@
 #!/usr/bin/env python3
-import os, json, csv, html, base64, time, glob
-from http.server import HTTPServer, BaseHTTPRequestHandler
-H=os.path.expanduser("~")
-LIVE=os.environ.get("QA_DATA",H+"/live-data"); AL=H+"/alertes-data"
-PWD=os.environ.get("DASH_PASSWORD","")
-def rd(p):
-    try: return open(p,encoding="utf-8").read()
-    except Exception: return None
-def tail_csv(p,n=15):
+"""Tableau de bord simple et lisible (style des e-mails). Se met a jour tout seul."""
+import os, json, csv, html, base64, time, re, imaplib, email, threading, datetime, sys
+from email.header import decode_header, make_header
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+
+H = os.path.expanduser("~")
+LIVE = os.environ.get("QA_DATA", H + "/live-data")
+FAST = H + "/fastbots"
+ALOG = H + "/alertes-data/log.jsonl"
+PWD = os.environ.get("DASH_PASSWORD", "")
+ME = os.path.abspath(__file__)
+BORN = os.path.getmtime(ME)
+G, R, O, B = "#2ea36b", "#e0574c", "#e0a030", "#4f9bd9"
+TASKS = [("Synthèse marchés", "🧭", "Synthèse du soir"), ("Opportunités DCA", "📈", "Opportunités DCA"),
+         ("Radar marchés", "📊", "Radar marchés"), ("Vols pas chers", "✈️", "Vols pas chers"),
+         ("Bons plans", "🛍️", "Promos et bons plans"), ("Immobilier", "🏠", "Immobilier"),
+         ("Point hebdo Salwa", "🕌", "Salwa Paris (hebdo)"), ("Dzair", "🇩🇿", "Dzair Héritage (hebdo)"),
+         ("Études santé", "💪", "Santé et muscu (hebdo)"), ("administratif", "📅", "Administratif et fiscal"),
+         ("Bilan financier", "💰", "Bilan du mois")]
+REG = {"tendance_haussiere": ("📈", "Le marché monte", G), "tendance_baissiere": ("📉", "Le marché baisse", R),
+       "consolidation": ("😴", "Marché calme, sans direction", B), "accumulation_potentielle": ("🧲", "Les acheteurs accumulent", G),
+       "distribution_potentielle": ("📤", "Les vendeurs se placent", O), "panique": ("🚨", "Panique sur le marché", R),
+       "volatilite_extreme": ("⚡", "Marché très agité", O), "indecis": ("🤷", "Pas de direction claire", B),
+       "chauffe": ("⏳", "Démarrage en cours", B)}
+cache = {"mails": [], "at": 0, "err": ""}
+
+
+def esc(x):
+    return html.escape(str(x))
+
+
+def jload(p):
     try:
-        rows=list(csv.reader(open(p,encoding="utf-8")))
-        return rows[:1],rows[1:][-n:][::-1]
-    except Exception: return [],[]
-def tbl(head,rows):
-    if not rows: return "<p class=m>Rien pour l'instant</p>"
-    h="".join(f"<th>{html.escape(c)}</th>" for c in (head[0] if head else []))
-    b="".join("<tr>"+"".join(f"<td>{html.escape(str(c))}</td>" for c in r)+"</tr>" for r in rows)
-    return f"<div class=s><table><tr>{h}</tr>{b}</table></div>"
-def kv(d,depth=0):
-    if isinstance(d,dict):
-        return "<ul>"+"".join(f"<li><b>{html.escape(str(k))}</b> : {kv(v,depth+1) if isinstance(v,(dict,list)) else html.escape(str(v))}</li>" for k,v in list(d.items())[:40])+"</ul>"
-    if isinstance(d,list):
-        return "<ul>"+"".join(f"<li>{kv(v,depth+1) if isinstance(v,(dict,list)) else html.escape(str(v))}</li>" for v in d[:20])+"</ul>"
-    return html.escape(str(d))
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def ago(ts):
+    s = time.time() - ts
+    if s < 90:
+        return "à l'instant"
+    if s < 3600:
+        return f"il y a {int(s // 60)} min"
+    if s < 86400:
+        return f"il y a {int(s // 3600)} h"
+    return f"il y a {int(s // 86400)} j"
+
+
 def svc(n):
-    return os.popen(f"systemctl is-active {n} 2>/dev/null").read().strip() or "?"
+    return os.popen(f"systemctl is-active {n} 2>/dev/null").read().strip()
+
+
+def pct(eq):
+    p = (eq / 1000 - 1) * 100
+    return f'<span style="color:{G if p >= 0 else R};font-weight:700">{p:+.1f} %</span>'.replace(".", ",")
+
+
+# ---------- e-mails des taches (lecture seule, IMAP Gmail) ----------
+def creds():
+    d = {}
+    try:
+        for l in open(H + "/.alertes.env"):
+            if "=" in l:
+                k, v = l.strip().split("=", 1)
+                d[k] = v
+    except Exception:
+        pass
+    return d.get("GMAIL_USER"), d.get("GMAIL_APP_PASSWORD")
+
+
+def dec(s):
+    try:
+        return str(make_header(decode_header(s or "")))
+    except Exception:
+        return s or ""
+
+
+def parts(msg):
+    h = t = ""
+    for p in (msg.walk() if msg.is_multipart() else [msg]):
+        ct = p.get_content_type()
+        try:
+            payload = p.get_payload(decode=True)
+            if payload is None:
+                continue
+            txt = payload.decode(p.get_content_charset() or "utf-8", "replace")
+        except Exception:
+            continue
+        if ct == "text/html" and not h:
+            h = txt
+        elif ct == "text/plain" and not t:
+            t = txt
+    return h, t
+
+
+def fetch_mails():
+    u, p = creds()
+    if not (u and p):
+        cache["err"] = "e-mail non configuré"
+        return
+    M = imaplib.IMAP4_SSL("imap.gmail.com", timeout=40)
+    try:
+        M.login(u, p)
+        M.select("INBOX", readonly=True)
+        since = (datetime.date.today() - datetime.timedelta(days=9)).strftime("%d-%b-%Y")
+        typ, data = M.search(None, "SINCE", since, "FROM", u)
+        ids = data[0].split()[-400:]
+        latest = {}
+        for i in range(0, len(ids), 100):
+            chunk = b",".join(ids[i:i + 100])
+            typ, hd = M.fetch(chunk, "(BODY.PEEK[HEADER.FIELDS (SUBJECT DATE)])")
+            for item in hd:
+                if not isinstance(item, tuple):
+                    continue
+                mid = item[0].split()[0]
+                h = email.message_from_bytes(item[1])
+                subj = dec(h.get("Subject"))
+                for key, emo, label in TASKS:
+                    if key.lower() in subj.lower() and "serveur oracle" not in subj.lower():
+                        latest[key] = (mid, subj, h.get("Date"))
+        out = []
+        for key, emo, label in TASKS:
+            if key not in latest:
+                out.append(dict(key=key, emo=emo, label=label, none=True))
+                continue
+            mid, subj, date = latest[key]
+            typ, full = M.fetch(mid, "(BODY.PEEK[])")
+            msg = email.message_from_bytes(full[0][1])
+            h, t = parts(msg)
+            h = re.sub(r"(?is)<(script|style|iframe|object|embed)[^>]*>.*?</\1>", "", h)
+            h = re.sub(r"(?i)\son\w+\s*=", " data-x=", h)
+            lines = [l.strip() for l in t.splitlines() if l.strip() and not l.strip().startswith(("http", "-" * 3))]
+            summary = " ".join(lines[1:4])[:220] if len(lines) > 1 else ""
+            try:
+                ts = email.utils.parsedate_to_datetime(date).timestamp()
+            except Exception:
+                ts = time.time()
+            out.append(dict(key=key, emo=emo, label=label, subj=subj, ts=ts, html=h, summary=summary))
+        cache.update(mails=out, at=time.time(), err="")
+    finally:
+        try:
+            M.logout()
+        except Exception:
+            pass
+
+
+def mail_loop():
+    while True:
+        try:
+            fetch_mails()
+        except Exception as e:
+            cache["err"] = f"lecture Gmail impossible ({type(e).__name__})"
+        time.sleep(600)
+
+
+# ---------- donnees des bots ----------
+def bots():
+    rows = {}
+    try:
+        for l in open(FAST + "/README.md", encoding="utf-8"):
+            c = [x.strip() for x in l.split("|")]
+            if len(c) > 5 and c[1].isdigit():
+                m = re.match(r"([\d.]+)", c[3])
+                if m:
+                    rows[c[2]] = float(m.group(1))
+    except Exception:
+        pass
+    rows = {k: v for k, v in rows.items() if not k.startswith("EQUIPE")}
+    for f, name in (("state_memes.json", "Memecoins original"), ("state_memes_v2.json", "Memecoins V2"),
+                    ("state_memes_safe.json", "Memecoins sécurisé"), ("state_zl1h.json", "Zero Lag 1h")):
+        for k in list(rows):
+            if (name.split()[0] in k and ("V2" in name) == ("V2" in k) and ("curis" in name) == ("curis" in k)
+                    and ("1h" in name) == ("1h" in k)) or (name == "Memecoins original" and "Pump" in k):
+                rows.pop(k, None)
+        st = jload(FAST + "/" + f)
+        if st and st.get("history"):
+            rows[name + " ⚡"] = st["history"][-1]["equity"]
+        elif st is not None:
+            rows[name + " ⚡"] = 1000.0
+    st = jload(LIVE + "/qa_state.json")
+    qa = None
+    if st:
+        eq = st.get("cash", 1000) + sum(p.get("notional", 0) for p in st.get("pos", {}).values())
+        rows["Quantum Alpha ⚡"] = eq
+        qa = (st, eq)
+    return sorted(rows.items(), key=lambda kv: -kv[1]), qa
+
+
+def regime():
+    try:
+        last = None
+        for r in csv.reader(open(LIVE + "/qa_journal.csv", encoding="utf-8")):
+            if len(r) > 4 and r[1] == "REGIME":
+                last = r
+        return last[4] if last else "chauffe"
+    except Exception:
+        return "chauffe"
+
+
+def qa_card(qa):
+    if not qa:
+        return ""
+    st, eq = qa
+    sys.path.insert(0, H + "/bot-trading-fictif/quantum")
+    try:
+        from qa.brain import summary, status
+        res = st.get("results", {})
+        names = ["desequilibre_flux", "retour_moyenne", "momentum_adaptatif", "rebond_liquidations", "funding_carry", "arbitrage_plateformes"]
+        stats = [(n, summary(res.get(n, []))) for n in names]
+        active = [n for n, s in stats if status(s) == "ACTIVE"]
+        seen = sum(s["n"] for _, s in stats)
+    except Exception:
+        active, seen = [], 0
+    money = f"{eq:,.2f}".replace(",", " ").replace(".", ",")
+    emo, txt, col = REG.get(regime(), REG["chauffe"])
+    npos = len(st.get("pos", {}))
+    if active:
+        what = f"✅ {len(active)} stratégie(s) ont prouvé un avantage et tradent : {', '.join(a.replace('_', ' ') for a in active)}."
+    else:
+        what = f"🔍 Il observe encore : {seen} signaux testés en fantôme, aucune stratégie validée pour l'instant (il faut 30 résultats positifs). Il ne risque donc rien."
+    return f"""<div class=card style="border-left:5px solid {col}">
+<div class=t>🧠 Quantum Alpha <span class=sub>temps réel</span></div>
+<div class=big>{money} € {pct(eq)}</div>
+<div class=line>{emo} <b style="color:{col}">{txt}</b></div>
+<div class=line>{what}</div>
+<div class=line>💼 {npos} position(s) ouverte(s)</div></div>"""
+
+
+def alerts_card():
+    items = []
+    try:
+        lines = open(ALOG, encoding="utf-8").read().splitlines()[-10:][::-1]
+        for l in lines:
+            a = json.loads(l)
+            col = {"hausse": G, "baisse": R, "alerte": O}.get(a.get("kind"), B)
+            link = f' <a href="{esc(a["url"])}">voir</a>' if a.get("url") else ""
+            items.append(f'<div class=al style="border-left:4px solid {col}"><b>{esc(a.get("emoji", ""))} {esc(a.get("title", ""))}</b>'
+                         f'<div class=sub>{esc(a.get("text", ""))}{link} · {ago(a.get("t", time.time()))}</div></div>')
+    except Exception:
+        pass
+    body = "".join(items) or '<div class=line>😌 Aucune alerte pour l\'instant. Elles apparaîtront ici dès qu\'il se passe quelque chose.</div>'
+    return f'<div class=card><div class=t>🚨 Dernières alertes</div>{body}</div>'
+
+
 def page():
-    st=rd(LIVE+"/qa_state.json"); cards=[]
-    sv=" ".join(f"<span class='p {'g' if svc(n)=='active' else 'r'}'>{n} : {svc(n)}</span>" for n in ("quantum-alpha","alertes"))
-    up=os.popen("uptime -p").read().strip(); mem=os.popen("free -m | awk 'NR==2{print $3\"/\"$2\" Mo\"}'").read().strip()
-    cards.append(f"<div class=c><h2>🖥️ Serveur</h2>{sv}<p>{html.escape(up)} · RAM {html.escape(mem)}</p>{'<p class=r2>⛔ ARRÊT D URGENCE ACTIF</p>' if os.path.exists(LIVE+'/STOP') else ''}</div>")
-    try: cards.append("<div class=c><h2>🤖 Quantum Alpha</h2>"+kv(json.loads(st))+"</div>")
-    except Exception: cards.append("<div class=c><h2>🤖 Quantum Alpha</h2><p class=m>État indisponible</p></div>")
-    h,r=tail_csv(LIVE+"/qa_journal.csv"); cards.append("<div class=c><h2>📒 Derniers trades</h2>"+tbl(h,r)+"</div>")
-    al=sorted(glob.glob(AL+"/*.json"),key=os.path.getmtime)[-3:]
-    a="".join(f"<h3>{html.escape(os.path.basename(p))}</h3>"+kv(json.loads(rd(p) or "{}")) for p in al) if al else "<p class=m>Aucune donnée</p>"
-    cards.append("<div class=c><h2>🚨 Alertes</h2>"+a+"</div>")
-    return f"""<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta http-equiv=refresh content=60><title>Tableau de bord</title><style>
-body{{font-family:-apple-system,sans-serif;background:#0f1720;color:#e6edf3;margin:0;padding:12px}}h1{{font-size:20px}}
-.g2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}}.c{{background:#16212c;border-radius:12px;padding:12px;overflow:hidden}}
-h2{{font-size:16px;margin:0 0 8px;color:#6cb6ff}}h3{{font-size:13px;color:#b26a00}}ul{{padding-left:16px;margin:4px 0;font-size:13px}}
-.p{{display:inline-block;padding:3px 8px;border-radius:8px;margin:2px;font-size:12px}}.g{{background:#1d7a4c}}.r{{background:#a3261e}}.r2{{color:#ff6b6b;font-weight:bold}}
-.m{{color:#8b949e}}.s{{overflow-x:auto}}table{{border-collapse:collapse;font-size:11px}}td,th{{padding:3px 6px;border-bottom:1px solid #2a3846;white-space:nowrap}}
-</style></head><body><h1>📊 Tableau de bord · {time.strftime('%d/%m %H:%M')}</h1><div class=g2>{''.join(cards)}</div></body></html>"""
-class Hd(BaseHTTPRequestHandler):
-    def log_message(self,*a): pass
+    services = [("quantum-alpha", "Quantum Alpha"), ("alertes", "Alertes"), ("fastbots", "Bots rapides")]
+    down = [lbl for s, lbl in services if svc(s) != "active"]
+    if down:
+        banner = f'<div class=banner style="background:{R}">⚠️ À l\'arrêt : {", ".join(down)}</div>'
+    else:
+        banner = f'<div class=banner style="background:{G}">✅ Tout tourne · mis à jour {datetime.datetime.now():%H:%M}</div>'
+    ranking, qa = bots()
+    rows = ""
+    for i, (n, eq) in enumerate(ranking):
+        medal = ["🥇", "🥈", "🥉"][i] if i < 3 else f"{i + 1}."
+        money = f"{eq:,.0f}".replace(",", " ")
+        rows += f'<div class=row><span>{medal} {esc(n)}</span><span>{money} € {pct(eq)}</span></div>'
+    bots_card = (f'<div class=card><div class=t>🤖 Classement de mes bots <span class=sub>départ 1 000 € chacun</span></div>{rows}'
+                 f'<div class=sub style="margin-top:8px">⚡ = tourne en continu sur ton serveur. Les autres tournent sur GitHub toutes les 2-3 h.</div></div>')
+    mails = ""
+    for m in cache["mails"]:
+        if m.get("none"):
+            mails += f'<div class=task><div class=tt>{m["emo"]} {esc(m["label"])}</div><div class=sub>😴 Rien de neuf ces derniers jours.</div></div>'
+            continue
+        mails += (f'<details class=task><summary><div class=tt>{m["emo"]} {esc(m["label"])} <span class=sub>· {ago(m["ts"])}</span></div>'
+                  f'<div class=sub>{esc(m["summary"])}</div><div class=more>Lire le rapport ▾</div></summary>'
+                  f'<div class=mail>{m["html"]}</div></details>')
+    if not mails:
+        mails = f'<div class=line>⏳ Chargement des rapports… {esc(cache["err"])}</div>'
+    tasks_card = f'<div class=card><div class=t>📬 Mes rapports</div>{mails}</div>'
+    return f"""<!doctype html><html lang=fr><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=refresh content=60>
+<meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Mon QG">
+<title>Mon QG</title><style>
+body{{margin:0;background:#0f1720;color:#e8edf2;font:16px/1.45 -apple-system,system-ui,sans-serif}}
+.wrap{{max-width:640px;margin:auto;padding:12px}}
+h1{{font-size:22px;margin:6px 4px 10px}}
+.banner{{color:#fff;font-weight:700;padding:12px 14px;border-radius:14px;margin-bottom:12px}}
+.card{{background:#18222d;border-radius:16px;padding:14px 16px;margin-bottom:12px}}
+.t{{font-size:18px;font-weight:700;margin-bottom:8px}}
+.sub{{color:#9aa8b5;font-size:13px;font-weight:400}}
+.big{{font-size:30px;font-weight:800;margin:4px 0 8px}}
+.line{{margin:6px 0}}
+.row{{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #243140;font-size:15px}}
+.al{{background:#1f2b38;border-radius:10px;padding:8px 10px;margin:8px 0}}
+.task{{background:#1f2b38;border-radius:12px;padding:10px 12px;margin:8px 0}}
+.tt{{font-weight:700}} summary{{list-style:none;cursor:pointer}} summary::-webkit-details-marker{{display:none}}
+.more{{color:{B};font-size:13px;margin-top:4px}} details[open] .more{{display:none}}
+.mail{{background:#fff;color:#222;border-radius:10px;margin-top:10px;overflow-x:auto;padding:4px}}
+a{{color:{B}}}
+</style></head><body><div class=wrap><h1>🏠 Mon QG</h1>{banner}{qa_card(qa)}{bots_card}{alerts_card()}{tasks_card}
+<div class=sub style="text-align:center;margin:14px">La page se met à jour toute seule chaque minute.</div></div></body></html>"""
+
+
+class Hnd(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
     def do_GET(self):
-        ok=base64.b64encode(f"julien:{PWD}".encode()).decode()
-        if not PWD or self.headers.get("Authorization")!="Basic "+ok:
-            self.send_response(401); self.send_header("WWW-Authenticate",'Basic realm="dash"'); self.end_headers(); return
-        b=page().encode(); self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(b)
-HTTPServer(("0.0.0.0",int(os.environ.get("DASH_PORT","8080"))),Hd).serve_forever()
+        auth = self.headers.get("Authorization", "")
+        ok = auth == "Basic " + base64.b64encode(f"julien:{PWD}".encode()).decode()
+        if not PWD or not ok:
+            self.send_response(401)
+            self.send_header("WWW-Authenticate", 'Basic realm="Mon QG"')
+            self.end_headers()
+            return
+        try:
+            body = page().encode()
+            self.send_response(200)
+        except Exception as e:
+            body = f"Erreur : {esc(repr(e))}".encode()
+            self.send_response(500)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def watcher(srv):
+    while True:
+        time.sleep(60)
+        if os.path.getmtime(ME) != BORN:
+            srv.shutdown()
+            os._exit(0)
+
+
+if __name__ == "__main__":
+    srv = ThreadingHTTPServer(("0.0.0.0", 8080), Hnd)
+    threading.Thread(target=mail_loop, daemon=True).start()
+    threading.Thread(target=watcher, args=(srv,), daemon=True).start()
+    srv.serve_forever()

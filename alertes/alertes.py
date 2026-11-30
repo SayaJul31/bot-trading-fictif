@@ -127,6 +127,14 @@ def alert(key, kind, emoji, title, text, url="", urgent=False, cooldown=3 * 3600
     log(f"ALERTE {'URGENTE ' if urgent else ''}{title} | {text}")
     if urgent:
         send(f"🚨 {title}", [a])
+        try:
+            topic = open(os.path.expanduser("~/.ntfy_topic")).read().strip()
+            body = {"topic": topic, "title": f"{emoji} {title}"[:120], "message": (text or "")[:400], "priority": 4, "tags": ["rotating_light"]}
+            if url:
+                body["click"] = url
+            requests.post("https://ntfy.sh/", json=body, timeout=10)
+        except Exception:
+            pass
     else:
         with lock:
             st["digest"].append(a)

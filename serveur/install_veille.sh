@@ -3,7 +3,8 @@
 set -e
 echo "== 1/2 Recuperation =="
 export GIT_SSH_COMMAND="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new"
-git -C ~/fastbots pull -q --rebase -X theirs
+git -C ~/fastbots fetch -q origin main
+git -C ~/fastbots checkout origin/main -- serveur/veille.py
 echo "== 2/2 Demarrage =="
 sudo tee /etc/systemd/system/veille.service >/dev/null <<EOF
 [Unit]

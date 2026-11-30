@@ -1,0 +1,253 @@
+"""Mon QG, étape 2 : onglets Business, Santé et Perso. Données modifiables stockées sur le serveur."""
+import os, json, time, datetime, html, re
+import __main__ as D
+import nexus, actions, qg
+
+DATA = os.path.expanduser("~/nexus-data")
+F = os.path.join(DATA, "qg_data.json")
+esc = qg.esc
+G, R, O, B = qg.G, qg.R, qg.O, qg.B
+SEED = {
+    "salwa": ["Recevoir et valider l'échantillon de pré-production (Runtu / Nerissa)", "Lancer la commande de 200 tapis (après validation)",
+              "Envoyer le formulaire CFE 1447-C avant le 01/01/2027", "Activer l'espace pro impots.gouv (code postal)",
+              "Activer les paiements Shopify", "Créer la fiche produit NUIT et AURORE", "Créer le compte Instagram Salwa Paris",
+              "Déposer la marque à l'INPI (plus tard, ≈ 230 €)"],
+    "dzair": ["Préparer les fichiers vectoriels des logos", "Choisir le fabricant full package au Portugal",
+              "Valider les échantillons du drop 01 (t-shirts noir et beige)", "Mettre en ligne dzairheritage.fr",
+              "Déposer le logo en marque figurative (plus tard)"],
+    "maison": ["Poncer les portes intérieures (6 ou 7)", "Peindre les portes en blanc cassé", "Vernir les encadrements en pin"],
+    "voyage": [],
+}
+RAMADAN = datetime.date(2027, 2, 8)   # date prévisionnelle, à confirmer selon l'observation
+AID = datetime.date(2027, 3, 10)
+INDEP = datetime.date(2027, 7, 5)
+PROG_START = datetime.date(2026, 10, 17)  # ≈ 2 semaines avant le 31/10
+PROG_END = PROG_START + datetime.timedelta(days=182)
+
+
+def load():
+    try:
+        d = json.load(open(F, encoding="utf-8"))
+    except Exception:
+        d = {}
+    for k, items in SEED.items():
+        if k not in d:
+            d[k] = [{"id": f"{k}{i}", "text": t, "done": False} for i, t in enumerate(items)]
+    d.setdefault("poids", [])
+    d.setdefault("seances", [])
+    d.setdefault("perfs", [])
+    d.setdefault("creatine", [])
+    return d
+
+
+def save(d):
+    os.makedirs(DATA, exist_ok=True)
+    json.dump(d, open(F, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def form(act, fields, button, extra=""):
+    hid = "".join(f'<input type=hidden name={k} value="{esc(v)}">' for k, v in fields.items())
+    return f'<form method=post action="/qg" style="display:inline">{hid}<input type=hidden name=act value={act}>{extra}<button class=btn style="padding:6px 10px;font-size:13px">{button}</button></form>'
+
+
+def checklist(key, back):
+    d = load()
+    items = d[key]
+    todo = [x for x in items if not x["done"]]
+    done = [x for x in items if x["done"]]
+    rows = ""
+    for x in todo + done:
+        st = "text-decoration:line-through;color:#6c7a88" if x["done"] else ""
+        rows += (f'<div class=kv><span style="{st}">{"✅" if x["done"] else "⬜"} {esc(x["text"])}</span><span style="white-space:nowrap">'
+                 + form("toggle", {"list": key, "id": x["id"], "back": back}, "↺" if x["done"] else "Fait")
+                 + " " + form("del", {"list": key, "id": x["id"], "back": back}, "×").replace("background:#4f9bd9", "") + "</span></div>")
+    pct = int(len(done) / len(items) * 100) if items else 0
+    bar = f'<div class=bar style="margin:6px 0 10px"><i style="width:{pct}%;background:{G}"></i></div><div class=sub>{len(done)}/{len(items)} fait</div>' if items else ""
+    add = (f'<form method=post action="/qg" style="margin-top:10px;display:flex;gap:6px"><input type=hidden name=act value=add><input type=hidden name=list value={key}>'
+           f'<input type=hidden name=back value={back}><input name=text placeholder="Ajouter une tâche…" required><button class=btn>+</button></form>')
+    return bar + (rows or '<div class=sub>Rien pour l' + chr(39) + 'instant.</div>') + add
+
+
+def countdown(day, label):
+    n = (day - datetime.date.today()).days
+    if n < 0:
+        return ""
+    return f'<div class=kv><span>{label}</span><b>J-{n}</b></div>'
+
+
+# ---------------- Business ----------------
+def biz_page(msg=""):
+    p = ['<h1>🕌 Business</h1>', tabs("biz")]
+    if msg:
+        p.append(f'<div class=banner style="background:{B}">{esc(msg)}</div>')
+    nxt = ""
+    try:
+        a = actions.raw_json("actions/salwa.json") or {}
+        top = [x for x in a.get("actions", []) if x.get("prio") == "haute"][:1]
+        if top:
+            nxt = f'<div class=card style="border-left:5px solid {G}"><div class=t>🎯 Action Salwa de la semaine</div><div class=line><b>{esc(top[0]["title"])}</b></div><div class=sub>{esc(top[0].get("detail", ""))}</div></div>'
+    except Exception:
+        pass
+    p.append(nxt)
+    today = datetime.date.today()
+    order_by = RAMADAN - datetime.timedelta(days=60)
+    p.append(qg.card("🕌 Salwa Paris", '<div class=sub>Tapis de prière de poche NUIT et AURORE · 24,90 € · fournisseur Runtu (Nerissa), plan B Ai-Mich</div>'
+                     + countdown(RAMADAN, "🌙 Début du ramadan 2027 (≈ 8 février, à confirmer)")
+                     + countdown(order_by, "📦 Commande idéalement lancée avant (≈ 2 mois de production et transport)")
+                     + countdown(AID, "🎉 Aïd el-Fitr 2027 (≈ 10 mars, à confirmer)")
+                     + (f'<div class=line style="color:{R}">⚠️ Le calendrier devient serré pour le ramadan.</div>' if (order_by - today).days < 21 else "")
+                     + '<div class=t style="margin-top:12px">📋 À faire</div>' + checklist("salwa", "biz")))
+    p.append(qg.card("🇩🇿 Dzair Héritage", '<div class=sub>Drop 01 : t-shirts oversize coton épais, noir et beige · fabricant au Portugal · marque déposée INPI</div>'
+                     + countdown(RAMADAN, "🌙 Ramadan 2027")
+                     + countdown(INDEP, "🇩🇿 5 juillet, fête de l'indépendance")
+                     + '<div class=t style="margin-top:12px">📋 À faire</div>' + checklist("dzair", "biz")))
+    p.append('<div class=sub style="text-align:center;margin:14px">Les dates religieuses dépendent de l' + chr(39) + 'observation de la lune : à confirmer.</div>')
+    return D.shell("".join(p), refresh=600)
+
+
+# ---------------- Santé ----------------
+def spark(vals, w=320, h=70):
+    if len(vals) < 2:
+        return ""
+    lo, hi = min(vals), max(vals)
+    rng = (hi - lo) or 1
+    pts = " ".join(f"{i * w / (len(vals) - 1):.1f},{h - 6 - (v - lo) / rng * (h - 12):.1f}" for i, v in enumerate(vals))
+    return f'<svg viewBox="0 0 {w} {h}" style="width:100%;height:{h}px"><polyline points="{pts}" fill="none" stroke="{B}" stroke-width="3" stroke-linejoin="round"/></svg>'
+
+
+def sante_page(msg=""):
+    d = load()
+    today = datetime.date.today()
+    p = ['<h1>💪 Santé</h1>', tabs("sante")]
+    if msg:
+        p.append(f'<div class=banner style="background:{B}">{esc(msg)}</div>')
+    # programme
+    tot = (PROG_END - PROG_START).days
+    done_days = max(0, min(tot, (today - PROG_START).days))
+    week = done_days // 7 + 1
+    monday = today - datetime.timedelta(days=today.weekday())
+    this_week = [s for s in d["seances"] if s >= monday.isoformat()]
+    did_today = today.isoformat() in d["seances"]
+    crea = today.isoformat() in d["creatine"]
+    p.append(qg.card("🏋️ Mon programme (6 mois)",
+                     f'<div class=line>Semaine <b>{week}</b> sur 26 · split 4 jours (pecs, dos, quadriceps, fessiers 2 fois par semaine)</div>'
+                     f'<div class=bar style="margin:6px 0"><i style="width:{done_days / tot * 100:.0f}%;background:{G}"></i></div>'
+                     f'<div class=kv><span>Séances cette semaine</span><b style="color:{G if len(this_week) >= 4 else O}">{len(this_week)} / 4</b></div>'
+                     f'<div class=kv><span>Séance d' + chr(39) + f'aujourd' + chr(39) + f'hui</span><span>{"✅ faite" if did_today else form("seance", {}, "Je l" + chr(39) + "ai faite")}</span></div>'
+                     f'<div class=kv><span>💊 Créatine 3 g</span><span>{"✅ prise" if crea else form("crea", {}, "Prise")}</span></div>'
+                     f'<div class=sub style="margin-top:6px">Priorités : pectoraux, épaules, taille fine, fessiers, bras, quadriceps.</div>'))
+    # poids
+    pw = d["poids"][-60:]
+    vals = [x["kg"] for x in pw]
+    last = pw[-1] if pw else None
+    avg7 = sum(vals[-7:]) / len(vals[-7:]) if vals else None
+    p.append(qg.card("⚖️ Mon poids",
+                     (f'<div class=big>{last["kg"]:.1f} kg</div><div class=sub>le {last["d"][8:10]}/{last["d"][5:7]} · moyenne des 7 dernières pesées {avg7:.1f} kg</div>'.replace(".", ",") if last else '<div class=sub>Aucune pesée notée.</div>')
+                     + spark(vals)
+                     + '<form method=post action="/qg" style="display:flex;gap:6px;margin-top:8px"><input type=hidden name=act value=poids><input name=kg inputmode=decimal placeholder="Poids du matin (kg)" required><button class=btn>Noter</button></form>'
+                     + '<div class=sub style="margin-top:6px">Ton poids varie de 71 à 75 kg selon l' + chr(39) + 'eau : regarde la moyenne, pas une pesée isolée.</div>'))
+    # perfs
+    rows = "".join(f'<div class=kv><span>{esc(x["ex"])}</span><span>{esc(x["kg"])} kg × {esc(x["reps"])} <span class=sub>{x["d"][8:10]}/{x["d"][5:7]}</span></span></div>' for x in reversed(d["perfs"][-12:]))
+    best = {}
+    for x in d["perfs"]:
+        try:
+            v = float(str(x["kg"]).replace(",", "."))
+            if v > best.get(x["ex"].lower(), (0, ""))[0]:
+                best[x["ex"].lower()] = (v, x["ex"])
+        except Exception:
+            pass
+    rec = "".join(f'<span class=tag style="display:inline-block;background:#1f2b38;border-radius:8px;padding:3px 8px;margin:2px">🏆 {esc(n)} {v:g} kg</span>' for v, n in sorted(best.values(), reverse=True)[:6])
+    p.append(qg.card("📈 Mes charges", (f'<div style="margin-bottom:6px">{rec}</div>' if rec else "") + (rows or '<div class=sub>Note ta meilleure série de chaque exercice : la page garde tes records.</div>')
+                     + '''<form method=post action="/qg" style="margin-top:8px"><input type=hidden name=act value=perf>
+<div class=f2><input name=ex placeholder="Exercice (ex. Développé couché)" required><input name=kg inputmode=decimal placeholder="Charge kg" required></div>
+<div class=f2><input name=reps inputmode=numeric placeholder="Répétitions" required><button class=btn>Noter</button></div></form>'''))
+    p.append(qg.card("🍽️ Repères alimentation", '<div class=line>Semaine : petit-déj fromage blanc, flocons d' + chr(39) + 'avoine, beurre de cacahuète, banane · midi sandwich thon ou poulet · soir poisson ou poulet avec riz.</div>'
+                     '<div class=sub>Week-end : 3 œufs le matin, un repas le soir, fromage blanc possible à 16 h.</div>'))
+    p.append('<div class=sub style="text-align:center;margin:14px">Information générale, pas un avis médical.</div>')
+    return D.shell("".join(p), refresh=900)
+
+
+# ---------------- Perso ----------------
+def meteo5():
+    def f():
+        j = nexus.get("https://api.open-meteo.com/v1/forecast?latitude=43.60&longitude=1.44&daily=temperature_2m_max,temperature_2m_min,"
+                      "precipitation_probability_max,weather_code&timezone=Europe%2FParis&forecast_days=6")["daily"]
+        return [dict(d=j["time"][i], mx=j["temperature_2m_max"][i], mn=j["temperature_2m_min"][i], r=j["precipitation_probability_max"][i], c=j["weather_code"][i]) for i in range(len(j["time"]))]
+    return nexus.cached("meteo5", 3600, f)["data"]
+
+
+def perso_page(msg=""):
+    p = ['<h1>🏡 Perso</h1>', tabs("perso")]
+    if msg:
+        p.append(f'<div class=banner style="background:{B}">{esc(msg)}</div>')
+    try:
+        days = meteo5() or []
+        rows = "".join(f'<div class=kv><span>{"Aujourd" + chr(39) + "hui" if i == 0 else qg.JOURS[datetime.date.fromisoformat(x["d"]).weekday()].capitalize()}</span>'
+                       f'<span>{qg.WMO.get(x["c"], "🌡️").split(" ")[0]} {x["mn"]:.0f}° / <b>{x["mx"]:.0f}°</b> <span class=sub>💧{x["r"]} %</span></span></div>' for i, x in enumerate(days))
+        p.append(qg.card("🌡️ Météo à Toulouse", rows + '<div class=sub style="margin-top:4px">Source : Open-Meteo</div>'))
+    except Exception:
+        pass
+    p.append(qg.card("🔨 Maison : les portes", '<div class=sub>Portes en blanc cassé, encadrements en pin massif vernis</div>' + checklist("maison", "perso")))
+    # vols repérés par la veille
+    vols = []
+    try:
+        for l in open(os.path.expanduser("~/alertes-data/log.jsonl"), encoding="utf-8").read().splitlines()[::-1]:
+            a = json.loads(l)
+            if a.get("emoji") == "✈️":
+                vols.append(a)
+            if len(vols) >= 6:
+                break
+    except Exception:
+        pass
+    vr = "".join(f'<div class=kv><span>{esc(a.get("text", ""))[:90]}</span><a href="{esc(a.get("url", ""))}" target=_blank class=btn style="padding:4px 8px;font-size:12px">Voir</a></div>' for a in vols)
+    p.append(qg.card("✈️ Vols repérés au départ de Toulouse", vr or '<div class=sub>Aucune affaire repérée pour l' + chr(39) + 'instant. Ta veille surveille en continu.</div>'))
+    p.append(qg.card("🧳 Mes envies de voyage", checklist("voyage", "perso")))
+    return D.shell("".join(p), refresh=900)
+
+
+# ---------------- formulaires ----------------
+def post(form):
+    g = lambda k: (form.get(k, [""])[0] or "").strip()
+    d = load()
+    act, key = g("act"), g("list")
+    today = datetime.date.today().isoformat()
+    back = g("back") or "biz"
+    if act == "add" and key in d:
+        d[key].append({"id": f"{key}{int(time.time() * 1000)}", "text": g("text")[:140], "done": False})
+        msg = "Ajouté."
+    elif act == "toggle" and key in d:
+        for x in d[key]:
+            if x["id"] == g("id"):
+                x["done"] = not x["done"]
+        msg = "Mis à jour."
+    elif act == "del" and key in d:
+        d[key] = [x for x in d[key] if x["id"] != g("id")]
+        msg = "Supprimé."
+    elif act == "seance":
+        if today not in d["seances"]:
+            d["seances"].append(today)
+        back, msg = "sante", "Séance notée 💪"
+    elif act == "crea":
+        if today not in d["creatine"]:
+            d["creatine"].append(today)
+        d["creatine"] = d["creatine"][-120:]
+        back, msg = "sante", "Créatine notée."
+    elif act == "poids":
+        kg = float(g("kg").replace(",", "."))
+        d["poids"] = [x for x in d["poids"] if x["d"] != today] + [{"d": today, "kg": kg}]
+        back, msg = "sante", f"{kg:g} kg noté."
+    elif act == "perf":
+        d["perfs"].append({"d": today, "ex": g("ex")[:60], "kg": g("kg").replace(",", "."), "reps": g("reps")})
+        d["perfs"] = d["perfs"][-500:]
+        back, msg = "sante", "Série notée."
+    else:
+        msg = "Action inconnue."
+    save(d)
+    return {"biz": biz_page, "sante": sante_page, "perso": perso_page}.get(back, biz_page)(msg)
+
+
+TABS2 = [("today", "☀️ Aujourd'hui"), ("pf", "💼 Portefeuille"), ("biz", "🕌 Business"), ("sante", "💪 Santé"), ("perso", "🏡 Perso"), ("trading", "📈 Trading")]
+
+
+def tabs(cur):
+    return qg.CSS + '<div class=tabs>' + "".join(f'<a href="/?t={k}" class="{"on" if k == cur else ""}">{v}</a>' for k, v in TABS2) + "</div>"

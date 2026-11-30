@@ -139,6 +139,136 @@ def send(subject, items):
         log(f"mail KO {e!r}")
 
 
+def push(title, msg, url="", prio="high"):
+    """Notification sur le telephone via l'app ntfy (sujet secret dans ~/.ntfy_topic)."""
+    try:
+        topic = open(os.path.expanduser("~/.ntfy_topic")).read().strip()
+    except Exception:
+        return
+    try:
+        body = {"topic": topic, "title": title[:120], "message": msg[:400], "priority": 4 if prio == "high" else 3, "tags": ["bell"]}
+        if url:
+            body["click"] = url
+        requests.post("https://ntfy.sh/", json=body, timeout=10)
+    except Exception:
+        pass
+
+
+EXCH = [("Binance", "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=48&pageNo=1&pageSize=15",
+         "https://www.binance.com/en/support/announcement/"),
+        ("Binance", "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=161&pageNo=1&pageSize=10",
+         "https://www.binance.com/en/support/announcement/"),
+        ("OKX", "https://www.okx.com/api/v5/support/announcements?annType=announcements-new-listings", ""),
+        ("OKX", "https://www.okx.com/api/v5/support/announcements?annType=announcements-delistings", ""),
+        ("Bybit", "https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=15", ""),
+        ("Bybit", "https://api.bybit.com/v5/announcements/index?locale=en-US&type=delistings&limit=10", ""),
+        ("Upbit", "https://api-manager.upbit.com/api/v1/announcements?os=web&page=1&per_page=20&category=trade",
+         "https://upbit.com/service_center/notice?id=")]
+
+
+def _walk(o):
+    if isinstance(o, dict):
+        if o.get("title") and (o.get("url") or o.get("code") or o.get("id")):
+            yield o
+        for v in o.values():
+            yield from _walk(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _walk(v)
+
+
+def my_tickers():
+    try:
+        p = os.path.expanduser("~/bot-trading-fictif/dashboard/wl.txt")
+        return {l.split("|")[1].upper() for l in open(p, encoding="utf-8") if "|" in l}
+    except Exception:
+        return set()
+
+
+def listings(seen, init):
+    """Annonces officielles de cotation / retrait sur les grandes plateformes + nouvelles paires Coinbase."""
+    out, mine = [], my_tickers()
+    for ex, url, base in EXCH:
+        try:
+            j = requests.get(url, headers=UA, timeout=20).json()
+        except Exception:
+            continue
+        for a in list(_walk(j))[:30]:
+            t = text(str(a["title"]))
+            k = f"lst:{ex}:{a.get('code') or a.get('url') or a.get('id')}"
+            if k in seen:
+                continue
+            seen.add(k)
+            if init:
+                continue
+            tl = t.lower()
+            delist = bool(re.search(r"delist|remov|cessation|retrait|상장폐지|거래지원 종료", tl))
+            if not delist and not re.search(r"list|launchpool|hodler|will add|support|trading|상장|거래지원|megadrop|launchpad|pre-market", tl):
+                continue
+            link = a.get("url") or (base + str(a.get("code") or a.get("id")))
+            toks = set(re.findall(r"\b[A-Z0-9]{2,10}\b", t))
+            star = " ⭐ dans ta liste" if toks & mine else ""
+            out.append(dict(emoji="🗑️" if delist else "🆕", title=f"{ex} : {'retrait' if delist else 'nouvelle cotation'}{star}",
+                            text=t[:200], url=link, src=ex.lower(), urgent=True))
+    try:
+        prods = {p["base_currency"] for p in requests.get("https://api.exchange.coinbase.com/products", headers=UA, timeout=20).json()}
+        known = {k[7:] for k in seen if k.startswith("cbprod:")}
+        for b in sorted(prods - known):
+            seen.add("cbprod:" + b)
+            if known and not init:
+                out.append(dict(emoji="🆕", title="Coinbase : nouvelle crypto" + (" ⭐ dans ta liste" if b in mine else ""),
+                                text=f"{b} vient d'apparaître sur Coinbase", url=f"https://www.coinbase.com/price/{b.lower()}", src="coinbase", urgent=True))
+    except Exception:
+        pass
+    return out
+
+
+MOIS = {"janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7, "août": 8, "aout": 8,
+        "septembre": 9, "octobre": 10, "novembre": 11, "décembre": 12, "decembre": 12, "january": 1, "february": 2, "march": 3, "april": 4,
+        "may": 5, "june": 6, "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+        "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8, "sept": 9, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+SORTIES = os.path.join(DATA, "sorties.json")
+
+
+def find_date(t):
+    today = datetime.date.today()
+    alt = "|".join(sorted(MOIS, key=len, reverse=True))
+    pats = [r"\b(\d{1,2})(?:er)?\s+(" + alt + r")\b\.?(?:\s+(20\d\d))?", r"\b(" + alt + r")\b\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(20\d\d))?"]
+    for i, p in enumerate(pats):
+        for m in re.finditer(p, t, re.I):
+            g = m.groups()
+            d, mo = (g[0], g[1]) if i == 0 else (g[1], g[0])
+            try:
+                y = int(g[2]) if g[2] else today.year
+                dt = datetime.date(y, MOIS[mo.lower()], int(d))
+                if dt < today and not g[2]:
+                    dt = datetime.date(y + 1, dt.month, dt.day)
+                if today <= dt <= today + datetime.timedelta(days=150):
+                    return dt
+            except Exception:
+                continue
+    return None
+
+
+def add_sortie(kind, it):
+    t = it["title"] + " " + it["desc"]
+    if not re.search(r"release|sortie|launch|drop|available|disponible|raffle|tirage|en vente|arrive|débarque|lancement", t, re.I):
+        return
+    d = find_date(t)
+    if not d:
+        return
+    try:
+        cur = json.load(open(SORTIES))
+    except Exception:
+        cur = []
+    if any(x["url"] == it["link"] for x in cur):
+        return
+    cur.append({"date": d.isoformat(), "kind": kind, "title": it["title"][:140], "url": it["link"], "src": it["src"]})
+    today = datetime.date.today().isoformat()
+    cur = sorted([x for x in cur if x["date"] >= today], key=lambda x: x["date"])[:80]
+    json.dump(cur, open(SORTIES, "w"), ensure_ascii=False)
+
+
 def to_board(a):
     try:
         with open(ALOG, "a", encoding="utf-8") as fh:
@@ -163,9 +293,13 @@ def main():
                         continue
                     seen.add(it["id"])
                     c = classify(cat, it)
+                    if cat in ("montre", "sneaker") and c:
+                        add_sortie(cat, it)
                     if c and st["init"]:
                         emo, kind, urgent = c
                         new.append(dict(emoji=emo, title=kind, text=it["title"][:200], url=it["link"], src=it["src"], urgent=urgent))
+        new += listings(seen, not st.get("lst_init"))
+        st["lst_init"] = True
         log(f"{nfeeds} sources lues, {len(new)} nouveautes")
         if not st["init"]:
             st["init"] = True
@@ -178,6 +312,8 @@ def main():
         urgent = [a for a in new if a["urgent"]]
         if urgent:
             send(f"🚨 {urgent[0]['title']} — {datetime.datetime.now():%d/%m %Hh%M}", urgent)
+            for a in urgent[:5]:
+                push(f"{a['emoji']} {a['title']}", a["text"], a["url"])
         st["pending"] += [a for a in new if not a["urgent"]]
         st["pending"] = st["pending"][-60:]
         if st["pending"] and time.time() - st["last"] > 3 * 3600:

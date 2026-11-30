@@ -56,7 +56,7 @@ details.th>summary{font-weight:800;font-size:15px;padding:10px 0 4px;cursor:poin
  <div class=card><div class=t>✅ Mes actions à faire <span class=src id=s-actions></span></div><div id=todo></div>
   <div class=note>Viennent de tes tâches du soir (achats DCA, échéances, Salwa, radar), de ta boîte Gmail (e-mails de vraies personnes sans réponse depuis 14 jours) et de tes actions de base. Touche « Fait » pour la retirer.</div></div>
  <div class=card id=dca></div>
- <div class=row id=kt style="margin:12px 0 0"><button class="chip on" data-k=all onclick="mk(this)">Tout</button><button class=chip data-k=action onclick="mk(this)">📈 Actions</button><button class=chip data-k=etf onclick="mk(this)">🧺 ETF</button><button class=chip data-k=crypto onclick="mk(this)">₿ Crypto</button></div>
+ <div class=row id=kt style="margin:12px 0 0"><button class="chip on" data-k=all onclick="setKind(this)">Tout</button><button class=chip data-k=action onclick="setKind(this)">📈 Actions</button><button class=chip data-k=etf onclick="setKind(this)">🧺 ETF</button><button class=chip data-k=crypto onclick="setKind(this)">₿ Crypto</button></div>
  <div class=card><div class=t>🔔 À surveiller aujourd'hui <span class=src id=s-moi></span></div><div id=watch></div>
   <div class=note>Zones = celles notées par ta tâche radar. Ce sont des repères, pas des conseils d'achat.</div></div>
  <div class=card><div class=t>📅 Prochains rendez-vous (ta liste, sorties montres & sneakers)</div><div id=agenda></div></div>
@@ -162,7 +162,7 @@ async function done(id,b){b.disabled=true;b.textContent='…';const r=await fetc
 /* ---------- POUR MOI ---------- */
 let mkind='all';try{mkind=localStorage.nx_kind||'all'}catch(e){}
 const kindOf=a=>a.env=='Crypto'?'crypto':(a.name||'').startsWith('ETF')?'etf':'action';
-function mk(b){mkind=b.dataset.k;try{localStorage.nx_kind=mkind}catch(e){}syncKt();drawWatch();drawList()}
+function setKind(b){mkind=b.dataset.k;try{localStorage.nx_kind=mkind}catch(e){}syncKt();drawWatch();drawList()}
 function syncKt(){document.querySelectorAll('#kt .chip').forEach(x=>x.classList.toggle('on',x.dataset.k==mkind))}
 function drawWatch(){if(!ME)return;const byId=Object.fromEntries(ME.assets.map(a=>[a.id,a]));
  const W=ME.watch.filter(w=>mkind=='all'||kindOf(byId[w.id]||{})==mkind);

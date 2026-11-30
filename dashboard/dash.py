@@ -529,5 +529,7 @@ if __name__ == "__main__":
     threading.Thread(target=nexus.radar_loop, daemon=True).start()
     import actions
     threading.Thread(target=actions.notify_loop, daemon=True).start()
+    import vie
+    threading.Thread(target=vie.tri_loop, daemon=True).start()
     threading.Thread(target=watcher, args=(srv,), daemon=True).start()
     srv.serve_forever()

@@ -15,6 +15,10 @@ SEED = {
     "dzair": ["Préparer les fichiers vectoriels des logos", "Choisir le fabricant full package au Portugal",
               "Valider les échantillons du drop 01 (t-shirts noir et beige)", "Mettre en ligne dzairheritage.fr",
               "Déposer le logo en marque figurative (plus tard)"],
+    "protocole": ["Déclarer l'activité secondaire (code APE 9319Z) sur le guichet unique", "Corriger le questionnaire Tally (e-mail, sexe, consentement photos, coquilles)",
+                  "Relier Stripe au questionnaire (paiement puis formulaire pré-rempli)", "Créer le lien de paiement Stripe (prix de lancement 19-29 €)",
+                  "Publier les CGV (exception L221-28 3°, RGPD, pas de garantie de résultat)", "Finaliser le logo « Le Protocole »",
+                  "Faire un premier programme test (toi ou un proche) pour récolter un avis", "Publier le premier contenu (TikTok / Instagram)"],
     "maison": ["Poncer les portes intérieures (6 ou 7)", "Peindre les portes en blanc cassé", "Vernir les encadrements en pin"],
     "voyage": [],
 }
@@ -101,6 +105,9 @@ def biz_page(msg=""):
                      + countdown(RAMADAN, "🌙 Ramadan 2027")
                      + countdown(INDEP, "🇩🇿 5 juillet, fête de l'indépendance")
                      + '<div class=t style="margin-top:12px">📋 À faire</div>' + checklist("dzair", "biz")))
+    p.append(qg.card("💪 Le Protocole", '<div class=sub>Programmes de musculation personnalisés · questionnaire Tally · paiement Stripe · activité secondaire de ta micro-entreprise</div>'
+                     + '<div class=line style="margin-top:6px">⏸️ En pause depuis fin août : coche ce qui est déjà fait, la liste te dira où reprendre.</div>'
+                     + '<div class=t style="margin-top:12px">📋 À faire</div>' + checklist("protocole", "biz")))
     p.append('<div class=sub style="text-align:center;margin:14px">Les dates religieuses dépendent de l' + chr(39) + 'observation de la lune : à confirmer.</div>')
     return D.shell("".join(p), refresh=600)
 

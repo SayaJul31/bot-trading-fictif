@@ -4,7 +4,7 @@
   "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT": {
    "sym": "STEADY",
    "entry": 0.000597606,
-   "last": 0.0007542,
+   "last": 0.0007418,
    "peak": 0.0008054,
    "cost": 50.0,
    "t": 1795976094.7425132,
@@ -2639,6 +2639,30 @@
    "equity": 987.32,
    "reserve": 0.0,
    "positions": 1
+  },
+  {
+   "day": "2026-11-30 12:42",
+   "equity": 986.61,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-30 12:45",
+   "equity": 986.48,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-30 12:47",
+   "equity": 986.35,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-30 12:50",
+   "equity": 986.28,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3080,7 +3104,11 @@
   "AwRP7ufm3bfXJmCdx9JCvixgxrxfnpzKFjbDxsdMpump": 1796042408.1537905,
   "Fy7CeuURQLunFMaaRdCL488QLosNaoBbx7SJtQwmpump": 1796042408.1537905,
   "3LZtiGRbXbpCnz1d9LT5zW29NVqqE5FUxcxNzdUhpump": 1796042408.1537905,
-  "Ecy2mnuHJexbnosLjur5rmQAzAZdAum6GbrPCnXXpump": 1796042408.1537905
+  "Ecy2mnuHJexbnosLjur5rmQAzAZdAum6GbrPCnXXpump": 1796042408.1537905,
+  "J3RDKatNJZ8EB53TCW9x8QnedH92NE5zhm1um3Kgpump": 1796042716.1393716,
+  "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796042716.1393716,
+  "GSEX2Rb2zfM16GdqwDgC1Pm4rPE13otaqivxLoDgpump": 1796042837.6483474,
+  "DF6vGXWqbho71hxBY31sySiaanJ4npC1yGE9FAzapump": 1796042837.6483474
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

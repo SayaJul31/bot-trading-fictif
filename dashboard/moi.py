@@ -208,6 +208,13 @@ def moi():
                 why.append(("b", f"📅 {ev['t']} {'aujourd' + chr(39) + 'hui' if dd == 0 else 'dans ' + str(dd) + ' j'}"))
         if why:
             watch.append({"id": a["id"], "label": a["label"], "name": a["name"], "src": a["src"], "q": x, "why": why})
+    try:
+        for x in json.load(open(os.path.expanduser("~/veille-data/sorties.json"), encoding="utf-8")):
+            dd = (datetime.date.fromisoformat(x["date"]) - today).days
+            if 0 <= dd <= 60:
+                agenda.append({"d": x["date"], "t": ("⌚ " if x["kind"] == "montre" else "👟 ") + x["title"], "label": x["kind"], "in": dd, "url": x["url"]})
+    except Exception:
+        pass
     rank = {"g": 0, "o": 1, "r": 2, "b": 3}
     watch.sort(key=lambda w: min(rank[c] for c, _ in w["why"]))
     agenda.sort(key=lambda e: e["d"])

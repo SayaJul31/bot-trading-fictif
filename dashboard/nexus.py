@@ -408,6 +408,9 @@ def handle(path, qs):
     if name in ("moi", "moinews"):
         import moi
         return moi.handle(name)
+    if name == "actions":
+        import actions
+        return actions.handle(name)
     if name in ROUTES:
         ttl, src, fn = ROUTES[name]
         c = cached(name, ttl, fn)

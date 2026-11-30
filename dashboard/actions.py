@@ -246,6 +246,12 @@ def actions():
     ic = cached("mails-important", 900, important_mails)
     seen_ids = {x["id"] for x in out}
     out += [dict(a, src="mail") for a in (ic["data"] or []) if a["id"] not in seen_ids]
+    try:
+        import vie
+        ids = {x.get("id") for x in out}
+        out += [dict(a, src="vie") for a in vie.extra_actions() if a["id"] not in ids]
+    except Exception:
+        pass
     res = []
     for a in out:
         if str(a.get("id")) in done:

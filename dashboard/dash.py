@@ -294,7 +294,8 @@ def page():
     if not mails:
         mails = f'<div class=line>⏳ Chargement des rapports… {esc(cache["err"])}</div>'
     tasks_card = f'<div class=card><div class=t>📬 Mes rapports</div>{mails}</div>'
-    return shell(f'''<h1>🏠 Mon QG</h1>{banner}{qa_card(qa)}{bots_card}{alerts_card()}{tasks_card}
+    import qg
+    return shell(f'''<h1>📈 Trading</h1>{qg.tabs("trading")}{banner}{qa_card(qa)}{bots_card}{alerts_card()}{tasks_card}
 <a class=histbtn href="/nexus" style="background:#2ea36b">✅ Mes actions à faire et ma liste de suivi</a>
 <a class=histbtn href="/nexus" style="background:#4f9bd9">📊 Ouvrir Market Nexus</a>
 <a class=histbtn href="/historique">🗂️ Voir l\'historique des 7 derniers jours</a>
@@ -448,6 +449,16 @@ class Hnd(BaseHTTPRequestHandler):
                 return self.send(200, b'{"ok":true}', "application/json")
             except Exception as e:
                 return self.send(400, json.dumps({"ok": False, "msg": repr(e)}).encode(), "application/json")
+        if self.path.startswith("/pf"):
+            if not self.logged():
+                return self.send(401, b"")
+            import qg
+            n = min(int(self.headers.get("Content-Length", 0) or 0), 4000)
+            try:
+                msg = qg.pf_post(urllib.parse.parse_qs(self.rfile.read(n).decode(errors="ignore")))
+            except Exception as e:
+                msg = "Erreur : vérifie les nombres (" + type(e).__name__ + ")"
+            return self.send(200, qg.pf_page(msg).encode())
         if self.path.startswith("/api/qa/"):
             if not self.logged() or self.headers.get("X-QG") != "1":
                 return self.send(401, b'{"ok":false,"msg":"non connecte"}', "application/json")
@@ -481,7 +492,13 @@ class Hnd(BaseHTTPRequestHandler):
         if self.path.startswith("/nexus"):
             return self.send(200, open(os.path.join(os.path.dirname(ME), "nexus.html"), "rb").read())
         try:
-            self.send(200, (hist_page() if self.path.startswith("/historique") else page()).encode())
+            import qg
+            if self.path.startswith("/historique"):
+                out = hist_page()
+            else:
+                t = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("t", ["today"])[0]
+                out = page() if t == "trading" else qg.pf_page() if t == "pf" else qg.today_page()
+            self.send(200, out.encode())
         except Exception as e:
             self.send(500, f"Erreur : {esc(repr(e))}".encode())
 

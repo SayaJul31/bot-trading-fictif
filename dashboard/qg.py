@@ -60,6 +60,11 @@ def card(title, body, col=None):
 def today_page():
     now = datetime.datetime.now()
     parts = [f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · {now:%H:%M}</div>', tabs("today")]
+    try:
+        import vie
+        parts.append(vie.resume_block())
+    except Exception:
+        pass
     # services
     down = [lbl for s, lbl in (("quantum-alpha", "Quantum Alpha"), ("alertes", "Alertes"), ("fastbots", "Bots rapides"), ("veille", "Veille")) if D.svc(s) != "active"]
     parts.append(f'<div class=banner style="background:{R if down else G}">{"⚠️ À l" + chr(39) + "arrêt : " + ", ".join(down) if down else "✅ Tout tourne sur ton serveur"}</div>')

@@ -12,6 +12,12 @@ THEMES = [("CMAJ", "₿ Grandes cryptos"), ("SEMI", "🧠 Semi-conducteurs & puc
           ("CORA", "🔗 Crypto oracles & interop"), ("CL1", "⛓️ Crypto blockchains (L1/L2)")]
 
 
+ALIAS = {"fr0011871110": "pust", "ie0002y8cx98": "wdef", "ie000i8krll9": "semi", "ie000j80jtl1": "grid", "ie000m7v94e1": "nucl",
+         "ie000ndwfga5": "urnu", "ie000w1s2pt6": "euvl", "ie000yu9k6k2": "jedi", "ie00b3wjkg14": "iuit", "ie00b53szb19": "cndx",
+         "ie00bd1f4n50": "iumo", "ie00bm67hk77": "xdwh", "ie00bwbxm948": "zpdt", "ie00byzk4552": "rbot", "lu1834986900": "lhtc",
+         "lu1900066033": "chip", "lu2023678282": "unic", "lu3038520774": "defs", "lu3047998896": "guard"}
+
+
 def load_wl():
     out = []
     for line in open(os.path.join(HERE, "wl.txt"), encoding="utf-8"):
@@ -35,6 +41,7 @@ def load_wl():
         SIG = {"suivre": "s", "etudier": "e", "risque": "r"}
         for x in live["assets"]:
             k = re.sub(r"[^a-z0-9]", "", str(x.get("id") or x.get("ticker") or "").lower())
+            k = ALIAS.get(k, k)
             if not k:
                 continue
             a = idx.get(k)

@@ -4,7 +4,7 @@
   "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT": {
    "sym": "STEADY",
    "entry": 0.000597606,
-   "last": 0.0006324,
+   "last": 0.0006317,
    "peak": 0.0008054,
    "cost": 50.0,
    "t": 1795976093.6494732,
@@ -1880,6 +1880,21 @@
   {
    "day": "2026-11-30 09:58",
    "equity": 977.13,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-30 10:01",
+   "equity": 977.1,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-30 10:03",
+   "equity": 977.03,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-30 10:05",
+   "equity": 977.07,
    "positions": 1
   }
  ],

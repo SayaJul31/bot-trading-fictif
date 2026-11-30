@@ -2527,6 +2527,30 @@
    "equity": 950.0,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-11-30 11:59",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-11-30 12:01",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-11-30 12:04",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-11-30 12:06",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2942,7 +2966,11 @@
   "6fYsJ7bVPeDbcC3oFJTs7kesmPc42GxBDENDyYXaLJYv": 1796039148.0224915,
   "2wcBspDV6qb4Ufc1hfV4d2S6BMUGFBHFC1iF9LPiqw8e": 1796039349.26922,
   "DHu8VV4NeUYrSrVvMkaEt56U4bquQdY1dbnT16JRpump": 1796039349.26922,
-  "Bpf6ipqDhvyrdyrsgYoSwy2iVjYH1WKXUZkex6jGpump": 1796039349.26922
+  "Bpf6ipqDhvyrdyrsgYoSwy2iVjYH1WKXUZkex6jGpump": 1796039349.26922,
+  "AYjZuRK1sdEBE4NhvsD9vrh4FCJVyTWnjvBJGLUtpump": 1796039961.3326032,
+  "BcjHFnDv8uw32RQhLPrkezBPNajQoJJHi7dnbeHmpump": 1796040082.7432048,
+  "C55A9bDev1WTa7Rx9Xo265rFM5kEDjWe9smAXNCbpump": 1796040082.7432048,
+  "HCPbyv45TGpMcuvC6CsgZzpBzxQaTtuHUzSpkiR7dW2B": 1796040082.7432048
  },
  "reserve": 0.0
 }

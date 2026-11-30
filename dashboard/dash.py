@@ -11,6 +11,10 @@ ALOG = H + "/alertes-data/log.jsonl"
 PWD = os.environ.get("DASH_PASSWORD", "")
 ME = os.path.abspath(__file__)
 BORN = os.path.getmtime(ME)
+sys.path.insert(0, os.path.dirname(ME))
+import nexus
+NX = os.path.join(os.path.dirname(ME), "nexus.py")
+NX_BORN = os.path.getmtime(NX)
 G, R, O, B = "#2ea36b", "#e0574c", "#e0a030", "#4f9bd9"
 TASKS = [("Synthèse marchés", "🧭", "Synthèse du soir"), ("Opportunités DCA", "📈", "Opportunités DCA"),
          ("Radar marchés", "📊", "Radar marchés"), ("Vols pas chers", "✈️", "Vols pas chers"),
@@ -291,6 +295,7 @@ def page():
         mails = f'<div class=line>⏳ Chargement des rapports… {esc(cache["err"])}</div>'
     tasks_card = f'<div class=card><div class=t>📬 Mes rapports</div>{mails}</div>'
     return shell(f'''<h1>🏠 Mon QG</h1>{banner}{qa_card(qa)}{bots_card}{alerts_card()}{tasks_card}
+<a class=histbtn href="/nexus" style="background:#4f9bd9">📊 Ouvrir Market Nexus</a>
 <a class=histbtn href="/historique">🗂️ Voir l\'historique des 7 derniers jours</a>
 <div class=sub style="text-align:center;margin:14px">La page se met à jour toute seule chaque minute.</div>''')
 
@@ -431,6 +436,11 @@ class Hnd(BaseHTTPRequestHandler):
         self.send(200, LOGIN.replace("%ERR%", msg).encode())
 
     def do_POST(self):
+        if self.path.startswith("/api/qa/"):
+            if not self.logged() or self.headers.get("X-QG") != "1":
+                return self.send(401, b'{"ok":false,"msg":"non connecte"}', "application/json")
+            ok, msg = nexus.qa_control(self.path.rsplit("/", 1)[1])
+            return self.send(200, json.dumps({"ok": ok, "msg": msg}).encode(), "application/json")
         if self.path != "/login":
             return self.send(404, b"")
         n = min(int(self.headers.get("Content-Length", 0) or 0), 4096)
@@ -446,7 +456,18 @@ class Hnd(BaseHTTPRequestHandler):
         if self.path.startswith("/logout"):
             return self.send(303, b"", extra=[("Set-Cookie", "qg=; Max-Age=0; Path=/"), ("Location", "/")])
         if not self.logged():
+            if self.path.startswith("/api/"):
+                return self.send(401, b'{"err":"login"}', "application/json")
             return self.login_page()
+        if self.path.startswith("/api/"):
+            try:
+                qs = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+                body = json.dumps(nexus.handle(urllib.parse.urlsplit(self.path).path, qs), ensure_ascii=False, default=str).encode()
+                return self.send(200, body, "application/json; charset=utf-8")
+            except Exception as e:
+                return self.send(500, json.dumps({"err": repr(e), "data": None}).encode(), "application/json")
+        if self.path.startswith("/nexus"):
+            return self.send(200, open(os.path.join(os.path.dirname(ME), "nexus.html"), "rb").read())
         try:
             self.send(200, (hist_page() if self.path.startswith("/historique") else page()).encode())
         except Exception as e:
@@ -456,7 +477,7 @@ class Hnd(BaseHTTPRequestHandler):
 def watcher(srv):
     while True:
         time.sleep(60)
-        if os.path.getmtime(ME) != BORN:
+        if os.path.getmtime(ME) != BORN or os.path.getmtime(NX) != NX_BORN:
             srv.shutdown()
             os._exit(0)
 
@@ -464,5 +485,6 @@ def watcher(srv):
 if __name__ == "__main__":
     srv = ThreadingHTTPServer(("0.0.0.0", 8080), Hnd)
     threading.Thread(target=mail_loop, daemon=True).start()
+    threading.Thread(target=nexus.radar_loop, daemon=True).start()
     threading.Thread(target=watcher, args=(srv,), daemon=True).start()
     srv.serve_forever()

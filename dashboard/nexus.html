@@ -53,6 +53,8 @@ details.th>summary{font-weight:800;font-size:15px;padding:10px 0 4px;cursor:poin
 
 <!-- ================= MARCHES ================= -->
 <section id=p-me>
+ <div class=card><div class=t>✅ Mes actions à faire <span class=src id=s-actions></span></div><div id=todo></div>
+  <div class=note>Viennent de tes tâches du soir (achats DCA, échéances, Salwa, radar), de ta boîte Gmail (e-mails de vraies personnes sans réponse depuis 14 jours) et de tes actions de base. Touche « Fait » pour la retirer.</div></div>
  <div class=card id=dca></div>
  <div class=card><div class=t>🔔 À surveiller aujourd'hui <span class=src id=s-moi></span></div><div id=watch></div>
   <div class=note>Zones = celles notées par ta tâche radar. Ce sont des repères, pas des conseils d'achat.</div></div>
@@ -147,13 +149,22 @@ function go(b){page=b.dataset.p;document.querySelectorAll('nav button').forEach(
  document.querySelectorAll('section').forEach(s=>s.classList.toggle('hide',s.id!='p-'+page));window.scrollTo(0,0);refresh();try{localStorage.nx_page=page}catch(e){}}
 
 
+
+/* ---------- ACTIONS ---------- */
+const AIC={achat:'💰',admin:'📅',business:'🕌',radar:'📊',mail:'📧',autre:'📌'};
+async function todoP(){const r=await api('actions');stamp('actions',r);const d=r.data;if(!d){$('todo').innerHTML='<div class=err>Indisponible pour le moment.</div>';return}
+ const L=d.actions;$('todo').innerHTML=(L.length?L.map(a=>`<div class=sig style="border-left-color:${a.prio=='haute'?'var(--r)':a.type=='mail'?'var(--b)':'var(--o)'}"><div class=t style="margin:0"><span>${AIC[a.type]||'📌'} ${esc(a.title)}</span>${a.in!=null?`<span class=pill style="background:${a.in<=2?'var(--r)':a.in<=7?'var(--o)':'var(--b)'}">${a.in<0?'en retard':a.in==0?"aujourd'hui":'J-'+a.in}</span>`:''}</div>
+ <div class=mut>${esc(a.detail||'')}</div><div class=row>${a.link?`<a class=chip href="${esc(a.link)}" target=_blank style="text-decoration:none">${a.type=='mail'?'Ouvrir dans Gmail':'Voir'}</a>`:''}<button class=chip onclick="done('${esc(String(a.id)).replace(/'/g,'')}',this)">✓ Fait</button></div></div>`).join(''):'<div class=mut>🎉 Rien à faire pour l\'instant.</div>')+(d.mail_err?`<div class=note>📧 E-mails : ${esc(d.mail_err)}</div>`:'')}
+async function done(id,b){b.disabled=true;b.textContent='…';const r=await fetch('/api/done',{method:'POST',headers:{'X-QG':'1','Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id})}).then(r=>r.json()).catch(()=>({ok:false}));
+ if(r.ok){b.closest('.sig').remove()}else{b.disabled=false;b.textContent='✓ Fait'}}
+
 /* ---------- POUR MOI ---------- */
 const COL={g:'var(--g)',r:'var(--r)',o:'var(--o)',b:'var(--b)',mut:'var(--mut)'};
 let ME=null,mfil='all';
 const chartSym=a=>a.src.startsWith('o:')?a.src.slice(2)+'-USD':a.src.slice(2);
 const cur=c=>({USD:'$',EUR:'€',GBp:'p',GBP:'£',DKK:'kr',KRW:'₩',CNY:'¥'})[c]||c||'';
 function mf(b){mfil=b.dataset.f;b.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));drawList()}
-async function moiP(){const r=await api('moi');stamp('moi',r);ME=r.data;if(!ME){$('watch').innerHTML='<div class=err>Indisponible pour le moment.</div>';return}
+async function moiP(){todoP().catch(()=>{});const r=await api('moi');stamp('moi',r);ME=r.data;if(!ME){$('watch').innerHTML='<div class=err>Indisponible pour le moment.</div>';return}
  const d=ME.dca;$('dca').style.borderLeft='5px solid '+(COL[d.col]||COL.mut);
  $('dca').innerHTML=`<div class=t>💰 Mon DCA aujourd'hui<span class=src>peur & cupidité : alternative.me · VIX : Yahoo</span></div><div>${esc(d.txt)}</div>${d.txt2?`<div class=mut style="margin-top:4px">${esc(d.txt2)}</div>`:''}<div class=note>Règle tirée de ta stratégie, à titre d'information : pas un conseil, le prix peut encore baisser.</div>`;
  $('watch').innerHTML=ME.watch.length?ME.watch.map(w=>`<div class=sig style="border-left-color:${COL[w.why[0][0]]}" onclick="openChart('${chartSym(w)}')"><div class=t style="margin:0"><span>${esc(w.label)} <span class=mut>${esc(w.name)}</span></span><span>${px(w.q.p)} ${cur(w.q.cur)} ${pc(w.q.c1)}</span></div>${w.why.map(([c,t])=>`<div class=why style="color:${COL[c]}">${esc(t)}</div>`).join('')}</div>`).join(''):'<div class=mut>Rien de spécial aujourd\'hui sur ta liste : aucun actif dans sa zone, pas de gros mouvement.</div>';

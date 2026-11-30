@@ -58,3 +58,6 @@ date_utc,action,strategie,crypto,valeur,detail
 2026-11-30 09:12:25,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.2, ""tendance"": -0.5, ""btc_15m"": -0.32, ""btc_1h"": -0.56, ""acheteurs_1h"": 0.514, ""liquidations_x"": 0}"
 2026-11-30 09:38:20,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.02, ""tendance"": -0.47, ""btc_15m"": -0.09, ""btc_1h"": -0.39, ""acheteurs_1h"": 0.43, ""liquidations_x"": 0}"
 2026-11-30 09:48:08,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.03, ""tendance"": -0.47, ""btc_15m"": 0.17, ""btc_1h"": -0.43, ""acheteurs_1h"": 0.447, ""liquidations_x"": 0}"
+2026-11-30 10:04:02,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.05, ""tendance"": -0.44, ""btc_15m"": -0.08, ""btc_1h"": -0.32, ""acheteurs_1h"": 0.476, ""liquidations_x"": 0}"
+2026-11-30 10:04:02,OPPORTUNITE,arbitrage_plateformes,WLFIUSDT,0.609 %,ecart Binance/OKX net des couts (fictif)
+2026-11-30 10:07:09,REGIME,,,tendance_baissiere,"{""vol_ratio"": 0.95, ""tendance"": -0.43, ""btc_15m"": 0.01, ""btc_1h"": -0.09, ""acheteurs_1h"": 0.519, ""liquidations_x"": 0}"

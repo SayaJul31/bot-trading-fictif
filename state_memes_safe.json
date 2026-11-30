@@ -1,23 +1,14 @@
 {
- "cash": 900.1435142886785,
+ "cash": 924.2190827351922,
  "pos": {
   "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT": {
    "sym": "STEADY",
    "entry": 0.000597606,
-   "last": 0.0005502,
+   "last": 0.0005411,
    "peak": 0.0008054,
    "cost": 50.0,
    "t": 1795976094.7425132,
    "url": "https://dexscreener.com/solana/fa2wage4wktwygtpmkaxsegnyze7anje4byzzlhymtka"
-  },
-  "569Mcff7sfW4C1JryZN67YUYjNfE6zMhX1Sx4co8pump": {
-   "sym": "GROKTIMUS",
-   "entry": 0.0006158369999999999,
-   "last": 0.0005426,
-   "peak": 0.0007183,
-   "cost": 49.85648571132151,
-   "t": 1795995703.8789563,
-   "url": "https://dexscreener.com/solana/2ubbthuhap2oqd9619skz3nqcfxwsflqyn4mopnyqzjf"
   }
  },
  "history": [
@@ -818,6 +809,30 @@
    "equity": 990.1,
    "reserve": 0.0,
    "positions": 2
+  },
+  {
+   "day": "2026-11-29 23:54",
+   "equity": 995.99,
+   "reserve": 0.0,
+   "positions": 2
+  },
+  {
+   "day": "2026-11-29 23:56",
+   "equity": 999.46,
+   "reserve": 0.0,
+   "positions": 2
+  },
+  {
+   "day": "2026-11-29 23:59",
+   "equity": 989.38,
+   "reserve": 0.0,
+   "positions": 2
+  },
+  {
+   "day": "2026-11-30 00:01",
+   "equity": 969.49,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -834,6 +849,13 @@
    "sym": "GROKTIMUS",
    "price": 0.0006158369999999999,
    "amount": 49.86
+  },
+  {
+   "day": "2026-11-30 00:01",
+   "side": "VENTE",
+   "sym": "GROKTIMUS",
+   "pnl": -0.5171,
+   "why": "stop -50 %"
   }
  ],
  "seen": {
@@ -1017,7 +1039,11 @@
   "EGDvFynTkZzq4XN5hVMd4WrbPDTZafvhMbmqf6SSpump": 1795994963.5578299,
   "AFDaGYQ9ZBhrkdjusNjMbYTzKB4DNFGnbCygeQH6pump": 1795995582.339646,
   "569Mcff7sfW4C1JryZN67YUYjNfE6zMhX1Sx4co8pump": 1795995703.8789563,
-  "9pZAm3rRzeQQiGrBdcLaQqjYaM1yRNjFtWrw7FpKpump": 1795996186.2383165
+  "9pZAm3rRzeQQiGrBdcLaQqjYaM1yRNjFtWrw7FpKpump": 1795996186.2383165,
+  "3y4NQGCrAVHfHeBK1j7wkt1TJW2ATj7teMbDbQxepump": 1795996789.4455926,
+  "5wbgwG83FqysLUy5VkYdEGhdKTMJ5VXd6AFJaqb2KrpA": 1795996789.4455926,
+  "7VP3WsZJHYGsiNQ688sJAsyqQsJHimE7C1RyN1mQpump": 1795996789.4455926,
+  "HZ2UyHAExdF4eHUXR8mSRUQhki77Xe2AU9EqEDH1pump": 1795996789.4455926
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

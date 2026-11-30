@@ -108,6 +108,11 @@ def biz_page(msg=""):
     p.append(qg.card("💪 Le Protocole", '<div class=sub>Programmes de musculation personnalisés · questionnaire Tally · paiement Stripe · activité secondaire de ta micro-entreprise</div>'
                      + '<div class=line style="margin-top:6px">⏸️ En pause depuis fin août : coche ce qui est déjà fait, la liste te dira où reprendre.</div>'
                      + '<div class=t style="margin-top:12px">📋 À faire</div>' + checklist("protocole", "biz")))
+    try:
+        import vie
+        p.append(vie.papiers_card())
+    except Exception:
+        pass
     p.append('<div class=sub style="text-align:center;margin:14px">Les dates religieuses dépendent de l' + chr(39) + 'observation de la lune : à confirmer.</div>')
     return D.shell("".join(p), refresh=600)
 
@@ -194,6 +199,12 @@ def perso_page(msg=""):
         p.append(qg.card("🌡️ Météo à Toulouse", rows + '<div class=sub style="margin-top:4px">Source : Open-Meteo</div>'))
     except Exception:
         pass
+    try:
+        import vie
+        p.append(vie.tri_card())
+        p.append(vie.subs_card())
+    except Exception:
+        pass
     p.append(qg.card("🔨 Maison : les portes", '<div class=sub>Portes en blanc cassé, encadrements en pin massif vernis</div>' + checklist("maison", "perso")))
     # vols repérés par la veille
     vols = []
@@ -215,6 +226,9 @@ def perso_page(msg=""):
 # ---------------- formulaires ----------------
 def post(form):
     g = lambda k: (form.get(k, [""])[0] or "").strip()
+    if g("act") in ("trioff", "trion", "subadd", "subhide"):
+        import vie
+        return perso_page(vie.post(form))
     d = load()
     act, key = g("act"), g("list")
     today = datetime.date.today().isoformat()

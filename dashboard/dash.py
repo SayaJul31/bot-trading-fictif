@@ -498,5 +498,7 @@ if __name__ == "__main__":
     srv = ThreadingHTTPServer(("0.0.0.0", 8080), Hnd)
     threading.Thread(target=mail_loop, daemon=True).start()
     threading.Thread(target=nexus.radar_loop, daemon=True).start()
+    import actions
+    threading.Thread(target=actions.notify_loop, daemon=True).start()
     threading.Thread(target=watcher, args=(srv,), daemon=True).start()
     srv.serve_forever()

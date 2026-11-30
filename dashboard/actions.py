@@ -131,6 +131,102 @@ def unanswered():
     return out[:15]
 
 
+IMPORTANT = re.compile(r"impots|dgfip|finances publiques|urssaf|autoentrepreneur|net-entreprises|ameli|caf\.fr|ants\.gouv|service-public|"
+                       r"boursorama|bourse ?direct|interactive ?brokers|ibkr|cr[ée]dit.?agricole|soci[ée]t[ée].?g[ée]n[ée]rale|bnp|lcl|caisse.?d.?[ée]pargne|"
+                       r"banque|revolut|n26|ledger|phantom|alibaba|runtu|nerissa|ai-?mich|shopify|ovh|inpi|mosqu[ée]e|mosqueedeparis|"
+                       r"tribunal|huissier|notaire|assurance|mutuelle|airbus|cse", re.I)
+URGENT_W = re.compile(r"impots|dgfip|urssaf|amende|mise en demeure|relance|urgent|dernier rappel|final notice|tribunal|huissier", re.I)
+BILL = re.compile(r"facture|invoice|[ée]ch[ée]ance|pr[ée]l[èe]vement|paiement|payment|renouvellement|renewal|avis d.imp[ôo]t|[àa] payer|due", re.I)
+PROMO = re.compile(r"promo|offre sp|newsletter|webinar|r[ée]duction|-\d+ ?%|black friday|soldes|parrain|gagnez|d[ée]couvrez", re.I)
+
+
+def important_mails():
+    """E-mails importants (administrations, banques, fournisseurs, Mosquée de Paris…) et factures des 10 derniers jours. Lecture seule."""
+    u, p = _creds()
+    if not (u and p):
+        raise RuntimeError("e-mail non configuré")
+    M = imaplib.IMAP4_SSL("imap.gmail.com", timeout=40)
+    out = []
+    try:
+        M.login(u, p)
+        M.select("INBOX", readonly=True)
+        since = (datetime.date.today() - datetime.timedelta(days=10)).strftime("%d-%b-%Y")
+        typ, data = M.search(None, "SINCE", since, "NOT", "FROM", u)
+        ids = data[0].split()[-150:]
+        if not ids:
+            return out
+        typ, hd = M.fetch(b",".join(ids), "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE MESSAGE-ID)])")
+        for item in hd:
+            if not isinstance(item, tuple):
+                continue
+            h = email.message_from_bytes(item[1])
+            frm, subj = _dec(h.get("From")), _dec(h.get("Subject")) or "(sans objet)"
+            both = frm + " " + subj
+            bill = bool(BILL.search(subj)) and not re.search(r"re[çc]u|receipt|confirmation de paiement|merci pour votre", subj, re.I)
+            if not (IMPORTANT.search(both) or bill) or PROMO.search(subj):
+                continue
+            try:
+                ts = email.utils.parsedate_to_datetime(h.get("Date")).timestamp()
+            except Exception:
+                ts = time.time()
+            mid = (h.get("Message-ID") or "").strip()
+            name = re.sub(r"\s*<.*>", "", frm).strip('" ') or frm
+            out.append({"id": "imp-" + re.sub(r"[^A-Za-z0-9]", "", mid)[-40:], "type": "facture" if bill else "important",
+                        "title": (f"À payer / vérifier : {name}" if bill else f"E-mail important : {name}")[:70], "detail": subj[:140],
+                        "due": None, "prio": "haute" if URGENT_W.search(both) else "normale", "t": ts,
+                        "link": "https://mail.google.com/mail/u/0/#search/" + urllib.parse.quote("rfc822msgid:" + mid.strip("<>"))})
+    finally:
+        try:
+            M.logout()
+        except Exception:
+            pass
+    out.sort(key=lambda x: -x["t"])
+    return out[:20]
+
+
+def push(title, msg, url=""):
+    try:
+        topic = open(os.path.expanduser("~/.ntfy_topic")).read().strip()
+    except Exception:
+        return
+    body = {"topic": topic, "title": title[:120], "message": msg[:400], "priority": 4, "tags": ["white_check_mark"]}
+    if url:
+        body["click"] = url
+    try:
+        req = nexus.urllib.request.Request("https://ntfy.sh/", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        nexus.urllib.request.urlopen(req, timeout=10).read()
+    except Exception:
+        pass
+
+
+NOTIFIED = os.path.join(DATA, "notified.json")
+
+
+def notify_loop():
+    """Notifie une seule fois chaque action urgente (priorité haute ou échéance à 2 jours ou moins)."""
+    while True:
+        try:
+            os.makedirs(DATA, exist_ok=True)
+            try:
+                sent = set(json.load(open(NOTIFIED)))
+            except Exception:
+                sent = None
+            acts = actions()["actions"]
+            first = sent is None
+            sent = sent or set()
+            for a in acts:
+                k = str(a.get("id"))
+                if k in sent:
+                    continue
+                if (a.get("prio") == "haute" or (a.get("in") is not None and a["in"] <= 2)) and not first and a.get("src") != "base":
+                    push("✅ À faire : " + a.get("title", ""), a.get("detail", ""), a.get("link") or "")
+                sent.add(k)
+            json.dump(sorted(sent)[-3000:], open(NOTIFIED, "w"))
+        except Exception:
+            pass
+        time.sleep(600)
+
+
 def actions():
     today = datetime.date.today()
     done = done_ids()
@@ -147,6 +243,9 @@ def actions():
     mc = cached("mails-unanswered", 900, unanswered)
     mails = mc["data"] or []
     out += [dict(a, src="mail") for a in mails]
+    ic = cached("mails-important", 900, important_mails)
+    seen_ids = {x["id"] for x in out}
+    out += [dict(a, src="mail") for a in (ic["data"] or []) if a["id"] not in seen_ids]
     res = []
     for a in out:
         if str(a.get("id")) in done:
@@ -163,7 +262,7 @@ def actions():
         res.append(a)
     rank = lambda a: (0 if a.get("prio") == "haute" else 1, a.get("in", 999), -a.get("t", 0))
     res.sort(key=rank)
-    return {"actions": res, "sources": sources, "mail_err": mc["err"], "done_count": len(done)}
+    return {"actions": res, "sources": sources, "mail_err": mc["err"] or ic["err"], "done_count": len(done)}
 
 
 def live_radar():

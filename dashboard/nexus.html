@@ -58,7 +58,7 @@ details.th>summary{font-weight:800;font-size:15px;padding:10px 0 4px;cursor:poin
  <div class=card id=dca></div>
  <div class=card><div class=t>🔔 À surveiller aujourd'hui <span class=src id=s-moi></span></div><div id=watch></div>
   <div class=note>Zones = celles notées par ta tâche radar. Ce sont des repères, pas des conseils d'achat.</div></div>
- <div class=card><div class=t>📅 Prochains rendez-vous de ta liste</div><div id=agenda></div></div>
+ <div class=card><div class=t>📅 Prochains rendez-vous (ta liste, sorties montres & sneakers)</div><div id=agenda></div></div>
  <div class=card><div class=t>📋 Ma liste de suivi</div>
   <div class=row id=mf><button class="chip on" data-f=all onclick="mf(this)">Tout</button><button class=chip data-f=PEA onclick="mf(this)">PEA</button><button class=chip data-f=CTO onclick="mf(this)">CTO</button><button class=chip data-f=Crypto onclick="mf(this)">Crypto</button><button class=chip data-f=zone onclick="mf(this)">Avec une zone</button></div>
   <div class=note>Recul = de combien le prix est sous son plus haut sur 1 an. 1 j et 30 j = variation sur la journée et sur 30 jours. Touche une ligne pour ouvrir son graphique.</div>
@@ -151,10 +151,10 @@ function go(b){page=b.dataset.p;document.querySelectorAll('nav button').forEach(
 
 
 /* ---------- ACTIONS ---------- */
-const AIC={achat:'💰',admin:'📅',business:'🕌',radar:'📊',mail:'📧',autre:'📌'};
+const AIC={achat:'💰',admin:'📅',business:'🕌',radar:'📊',mail:'📧',important:'📬',facture:'🧾',autre:'📌'};
 async function todoP(){const r=await api('actions');stamp('actions',r);const d=r.data;if(!d){$('todo').innerHTML='<div class=err>Indisponible pour le moment.</div>';return}
  const L=d.actions;$('todo').innerHTML=(L.length?L.map(a=>`<div class=sig style="border-left-color:${a.prio=='haute'?'var(--r)':a.type=='mail'?'var(--b)':'var(--o)'}"><div class=t style="margin:0"><span>${AIC[a.type]||'📌'} ${esc(a.title)}</span>${a.in!=null?`<span class=pill style="background:${a.in<=2?'var(--r)':a.in<=7?'var(--o)':'var(--b)'}">${a.in<0?'en retard':a.in==0?"aujourd'hui":'J-'+a.in}</span>`:''}</div>
- <div class=mut>${esc(a.detail||'')}</div><div class=row>${a.link?`<a class=chip href="${esc(a.link)}" target=_blank style="text-decoration:none">${a.type=='mail'?'Ouvrir dans Gmail':'Voir'}</a>`:''}<button class=chip onclick="done('${esc(String(a.id)).replace(/'/g,'')}',this)">✓ Fait</button></div></div>`).join(''):'<div class=mut>🎉 Rien à faire pour l\'instant.</div>')+(d.mail_err?`<div class=note>📧 E-mails : ${esc(d.mail_err)}</div>`:'')}
+ <div class=mut>${esc(a.detail||'')}</div><div class=row>${a.link?`<a class=chip href="${esc(a.link)}" target=_blank style="text-decoration:none">${(a.type=='mail'||a.type=='important'||a.type=='facture')?'Ouvrir dans Gmail':'Voir'}</a>`:''}<button class=chip onclick="done('${esc(String(a.id)).replace(/'/g,'')}',this)">✓ Fait</button></div></div>`).join(''):'<div class=mut>🎉 Rien à faire pour l\'instant.</div>')+(d.mail_err?`<div class=note>📧 E-mails : ${esc(d.mail_err)}</div>`:'')}
 async function done(id,b){b.disabled=true;b.textContent='…';const r=await fetch('/api/done',{method:'POST',headers:{'X-QG':'1','Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id})}).then(r=>r.json()).catch(()=>({ok:false}));
  if(r.ok){b.closest('.sig').remove()}else{b.disabled=false;b.textContent='✓ Fait'}}
 
@@ -168,7 +168,7 @@ async function moiP(){todoP().catch(()=>{});const r=await api('moi');stamp('moi'
  const d=ME.dca;$('dca').style.borderLeft='5px solid '+(COL[d.col]||COL.mut);
  $('dca').innerHTML=`<div class=t>💰 Mon DCA aujourd'hui<span class=src>peur & cupidité : alternative.me · VIX : Yahoo</span></div><div>${esc(d.txt)}</div>${d.txt2?`<div class=mut style="margin-top:4px">${esc(d.txt2)}</div>`:''}<div class=note>Règle tirée de ta stratégie, à titre d'information : pas un conseil, le prix peut encore baisser.</div>`;
  $('watch').innerHTML=ME.watch.length?ME.watch.map(w=>`<div class=sig style="border-left-color:${COL[w.why[0][0]]}" onclick="openChart('${chartSym(w)}')"><div class=t style="margin:0"><span>${esc(w.label)} <span class=mut>${esc(w.name)}</span></span><span>${px(w.q.p)} ${cur(w.q.cur)} ${pc(w.q.c1)}</span></div>${w.why.map(([c,t])=>`<div class=why style="color:${COL[c]}">${esc(t)}</div>`).join('')}</div>`).join(''):'<div class=mut>Rien de spécial aujourd\'hui sur ta liste : aucun actif dans sa zone, pas de gros mouvement.</div>';
- $('agenda').innerHTML=ME.agenda.length?ME.agenda.map(e=>`<div class=row style="margin:4px 0"><span class=pill style="background:${e.in<=3?'var(--r)':e.in<=10?'var(--o)':'var(--b)'}">${e.in==0?"aujourd'hui":'J-'+e.in}</span><span>${new Date(e.d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})} · <b>${esc(e.t)}</b></span></div>`).join(''):'<div class=mut>Aucun rendez-vous daté dans les 45 prochains jours.</div>';
+ $('agenda').innerHTML=ME.agenda.length?ME.agenda.map(e=>`<div class=row style="margin:4px 0"><span class=pill style="background:${e.in<=3?'var(--r)':e.in<=10?'var(--o)':'var(--b)'}">${e.in==0?"aujourd'hui":'J-'+e.in}</span><span>${new Date(e.d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})} · ${e.url?`<a href="${esc(e.url)}" target=_blank style="color:var(--tx)"><b>${esc(e.t)}</b></a>`:`<b>${esc(e.t)}</b>`}</span></div>`).join(''):'<div class=mut>Aucun rendez-vous daté dans les 45 prochains jours.</div>';
  drawList();
  api('moinews').then(n=>{stamp('moinews',n);$('mynews').innerHTML=(n.data||[]).length?n.data.map(x=>`<div class=sig><a href="${esc(x.url)}" target=_blank style="color:var(--tx);text-decoration:none"><b>${esc(x.title)}</b></a><div class=mut>${x.tags.map(t=>`<span class=tag>${esc(t)}</span>`).join('')} ${esc(x.src)} · ${new Date(x.t*1000).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</div></div>`).join(''):'<div class=mut>Pas d\'actu récente trouvée sur tes actifs.</div>'}).catch(()=>{})}
 function drawList(){if(!ME)return;const sig={s:['suivre','var(--b)'],e:['étudier','var(--g)'],r:['risque','var(--r)']};

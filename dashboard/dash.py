@@ -295,6 +295,7 @@ def page():
         mails = f'<div class=line>⏳ Chargement des rapports… {esc(cache["err"])}</div>'
     tasks_card = f'<div class=card><div class=t>📬 Mes rapports</div>{mails}</div>'
     return shell(f'''<h1>🏠 Mon QG</h1>{banner}{qa_card(qa)}{bots_card}{alerts_card()}{tasks_card}
+<a class=histbtn href="/nexus" style="background:#2ea36b">✅ Mes actions à faire et ma liste de suivi</a>
 <a class=histbtn href="/nexus" style="background:#4f9bd9">📊 Ouvrir Market Nexus</a>
 <a class=histbtn href="/historique">🗂️ Voir l\'historique des 7 derniers jours</a>
 <div class=sub style="text-align:center;margin:14px">La page se met à jour toute seule chaque minute.</div>''')
@@ -436,6 +437,17 @@ class Hnd(BaseHTTPRequestHandler):
         self.send(200, LOGIN.replace("%ERR%", msg).encode())
 
     def do_POST(self):
+        if self.path.startswith("/api/done"):
+            if not self.logged() or self.headers.get("X-QG") != "1":
+                return self.send(401, b'{"ok":false}', "application/json")
+            import actions
+            n = min(int(self.headers.get("Content-Length", 0) or 0), 2000)
+            try:
+                b = json.loads(self.rfile.read(n).decode() or "{}")
+                actions.mark_done(b.get("id", ""), undo=bool(b.get("undo")))
+                return self.send(200, b'{"ok":true}', "application/json")
+            except Exception as e:
+                return self.send(400, json.dumps({"ok": False, "msg": repr(e)}).encode(), "application/json")
         if self.path.startswith("/api/qa/"):
             if not self.logged() or self.headers.get("X-QG") != "1":
                 return self.send(401, b'{"ok":false,"msg":"non connecte"}', "application/json")

@@ -4,7 +4,7 @@
   "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT": {
    "sym": "STEADY",
    "entry": 0.000597606,
-   "last": 0.0005914,
+   "last": 0.0005789,
    "peak": 0.0008054,
    "cost": 50.0,
    "t": 1795976094.1471052,
@@ -905,6 +905,30 @@
    "equity": 999.48,
    "reserve": 0.0,
    "positions": 1
+  },
+  {
+   "day": "2026-11-30 00:35",
+   "equity": 997.94,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-30 00:37",
+   "equity": 998.11,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-30 00:40",
+   "equity": 998.39,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-11-30 00:42",
+   "equity": 998.43,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -1105,7 +1129,8 @@
   "AUDb2U3FS2QVd986GArQJDuua3neTjiQShz84Lh6pump": 1795997694.6391935,
   "CoEw3jmo3MRUcqMUPGLwdJEuStR9wwQV3knU8Fs4pump": 1795997694.6391935,
   "Bt7mToUwMb2byNt7znrvotP5zM6XFXoW1nWAr9G3pump": 1795998719.8560743,
-  "HeopnBMzG1T6WWDrTQu1P4jP2645TeNCCadb7npmpump": 1795998719.8560743
+  "HeopnBMzG1T6WWDrTQu1P4jP2645TeNCCadb7npmpump": 1795998719.8560743,
+  "28L3dMxHoqXeENe9EMqVwGXThuuQJWYEGt2CeWuSpump": 1795998934.2457206
  },
  "reserve": 0.0
 }

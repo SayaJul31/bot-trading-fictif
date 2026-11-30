@@ -405,6 +405,9 @@ ROUTES = {
 
 def handle(path, qs):
     name = path.split("/api/", 1)[1].split("?")[0].strip("/")
+    if name in ("moi", "moinews"):
+        import moi
+        return moi.handle(name)
     if name in ROUTES:
         ttl, src, fn = ROUTES[name]
         c = cached(name, ttl, fn)

@@ -56,6 +56,7 @@ details.th>summary{font-weight:800;font-size:15px;padding:10px 0 4px;cursor:poin
  <div class=card><div class=t>✅ Mes actions à faire <span class=src id=s-actions></span></div><div id=todo></div>
   <div class=note>Viennent de tes tâches du soir (achats DCA, échéances, Salwa, radar), de ta boîte Gmail (e-mails de vraies personnes sans réponse depuis 14 jours) et de tes actions de base. Touche « Fait » pour la retirer.</div></div>
  <div class=card id=dca></div>
+ <div class=row id=kt style="margin:12px 0 0"><button class="chip on" data-k=all onclick="mk(this)">Tout</button><button class=chip data-k=action onclick="mk(this)">📈 Actions</button><button class=chip data-k=etf onclick="mk(this)">🧺 ETF</button><button class=chip data-k=crypto onclick="mk(this)">₿ Crypto</button></div>
  <div class=card><div class=t>🔔 À surveiller aujourd'hui <span class=src id=s-moi></span></div><div id=watch></div>
   <div class=note>Zones = celles notées par ta tâche radar. Ce sont des repères, pas des conseils d'achat.</div></div>
  <div class=card><div class=t>📅 Prochains rendez-vous (ta liste, sorties montres & sneakers)</div><div id=agenda></div></div>
@@ -159,6 +160,14 @@ async function done(id,b){b.disabled=true;b.textContent='…';const r=await fetc
  if(r.ok){b.closest('.sig').remove()}else{b.disabled=false;b.textContent='✓ Fait'}}
 
 /* ---------- POUR MOI ---------- */
+let mkind='all';try{mkind=localStorage.nx_kind||'all'}catch(e){}
+const kindOf=a=>a.env=='Crypto'?'crypto':(a.name||'').startsWith('ETF')?'etf':'action';
+function mk(b){mkind=b.dataset.k;try{localStorage.nx_kind=mkind}catch(e){}syncKt();drawWatch();drawList()}
+function syncKt(){document.querySelectorAll('#kt .chip').forEach(x=>x.classList.toggle('on',x.dataset.k==mkind))}
+function drawWatch(){if(!ME)return;const byId=Object.fromEntries(ME.assets.map(a=>[a.id,a]));
+ const W=ME.watch.filter(w=>mkind=='all'||kindOf(byId[w.id]||{})==mkind);
+ $('watch').innerHTML=W.length?W.map(w=>`<div class=sig style="border-left-color:${COL[w.why[0][0]]}" onclick="openChart('${chartSym(w)}')"><div class=t style="margin:0"><span>${esc(w.label)} <span class=mut>${esc(w.name)}</span></span><span>${px(w.q.p)} ${cur(w.q.cur)} ${pc(w.q.c1)}</span></div>${w.why.map(([c,t])=>`<div class=why style="color:${COL[c]}">${esc(t)}</div>`).join('')}</div>`).join(''):'<div class=mut>Rien de spécial aujourd\'hui dans cette catégorie.</div>'}
+
 const COL={g:'var(--g)',r:'var(--r)',o:'var(--o)',b:'var(--b)',mut:'var(--mut)'};
 let ME=null,mfil='all';
 const chartSym=a=>a.src.startsWith('o:')?a.src.slice(2)+'-USD':a.src.slice(2);
@@ -167,12 +176,12 @@ function mf(b){mfil=b.dataset.f;b.parentNode.querySelectorAll('.chip').forEach(x
 async function moiP(){todoP().catch(()=>{});const r=await api('moi');stamp('moi',r);ME=r.data;if(!ME){$('watch').innerHTML='<div class=err>Indisponible pour le moment.</div>';return}
  const d=ME.dca;$('dca').style.borderLeft='5px solid '+(COL[d.col]||COL.mut);
  $('dca').innerHTML=`<div class=t>💰 Mon DCA aujourd'hui<span class=src>peur & cupidité : alternative.me · VIX : Yahoo</span></div><div>${esc(d.txt)}</div>${d.txt2?`<div class=mut style="margin-top:4px">${esc(d.txt2)}</div>`:''}<div class=note>Règle tirée de ta stratégie, à titre d'information : pas un conseil, le prix peut encore baisser.</div>`;
- $('watch').innerHTML=ME.watch.length?ME.watch.map(w=>`<div class=sig style="border-left-color:${COL[w.why[0][0]]}" onclick="openChart('${chartSym(w)}')"><div class=t style="margin:0"><span>${esc(w.label)} <span class=mut>${esc(w.name)}</span></span><span>${px(w.q.p)} ${cur(w.q.cur)} ${pc(w.q.c1)}</span></div>${w.why.map(([c,t])=>`<div class=why style="color:${COL[c]}">${esc(t)}</div>`).join('')}</div>`).join(''):'<div class=mut>Rien de spécial aujourd\'hui sur ta liste : aucun actif dans sa zone, pas de gros mouvement.</div>';
+ syncKt();drawWatch();
  $('agenda').innerHTML=ME.agenda.length?ME.agenda.map(e=>`<div class=row style="margin:4px 0"><span class=pill style="background:${e.in<=3?'var(--r)':e.in<=10?'var(--o)':'var(--b)'}">${e.in==0?"aujourd'hui":'J-'+e.in}</span><span>${new Date(e.d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})} · ${e.url?`<a href="${esc(e.url)}" target=_blank style="color:var(--tx)"><b>${esc(e.t)}</b></a>`:`<b>${esc(e.t)}</b>`}</span></div>`).join(''):'<div class=mut>Aucun rendez-vous daté dans les 45 prochains jours.</div>';
  drawList();
  api('moinews').then(n=>{stamp('moinews',n);$('mynews').innerHTML=(n.data||[]).length?n.data.map(x=>`<div class=sig><a href="${esc(x.url)}" target=_blank style="color:var(--tx);text-decoration:none"><b>${esc(x.title)}</b></a><div class=mut>${x.tags.map(t=>`<span class=tag>${esc(t)}</span>`).join('')} ${esc(x.src)} · ${new Date(x.t*1000).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</div></div>`).join(''):'<div class=mut>Pas d\'actu récente trouvée sur tes actifs.</div>'}).catch(()=>{})}
 function drawList(){if(!ME)return;const sig={s:['suivre','var(--b)'],e:['étudier','var(--g)'],r:['risque','var(--r)']};
- $('mylist').innerHTML=ME.themes.map(([k,lbl])=>{const L=ME.assets.filter(a=>a.theme==k&&(mfil=='all'||(mfil=='zone'?a.lo!=null:a.env==mfil)));if(!L.length)return'';
+ $('mylist').innerHTML=ME.themes.map(([k,lbl])=>{const L=ME.assets.filter(a=>a.theme==k&&(mkind=='all'||kindOf(a)==mkind)&&(mfil=='all'||(mfil=='zone'?a.lo!=null:a.env==mfil)));if(!L.length)return'';
   return `<details class=th open><summary>${lbl} <span class=mut>(${L.length})</span></summary>`+L.map(a=>{const q=a.q;const dd=a.dd;
    return `<div class=wr onclick="${a.src=='-'?'':`openChart('${chartSym(a)}')`}"><div class=nm><b>${esc(a.label)}</b> <span class=pill style="background:${sig[a.signal][1]};font-size:9px;padding:1px 6px">${sig[a.signal][0]}</span><div>${esc(a.name)} · <span class=tag>${esc(a.env)}</span><span class=tag>${a.pocket=='c'?'cœur':'spéculatif'}</span>${a.zone?esc(a.zone):''}</div></div>`+
    (q?`<div class=px>${px(q.p)} ${cur(q.cur)}<div>${pc(q.c1)} <span class=mut style="font-size:11px">30 j</span> ${pc(q.c30)}</div></div><div class=dd><span class=${dd<-40?'dn':dd<-15?'':'up'}>${dd!=null?fr(dd,0)+' %':'—'}</span><div class=mut style="font-size:10px">recul</div></div>`

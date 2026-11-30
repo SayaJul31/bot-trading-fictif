@@ -25,6 +25,43 @@ def load_wl():
                 cats.append({"d": f"{m[3]}-{m[2]}-{m[1]}", "t": m[4]})
         out.append(dict(id=p[0], label=p[1], name=p[2], theme=p[3], src=p[4], env=p[5], pocket=p[6], signal=p[7],
                         lo=float(p[8]) if p[8] else None, hi=float(p[9]) if p[9] else None, zone=p[10], cats=cats))
+    try:
+        import actions
+        live = actions.live_radar()
+    except Exception:
+        live = None
+    if isinstance(live, dict) and live.get("assets"):
+        idx = {a["id"]: a for a in out}
+        SIG = {"suivre": "s", "etudier": "e", "risque": "r"}
+        for x in live["assets"]:
+            k = re.sub(r"[^a-z0-9]", "", str(x.get("id") or x.get("ticker") or "").lower())
+            if not k:
+                continue
+            a = idx.get(k)
+            if a is None:
+                env = x.get("envelope") or ""
+                sec = (x.get("sector") or "").lower()
+                if env == "Crypto":
+                    th = "CDEFI" if re.search("defi|prêt|échange|dex|staking", sec) else "CIA" if re.search("ia|depin|gpu", sec) else "CORA" if re.search("oracle|interop", sec) else "CL1"
+                    src = "b:" + str(x.get("ticker", "")).upper()
+                else:
+                    th = ("SEMI" if re.search("semi|puce|mémoire|photon|optique", sec) else "CLOUD" if re.search("cloud|logiciel|ia|data|cyber|fintech", sec)
+                          else "ENER" if re.search("énergie|nucl|électr|uranium|réseau", sec) else "DEF" if re.search("défense|aéro|spatial", sec)
+                          else "SANTE" if re.search("santé|pharma|biotech", sec) else "AUTRE")
+                    src = "y:" + x["yahoo"] if x.get("yahoo") else "-"
+                a = dict(id=k, label=x.get("ticker", k), name=x.get("name", k), theme=th, src=src, env=env or "-",
+                         pocket="c" if x.get("pocket") == "coeur" else "s", signal="s", lo=None, hi=None, zone="", cats=[])
+                out.append(a)
+                idx[k] = a
+            a["signal"] = SIG.get(x.get("signal"), a["signal"])
+            ez = x.get("entryZone") or ""
+            if ez and not re.match(r"^(n\.?d|n\.?a|aucune|pas )", ez.strip().lower()):
+                a["zone"] = ez[:90]
+            if isinstance(x.get("entry_lo"), (int, float)) and isinstance(x.get("entry_hi"), (int, float)):
+                a["lo"], a["hi"] = float(x["entry_lo"]), float(x["entry_hi"])
+            cats = [c for c in (x.get("catalysts") or []) if isinstance(c, dict) and re.match(r"\d{4}-\d{2}-\d{2}", str(c.get("date", "")))]
+            if cats:
+                a["cats"] = [{"d": c["date"][:10], "t": str(c.get("text", ""))[:80]} for c in cats]
     return out
 
 

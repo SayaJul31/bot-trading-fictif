@@ -1,0 +1,286 @@
+"""Mon QG : onglets Aujourd'hui et Portefeuille (le Trading reste la page historique de dash.py)."""
+import os, json, time, datetime, re, html
+import __main__ as D
+import nexus, actions, moi
+
+DATA = os.path.expanduser("~/nexus-data")
+PF = os.path.join(DATA, "portfolio.json")
+TABS = [("today", "☀️ Aujourd'hui"), ("pf", "💼 Portefeuille"), ("trading", "📈 Trading")]
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+esc = lambda x: html.escape(str(x if x is not None else ""))
+G, R, O, B = "#2ea36b", "#e0574c", "#e0a030", "#4f9bd9"
+CSS = """<style>.tabs{display:flex;gap:6px;overflow-x:auto;margin:4px 0 12px}.tabs a{flex:0 0 auto;padding:9px 13px;border-radius:12px;background:#18222d;color:#9aa8b5;text-decoration:none;font-weight:700;font-size:14px}
+.tabs a.on{background:#4f9bd9;color:#fff}.kv{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #243140}
+.btn{display:inline-block;background:#4f9bd9;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:15px;text-decoration:none}
+input,select{background:#0f1720;color:#fff;border:1px solid #2c3a48;border-radius:9px;padding:9px;font-size:15px;width:100%;box-sizing:border-box}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.bar{height:10px;border-radius:6px;background:#243140;overflow:hidden;display:flex}.bar i{height:100%}
+.up{color:#2ea36b}.dn{color:#e0574c}</style>"""
+
+
+def tabs(cur):
+    return CSS + '<div class=tabs>' + "".join(f'<a href="/?t={k}" class="{"on" if k == cur else ""}">{v}</a>' for k, v in TABS) + "</div>"
+
+
+def money(x, cur="€", d=0):
+    if x is None:
+        return "—"
+    s = f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+    return f"{s} {cur}"
+
+
+def pc(x):
+    if x is None:
+        return '<span class=sub>—</span>'
+    return f'<span class={"up" if x >= 0 else "dn"}>{"+" if x >= 0 else ""}{x:.1f} %</span>'.replace(".", ",")
+
+
+# ---------------- météo ----------------
+WMO = {0: "☀️ Grand soleil", 1: "🌤️ Plutôt beau", 2: "⛅ Quelques nuages", 3: "☁️ Couvert", 45: "🌫️ Brouillard", 48: "🌫️ Brouillard givrant",
+       51: "🌦️ Bruine", 53: "🌦️ Bruine", 55: "🌦️ Bruine forte", 61: "🌧️ Pluie faible", 63: "🌧️ Pluie", 65: "🌧️ Forte pluie",
+       71: "🌨️ Neige faible", 73: "🌨️ Neige", 75: "❄️ Forte neige", 80: "🌦️ Averses", 81: "🌧️ Averses", 82: "⛈️ Fortes averses",
+       95: "⛈️ Orage", 96: "⛈️ Orage et grêle", 99: "⛈️ Orage et grêle"}
+
+
+def meteo():
+    def f():
+        j = nexus.get("https://api.open-meteo.com/v1/forecast?latitude=43.60&longitude=1.44&current=temperature_2m,weather_code"
+                      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Europe%2FParis&forecast_days=1")
+        return {"t": j["current"]["temperature_2m"], "code": j["current"]["weather_code"], "max": j["daily"]["temperature_2m_max"][0],
+                "min": j["daily"]["temperature_2m_min"][0], "rain": j["daily"]["precipitation_probability_max"][0]}
+    return nexus.cached("meteo", 1800, f)["data"]
+
+
+# ---------------- Aujourd'hui ----------------
+def card(title, body, col=None):
+    st = f' style="border-left:5px solid {col}"' if col else ""
+    return f'<div class=card{st}><div class=t>{title}</div>{body}</div>'
+
+
+def today_page():
+    now = datetime.datetime.now()
+    parts = [f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · {now:%H:%M}</div>', tabs("today")]
+    # services
+    down = [lbl for s, lbl in (("quantum-alpha", "Quantum Alpha"), ("alertes", "Alertes"), ("fastbots", "Bots rapides"), ("veille", "Veille")) if D.svc(s) != "active"]
+    parts.append(f'<div class=banner style="background:{R if down else G}">{"⚠️ À l" + chr(39) + "arrêt : " + ", ".join(down) if down else "✅ Tout tourne sur ton serveur"}</div>')
+    # marché + DCA
+    try:
+        d = moi.dca_hint()
+        m = nexus.cached("markets", 120, nexus.markets)["data"] or []
+        q = {x["sym"]: x for x in m if not x.get("err")}
+        btc = nexus.cached("btc1", 120, lambda: nexus.get(nexus.BIN + "/api/v3/ticker/24hr?symbol=BTCUSDT"))["data"] or {}
+        lines = []
+        if btc:
+            lines.append(f'<div class=kv><span>₿ Bitcoin</span><span>{money(float(btc["lastPrice"]), "$")} {pc(float(btc["priceChangePercent"]))}</span></div>')
+        for s, n in (("^GSPC", "🇺🇸 S&P 500"), ("^FCHI", "🇫🇷 CAC 40"), ("GC=F", "🥇 Or")):
+            if s in q:
+                lines.append(f'<div class=kv><span>{n}</span><span>{money(q[s]["price"], "", 0)} {pc(q[s]["chg"])}</span></div>')
+        col = {"g": G, "o": O, "b": B, "r": R}.get(d.get("col"), B)
+        parts.append(card("📊 Les marchés en bref", f'<div class=line>{esc(d.get("txt"))}</div>' + "".join(lines), col))
+    except Exception:
+        pass
+    # actions
+    try:
+        a = nexus.cached("actions", 120, actions.actions)["data"] or {"actions": []}
+        L = a["actions"]
+        icon = {"achat": "💰", "admin": "📅", "business": "🕌", "radar": "📊", "mail": "📧", "important": "📬", "facture": "🧾"}
+        rows = "".join(f'<div class=line>{icon.get(x.get("type"), "📌")} {esc(x.get("title"))}'
+                       f'{" <b style=color:" + R + ">· J-" + str(x["in"]) + "</b>" if x.get("in") is not None and x["in"] <= 7 else ""}</div>' for x in L[:4])
+        more = f'<div class=sub>… et {len(L) - 4} autre(s)</div>' if len(L) > 4 else ""
+        body = (rows + more if L else '<div class=line>🎉 Rien à faire pour l' + chr(39) + 'instant.</div>') + '<a class=btn href="/nexus" style="margin-top:10px">Tout voir et cocher</a>'
+        parts.append(card(f"✅ À faire ({len(L)})", body, R if any(x.get("prio") == "haute" for x in L) else G))
+    except Exception:
+        pass
+    # prochains rendez-vous
+    try:
+        today = datetime.date.today()
+        ev = []
+        for x in moi.load_wl():
+            for c in x["cats"]:
+                dd = (datetime.date.fromisoformat(c["d"]) - today).days
+                if 0 <= dd <= 14:
+                    ev.append((dd, c["t"]))
+        ev.sort()
+        if ev:
+            parts.append(card("📅 Cette semaine et la suivante", "".join(
+                f'<div class=kv><span>{esc(t)}</span><b>{"aujourd" + chr(39) + "hui" if dd == 0 else "demain" if dd == 1 else "J-" + str(dd)}</b></div>' for dd, t in ev[:5])))
+    except Exception:
+        pass
+    # bots
+    try:
+        ranking, qa = D.bots()
+        if ranking:
+            best, worst = ranking[0], ranking[-1]
+            qa_line = ""
+            if qa:
+                emo, txt, _ = D.REG.get(D.regime(), D.REG["chauffe"])
+                qa_line = f'<div class=kv><span>🧠 Quantum Alpha</span><span>{money(qa[1], "€", 2)} {D.pct(qa[1])}</span></div><div class=sub>{emo} {esc(txt)}</div>'
+            parts.append(card("🤖 Mes bots (argent fictif)",
+                              f'<div class=kv><span>🥇 {esc(best[0])}</span><span>{money(best[1])} {D.pct(best[1])}</span></div>'
+                              f'<div class=kv><span>🐢 {esc(worst[0])}</span><span>{money(worst[1])} {D.pct(worst[1])}</span></div>{qa_line}'
+                              '<a class=btn href="/?t=trading" style="margin-top:10px">Voir le classement</a>'))
+    except Exception:
+        pass
+    # portefeuille
+    try:
+        v = pf_value()
+        if v["total"]:
+            parts.append(card("💼 Mon portefeuille", f'<div class=big>{money(v["total"], "€", 0)}</div><div class=line>Gain ou perte : {money(v["pnl"], "€", 0)} {pc(v["pnl_pct"])}</div>'))
+    except Exception:
+        pass
+    # météo
+    try:
+        w = meteo()
+        if w:
+            parts.append(card("🌡️ Météo à Toulouse", f'<div class=line><b style="font-size:20px">{WMO.get(w["code"], "🌡️")} · {w["t"]:.0f} °C</b></div>'
+                              f'<div class=sub>Aujourd' + chr(39) + f'hui de {w["min"]:.0f} à {w["max"]:.0f} °C · risque de pluie {w["rain"]} %</div>'))
+    except Exception:
+        pass
+    parts.append('<a class=histbtn href="/nexus" style="background:#4f9bd9">📊 Ouvrir Market Nexus</a>')
+    return D.shell("".join(parts), refresh=120)
+
+
+# ---------------- Portefeuille ----------------
+def pf_load():
+    try:
+        return json.load(open(PF, encoding="utf-8"))
+    except Exception:
+        return {"cash": [], "pos": []}
+
+
+def pf_save(p):
+    os.makedirs(DATA, exist_ok=True)
+    json.dump(p, open(PF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    nexus._cache.pop("pfv", None)
+
+
+def eurusd():
+    c = nexus.cached("eurusd", 600, lambda: moi._yahoo("EURUSD=X"))["data"]
+    return c["p"] if c else 1.08
+
+
+def quote(sym):
+    sym = sym.strip().upper()
+    if re.fullmatch(r"[A-Z0-9]{2,12}", sym):
+        try:
+            x = nexus.get(f"{nexus.BIN}/api/v3/ticker/24hr?symbol={sym}USDT")
+            return {"p": float(x["lastPrice"]), "c1": float(x["priceChangePercent"]), "cur": "USD", "kind": "crypto"}
+        except Exception:
+            pass
+    y = moi._yahoo(sym)
+    return {"p": y["p"], "c1": y["c1"], "cur": y["cur"], "kind": "titre"}
+
+
+def to_eur(x, cur, fx):
+    if cur in ("USD", "USDT", "USDC", "$"):
+        return x / fx
+    if cur == "GBp":
+        return x / 100 * 1.17
+    return x
+
+
+def pf_value():
+    def f():
+        p, fx = pf_load(), eurusd()
+        rows, tot, cost = [], 0.0, 0.0
+        for x in p["pos"]:
+            try:
+                q = nexus.cached("pfq:" + x["sym"], 120, lambda s=x["sym"]: quote(s))["data"]
+            except Exception:
+                q = None
+            cur = (q or {}).get("cur") or x.get("cur", "EUR")
+            val = to_eur(q["p"] * x["qty"], cur, fx) if q else None
+            c = to_eur(x["price"] * x["qty"], x.get("cur") or cur, fx)
+            rows.append(dict(x, q=q, val=val, cost=c, pnl=(val - c) if val is not None else None))
+            if val is not None:
+                tot += val
+                cost += c
+        cash = sum(to_eur(c["amount"], c.get("cur", "EUR"), fx) for c in p["cash"])
+        return {"rows": rows, "cash": cash, "cash_list": p["cash"], "total": tot + cash, "invested": tot,
+                "pnl": tot - cost, "pnl_pct": (tot / cost - 1) * 100 if cost else None, "fx": fx}
+    return nexus.cached("pfv", 60, f)["data"]
+
+
+def pf_page(msg=""):
+    v = pf_value()
+    parts = ['<h1>💼 Mon portefeuille</h1>', tabs("pf")]
+    if msg:
+        parts.append(f'<div class=banner style="background:{B}">{esc(msg)}</div>')
+    parts.append(card("Valeur totale", f'<div class=big>{money(v["total"], "€", 0)}</div>'
+                      f'<div class=kv><span>💵 Liquidités</span><b>{money(v["cash"], "€", 0)}</b></div>'
+                      f'<div class=kv><span>📦 Placé</span><b>{money(v["invested"], "€", 0)}</b></div>'
+                      f'<div class=kv><span>Gain ou perte latent</span><b>{money(v["pnl"], "€", 0)} {pc(v["pnl_pct"])}</b></div>'
+                      f'<div class=sub style="margin-top:6px">Prix en direct (Binance, Yahoo). 1 € = {v["fx"]:.3f} $.</div>'))
+    # répartition
+    groups = {}
+    for r in v["rows"]:
+        if r["val"]:
+            groups[r["env"]] = groups.get(r["env"], 0) + r["val"]
+    if v["cash"]:
+        groups["Liquidités"] = v["cash"]
+    if v["total"]:
+        cols = {"PEA": G, "CTO": B, "Crypto": O, "Liquidités": "#8b9bab"}
+        bar = "".join(f'<i style="width:{g / v["total"] * 100:.1f}%;background:{cols.get(k, B)}"></i>' for k, g in groups.items())
+        leg = "".join(f'<div class=kv><span><span style="color:{cols.get(k, B)}">●</span> {esc(k)}</span><span>{money(g)} · {g / v["total"] * 100:.0f} %</span></div>' for k, g in groups.items())
+        crypto = groups.get("Crypto", 0)
+        stocks = groups.get("PEA", 0) + groups.get("CTO", 0)
+        stress = crypto * 0.30 + stocks * 0.20
+        parts.append(card("🧩 Répartition", f'<div class=bar>{bar}</div><div style="margin-top:8px">{leg}</div>'
+                          f'<div class=line style="margin-top:8px">🧯 <b>Si la crypto perd 30 % et les actions 20 %</b> : tu perdrais environ <b class=dn>{money(stress)}</b> '
+                          f'({(stress / v["total"] * 100) if v["total"] else 0:.0f} % du total).</div>'))
+    # positions
+    if v["rows"]:
+        rows = ""
+        for r in v["rows"]:
+            q = r["q"]
+            rows += (f'<div class=kv><span><b>{esc(r["label"] or r["sym"])}</b> <span class=sub>{esc(r["env"])} · {r["qty"]:g} × {r["price"]:g} {esc(r.get("cur", ""))}</span>'
+                     f'<br><span class=sub>{"jour " + pc(q["c1"]) if q else "cours indisponible"}</span></span>'
+                     f'<span style="text-align:right">{money(r["val"])}<br>{pc((r["pnl"] / r["cost"] * 100) if r["pnl"] is not None and r["cost"] else None)}'
+                     f'<form method=post action="/pf" style="margin:4px 0 0"><input type=hidden name=act value=del><input type=hidden name=id value="{esc(r["id"])}">'
+                     f'<button class=btn style="background:#3a2328;padding:4px 8px;font-size:12px">Retirer</button></form></span></div>')
+        parts.append(card("📦 Mes positions", rows))
+    else:
+        parts.append(card("📦 Mes positions", '<div class=line>Aucune position pour l' + chr(39) + 'instant. Quand tu achètes quelque chose, ajoute-le ci-dessous : la page suivra son prix toute seule.</div>'))
+    # formulaire ajout
+    parts.append(card("➕ Ajouter un achat", '''<form method=post action="/pf"><input type=hidden name=act value=add>
+<div class=f2><select name=env><option>Crypto</option><option>PEA</option><option>CTO</option></select>
+<input name=sym placeholder="Symbole : BTC, SOL, AIR.PA, MSFT…" autocapitalize=characters required></div>
+<div class=f2><input name=qty inputmode=decimal placeholder="Quantité" required><input name=price inputmode=decimal placeholder="Prix d'achat unitaire" required></div>
+<div class=f2><select name=cur><option>USD</option><option>EUR</option></select><input name=label placeholder="Nom (facultatif)"></div>
+<button class=btn>Ajouter</button></form>
+<div class=sub style="margin-top:6px">Crypto : symbole seul (BTC, SOL, HYPE). Action ou ETF : symbole Yahoo (AIR.PA, ASML.AS, NVDA, PUST.PA).</div>'''))
+    # liquidités
+    cl = "".join(f'<div class=kv><span>{esc(c["label"])}</span><span>{money(c["amount"], esc(c.get("cur", "EUR")), 0)}'
+                 f'<form method=post action="/pf" style="display:inline"><input type=hidden name=act value=delcash><input type=hidden name=label value="{esc(c["label"])}">'
+                 f' <button class=btn style="background:#3a2328;padding:4px 8px;font-size:12px">×</button></form></span></div>' for c in v["cash_list"])
+    parts.append(card("💵 Mes liquidités", (cl or '<div class=sub>Aucune liquidité saisie.</div>') + '''<form method=post action="/pf" style="margin-top:8px"><input type=hidden name=act value=cash>
+<div class=f2><input name=label placeholder="Où : Phantom, Bourse Direct…" required><input name=amount inputmode=decimal placeholder="Montant" required></div>
+<div class=f2><select name=cur><option>USD</option><option>EUR</option></select><button class=btn>Enregistrer</button></div></form>
+<div class=sub>Les USDT/USDC comptent comme des dollars. Même nom = montant remplacé.</div>'''))
+    parts.append('<div class=sub style="text-align:center;margin:14px">Tes données restent sur ton serveur. Information, pas un conseil.</div>')
+    return D.shell("".join(parts), refresh=300)
+
+
+def pf_post(form):
+    g = lambda k: (form.get(k, [""])[0] or "").strip()
+    num = lambda k: float(g(k).replace(",", ".").replace(" ", ""))
+    p = pf_load()
+    act = g("act")
+    if act == "add":
+        sym = g("sym").upper()
+        p["pos"].append({"id": f"{sym}-{int(time.time())}", "env": g("env") or "Crypto", "sym": sym, "label": g("label") or sym,
+                         "qty": num("qty"), "price": num("price"), "cur": g("cur") or "USD", "date": datetime.date.today().isoformat()})
+        msg = f"{sym} ajouté."
+    elif act == "del":
+        p["pos"] = [x for x in p["pos"] if x["id"] != g("id")]
+        msg = "Position retirée."
+    elif act == "cash":
+        p["cash"] = [c for c in p["cash"] if c["label"] != g("label")] + [{"label": g("label"), "amount": num("amount"), "cur": g("cur") or "EUR"}]
+        msg = "Liquidités enregistrées."
+    elif act == "delcash":
+        p["cash"] = [c for c in p["cash"] if c["label"] != g("label")]
+        msg = "Liquidités retirées."
+    else:
+        return "Action inconnue."
+    pf_save(p)
+    return msg

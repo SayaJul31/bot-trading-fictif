@@ -449,6 +449,16 @@ class Hnd(BaseHTTPRequestHandler):
                 return self.send(200, b'{"ok":true}', "application/json")
             except Exception as e:
                 return self.send(400, json.dumps({"ok": False, "msg": repr(e)}).encode(), "application/json")
+        if self.path.startswith("/qg"):
+            if not self.logged():
+                return self.send(401, b"")
+            import qg2
+            n = min(int(self.headers.get("Content-Length", 0) or 0), 4000)
+            try:
+                out = qg2.post(urllib.parse.parse_qs(self.rfile.read(n).decode(errors="ignore")))
+            except Exception as e:
+                out = qg2.biz_page("Erreur : vérifie ta saisie (" + type(e).__name__ + ")")
+            return self.send(200, out.encode())
         if self.path.startswith("/pf"):
             if not self.logged():
                 return self.send(401, b"")
@@ -497,7 +507,9 @@ class Hnd(BaseHTTPRequestHandler):
                 out = hist_page()
             else:
                 t = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("t", ["today"])[0]
-                out = page() if t == "trading" else qg.pf_page() if t == "pf" else qg.today_page()
+                import qg2
+                out = (page() if t == "trading" else qg.pf_page() if t == "pf" else qg2.biz_page() if t == "biz"
+                       else qg2.sante_page() if t == "sante" else qg2.perso_page() if t == "perso" else qg.today_page())
             self.send(200, out.encode())
         except Exception as e:
             self.send(500, f"Erreur : {esc(repr(e))}".encode())

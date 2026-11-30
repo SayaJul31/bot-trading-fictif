@@ -1,0 +1,14 @@
+{
+ "updated": "2026-11-30T21:05:00+01:00",
+ "actions": [
+  {
+   "id": "dca-2026-11-30-eth",
+   "type": "achat",
+   "prio": "haute",
+   "title": "Tranche DCA ETH à envisager (≈ 100 USDT)",
+   "detail": "Crypto, poche cœur : ETH ≈1 624 $, −27,8 % sur 30 j, RSI14 28,5, peur extrême (8). Tranche 4 (cumul 400/500 USDT) ; invalidation : faille/régl. grave, pause si clôture hebdo < ≈1 570 $.",
+   "due": "2026-12-03",
+   "link": "https://coinmarketcap.com/currencies/ethereum/"
+  }
+ ]
+}

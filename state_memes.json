@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-11-30 04:59",
-   "equity": 973.05,
-   "positions": 1
-  },
-  {
-   "day": "2026-11-30 05:01",
-   "equity": 972.81,
-   "positions": 1
-  },
-  {
-   "day": "2026-11-30 05:04",
-   "equity": 972.76,
-   "positions": 1
-  },
-  {
-   "day": "2026-11-30 05:06",
-   "equity": 972.21,
-   "positions": 1
-  },
-  {
    "day": "2026-11-30 05:10",
    "equity": 972.31,
    "positions": 1
@@ -2501,6 +2481,26 @@
    "day": "2026-12-01 02:02",
    "equity": 946.17,
    "positions": 0
+  },
+  {
+   "day": "2026-12-01 02:05",
+   "equity": 946.17,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-01 02:07",
+   "equity": 946.17,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-01 02:10",
+   "equity": 946.17,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-01 02:12",
+   "equity": 946.17,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2951,7 +2951,7 @@
   "3LZtiGRbXbpCnz1d9LT5zW29NVqqE5FUxcxNzdUhpump": 1796042407.0465794,
   "Ecy2mnuHJexbnosLjur5rmQAzAZdAum6GbrPCnXXpump": 1796042407.0465794,
   "J3RDKatNJZ8EB53TCW9x8QnedH92NE5zhm1um3Kgpump": 1796042715.1298714,
-  "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796090547.4329467,
+  "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796091152.332719,
   "GSEX2Rb2zfM16GdqwDgC1Pm4rPE13otaqivxLoDgpump": 1796042836.733407,
   "DF6vGXWqbho71hxBY31sySiaanJ4npC1yGE9FAzapump": 1796042836.733407,
   "PwHLtUjn3bkTyq53AcVjrsxnoQHUjXgoivXptNrpump": 1796043454.7286448,
@@ -3231,6 +3231,9 @@
   "5cXMJ9eahvi3PawoxpJjcNgy1MRPrpA3Yd66KvjEpump": 1796089010.1530187,
   "2ch2ysLBLi2C4omSHiJxJ8XHq36AavUQcoqwaGNmpump": 1796089805.43956,
   "dTs4CtHsf5LvA9VTh7GUP2Nu3YJTNqPvVNtWWLFpump": 1796089805.43956,
-  "EhjFw3uP8jiB3iG8v8gdPDPDbRqp8HFPP38qsn1opump": 1796090547.4329467
+  "EhjFw3uP8jiB3iG8v8gdPDPDbRqp8HFPP38qsn1opump": 1796090547.4329467,
+  "Gc81C3BuCVEGJnKQb1F85cLsEiSFGXS9bCWnfV2GNzf9": 1796090851.631513,
+  "F5FtUS4SVy2o36RvowgEKe3FJnFN5HRPM4u6Egvspump": 1796091030.9292965,
+  "3SGauSDD9jduJyAnsCHk4x3ssE1DXRn8vFePCmhSpump": 1796091152.332719
  }
 }

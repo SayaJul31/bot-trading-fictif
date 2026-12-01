@@ -198,7 +198,22 @@ def synthese(days=7):
             listed.append({"sym": tk, "where": a.get("title", "").split(" :")[0], "t": a.get("t", 0), "url": a.get("url", ""), "text": a.get("text", "")})
     cr = cr_data()
     trend = {x["sym"] for x in cr.get("trending", [])}
-    return {"moves": sorted(moves, key=lambda m: -m["t"]), "hot": hot, "cold": cold, "mint": mint, "listed": listed, "cr": cr, "trend": trend}
+    cmc = cmc_data()
+    trend |= {x.get("sym", "").upper() for x in cmc.get("trending", [])}
+    return {"moves": sorted(moves, key=lambda m: -m["t"]), "hot": hot, "cold": cold, "mint": mint, "listed": listed, "cr": cr, "trend": trend, "cmc": cmc}
+
+
+def cmc_data():
+    """Événements à venir exportés chaque soir par la tâche Radar (outils CoinMarketCap)."""
+    try:
+        import actions
+        d = actions.raw_json("cmc_events.json") or {}
+    except Exception:
+        d = {}
+    today = datetime.date.today().isoformat()
+    ev = [e for e in d.get("events", []) if str(e.get("date", ""))[:10] >= today]
+    ev.sort(key=lambda e: e.get("date", ""))
+    return {"events": ev, "trending": d.get("trending", []), "updated": d.get("updated")}
 
 
 def flames(usd):
@@ -235,6 +250,17 @@ def _when(t):
     return f"{JOURS[d.weekday()]} {d:%d/%m %H:%M}"
 
 
+def _d(iso):
+    try:
+        d = datetime.date.fromisoformat(str(iso)[:10])
+        return f"{JOURS[d.weekday()]} {d:%d/%m}"
+    except Exception:
+        return str(iso)
+
+
+KIND = {"listing": "🆕", "unlock": "🔓", "mainnet": "🚀", "upgrade": "⚙️", "airdrop": "🎁", "burn": "🔥"}
+
+
 def tape(s=None):
     s = s or synthese(7)
     items = []
@@ -246,6 +272,10 @@ def tape(s=None):
     for x in s["listed"][:8]:
         items.append(f'<a href="{esc(x["url"])}" target=_blank>{icon(x["sym"])}🆕 <b>{esc(x["sym"])}</b> annoncée sur {esc(x["where"])} '
                      f'<span class=sub>{_when(x["t"])}</span></a>')
+    hot = {c for c, _, _ in s["hot"]}
+    for e in [e for e in s["cmc"]["events"] if e.get("kind") == "listing"][:6]:
+        items.append(f'<a href="{esc(e.get("url", ""))}" target=_blank>{icon(e.get("sym", "?"))}📅 <b>{esc(e.get("sym"))}</b> {esc(e.get("title", ""))[:60]} '
+                     f'{"🔥" if e.get("sym") in hot else ""}<span class=sub>le {esc(_d(e.get("date")))}</span></a>')
     if not items:
         return CSS + '<div class=tape><div class=tr style="animation:none;padding:10px 12px"><span class=sub>🐋 Aucun gros mouvement capté ces 7 derniers jours.</span></div></div>'
     row = "".join(items)
@@ -277,15 +307,22 @@ def card(s=None):
         lrows += f'<div class=hot>{icon(x["sym"], 24)}<div><b>{esc(x["sym"])}</b> · {esc(x["where"])}{whale}<div class=sub>{esc(x["text"][:90])}</div></div></div>'
         if len(seen) >= 6:
             break
+    hot = {c for c, _, _ in s["hot"]}
+    erows = ""
+    for e in s["cmc"]["events"][:8]:
+        erows += (f'<div class=hot>{icon(e.get("sym", "?"), 24)}<div><b>{esc(e.get("sym"))}</b> {KIND.get(e.get("kind"), "📅")} {esc(e.get("title", ""))[:80]}'
+                  f'{" 🐋🔥 achetée par les baleines" if e.get("sym") in hot else ""}<div class=sub>{esc(_d(e.get("date")))} · {esc(e.get("source") or "CoinMarketCap")}</div></div></div>')
     for n in s["cr"].get("news", [])[:4]:
         lrows += f'<div class=hot><span>📰</span><div><a href="{esc(n["url"])}" target=_blank style="color:#e6edf3">{esc(n["title"][:110])}</a><div class=sub>Actu CryptoRank</div></div></div>'
-    trend = s["cr"].get("trending", [])[:8]
+    trend = (s["cr"].get("trending", [])[:8] + [{"sym": x.get("sym", "").upper()} for x in s["cmc"].get("trending", [])])
+    trend = list({x["sym"]: x for x in trend if x.get("sym")}.values())[:12]
     trow = ('<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">' + "".join(
         f'<span style="display:inline-flex;align-items:center;gap:5px;background:#18222d;border-radius:10px;padding:4px 8px">{icon(x["sym"], 18)}{esc(x["sym"])}'
         f'{" 🔥" if x["sym"] in {c for c, _, _ in s["hot"]} else ""}</span>' for x in trend) + '</div>') if trend else ""
     return ('<div class=card style="border-left:5px solid #e0a030"><div class=t>🐋 Les baleines cette semaine</div>' + rows + mint
             + (f'<div class=t style="margin-top:14px">🆕 Cotations annoncées</div>{lrows}' if lrows else "")
-            + (f'<div class=t style="margin-top:14px">📈 Tendance sur CryptoRank</div>{trow}' if trow else "")
+            + (f'<div class=t style="margin-top:14px">📅 À venir (CoinMarketCap, 14 jours)</div>{erows}' if erows else "")
+            + (f'<div class=t style="margin-top:14px">📈 Tendance sur CryptoRank et CoinMarketCap</div>{trow}' if trow else "")
             + '<div class=sub style="margin-top:8px">🔥 = achats nets ≥ 2 M$, 🔥🔥 ≥ 10 M$, 🔥🔥🔥 ≥ 50 M$. Les baleines suivies : World Liberty (Trump), '
               'grosses transactions Bitcoin, top traders Hyperliquid et stablecoins. Quand l' + chr(39) + 'alerte arrive, le prix a souvent déjà bougé : '
               'c' + chr(39) + 'est un indice, pas un signal d' + chr(39) + 'achat.</div></div>')

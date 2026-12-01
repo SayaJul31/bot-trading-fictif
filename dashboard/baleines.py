@@ -1,6 +1,6 @@
 """🐋 Baleines : bandeau défilant + synthèse de la semaine sur Mon QG.
 Lit les alertes déjà produites par alertes.py et veille.py (~/alertes-data/log.jsonl) sans rien y changer,
-et ajoute les cryptos tendance + actus de cotation de CryptoRank (clé CRYPTORANK_KEY dans ~/.alertes.env)."""
+et ajoute les cryptos tendance de CryptoRank (seule fonction de la formule gratuite) (clé CRYPTORANK_KEY dans ~/.alertes.env)."""
 import os, re, json, time, datetime, html, threading, urllib.request, urllib.parse
 import nexus
 
@@ -142,15 +142,6 @@ def cr_refresh():
                     out["trending"].append({"sym": sym, "name": x.get("name", sym)})
         except Exception as e:
             out["err"] += f"tendances : {type(e).__name__} "
-        try:
-            for x in _items(_cr("news/feed"))[:80]:
-                title = x.get("title") or ""
-                if re.search(r"\blist(s|ing|ed)?\b|will (add|launch)|launchpool|hodler airdrop|pre-?market", title, re.I) \
-                        and not re.search(r"delist", title, re.I):
-                    out["news"].append({"title": title[:180], "url": x.get("url") or x.get("link") or x.get("sourceUrl") or "",
-                                        "t": x.get("date") or x.get("createdAt") or x.get("publishedAt") or ""})
-        except Exception as e:
-            out["err"] += f"actus : {type(e).__name__}"
     os.makedirs(DATA, exist_ok=True)
     json.dump(out, open(CRF, "w", encoding="utf-8"), ensure_ascii=False)
 

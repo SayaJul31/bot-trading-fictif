@@ -157,6 +157,11 @@ def loop():
     time.sleep(30)
     while True:
         try:
+            import plus
+            plus.snapshot()
+        except Exception:
+            pass
+        try:
             cr_refresh()   # ≈ 2 appels toutes les 2 h : très loin des 400/jour gratuits
         except Exception:
             pass
@@ -326,9 +331,18 @@ def card(s=None):
             + (f'<div class=t style="margin-top:14px">📅 À venir (CoinMarketCap, 14 jours)</div>{erows}' if erows else "")
             + (f'<div class=t style="margin-top:14px">💰 Grosses levées de fonds (7 jours, ≥ 10 M$)</div>{rrows}' if rrows else "")
             + (f'<div class=t style="margin-top:14px">📈 Tendance sur CryptoRank et CoinMarketCap</div>{trow}' if trow else "")
+            + _bilan()
             + '<div class=sub style="margin-top:8px">🔥 = achats nets ≥ 2 M$, 🔥🔥 ≥ 10 M$, 🔥🔥🔥 ≥ 50 M$. Les baleines suivies : World Liberty (Trump), '
               'grosses transactions Bitcoin, top traders Hyperliquid et stablecoins. Quand l' + chr(39) + 'alerte arrive, le prix a souvent déjà bougé : '
               'c' + chr(39) + 'est un indice, pas un signal d' + chr(39) + 'achat.</div></div>')
+
+
+def _bilan():
+    try:
+        import plus
+        return plus.bilan_html()
+    except Exception:
+        return ""
 
 
 def block():

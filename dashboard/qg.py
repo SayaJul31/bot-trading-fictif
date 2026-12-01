@@ -65,6 +65,12 @@ def today_page():
         parts.append(vie.resume_block())
     except Exception:
         pass
+    try:
+        import baleines
+        b_tape, b_card = baleines.block()
+        parts.append(b_tape)
+    except Exception:
+        b_card = ""
     # services
     down = [lbl for s, lbl in (("quantum-alpha", "Quantum Alpha"), ("alertes", "Alertes"), ("fastbots", "Bots rapides"), ("veille", "Veille")) if D.svc(s) != "active"]
     parts.append(f'<div class=banner style="background:{R if down else G}">{"⚠️ À l" + chr(39) + "arrêt : " + ", ".join(down) if down else "✅ Tout tourne sur ton serveur"}</div>')
@@ -96,6 +102,8 @@ def today_page():
         parts.append(card(f"✅ À faire ({len(L)})", body, R if any(x.get("prio") == "haute" for x in L) else G))
     except Exception:
         pass
+    if b_card:
+        parts.append(b_card)
     # prochains rendez-vous
     try:
         today = datetime.date.today()

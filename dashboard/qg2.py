@@ -267,7 +267,7 @@ def post(form):
     return {"biz": biz_page, "sante": sante_page, "perso": perso_page}.get(back, biz_page)(msg)
 
 
-TABS2 = [("today", "☀️ Aujourd'hui"), ("pf", "💼 Portefeuille"), ("biz", "🕌 Business"), ("sante", "💪 Santé"), ("perso", "🏡 Perso"), ("trading", "📈 Trading")]
+TABS2 = [("today", "☀️ Aujourd'hui"), ("pf", "💼 Portefeuille"), ("biz", "🕌 Business"), ("sante", "💪 Santé"), ("perso", "🏡 Perso"), ("pepites", "💎 Pépites"), ("trading", "📈 Trading")]
 
 
 def tabs(cur):

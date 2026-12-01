@@ -204,7 +204,9 @@ def cmc_data():
     today = datetime.date.today().isoformat()
     ev = [e for e in d.get("events", []) if str(e.get("date", ""))[:10] >= today]
     ev.sort(key=lambda e: e.get("date", ""))
-    return {"events": ev, "trending": d.get("trending", []), "updated": d.get("updated")}
+    cut = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
+    raises = sorted([r for r in d.get("raises", []) if str(r.get("date", ""))[:10] >= cut], key=lambda r: -(r.get("amount_musd") or 0))
+    return {"events": ev, "trending": d.get("trending", []), "raises": raises, "updated": d.get("updated")}
 
 
 def flames(usd):
@@ -267,6 +269,9 @@ def tape(s=None):
     for e in [e for e in s["cmc"]["events"] if e.get("kind") == "listing"][:6]:
         items.append(f'<a href="{esc(e.get("url", ""))}" target=_blank>{icon(e.get("sym", "?"))}📅 <b>{esc(e.get("sym"))}</b> {esc(e.get("title", ""))[:60]} '
                      f'{"🔥" if e.get("sym") in hot else ""}<span class=sub>le {esc(_d(e.get("date")))}</span></a>')
+    for r in s["cmc"].get("raises", [])[:4]:
+        items.append(f'<a href="{esc(r.get("url", ""))}" target=_blank>{icon(r["sym"]) if r.get("sym") else "💰"}💰 <b>{esc(r.get("name"))}</b> lève '
+                     f'<b>{r.get("amount_musd") or "?"} M$</b> ({esc(r.get("lead") or "?")}) <span class=sub>{esc(_d(r.get("date")))}</span></a>')
     if not items:
         return CSS + '<div class=tape><div class=tr style="animation:none;padding:10px 12px"><span class=sub>🐋 Aucun gros mouvement capté ces 7 derniers jours.</span></div></div>'
     row = "".join(items)
@@ -303,6 +308,12 @@ def card(s=None):
     for e in s["cmc"]["events"][:8]:
         erows += (f'<div class=hot>{icon(e.get("sym", "?"), 24)}<div><b>{esc(e.get("sym"))}</b> {KIND.get(e.get("kind"), "📅")} {esc(e.get("title", ""))[:80]}'
                   f'{" 🐋🔥 achetée par les baleines" if e.get("sym") in hot else ""}<div class=sub>{esc(_d(e.get("date")))} · {esc(e.get("source") or "CoinMarketCap")}</div></div></div>')
+    rrows = ""
+    for r in s["cmc"].get("raises", [])[:6]:
+        tok = f' · token <b>{esc(r["sym"])}</b>' if r.get("sym") else " · pas encore de token"
+        rrows += (f'<div class=hot>{icon(r["sym"], 24) if r.get("sym") else "<span>💰</span>"}<div><a href="{esc(r.get("url", ""))}" target=_blank style="color:#e6edf3">'
+                  f'<b>{esc(r.get("name"))}</b></a> lève <b class=up>{r.get("amount_musd") or "?"} M$</b>{tok}'
+                  f'<div class=sub>{esc(r.get("round") or "")} · mené par {esc(r.get("lead") or "?")} · {esc(r.get("narrative") or "")} · {esc(_d(r.get("date")))}</div></div></div>')
     for n in s["cr"].get("news", [])[:4]:
         lrows += f'<div class=hot><span>📰</span><div><a href="{esc(n["url"])}" target=_blank style="color:#e6edf3">{esc(n["title"][:110])}</a><div class=sub>Actu CryptoRank</div></div></div>'
     trend = (s["cr"].get("trending", [])[:8] + [{"sym": x.get("sym", "").upper()} for x in s["cmc"].get("trending", [])])
@@ -313,6 +324,7 @@ def card(s=None):
     return ('<div class=card style="border-left:5px solid #e0a030"><div class=t>🐋 Les baleines cette semaine</div>' + rows + mint
             + (f'<div class=t style="margin-top:14px">🆕 Cotations annoncées</div>{lrows}' if lrows else "")
             + (f'<div class=t style="margin-top:14px">📅 À venir (CoinMarketCap, 14 jours)</div>{erows}' if erows else "")
+            + (f'<div class=t style="margin-top:14px">💰 Grosses levées de fonds (7 jours, ≥ 10 M$)</div>{rrows}' if rrows else "")
             + (f'<div class=t style="margin-top:14px">📈 Tendance sur CryptoRank et CoinMarketCap</div>{trow}' if trow else "")
             + '<div class=sub style="margin-top:8px">🔥 = achats nets ≥ 2 M$, 🔥🔥 ≥ 10 M$, 🔥🔥🔥 ≥ 50 M$. Les baleines suivies : World Liberty (Trump), '
               'grosses transactions Bitcoin, top traders Hyperliquid et stablecoins. Quand l' + chr(39) + 'alerte arrive, le prix a souvent déjà bougé : '

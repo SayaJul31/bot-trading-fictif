@@ -104,6 +104,11 @@ def today_page():
         pass
     if b_card:
         parts.append(b_card)
+    try:
+        import plus
+        parts.append(plus.bons_plans_card())
+    except Exception:
+        pass
     # prochains rendez-vous
     try:
         today = datetime.date.today()

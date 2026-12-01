@@ -5,7 +5,7 @@ import nexus, actions, moi
 
 DATA = os.path.expanduser("~/nexus-data")
 PF = os.path.join(DATA, "portfolio.json")
-TABS = [("today", "☀️ Aujourd'hui"), ("pf", "💼 Portefeuille"), ("biz", "🕌 Business"), ("sante", "💪 Santé"), ("perso", "🏡 Perso"), ("trading", "📈 Trading")]
+TABS = [("today", "☀️ Aujourd'hui"), ("pf", "💼 Portefeuille"), ("biz", "🕌 Business"), ("sante", "💪 Santé"), ("perso", "🏡 Perso"), ("pepites", "💎 Pépites"), ("trading", "📈 Trading")]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 esc = lambda x: html.escape(str(x if x is not None else ""))

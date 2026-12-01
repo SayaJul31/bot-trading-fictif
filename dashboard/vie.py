@@ -529,9 +529,14 @@ def resume_text():
             s.append(f"J'ai rangé {n} pub{'s' if n > 1 else ''} de ta boîte mail.")
     except Exception:
         pass
+    try:
+        import plus
+        s += plus.resume_extra()
+    except Exception:
+        pass
     s.append("Bonne journée !")
     txt = " ".join(x for x in s if x)
-    txt = re.sub(r"(\d+) j\b", r"\1 jours", txt)
+    txt = re.sub(r"(\d+) j\b", r"\1 jours", txt).replace("≈ ", "environ ").replace("≈", "environ ").replace(" → ", " vers ")
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s.,;:!?«»'’()%/€$-]", "", txt)).strip()
 
 

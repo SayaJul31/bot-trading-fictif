@@ -509,7 +509,7 @@ class Hnd(BaseHTTPRequestHandler):
                 t = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("t", ["today"])[0]
                 import qg2
                 out = (page() if t == "trading" else qg.pf_page() if t == "pf" else qg2.biz_page() if t == "biz"
-                       else qg2.sante_page() if t == "sante" else qg2.perso_page() if t == "perso" else qg.today_page())
+                       else qg2.sante_page() if t == "sante" else __import__("pepites").page() if t == "pepites" else qg2.perso_page() if t == "perso" else qg.today_page())
             self.send(200, out.encode())
         except Exception as e:
             self.send(500, f"Erreur : {esc(repr(e))}".encode())
@@ -533,5 +533,7 @@ if __name__ == "__main__":
     threading.Thread(target=vie.tri_loop, daemon=True).start()
     import baleines
     threading.Thread(target=baleines.loop, daemon=True).start()
+    import pepites
+    threading.Thread(target=pepites.loop, daemon=True).start()
     threading.Thread(target=watcher, args=(srv,), daemon=True).start()
     srv.serve_forever()

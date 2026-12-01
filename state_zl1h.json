@@ -2691,6 +2691,16 @@
    "day": "2026-12-01",
    "equity": 1013.89,
    "positions": 1
+  },
+  {
+   "day": "2026-12-01",
+   "equity": 1012.83,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-01",
+   "equity": 1013.89,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2802,7 +2812,7 @@
    "why": "moitie encaissee"
   }
  ],
- "last_run": 1796139476.6207457,
+ "last_run": 1796140083.7768404,
  "bar": {
   "BTCUSDT": 1796133600000,
   "ETHUSDT": 1796133600000,
@@ -2893,7 +2903,8 @@
   "SOPHUSDT": 1796133600000,
   "SYRUPUSDT": 1796119200000,
   "ETHFIUSDT": 1796133600000,
-  "NILUSDT": 1796133600000
+  "NILUSDT": 1796133600000,
+  "DASHUSDT": 1796133600000
  },
  "slots": 10
 }

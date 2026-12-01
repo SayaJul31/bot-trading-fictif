@@ -14,6 +14,8 @@ SEED = [
      "detail": "Ouvert avant le 31/12, son délai fiscal de 5 ans démarre dès cette année.", "due": "2026-12-31", "prio": "haute"},
     {"id": "base-plan-dca", "type": "autre", "title": "Écrire ton plan DCA (montant mensuel, actifs)",
      "detail": "Un montant fixe et une liste courte évitent d'acheter au hasard des alertes.", "due": None, "prio": "normale"},
+    {"id": "base-ibkr-virement", "type": "admin", "title": "Faire le premier virement vers IBKR",
+     "detail": "Virement SEPA depuis ta banque vers ton compte Interactive Brokers (coordonnées déjà vérifiées par simulation).", "due": None, "prio": "haute"},
 ]
 SKIP_FROM = re.compile(r"no.?reply|notification|newsletter|mailer-daemon|marketing|news@|info@|alert|bounce|noreply|donotreply|support@|hello@|team@|digest", re.I)
 

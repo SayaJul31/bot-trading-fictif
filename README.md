@@ -1,10 +1,10 @@
 # Quantum Alpha - bot adaptatif (argent fictif)
 
-Mis a jour : 01/12/2026 09:29 UTC
+Mis a jour : 01/12/2026 09:59 UTC
 
 **Capital : 1000.00 EUR (+0.00 %)** | liquidites 1000.00 | plus haut 1000.00 | actif
 
-**Regime du marche : indecis** {'vol_ratio': 1.09, 'tendance': 0.29, 'btc_15m': 0.05, 'btc_1h': 0.47, 'acheteurs_1h': 0.476, 'liquidations_x': 0}
+**Regime du marche : indecis** {'vol_ratio': 1.24, 'tendance': 0.41, 'btc_15m': -0.28, 'btc_1h': 0.15, 'acheteurs_1h': 0.405, 'liquidations_x': 0}
 
 Donnees : comptant OK | derives indisponibles | OKX OK | donnees aberrantes rejetees : 0
 
@@ -14,13 +14,13 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 
 | Strategie | Statut | Resultats | Esperance | Borne basse | Gagnants | Profit factor |
 |---|---|---|---|---|---|---|
-| desequilibre_flux | observation | 20 | -0.37 % | -0.89 % | 35 % | 0.63 |
-| retour_moyenne | inactive (pas d'avantage) | 36 | -0.57 % | -0.78 % | 36 % | 0.30 |
+| desequilibre_flux | observation | 21 | -0.34 % | -0.83 % | 38 % | 0.65 |
+| retour_moyenne | inactive (pas d'avantage) | 37 | -0.65 % | -0.87 % | 35 % | 0.27 |
 | momentum_adaptatif | observation | 3 | -0.24 % | -3.16 % | 33 % | 0.87 |
 | rebond_liquidations | observation / derives indisponibles | 0 | - | - | - | - |
 | funding_carry | observation - fictif | 0 | - | - | - | - |
 | arbitrage_plateformes | observation - fictif | 15 | +0.16 % | +0.12 % | 100 % | - |
-| reference_hasard | reference (ne trade pas) | 77 | -0.24 % | -0.38 % | 30 % | 0.55 |
+| reference_hasard | reference (ne trade pas) | 78 | -0.22 % | -0.37 % | 31 % | 0.57 |
 | arbitrage_statistique | desactivee : necessite la vente a decouvert (interdite sans levier) : non activable honnetement | - | - | - | - | - |
 | market_making | desactivee : impossible a simuler de facon fiable sans position dans la file d'attente : non validable | - | - | - | - | - |
 
@@ -29,7 +29,7 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 | Strategie | Crypto | Entree | Prix | Latent | Pourquoi |
 |---|---|---|---|---|---|
 
-Signaux suivis en fantome en cours : 4 | Portages en cours : 0
+Signaux suivis en fantome en cours : 2 | Portages en cours : 0
 
 ## Risque
 

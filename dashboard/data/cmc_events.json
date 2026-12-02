@@ -1,0 +1,64 @@
+{
+ "updated": "2026-12-02T21:40:00+01:00",
+ "events": [
+  {
+   "sym": "BTC",
+   "date": "2026-12-04",
+   "kind": "autre",
+   "title": "Emploi US de novembre (consensus 90 k), 13h30 UTC",
+   "source": "CoinMarketCap (calendrier d'événements)",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2026-12-09",
+   "kind": "autre",
+   "title": "Décision de la Fed + projections FOMC, 19h00 UTC",
+   "source": "CoinMarketCap (calendrier d'événements)",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2026-12-10",
+   "kind": "autre",
+   "title": "Inflation US (CPI) de novembre, 13h30 UTC",
+   "source": "CoinMarketCap (calendrier d'événements)",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  }
+ ],
+ "trending": [
+  {
+   "sym": "XRP",
+   "narrative": "SEC/CFTC Token"
+  },
+  {
+   "sym": "INJ",
+   "narrative": "SEC/CFTC Token"
+  },
+  {
+   "sym": "BNB",
+   "narrative": "BNB Chain Ecosystem"
+  },
+  {
+   "sym": "LINK",
+   "narrative": "BNB Chain Ecosystem"
+  },
+  {
+   "sym": "SKY",
+   "narrative": "Bitcoin Ecosystem"
+  },
+  {
+   "sym": "HYPE",
+   "narrative": "Layer 1"
+  },
+  {
+   "sym": "ZEC",
+   "narrative": "Layer 1"
+  },
+  {
+   "sym": "ICP",
+   "narrative": "Layer 1"
+  }
+ ],
+ "raises": []
+}

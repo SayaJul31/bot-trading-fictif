@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-01 10:02",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-01 10:04",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-01 10:07",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-01 10:09",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-01 10:12",
    "equity": 950.0,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 950.0,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-02 07:20",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-02 07:22",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-02 07:25",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-02 07:27",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -4101,7 +4101,16 @@
   "ACTqstZDPxh91xXs6ZpBi345iSv7h6URMn364q3mpump": 1796192965.87871,
   "DW31zS4cW8r355ydSU1azTQeAGRuRQNRczpkV6KTpump": 1796192965.87871,
   "FA8KCjvrzWP8v4mJBMtCjPS8pitzTeoEUzb4RyRdpump": 1796192965.87871,
-  "5Nz48zhrCtbsoUP7GMRmrYgGMm8f8pEZ7CGoAEb6pump": 1796194823.9359899
+  "5Nz48zhrCtbsoUP7GMRmrYgGMm8f8pEZ7CGoAEb6pump": 1796194823.9359899,
+  "NqivfDoKhGF5nJAcbuDNpLzfLhUEt12CPykcLg4pump": 1796196037.8344939,
+  "GDTJi6v4GgDRtnRN1Qi2HhvQ13J2irzpowYcVoL5pump": 1796196037.8344939,
+  "ApyW9sWBKCCbJSb3b3Xjd5PSdxydpxZukFzQiVvEpump": 1796196037.8344939,
+  "6eWVheFi1JoP1ULi9YM6H9E8p1QFzekvnHfMebk4pump": 1796196037.8344939,
+  "J4wxQWxTZN3jm8THdwLX53XJmDVyYPGR8vg4qvxcpump": 1796196037.8344939,
+  "2LUJbP6JSRwJtw6ZDMfkokGtBqmoz3XDnvZFubB5pump": 1796196037.8344939,
+  "Gvr2gz3StVKDPxgpQ6ksuJDqFdxpyaM5mSSiRJutpump": 1796196037.8344939,
+  "71dEQxQEEdZTBemLGKaMZxSQnCa3ZegVLEmaArUbpump": 1796196037.8344939,
+  "76t3j57hjGon1eHNkQK56cnWuWrmMdD6527MutE7oshi": 1796196340.2257366
  },
  "reserve": 0.0
 }

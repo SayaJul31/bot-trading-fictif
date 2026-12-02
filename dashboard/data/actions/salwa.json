@@ -1,0 +1,29 @@
+{
+ "updated": "2026-12-02T19:47:00+01:00",
+ "actions": [
+  {
+   "id": "salwa-2026-S49",
+   "type": "business",
+   "prio": "haute",
+   "title": "Relancer Nerissa : envoi échantillons + délai prod",
+   "detail": "Ouvrir les 2 images Alibaba (01-02/12) et répondre : \"When do you think the new samples and the color swatches can be sent, and could you share the tracking number? If I approve them mid-December, could the 200 pcs be ready and shipped by air before Chinese New Year?\"",
+   "due": "2026-12-06"
+  },
+  {
+   "id": "salwa-2026-S49-1",
+   "type": "business",
+   "prio": "normale",
+   "title": "Activer paiements Shopify + fiche produit",
+   "detail": "Fiche NUIT + AURORE à 24,90 €.",
+   "due": null
+  },
+  {
+   "id": "salwa-2026-S49-2",
+   "type": "business",
+   "prio": "normale",
+   "title": "Créer le compte Instagram Salwa Paris",
+   "detail": "Pour pouvoir teaser dès début janvier, avant le ramadan (8 fév.).",
+   "due": null
+  }
+ ]
+}

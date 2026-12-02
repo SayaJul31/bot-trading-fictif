@@ -89,3 +89,4 @@ date_utc,action,strategie,crypto,valeur,detail
 2026-12-01 23:09:04,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.52, ""tendance"": -0.57, ""btc_15m"": -0.0, ""btc_1h"": -0.87, ""acheteurs_1h"": 0.455, ""liquidations_x"": 0}"
 2026-12-02 00:25:10,OPPORTUNITE,arbitrage_plateformes,TRUMPUSDT,0.265 %,ecart Binance/OKX net des couts (fictif)
 2026-12-02 01:07:16,REGIME,,,indecis,"{""vol_ratio"": 0.99, ""tendance"": -0.24, ""btc_15m"": 0.06, ""btc_1h"": 0.03, ""acheteurs_1h"": 0.648, ""liquidations_x"": 0}"
+2026-12-02 06:22:19,REGIME,,,distribution_potentielle,"{""vol_ratio"": 0.83, ""tendance"": 0.01, ""btc_15m"": -0.0, ""btc_1h"": -0.29, ""acheteurs_1h"": 0.401, ""liquidations_x"": 0}"

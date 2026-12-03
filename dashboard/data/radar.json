@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T21:40:00+01:00",
+ "updated": "2026-12-03T21:35:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -49,7 +49,7 @@
    "catalysts": [
     {
      "date": "2027-01-13",
-     "text": "procès ITC 13/01/2027"
+     "text": "Procès ITC contre Joby"
     }
    ],
    "yahoo": "ACHR"
@@ -85,8 +85,12 @@
    "invalidation": "Objectif ~870 livraisons ou guide EBIT ~7,5 Md€ abaissé.",
    "catalysts": [
     {
+     "date": "2026-12-07",
+     "text": "Livraisons officielles de novembre (82-88 estimées)"
+    },
+    {
      "date": "2027-02-18",
-     "text": "résultats annuels 18/02/2027 (MarketScreener)"
+     "text": "Résultats annuels 2026"
     }
    ],
    "yahoo": "AIR.PA"
@@ -265,7 +269,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "ASPT.DE"
   },
   {
    "id": "aster",
@@ -352,15 +356,15 @@
    "catalysts": [
     {
      "date": "2026-12-04",
-     "text": "Emploi US 04/12 13h30 UTC (consensus 90 k)"
+     "text": "Emploi US de novembre (13h30 UTC)"
     },
     {
      "date": "2026-12-09",
-     "text": "FOMC 09/12 19h00 UTC"
+     "text": "Décision de la Fed (19h00 UTC)"
     },
     {
      "date": "2026-12-10",
-     "text": "CPI 10/12 13h30 UTC"
+     "text": "Inflation US CPI (13h30 UTC)"
     }
    ],
    "yahoo": null
@@ -435,12 +439,7 @@
    "entry_lo": 200.0,
    "entry_hi": 215.0,
    "invalidation": "cRPO < +10 % ou guide FY27 abaissé le 02/12 ; clôture sous 195 $. Déclencheur : cRPO ≥ +12 % et guide maintenu le 02/12.",
-   "catalysts": [
-    {
-     "date": "2026-12-02",
-     "text": "Résultats T3 FY27 le 02/12/2026 (cRPO"
-    }
-   ],
+   "catalysts": [],
    "yahoo": "CRM"
   },
   {
@@ -548,15 +547,15 @@
    "catalysts": [
     {
      "date": "2026-12-04",
-     "text": "Emploi US 04/12"
+     "text": "Emploi US de novembre (13h30 UTC)"
     },
     {
      "date": "2026-12-09",
-     "text": "FOMC 09/12"
+     "text": "Décision de la Fed (19h00 UTC)"
     },
     {
      "date": "2026-12-10",
-     "text": "CPI 10/12"
+     "text": "Inflation US CPI (13h30 UTC)"
     }
    ],
    "yahoo": null
@@ -744,7 +743,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "WDEF.MI"
   },
   {
    "id": "ie000i8krll9",
@@ -845,7 +844,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "JEDI.DE"
   },
   {
    "id": "ie00b3wjkg14",
@@ -941,7 +940,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "2B76.DE"
   },
   {
    "id": "iren",
@@ -1023,7 +1022,7 @@
    "catalysts": [
     {
      "date": "2027-03-03",
-     "text": "Plan industriel 2027-31 le 03/03/2027"
+     "text": "Plan industriel 2027-31"
     }
    ],
    "yahoo": "LDO.MI"
@@ -1175,7 +1174,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "DEFS.PA"
   },
   {
    "id": "lu3047998896",
@@ -1191,7 +1190,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "GUARD.PA"
   },
   {
    "id": "meta",
@@ -1371,16 +1370,7 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Plus bas 52 sem. désormais 124,50 $ (StockAnalysis, 27/11) : l'ancien seuil de 148,80 $ a été cassé. Clôture sous 124,50 $ = nouvelle jambe baissière. Retour possible en « suivre » si les auditions ne débouchent ni sur des sanctions ni sur un durcissement des exportations.",
-   "catalysts": [
-    {
-     "date": "2026-12-02",
-     "text": "02/12"
-    },
-    {
-     "date": "2026-12-03",
-     "text": "03/12 (date demandée)"
-    }
-   ],
+   "catalysts": [],
    "yahoo": "NVDA"
   },
   {
@@ -1610,12 +1600,33 @@
    "pocket": "speculatif",
    "sector": "Spatial",
    "signal": "suivre",
-   "entryZone": "Pas de zone : valorisation tendue (P/S 48).",
+   "entryZone": "Pas de zone : valorisation tendue (P/S ≈46).",
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Nouveau report de Neutron ou dilution supplémentaire importante.",
    "catalysts": [],
    "yahoo": "RKLB"
+  },
+  {
+   "id": "saf",
+   "ticker": "SAF",
+   "name": "Safran",
+   "type": "action",
+   "envelope": "PEA",
+   "pocket": "coeur",
+   "sector": "Aéronautique / défense (moteurs, équipements)",
+   "signal": "suivre",
+   "entryZone": null,
+   "entry_lo": null,
+   "entry_hi": null,
+   "invalidation": null,
+   "catalysts": [
+    {
+     "date": "2026-12-07",
+     "text": "Livraisons Airbus de novembre"
+    }
+   ],
+   "yahoo": "SAF.PA"
   },
   {
    "id": "skhynix",
@@ -1697,15 +1708,15 @@
    "catalysts": [
     {
      "date": "2026-12-04",
-     "text": "Emploi US 04/12"
+     "text": "Emploi US de novembre (13h30 UTC)"
     },
     {
      "date": "2026-12-09",
-     "text": "FOMC 09/12"
+     "text": "Décision de la Fed (19h00 UTC)"
     },
     {
      "date": "2026-12-10",
-     "text": "CPI 10/12"
+     "text": "Inflation US CPI (13h30 UTC)"
     }
    ],
    "yahoo": null

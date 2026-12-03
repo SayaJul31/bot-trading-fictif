@@ -271,4 +271,4 @@ TABS2 = [("today", "☀️ Aujourd'hui"), ("pf", "💼 Portefeuille"), ("biz", "
 
 
 def tabs(cur):
-    return qg.CSS + '<div class=tabs>' + "".join(f'<a href="/?t={k}" class="{"on" if k == cur else ""}">{v}</a>' for k, v in TABS2) + "</div>"
+    return qg.tabs(cur)

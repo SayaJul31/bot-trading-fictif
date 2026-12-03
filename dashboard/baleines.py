@@ -236,11 +236,25 @@ def icon(sym, size=22):
 
 CSS = """<style>.ci{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#2c3a48;flex:0 0 auto;vertical-align:middle}
 .ci img{position:absolute;inset:0;border-radius:50%;background:#18222d}.ci b{font-size:11px;color:#9aa8b5}
-.tape{overflow:hidden;background:#0f1720;border:1px solid #243140;border-radius:12px;margin:0 0 12px;white-space:nowrap}
+.tape{overflow:hidden;background:linear-gradient(90deg,rgba(90,169,255,.10),rgba(139,108,255,.10));border:1px solid rgba(255,255,255,.08);border-radius:14px;margin:0 0 14px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .tape .tr{display:inline-flex;gap:26px;padding:10px 0;animation:tape var(--d,60s) linear infinite}.tape:active .tr{animation-play-state:paused}
 .tape a{display:inline-flex;align-items:center;gap:7px;color:#e6edf3;text-decoration:none;font-size:14px}
 @keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.hot{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #243140}.hot .r{margin-left:auto;text-align:right}</style>"""
+.hot{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}.hot .r{margin-left:auto;text-align:right}</style>"""
+
+
+def _live(sym):
+    """Prix actuel et variation 24 h, pour voir si la crypto a déjà monté."""
+    try:
+        def f():
+            return nexus.get(f"{nexus.BIN}/api/v3/ticker/24hr?symbol={sym}USDT")
+        t = nexus.cached("t24:" + sym, 600, f)["data"]
+        p, ch = float(t["lastPrice"]), float(t["priceChangePercent"])
+        ps = f"{p:,.2f}".replace(",", " ").replace(".", ",") if p >= 1 else f"{p:.4f}".replace(".", ",")
+        return (f'<div class=sub>Prix {ps} $ · <span class="chip {"up" if ch >= 0 else "dn"}" style="font-size:11px">'
+                + ("+" if ch >= 0 else "") + f'{ch:.1f}'.replace(".", ",") + ' % 24 h</span></div>')
+    except Exception:
+        return ""
 
 
 def _when(t):
@@ -290,7 +304,7 @@ def card(s=None):
     for c, net, g in s["hot"][:6]:
         tag = " 📈 tendance CryptoRank" if c in s["trend"] else ""
         lst = " 🆕 cotation annoncée" if c in {x["sym"] for x in s["listed"]} else ""
-        rows += (f'<div class=hot>{icon(c, 28)}<div><b>{esc(c)}</b> {flames(net)}<div class=sub>{g["n"]} mouvement(s){tag}{lst}</div></div>'
+        rows += (f'<div class=hot>{icon(c, 28)}<div><b>{esc(c)}</b> {flames(net)}<div class=sub>{g["n"]} mouvement(s){tag}{lst}</div>{_live(c)}</div>'
                  f'<div class=r><b class=up>+{money(net)}</b><div class=sub>achats nets</div></div></div>')
     for c, net, g in s["cold"][:3]:
         rows += (f'<div class=hot>{icon(c, 28)}<div><b>{esc(c)}</b> 🧊<div class=sub>{g["n"]} mouvement(s)</div></div>'

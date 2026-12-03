@@ -10,16 +10,109 @@ JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 esc = lambda x: html.escape(str(x if x is not None else ""))
 G, R, O, B = "#2ea36b", "#e0574c", "#e0a030", "#4f9bd9"
-CSS = """<style>.tabs{display:flex;gap:6px;overflow-x:auto;margin:4px 0 12px}.tabs a{flex:0 0 auto;padding:9px 13px;border-radius:12px;background:#18222d;color:#9aa8b5;text-decoration:none;font-weight:700;font-size:14px}
-.tabs a.on{background:#4f9bd9;color:#fff}.kv{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #243140}
-.btn{display:inline-block;background:#4f9bd9;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:15px;text-decoration:none}
-input,select{background:#0f1720;color:#fff;border:1px solid #2c3a48;border-radius:9px;padding:9px;font-size:15px;width:100%;box-sizing:border-box}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.bar{height:10px;border-radius:6px;background:#243140;overflow:hidden;display:flex}.bar i{height:100%}
-.up{color:#2ea36b}.dn{color:#e0574c}</style>"""
+CSS = """<style>.tabs{display:flex;gap:8px;overflow-x:auto;margin:6px 0 14px;padding:2px 2px 6px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{position:relative;flex:0 0 auto;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:#a9b8c8;text-decoration:none;font-weight:700;font-size:14px}
+.tabs a.on{background:linear-gradient(135deg,#5aa9ff,#8b6cff);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(110,120,255,.4)}
+.tabs .dot{position:absolute;top:-6px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff4d5e;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 0 0 2px #0a0f16,0 0 12px rgba(255,77,94,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);border-radius:8px}
+.btn{display:inline-block;background:linear-gradient(135deg,#5aa9ff,#8b6cff);color:#fff;border:0;border-radius:12px;padding:10px 15px;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 16px rgba(110,120,255,.35)}
+input,select{background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;font-size:15px;width:100%;box-sizing:border-box}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;display:flex}.bar i{height:100%;border-radius:6px}
+.up{color:#2fd08a}.dn{color:#ff5c6c}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:800}.chip.up{background:rgba(47,208,138,.14)}.chip.dn{background:rgba(255,92,108,.14)}
+.mk{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.07);border-radius:8px}
+.mk b{font-size:16px}.gauge{display:flex;justify-content:center;margin:2px 0 6px}</style>"""
+
+
+def badges():
+    """Pastilles rouges des onglets : calculées à partir de données déjà en mémoire (aucune attente)."""
+    def f():
+        b = {}
+        try:
+            a = (nexus._cache.get("actions") or {}).get("data") or {}
+            n = sum(1 for x in a.get("actions", []) if x.get("prio") == "haute" or (x.get("in") is not None and x["in"] <= 2))
+            if n:
+                b["today"] = n
+        except Exception:
+            pass
+        try:
+            import vie
+            today = datetime.date.today()
+            done = actions.done_ids()
+            n = sum(1 for p in vie.papiers(today) if p["id"] not in done and 0 <= (datetime.date.fromisoformat(p["due"]) - today).days <= 7)
+            if n:
+                b["biz"] = n
+            subs, _ = vie.all_subs()
+            n = sum(1 for x in subs if 0 <= (datetime.date.fromisoformat(x["next"]) - today).days <= 3)
+            if n:
+                b["perso"] = n
+        except Exception:
+            pass
+        try:
+            import pepites
+            n = sum(1 for x in pepites.load().get("top", []) if x.get("score", 0) >= 70)
+            if n:
+                b["pepites"] = n
+        except Exception:
+            pass
+        return b
+    return nexus.cached("badges", 60, f)["data"] or {}
 
 
 def tabs(cur):
-    return CSS + '<div class=tabs>' + "".join(f'<a href="/?t={k}" class="{"on" if k == cur else ""}">{v}</a>' for k, v in TABS) + "</div>"
+    b = badges()
+    return CSS + '<div class=tabs>' + "".join(
+        f'<a href="/?t={k}" class="{"on" if k == cur else ""}">{v}{f"<span class=dot>{b[k]}</span>" if b.get(k) and k != cur else ""}</a>' for k, v in TABS) + "</div>"
+
+
+# ---------------- petits graphiques ----------------
+def series(key):
+    def f():
+        if key == "BTC":
+            k = nexus.get(nexus.BIN + "/api/v3/klines?symbol=BTCUSDT&interval=2h&limit=84")
+            return [float(x[4]) for x in k]
+        j = nexus.get("https://query1.finance.yahoo.com/v8/finance/chart/" + key.replace("^", "%5E").replace("=", "%3D") + "?range=5d&interval=1h")
+        return [c for c in j["chart"]["result"][0]["indicators"]["quote"][0]["close"] if c is not None]
+    return nexus.cached("spark:" + key, 900, f)["data"] or []
+
+
+def spark(vals, w=92, h=30):
+    if len(vals) < 3:
+        return ""
+    lo, hi = min(vals), max(vals)
+    rng = (hi - lo) or 1
+    pts = [(i * w / (len(vals) - 1), h - 3 - (v - lo) / rng * (h - 6)) for i, v in enumerate(vals)]
+    col = "#2fd08a" if vals[-1] >= vals[0] else "#ff5c6c"
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    gid = "g" + str(abs(hash(line)) % 99999)
+    return (f'<svg width={w} height={h} viewBox="0 0 {w} {h}"><defs><linearGradient id={gid} x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="{col}" stop-opacity=.35 />'
+            f'<stop offset=1 stop-color="{col}" stop-opacity=0 /></linearGradient></defs><polygon points="0,{h} {line} {w},{h}" fill="url(#{gid})" />'
+            f'<polyline points="{line}" fill=none stroke="{col}" stroke-width=2 stroke-linejoin=round stroke-linecap=round /></svg>')
+
+
+def gauge(v):
+    import math
+    if v is None:
+        return ""
+    segs = [(0, 25, "#ff5c6c"), (25, 45, "#ff9f43"), (45, 55, "#f5d547"), (55, 75, "#9bd85c"), (75, 100, "#2fd08a")]
+    cx, cy, r = 110, 105, 85
+    def pt(p, rr=r):
+        a = math.pi * (1 - p / 100)
+        return cx + rr * math.cos(a), cy - rr * math.sin(a)
+    arcs = ""
+    for a, b, c in segs:
+        x1, y1 = pt(a + .6)
+        x2, y2 = pt(b - .6)
+        arcs += f'<path d="M{x1:.1f},{y1:.1f} A{r},{r} 0 0 1 {x2:.1f},{y2:.1f}" stroke="{c}" stroke-width=16 fill=none stroke-linecap=round />'
+    nx, ny = pt(v, r - 22)
+    lab = "Peur extrême" if v <= 25 else "Peur" if v <= 45 else "Neutre" if v < 55 else "Avidité" if v < 75 else "Euphorie"
+    col = "#ff5c6c" if v <= 25 else "#ff9f43" if v <= 45 else "#f5d547" if v < 55 else "#9bd85c" if v < 75 else "#2fd08a"
+    return (f'<div class=gauge><svg width=220 height=128 viewBox="0 0 220 128">{arcs}'
+            f'<line x1={cx} y1={cy} x2="{nx:.1f}" y2="{ny:.1f}" stroke="#fff" stroke-width=4 stroke-linecap=round />'
+            f'<circle cx={cx} cy={cy} r=7 fill="#fff" /><text x={cx} y={cy - 28} text-anchor=middle fill="#fff" font-size=26 font-weight=800>{v}</text>'
+            f'<text x={cx} y={cy + 20} text-anchor=middle fill="{col}" font-size=14 font-weight=800>{lab}</text></svg></div>'
+            '<div class=sub style="text-align:center;margin-top:-4px">Indice peur et avidité crypto</div>')
 
 
 def money(x, cur="€", d=0):
@@ -53,7 +146,7 @@ def meteo():
 
 # ---------------- Aujourd'hui ----------------
 def card(title, body, col=None):
-    st = f' style="border-left:5px solid {col}"' if col else ""
+    st = f' style="border-left:4px solid {col};box-shadow:0 10px 30px rgba(0,0,0,.28),inset 4px 0 18px -10px {col}"' if col else ""
     return f'<div class=card{st}><div class=t>{title}</div>{body}</div>'
 
 
@@ -81,13 +174,22 @@ def today_page():
         q = {x["sym"]: x for x in m if not x.get("err")}
         btc = nexus.cached("btc1", 120, lambda: nexus.get(nexus.BIN + "/api/v3/ticker/24hr?symbol=BTCUSDT"))["data"] or {}
         lines = []
+        def row(key, name, price, chg, cur):
+            pct = ("+" if chg >= 0 else "") + f"{chg:.1f}".replace(".", ",")
+            return (f'<div class=mk data-k="{key}" data-v="{price}"><span><b>{name}</b><div class=sub>{money(price, cur, 0)}</div></span>'
+                    f'{spark(series(key))}<span class="chip {"up" if chg >= 0 else "dn"}">{pct} %</span></div>')
+        bchg = None
         if btc:
-            lines.append(f'<div class=kv><span>₿ Bitcoin</span><span>{money(float(btc["lastPrice"]), "$")} {pc(float(btc["priceChangePercent"]))}</span></div>')
-        for s, n in (("^GSPC", "🇺🇸 S&P 500"), ("^FCHI", "🇫🇷 CAC 40"), ("GC=F", "🥇 Or")):
-            if s in q:
-                lines.append(f'<div class=kv><span>{n}</span><span>{money(q[s]["price"], "", 0)} {pc(q[s]["chg"])}</span></div>')
+            bchg = float(btc["priceChangePercent"])
+            lines.append(row("BTC", "₿ Bitcoin", float(btc["lastPrice"]), bchg, "$"))
+        for s_, n in (("^GSPC", "🇺🇸 S&P 500"), ("^FCHI", "🇫🇷 CAC 40"), ("GC=F", "🥇 Or")):
+            if s_ in q:
+                lines.append(row(s_, n, q[s_]["price"], q[s_]["chg"] or 0, ""))
         col = {"g": G, "o": O, "b": B, "r": R}.get(d.get("col"), B)
-        parts.append(card("📊 Les marchés en bref", f'<div class=line>{esc(d.get("txt"))}</div>' + "".join(lines), col))
+        if bchg is not None:
+            parts.insert(1, "<style>:root{--mood1:%s;--mood2:%s}</style>" % (("rgba(47,208,138,.20)", "rgba(90,169,255,.14)") if bchg >= 0 else ("rgba(255,92,108,.20)", "rgba(139,108,255,.14)")))
+        parts.append(card("📊 Les marchés en bref", gauge(d.get("fng")) + f'<div class=line>{esc(d.get("txt"))}</div>' + "".join(lines)
+                          + (f'<div class=sub style="margin-top:6px">{esc(d.get("txt2"))}</div>' if d.get("txt2") else ""), col))
     except Exception:
         pass
     # actions
@@ -144,6 +246,10 @@ def today_page():
         v = pf_value()
         if v["total"]:
             parts.append(card("💼 Mon portefeuille", f'<div class=big>{money(v["total"], "€", 0)}</div><div class=line>Gain ou perte : {money(v["pnl"], "€", 0)} {pc(v["pnl_pct"])}</div>'))
+        else:
+            parts.append(card("💼 Mon portefeuille", '<div class=line>Il est encore vide. Dès ton premier achat (PEA, CTO ou crypto), ajoute-le ici : '
+                              'tu verras ta valeur totale, tes gains et ta répartition en un coup d' + chr(39) + 'œil.</div>'
+                              '<a class=btn href="/?t=pf" style="margin-top:8px">➕ Ajouter mes positions</a>', B))
     except Exception:
         pass
     # météo

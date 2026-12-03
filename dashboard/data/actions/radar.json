@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T21:40:00+01:00",
+ "updated": "2026-12-03T21:35:00+01:00",
  "actions": [
   {
    "id": "radar-dell",
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier DELL",
-   "detail": "Zone d'entrée 297–317 $ (cours 353 $ au 01/12, au-dessus de la zone : ne pas courir après). Déclencheur : clôture maintenue au-dessus de 297 $ après l'emploi US du 04/12 ; invalidation : clôture sous 278 $ ou baisse du carnet IA.",
+   "detail": "Zone d'entrée 297–317 $ (cours ≈379 $ le 03/12, environ 20 % au-dessus : ne pas courir après). Déclencheur : repli dans la zone avec clôture tenue au-dessus de 297 $ ; invalidation : clôture sous 278 $ ou baisse du carnet IA.",
    "due": null
   },
   {
@@ -14,7 +14,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier TTWO",
-   "detail": "Zone d'entrée 207–220 $ (cours 240,78 $ au 01/12, au-dessus de la zone). Déclencheur : repli tenu dans la zone ou relèvement du guide FY27 début février ; invalidation : deux clôtures sous 207 $.",
+   "detail": "Zone d'entrée 207–220 $ (cours ≈230 $ le 03/12, à 4 % de la borne haute). Déclencheur : repli tenu dans la zone au-dessus de 207 $ ; invalidation : deux clôtures sous 207 $ ou guide FY27 non relevé début février.",
    "due": null
   }
  ]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T21:40:00+01:00",
+ "updated": "2026-12-03T21:35:00+01:00",
  "events": [
   {
    "sym": "BTC",
@@ -28,36 +28,32 @@
  ],
  "trending": [
   {
-   "sym": "XRP",
-   "narrative": "SEC/CFTC Token"
+   "sym": "ZEC",
+   "narrative": "Quantum-Resistant"
+  },
+  {
+   "sym": "STRK",
+   "narrative": "Quantum-Resistant"
   },
   {
    "sym": "INJ",
+   "narrative": "Quantum-Resistant"
+  },
+  {
+   "sym": "ALGO",
+   "narrative": "Quantum-Resistant"
+  },
+  {
+   "sym": "SUI",
+   "narrative": "Quantum-Resistant"
+  },
+  {
+   "sym": "XMR",
+   "narrative": "Privacy Coins"
+  },
+  {
+   "sym": "XRP",
    "narrative": "SEC/CFTC Token"
-  },
-  {
-   "sym": "BNB",
-   "narrative": "BNB Chain Ecosystem"
-  },
-  {
-   "sym": "LINK",
-   "narrative": "BNB Chain Ecosystem"
-  },
-  {
-   "sym": "SKY",
-   "narrative": "Bitcoin Ecosystem"
-  },
-  {
-   "sym": "HYPE",
-   "narrative": "Layer 1"
-  },
-  {
-   "sym": "ZEC",
-   "narrative": "Layer 1"
-  },
-  {
-   "sym": "ICP",
-   "narrative": "Layer 1"
   }
  ],
  "raises": []

@@ -1,0 +1,104 @@
+{
+ "updated": "2026-12-03T20:05:58",
+ "actions": [
+  {
+   "id": "lanc-shopify",
+   "type": "business",
+   "title": "Créer la boutique Shopify (forfait Basic)",
+   "detail": "Commence par l'essai gratuit, choisis un thème simple et sobre (ex. Dawn), ajoute le logo Salwa Paris.",
+   "due": "2026-12-10",
+   "prio": "haute",
+   "link": "https://www.shopify.com/fr"
+  },
+  {
+   "id": "lanc-insta-pro",
+   "type": "business",
+   "title": "Passer Instagram et TikTok en compte professionnel",
+   "detail": "Bio claire (tapis de prière de poche, NUIT et AURORE), lien vers salwaparis.com, photo de profil = logo.",
+   "due": "2026-12-10",
+   "prio": "haute",
+   "link": "https://www.instagram.com/"
+  },
+  {
+   "id": "lanc-domaine",
+   "type": "business",
+   "title": "Relier salwaparis.com (OVH) à Shopify",
+   "detail": "Dans Shopify : Paramètres › Domaines › Connecter un domaine existant, puis les 2 enregistrements DNS à ajouter chez OVH.",
+   "due": "2026-12-12",
+   "prio": "normale",
+   "link": "https://help.shopify.com/fr/manual/domains/add-a-domain/connecting-domains"
+  },
+  {
+   "id": "lanc-teasing",
+   "type": "business",
+   "title": "Publier les 3 premiers posts de teasing",
+   "detail": "Les visuels et légendes préparés chaque semaine sont dans ton onglet Business.",
+   "due": "2026-12-14",
+   "prio": "normale",
+   "link": ""
+  },
+  {
+   "id": "lanc-paiements",
+   "type": "business",
+   "title": "Activer Shopify Payments",
+   "detail": "Avec ton SIRET et l'IBAN du compte qui recevra les ventes ; active aussi Apple Pay et PayPal.",
+   "due": "2026-12-15",
+   "prio": "haute",
+   "link": "https://help.shopify.com/fr/manual/payments/shopify-payments"
+  },
+  {
+   "id": "lanc-legal",
+   "type": "business",
+   "title": "Ajouter CGV, mentions légales, retours et confidentialité",
+   "detail": "Obligatoires en France : droit de rétractation 14 jours, mention « TVA non applicable, art. 293 B du CGI », coordonnées de l'entreprise. Shopify propose des modèles à adapter.",
+   "due": "2026-12-17",
+   "prio": "haute",
+   "link": "https://help.shopify.com/fr/manual/checkout-settings/refund-privacy-tos"
+  },
+  {
+   "id": "lanc-livraison",
+   "type": "business",
+   "title": "Régler la livraison (Colissimo, Mondial Relay)",
+   "detail": "Peser un tapis plié dans son emballage pour fixer les tarifs ; livraison offerte dès 2 tapis à envisager.",
+   "due": "2026-12-20",
+   "prio": "normale",
+   "link": ""
+  },
+  {
+   "id": "lanc-fiche",
+   "type": "business",
+   "title": "Créer les fiches produit NUIT et AURORE (24,90 €)",
+   "detail": "Photos de tes échantillons (à plat, plié, en main, dans un sac), dimensions 65 × 110 cm, matière, entretien.",
+   "due": "2026-12-20",
+   "prio": "haute",
+   "link": ""
+  },
+  {
+   "id": "lanc-facebook",
+   "type": "business",
+   "title": "Relier Instagram à une page Facebook",
+   "detail": "Nécessaire plus tard pour que ton serveur puisse publier à ta place (Meta Business Suite).",
+   "due": "2026-12-31",
+   "prio": "normale",
+   "link": "https://business.facebook.com/"
+  },
+  {
+   "id": "lanc-test",
+   "type": "business",
+   "title": "Passer une commande test sur ta boutique",
+   "detail": "Paiement, e-mail de confirmation, frais de port, puis remboursement : tout doit marcher avant d'ouvrir.",
+   "due": "2027-01-10",
+   "prio": "haute",
+   "link": ""
+  },
+  {
+   "id": "lanc-ouverture",
+   "type": "business",
+   "title": "Ouvrir la boutique (précommandes si stock en route)",
+   "detail": "Environ 3 semaines avant le ramadan (prévu vers le 8 février 2027, à confirmer) : c'est la période clé pour les tapis de prière.",
+   "due": "2027-01-15",
+   "prio": "haute",
+   "link": ""
+  }
+ ]
+}

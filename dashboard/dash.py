@@ -308,25 +308,33 @@ def shell(inner, refresh=60):
 <meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=refresh content={refresh}>
 <meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Mon QG">
 <title>Mon QG</title><style>
-body{{margin:0;background:#0f1720;color:#e8edf2;font:16px/1.45 -apple-system,system-ui,sans-serif}}
-.wrap{{max-width:640px;margin:auto;padding:12px}}
-h1{{font-size:22px;margin:6px 4px 10px}}
-.banner{{color:#fff;font-weight:700;padding:12px 14px;border-radius:14px;margin-bottom:12px}}
-.card{{background:#18222d;border-radius:16px;padding:14px 16px;margin-bottom:12px}}
-.t{{font-size:18px;font-weight:700;margin-bottom:8px}}
-.sub{{color:#9aa8b5;font-size:13px;font-weight:400}}
-.big{{font-size:30px;font-weight:800;margin:4px 0 8px}}
+:root{{--bg:#0a0f16;--card:#141c27;--card2:#1a2433;--line:rgba(255,255,255,.07);--mut:#93a3b5;--acc:#5aa9ff;--acc2:#8b6cff;--up:#2fd08a;--dn:#ff5c6c}}
+body{{margin:0;color:#eaf0f6;font:16px/1.45 -apple-system,system-ui,sans-serif;background:var(--bg);
+background-image:radial-gradient(900px 500px at 10% -10%,var(--mood1,rgba(90,169,255,.16)),transparent 60%),radial-gradient(700px 500px at 110% 10%,var(--mood2,rgba(139,108,255,.14)),transparent 60%);background-attachment:fixed;min-height:100vh}}
+.wrap{{max-width:640px;margin:auto;padding:12px 12px 40px}}
+h1{{font-size:26px;margin:8px 4px 8px;font-weight:800;letter-spacing:-.3px;background:linear-gradient(90deg,#fff,#b9d6ff);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.banner{{color:#fff;font-weight:700;padding:12px 14px;border-radius:16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}}
+.card{{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:15px 16px;margin-bottom:14px;
+box-shadow:0 10px 30px rgba(0,0,0,.28);animation:up .45s ease both;position:relative;overflow:hidden}}
+.card:nth-of-type(2){{animation-delay:.04s}}.card:nth-of-type(3){{animation-delay:.08s}}.card:nth-of-type(4){{animation-delay:.12s}}.card:nth-of-type(5){{animation-delay:.16s}}.card:nth-of-type(n+6){{animation-delay:.2s}}
+@keyframes up{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
+.t{{font-size:18px;font-weight:800;margin-bottom:8px;letter-spacing:-.2px}}
+.sub{{color:var(--mut);font-size:13px;font-weight:400}}
+.big{{font-size:32px;font-weight:800;margin:4px 0 8px;letter-spacing:-.5px}}
 .line{{margin:6px 0}}
-.row{{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #243140;font-size:15px}}
-.al{{background:#1f2b38;border-radius:10px;padding:8px 10px;margin:8px 0}}
-.task{{background:#1f2b38;border-radius:12px;padding:10px 12px;margin:8px 0}}
+.row{{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}}
+.al{{background:rgba(255,255,255,.04);border-radius:12px;padding:8px 10px;margin:8px 0}}
+.task{{background:rgba(255,255,255,.04);border-radius:14px;padding:10px 12px;margin:8px 0}}
 .tt{{font-weight:700}} summary{{list-style:none;cursor:pointer}} summary::-webkit-details-marker{{display:none}}
-.more{{color:{B};font-size:13px;margin-top:4px}} details[open] .more{{display:none}}
+.more{{color:var(--acc);font-size:13px;margin-top:4px}} details[open] .more{{display:none}}
 .mail{{background:#fff;color:#222;border-radius:10px;margin-top:10px;overflow-x:auto;padding:4px}}
-a{{color:{B}}}
-.histbtn{{display:block;text-align:center;background:#1f2b38;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:14px;margin:4px 0 12px}}
+a{{color:var(--acc)}}
+.histbtn{{display:block;text-align:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:16px;margin:4px 0 12px;box-shadow:0 8px 24px rgba(90,120,255,.35)}}
 .day{{font-size:17px;font-weight:800;margin:18px 4px 8px;color:#fff}}
-</style></head><body><div class=wrap>{inner}</div></body></html>"""
+.flash-up{{animation:fu 1.6s ease}}.flash-dn{{animation:fd 1.6s ease}}
+@keyframes fu{{0%{{background:rgba(47,208,138,.45)}}100%{{background:transparent}}}}@keyframes fd{{0%{{background:rgba(255,92,108,.45)}}100%{{background:transparent}}}}
+</style></head><body><div class=wrap>{inner}</div>
+<script>try{{var S=JSON.parse(localStorage.qgv||"{{}}");document.querySelectorAll("[data-k]").forEach(function(e){{var k=e.dataset.k,v=parseFloat(e.dataset.v);if(S[k]!=null&&v!==S[k])e.classList.add(v>S[k]?"flash-up":"flash-dn");S[k]=v}});localStorage.qgv=JSON.stringify(S)}}catch(x){{}}</script></body></html>"""
 
 
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -446,6 +454,7 @@ class Hnd(BaseHTTPRequestHandler):
             try:
                 b = json.loads(self.rfile.read(n).decode() or "{}")
                 actions.mark_done(b.get("id", ""), undo=bool(b.get("undo")))
+                __import__("fast").invalidate()
                 return self.send(200, b'{"ok":true}', "application/json")
             except Exception as e:
                 return self.send(400, json.dumps({"ok": False, "msg": repr(e)}).encode(), "application/json")
@@ -458,6 +467,7 @@ class Hnd(BaseHTTPRequestHandler):
                 out = qg2.post(urllib.parse.parse_qs(self.rfile.read(n).decode(errors="ignore")))
             except Exception as e:
                 out = qg2.biz_page("Erreur : vérifie ta saisie (" + type(e).__name__ + ")")
+            __import__("fast").invalidate()
             return self.send(200, out.encode())
         if self.path.startswith("/pf"):
             if not self.logged():
@@ -468,6 +478,7 @@ class Hnd(BaseHTTPRequestHandler):
                 msg = qg.pf_post(urllib.parse.parse_qs(self.rfile.read(n).decode(errors="ignore")))
             except Exception as e:
                 msg = "Erreur : vérifie les nombres (" + type(e).__name__ + ")"
+            __import__("fast").invalidate()
             return self.send(200, qg.pf_page(msg).encode())
         if self.path.startswith("/api/qa/"):
             if not self.logged() or self.headers.get("X-QG") != "1":
@@ -508,8 +519,8 @@ class Hnd(BaseHTTPRequestHandler):
             else:
                 t = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("t", ["today"])[0]
                 import qg2
-                out = (page() if t == "trading" else qg.pf_page() if t == "pf" else qg2.biz_page() if t == "biz"
-                       else qg2.sante_page() if t == "sante" else __import__("pepites").page() if t == "pepites" else qg2.perso_page() if t == "perso" else qg.today_page())
+                import fast
+                out = page() if t == "trading" else fast.get(t)
             self.send(200, out.encode())
         except Exception as e:
             self.send(500, f"Erreur : {esc(repr(e))}".encode())
@@ -535,5 +546,7 @@ if __name__ == "__main__":
     threading.Thread(target=baleines.loop, daemon=True).start()
     import pepites
     threading.Thread(target=pepites.loop, daemon=True).start()
+    import fast
+    threading.Thread(target=fast.loop, daemon=True).start()
     threading.Thread(target=watcher, args=(srv,), daemon=True).start()
     srv.serve_forever()

@@ -6,7 +6,7 @@ import nexus
 from nexus import cached, wrap
 
 RAW = "https://raw.githubusercontent.com/SayaJul31/bot-trading-fictif/main/dashboard/data/"
-TASKS = ["dca", "admin", "salwa", "radar"]
+TASKS = ["dca", "admin", "salwa", "radar", "lancement"]
 DATA = os.path.expanduser("~/nexus-data")
 DONE = os.path.join(DATA, "done.json")
 SEED = [

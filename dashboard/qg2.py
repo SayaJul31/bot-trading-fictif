@@ -109,12 +109,41 @@ def biz_page(msg=""):
                      + '<div class=line style="margin-top:6px">⏸️ En pause depuis fin août : coche ce qui est déjà fait, la liste te dira où reprendre.</div>'
                      + '<div class=t style="margin-top:12px">📋 À faire</div>' + checklist("protocole", "biz")))
     try:
+        p.append(posts_card())
+    except Exception:
+        pass
+    try:
         import vie
         p.append(vie.papiers_card())
     except Exception:
         pass
     p.append('<div class=sub style="text-align:center;margin:14px">Les dates religieuses dépendent de l' + chr(39) + 'observation de la lune : à confirmer.</div>')
     return D.shell("".join(p), refresh=600)
+
+
+def posts_card():
+    """Posts Salwa Paris de la semaine, préparés par la tâche « Posts Salwa » (visuels Alexya + légendes à copier)."""
+    try:
+        d = actions.raw_json("salwa_posts.json") or {}
+    except Exception:
+        d = {}
+    posts = d.get("posts", [])
+    if not posts:
+        return qg.card("📱 Posts Salwa de la semaine", '<div class=sub>Ta tâche du dimanche soir prépare ici tes posts de la semaine : visuel, légende et hashtags prêts à copier.</div>', "#8b6cff")
+    rows = ""
+    for i, x in enumerate(posts):
+        img = (f'<a href="{esc(x["image_url"])}" target=_blank><img src="{esc(x["image_url"])}" style="width:100%;border-radius:14px;margin:6px 0" loading=lazy></a>'
+               if x.get("image_url") else "")
+        txt = (x.get("caption") or "") + ("\n\n" + x["hashtags"] if x.get("hashtags") else "")
+        rows += (f'<div style="border-top:1px solid rgba(255,255,255,.08);padding:10px 0"><b>{esc(x.get("day"))} · {esc(x.get("time"))}</b> '
+                 f'<span class=sub>{esc(x.get("network"))} · {esc(x.get("type"))}</span>{img}'
+                 + (f'<div class=line style="background:rgba(139,108,255,.12);border-radius:10px;padding:8px 10px">📸 À prendre toi-même : {esc(x["shoot"])}</div>' if x.get("shoot") else "")
+                 + f'<div class=line style="white-space:pre-wrap">{esc(x.get("caption"))}</div><div class=sub>{esc(x.get("hashtags"))}</div>'
+                 f'<textarea id=cap{i} style="position:absolute;left:-9999px">{esc(txt)}</textarea>'
+                 f'<button class=btn style="padding:6px 11px;font-size:13px;margin-top:6px" onclick="var t=document.getElementById(\'cap{i}\');'
+                 f'(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){{this.textContent=\'✅ Copié\'}}.bind(this)).catch(function(){{t.style.position=\'static\';t.select()}})">📋 Copier le texte</button></div>')
+    tip = f'<div class=sub>{esc(d.get("note"))}</div>' if d.get("note") else ""
+    return qg.card(f'📱 Posts Salwa de la semaine <span class=sub>{esc(d.get("week", ""))}</span>', tip + rows, "#8b6cff")
 
 
 # ---------------- Santé ----------------

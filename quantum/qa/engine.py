@@ -13,7 +13,8 @@ REST = "https://data-api.binance.vision"
 SPOT_WS = "wss://data-stream.binance.vision/stream?streams="
 FUT_REST = "https://fapi.binance.com"
 FUT_WS = "wss://fstream.binance.com/stream?streams=!forceOrder@arr/!markPrice@arr@1s"
-OKX_WS = "wss://ws.okx.com:8443/ws/v5/public"
+OKX_WS = "wss://ws.okx.com:443/ws/v5/public"
+OKX_REST = "https://www.okx.com"
 STABLE = {"USDC", "FDUSD", "TUSD", "USDP", "DAI", "BUSD", "EUR", "USD1", "RLUSD", "USDE", "XUSD", "PAXG",
           "AEUR", "EURI", "BFUSD", "USDS", "XAUT"}
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
@@ -28,9 +29,17 @@ class Engine:
         self.regime, self.regime_info = "chauffe", {}
         self.futures_ok = False
         self.okx_ok = False
+        self.okx_deriv_ok = False             # secours : derives OKX si Binance Futures est injoignable
+        self.okx_ct = {}
         self.liq_all = []
         self.last_ref = time.time()
         self.cross_last = {}
+
+    def derivs_ok(self):
+        return self.futures_ok or self.okx_deriv_ok
+
+    def derivs_src(self):
+        return "OK (Binance)" if self.futures_ok else "OK (OKX, secours)" if self.okx_deriv_ok else "indisponibles"
 
     # ---------- donnees ----------
     def get(self, base, path, **p):
@@ -118,7 +127,71 @@ class Engine:
                     except Exception:
                         pass
                     await asyncio.sleep(0.3)
+            elif self.okx_deriv_ok:
+                try:   # une seule requete OKX pour tous les perpetuels ; oiCcy = en unites de la crypto, comme Binance
+                    d = await asyncio.to_thread(self.get, OKX_REST, "/api/v5/public/open-interest", instType="SWAP")
+                    now = time.time()
+                    for x in d.get("data", []):
+                        iid = x.get("instId", "")
+                        if iid.endswith("-USDT-SWAP"):
+                            s = self.syms.get(iid[:-10] + "USDT")
+                            if s and x.get("oiCcy"):
+                                s.oi.append((now, float(x["oiCcy"])))
+                except Exception as e:
+                    log(f"open interest OKX indisponible: {e!r}")
             await asyncio.sleep(300)
+
+    async def okx_derivs_stream(self, names):
+        """Secours : taux de financement + liquidations des perpetuels OKX (USDT), utilises seulement si Binance Futures ne repond pas."""
+        while True:
+            try:
+                d = await asyncio.to_thread(self.get, OKX_REST, "/api/v5/public/instruments", instType="SWAP")
+                self.okx_ct = {x["instId"]: float(x["ctVal"]) for x in d.get("data", []) if x.get("ctVal")}
+                ids = [n[:-4] + "-USDT-SWAP" for n in names if n[:-4] + "-USDT-SWAP" in self.okx_ct]
+                args = [{"channel": "liquidation-orders", "instType": "SWAP"}] + [{"channel": "funding-rate", "instId": i} for i in ids]
+                async with websockets.connect(OKX_WS, ping_interval=None, max_size=2 ** 22) as ws:
+                    await ws.send(json.dumps({"op": "subscribe", "args": args}))
+                    log(f"flux derives OKX ouvert ({len(ids)} perpetuels)")
+                    async def pinger():
+                        while True:
+                            await asyncio.sleep(20)
+                            await ws.send("ping")
+                    pt = asyncio.create_task(pinger())
+                    try:
+                        async for msg in ws:
+                            if msg == "pong":
+                                continue
+                            if self.futures_ok:          # Binance prioritaire : pas de double comptage
+                                self.okx_deriv_ok = False
+                                continue
+                            m = json.loads(msg)
+                            ch = m.get("arg", {}).get("channel")
+                            for x in m.get("data", []):
+                                iid = x.get("instId", "")
+                                if not iid.endswith("-USDT-SWAP"):
+                                    continue
+                                s = self.syms.get(iid[:-10] + "USDT")
+                                if ch == "funding-rate":
+                                    if s and x.get("fundingRate") not in (None, "") and x.get("fundingTime"):
+                                        s.funding, s.next_funding = float(x["fundingRate"]), int(x["fundingTime"])
+                                        self.okx_deriv_ok = True
+                                elif ch == "liquidation-orders":
+                                    ct = self.okx_ct.get(iid)
+                                    for o in x.get("details", []):
+                                        t = int(o.get("ts", 0)) / 1000
+                                        # liquidation d'une position LONGUE (vente forcee), comme le filtre SELL de Binance ; recente seulement
+                                        if ct and o.get("side") == "sell" and o.get("posSide") in ("long", "net") and time.time() - t < 600:
+                                            usd = float(o["bkPx"]) * float(o["sz"]) * ct
+                                            self.liq_all.append((t, usd))
+                                            if s:
+                                                s.liq.append((t, usd))
+                                            self.okx_deriv_ok = True
+                    finally:
+                        pt.cancel()
+            except Exception as e:
+                self.okx_deriv_ok = False
+                log(f"derives OKX indisponibles: {e!r}")
+                await asyncio.sleep(120)
 
     async def okx_stream(self, names):
         args = [{"channel": "tickers", "instId": n[:-4] + "-USDT"} for n in names]
@@ -201,7 +274,7 @@ class Engine:
                 continue
             cands.append((s, f))
             for strat in S.DIRECTIONAL:
-                if strat.needs and not self.futures_ok:
+                if strat.needs and not self.derivs_ok():
                     continue
                 if self.regime not in strat.regimes:
                     continue
@@ -223,7 +296,7 @@ class Engine:
 
     def carry_step(self):
         """Portage du financement : on enregistre chaque portage fictif (comptant + perpetuel) et son resultat net."""
-        if not self.futures_ok:
+        if not self.derivs_ok():
             return
         C = self.pf.st["carry"]
         cost = 2 * (CFG["fee"] + CFG["perp_fee"]) + 2 * CFG["slip"]
@@ -271,7 +344,7 @@ class Engine:
                 stat = "reference (ne trade pas)"
             elif n in S.SPECIAL:
                 stat = stat + " - fictif"
-            if n == "rebond_liquidations" and not self.futures_ok:
+            if n == "rebond_liquidations" and not self.derivs_ok():
                 stat += " / derives indisponibles"
             f = lambda x: "-" if x is None else f"{x * 100:+.2f} %"
             win = "-" if st["win"] is None else f"{st['win'] * 100:.0f} %"
@@ -291,7 +364,7 @@ class Engine:
              f"**Capital : {eq:.2f} EUR ({(eq / CFG['start'] - 1) * 100:+.2f} %)** | liquidites {st['cash']:.2f} | "
              f"plus haut {st['peak']:.2f} | {'ARRETE' if st['halted'] else 'actif'}", "",
              f"**Regime du marche : {self.regime}** {self.regime_info}", "",
-             f"Donnees : comptant OK | derives {'OK' if self.futures_ok else 'indisponibles'} | OKX {'OK' if self.okx_ok else 'indisponible'} "
+             f"Donnees : comptant OK | derives {self.derivs_src()} | OKX {'OK' if self.okx_ok else 'indisponible'} "
              f"| donnees aberrantes rejetees : {self.risk.health['bad_data']}", "",
              "## Strategies (avantage mesure sur tous les signaux, net de frais et slippage)", "",
              f"Une strategie ne trade que si : au moins {CFG['min_n']} resultats ET borne basse de l'esperance > {CFG['ev_margin'] * 100:.2f} %.", "",
@@ -341,7 +414,8 @@ class Engine:
             await asyncio.to_thread(self.backfill, n)
         log(f"historique pret : {len(names)} cryptos, capital {self.pf.equity():.2f}")
         tasks = [asyncio.create_task(self.housekeeping()), asyncio.create_task(self.futures_stream()),
-                 asyncio.create_task(self.oi_poller()), asyncio.create_task(self.okx_stream(names[:CFG["okx_n"]]))]
+                 asyncio.create_task(self.oi_poller()), asyncio.create_task(self.okx_stream(names[:CFG["okx_n"]])),
+                 asyncio.create_task(self.okx_derivs_stream(names))]
         while True:
             try:
                 left = end - time.time() if end else 6 * 3600

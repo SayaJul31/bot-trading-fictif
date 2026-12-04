@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-03 23:34",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-03 23:36",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-03 23:39",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-03 23:41",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-03 23:44",
    "equity": 946.17,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 946.17,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-04 20:41",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-04 20:43",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-04 20:46",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-04 20:48",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -5045,7 +5045,15 @@
   "BsfUXVZDG8TbyZ4264q7h6HnfLR1QPYqSuBhKHjvpump": 1796415793.8313093,
   "6fmakKeWwdtcdVxAZ7URFUCR5Atvr924HfdDUDoPpump": 1796415974.5472772,
   "Ei4z1vLLJQUS32J9zA8XW92siB3VZ8oGDmu385MfKwGf": 1796415974.5472772,
-  "A1q4tubHAPS2wYrwd5crVg44PDZgE2zVoj98ypeDpump": 1796416582.2491658
+  "A1q4tubHAPS2wYrwd5crVg44PDZgE2zVoj98ypeDpump": 1796416582.2491658,
+  "CraShGkiqiR58Dp6gmth7kbsxXV8D9E1myfZFenipump": 1796417009.4427066,
+  "aiYZPQVjKE3pyiAAnEPFVS24exuR2392gD1pBhgpump": 1796417009.4427066,
+  "BhxpG1s2XThwbwfEAmMUmFZd1yGuL28PFDG897MRpump": 1796417009.4427066,
+  "3A78WXQZHyFfhugKxj4wGjBJp724xgz7pKH3RCrYpump": 1796417009.4427066,
+  "Bn9RThraUz9jMfvhGCMoLWoshW1W8yXvQtFD2rpuiREn": 1796417009.4427066,
+  "2yV6RDp3uDiEpf19LmZkunhcp1WsfsLgvKd5AS7XwZYw": 1796417009.4427066,
+  "5jVjZRkbmKwJtYygj6xjqiQCqCkrBYahpaGJ3MoEKG3p": 1796417009.4427066,
+  "Gr6pg7eaeUF6v1tciFgtPa9d5QbzPsMRhSDXAoWDpump": 1796417189.0294192
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

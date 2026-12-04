@@ -1,60 +1,28 @@
 {
- "updated": "2026-12-03T20:41:00+01:00",
+ "updated": "2026-12-04T20:41:00+01:00",
  "items": [
   {
    "cat": "vol",
-   "title": "Toulouse → Tanger (Ryanair)",
-   "price": "66 € A/R pour 2",
-   "detail": "21 janv → 4 fév 2027, petit sac seul",
-   "url": "https://www.partir.com/ou-partir/janvier/vol-depart/toulouse/voyage.html",
-   "best": true
-  },
-  {
-   "cat": "vol",
-   "title": "Toulouse → Agadir (Ryanair)",
-   "price": "102 € A/R pour 2",
-   "detail": "21 → 28 janv 2027, petit sac seul",
-   "url": "https://www.partir.com/ou-partir/janvier/vol-depart/toulouse/voyage.html",
-   "best": false
-  },
-  {
-   "cat": "vol",
    "title": "Toulouse → Lisbonne (Ryanair)",
-   "price": "74 € A/R pour 2",
-   "detail": "23 → 29 janv 2027, petit sac seul",
-   "url": "https://www.partir.com/ou-partir/janvier/vol-depart/toulouse/voyage.html",
+   "price": "72 € A/R pour 2",
+   "detail": "11 → 14 déc. 2026, direct, petit sac seulement (habituel 145–248 € A/R/pers)",
+   "url": "https://www.opodo.fr/billets-avion/toulouse/TLS/",
    "best": false
   },
   {
    "cat": "vol",
-   "title": "Toulouse → Oran (Transavia)",
-   "price": "206 € A/R pour 2",
-   "detail": "22 → 29 janv 2027, petit sac seul (tarif de base)",
-   "url": "https://www.partir.com/ou-partir/janvier/vol-depart/toulouse/voyage.html",
+   "title": "Toulouse → Marrakech (Ryanair)",
+   "price": "84 € A/R pour 2",
+   "detail": "4 → 11 janv. 2027, direct, petit sac seulement (moyenne 88 € A/R/pers)",
+   "url": "https://www.momondo.fr/vols/toulouse/maroc",
    "best": false
   },
   {
    "cat": "vol",
-   "title": "Toulouse → Venise-Trévise (Ryanair)",
-   "price": "70 € A/R pour 2",
-   "detail": "1 → 15 janv 2027, petit sac seul",
-   "url": "https://www.partir.com/ou-partir/janvier/vol-depart/toulouse/voyage.html",
-   "best": false
-  },
-  {
-   "cat": "vol",
-   "title": "Toulouse → Valence (Ryanair)",
-   "price": "64 € A/R pour 2",
-   "detail": "1 → 8 janv 2027, petit sac seul",
-   "url": "https://www.partir.com/ou-partir/janvier/vol-depart/toulouse/voyage.html",
-   "best": false
-  },
-  {
-   "cat": "vol",
-   "title": "Madrid → Costa Rica / Panama / Lima / Bolivie (Avianca)",
-   "price": "780 € A/R pour 2",
-   "detail": "janv → mai 2027, bagages à vérifier ; + Toulouse→Madrid Volotea 106 € pour 2 = ≈ 886 € au total ; billets séparés, dormir à Madrid la veille",
-   "url": "https://www.fly4free.com/flight-deals/europe/flights-from-madrid-to-central-south-america-e390/",
+   "title": "Toulouse → Fès (Ryanair)",
+   "price": "98 € A/R pour 2",
+   "detail": "11 → 21 janv. 2027, direct, petit sac seulement (moyenne Maroc janv. ≈ 75 €/pers)",
+   "url": "https://www.opodo.fr/billets-avion/toulouse/TLS/",
    "best": false
   }
  ]

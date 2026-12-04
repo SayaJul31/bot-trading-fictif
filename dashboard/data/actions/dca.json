@@ -1,14 +1,13 @@
 {
- "updated": "2026-12-03T21:00:00+01:00",
- "actions": [
-  {
-   "id": "dca-2026-11-30-eth",
-   "type": "achat",
-   "prio": "haute",
-   "title": "Tranche DCA ETH à envisager (≈ 100 USDT)",
-   "detail": "Crypto, poche cœur : ETH ≈1 624 $, −27,8 % sur 30 j, RSI14 28,5, peur extrême (8). Tranche 4 (cumul 400/500 USDT) ; invalidation : faille/régl. grave, pause si clôture hebdo < ≈1 570 $.",
-   "due": "2026-12-03",
-   "link": "https://coinmarketcap.com/currencies/ethereum/"
-  }
- ]
+  "updated": "2026-12-04T20:57:00+01:00",
+  "actions": [
+    {
+      "id": "dca-2026-12-04-eth",
+      "type": "achat",
+      "prio": "haute",
+      "title": "Tranche DCA ETH à envisager (≈ 50 + 50 USDT)",
+      "detail": "Crypto, poche cœur : ETH 1 550 $ (−35 % sur 30 j, F&G 4). 50 USDT maintenant, 50 lundi seulement si clôture hebdo ≥ 1 570 $ ; invalidation : clôture hebdo < 1 570 $ ou faille sur les signatures ETH.",
+      "due": "2026-12-07"
+    }
+  ]
 }

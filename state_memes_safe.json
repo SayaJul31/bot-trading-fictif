@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-03 17:08",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-03 17:10",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-03 17:13",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-03 17:15",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-03 17:18",
    "equity": 946.17,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 946.17,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-04 14:16",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-04 14:18",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-04 14:21",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-04 14:23",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -4905,7 +4905,9 @@
   "28StQDpDpVbxjefXborBDbwXhWRiwtd4UhH1hzkwpump": 1796392094.6702435,
   "7JUnFE8Ei5gi1yZi5bWghnrShCDapNr4hPtGvrA32KTZ": 1796393008.9357219,
   "J5vNUrUDACEN8sUByWiFVzAAmB9sawdycfxk1SXdpump": 1796393313.941335,
-  "HZR5hKqSBbyuVpRLierG7YJfh8w4LroKHPcyrWUBpump": 1796393313.941335
+  "HZR5hKqSBbyuVpRLierG7YJfh8w4LroKHPcyrWUBpump": 1796393313.941335,
+  "vbwaGhEv9hY7LpP2KNRV6ujRXixvRcTnLLA5gwJz6Rz": 1796393799.4321156,
+  "5RR2DCKczNmmm9gCQuZsPdK2kmaZZ3oB1FkV7tQapump": 1796394100.2517953
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

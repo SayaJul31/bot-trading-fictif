@@ -1,6 +1,6 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 05/12/2026 07:33 UTC
+Mis a jour : 05/12/2026 09:47 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Mis a jour : 05/12/2026 07:33 UTC
 | 11 | Volume whales (4h) | 946.93 EUR | -5.3 % | 34 | 2/17 | aucune |
 | 12 | Memecoins Solana (Pump Fun) | 946.17 EUR | -5.4 % | 4 | 0/2 | aucune |
 | 13 | Memecoins securise (reserve 50 %, frein -20 %) | 946.17 EUR | -5.4 % | 4 | 0/2 | aucune |
-| 14 | Volume 4h (achat des chutes) | 824.62 EUR | -17.5 % | 100 | 19/45 | TRX, XRP, BTC, BNB, ICP, SOL, FIL, DOT, ONDO, GRAM |
+| 14 | Volume 4h (achat des chutes) | 819.43 EUR | -18.1 % | 100 | 19/45 | TRX, XRP, BTC, BNB, ICP, SOL, FIL, DOT, ONDO, GRAM |
 | 15 | Copy trading Hyperliquid (4h) | 811.71 EUR | -18.8 % | 30 | 4/15 | aucune |
 | 16 | Momentum (4h) | 781.46 EUR | -21.9 % | 83 | 18/41 | ZEC, NEAR, SUI, TRX, ETH |
 | 17 | Narratifs (4h) | 743.44 EUR | -25.7 % | 195 | 42/98 | STRK, ARB, OP, BTC, ETH, SOL |

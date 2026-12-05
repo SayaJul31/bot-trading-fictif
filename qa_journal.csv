@@ -202,3 +202,6 @@ date_utc,action,strategie,crypto,valeur,detail
 2026-12-05 11:33:21,OPPORTUNITE,arbitrage_plateformes,ZECUSDT,0.006 %,ecart Binance/OKX net des couts (fictif)
 2026-12-05 11:33:21,OPPORTUNITE,arbitrage_plateformes,HYPEUSDT,0.021 %,ecart Binance/OKX net des couts (fictif)
 2026-12-05 12:12:29,OPPORTUNITE,arbitrage_plateformes,ETHUSDT,0.185 %,ecart Binance/OKX net des couts (fictif)
+2026-12-05 12:46:02,OPPORTUNITE,arbitrage_plateformes,BTCUSDT,0.042 %,ecart Binance/OKX net des couts (fictif)
+2026-12-05 12:46:02,OPPORTUNITE,arbitrage_plateformes,NEARUSDT,0.002 %,ecart Binance/OKX net des couts (fictif)
+2026-12-05 12:57:02,REGIME,,,panique,"{""vol_ratio"": 0.95, ""tendance"": -2.71, ""btc_15m"": -2.67, ""btc_1h"": -4.6, ""acheteurs_1h"": 0.479, ""liquidations_x"": 4.1}"

@@ -1,6 +1,6 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 04/12/2026 23:57 UTC
+Mis a jour : 05/12/2026 01:23 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
@@ -17,9 +17,9 @@ Mis a jour : 04/12/2026 23:57 UTC
 | 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 950.00 EUR | -5.0 % | 2 | 0/1 | aucune |
 | 12 | Memecoins Solana (Pump Fun) | 946.17 EUR | -5.4 % | 4 | 0/2 | aucune |
 | 13 | Memecoins securise (reserve 50 %, frein -20 %) | 946.17 EUR | -5.4 % | 4 | 0/2 | aucune |
-| 14 | Volume 4h (achat des chutes) | 818.75 EUR | -18.1 % | 98 | 19/44 | XLM, TRX, XRP, BTC, BNB, ICP, SOL, FIL, DOT, ONDO |
-| 15 | Narratifs (4h) | 813.83 EUR | -18.6 % | 183 | 40/92 | LINK, DOGE, PEPE, TRUMP, ALGO, XAUT |
-| 16 | Copy trading Hyperliquid (4h) | 811.71 EUR | -18.8 % | 30 | 4/15 | aucune |
-| 17 | Momentum (4h) | 788.51 EUR | -21.1 % | 78 | 16/38 | ZEC, NEAR, ENA, DOGE, SUI |
+| 14 | Copy trading Hyperliquid (4h) | 811.71 EUR | -18.8 % | 30 | 4/15 | aucune |
+| 15 | Volume 4h (achat des chutes) | 805.79 EUR | -19.4 % | 100 | 19/45 | TRX, XRP, BTC, BNB, ICP, SOL, FIL, DOT, ONDO, GRAM |
+| 16 | Momentum (4h) | 788.51 EUR | -21.1 % | 78 | 16/38 | ZEC, NEAR, ENA, DOGE, SUI |
+| 17 | Narratifs (4h) | 743.44 EUR | -25.7 % | 195 | 42/98 | STRK, ARB, OP, BTC, ETH, SOL |
 
 Aucun argent reel. Les trades sont dans l'onglet Issues.

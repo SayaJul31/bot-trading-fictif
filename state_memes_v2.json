@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-05 01:24",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-05 01:26",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-05 01:29",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-05 01:31",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-05 01:34",
    "equity": 950.0,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 950.0,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-05 22:32",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-05 22:34",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-05 22:37",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-05 22:39",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3437,7 +3437,7 @@
   "3LZtiGRbXbpCnz1d9LT5zW29NVqqE5FUxcxNzdUhpump": 1796042407.6607544,
   "Ecy2mnuHJexbnosLjur5rmQAzAZdAum6GbrPCnXXpump": 1796042407.6607544,
   "J3RDKatNJZ8EB53TCW9x8QnedH92NE5zhm1um3Kgpump": 1796042715.6474109,
-  "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796500788.9742007,
+  "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.728604,
   "GSEX2Rb2zfM16GdqwDgC1Pm4rPE13otaqivxLoDgpump": 1796042837.2297237,
   "DF6vGXWqbho71hxBY31sySiaanJ4npC1yGE9FAzapump": 1796042837.2297237,
   "PwHLtUjn3bkTyq53AcVjrsxnoQHUjXgoivXptNrpump": 1796043455.3330355,
@@ -5345,7 +5345,8 @@
   "434tNTr9XrobFbZuj2FJZ3Eap9qYossmReqFxSxRpump": 1796508846.7656517,
   "6fuHhYg2oq5Mm8igLg1D2DZC8PSEWdBjrgEpAQQtpump": 1796508846.7656517,
   "HW5gsU6e8rmzpb2ymkgYckR34Jxc67swbhqvsPo3pump": 1796508846.7656517,
-  "9MQwUoRgW1UqVQQn8woeovx5VVtxU6GuYPaM4eW8YP5c": 1796509026.7605479
+  "9MQwUoRgW1UqVQQn8woeovx5VVtxU6GuYPaM4eW8YP5c": 1796509026.7605479,
+  "7Pd68FYRTemuaY2EDBP92wZk9GYAwCrrBBSaV8TVpump": 1796509937.728604
  },
  "reserve": 0.0
 }

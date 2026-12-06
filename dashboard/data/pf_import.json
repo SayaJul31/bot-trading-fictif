@@ -1,0 +1,22 @@
+{
+ "pos": [
+  {
+   "id": "BTC-phantom-20261205",
+   "env": "Crypto",
+   "sym": "BTC",
+   "label": "Bitcoin (Phantom)",
+   "qty": 0.00551,
+   "price": 42830,
+   "cur": "USD",
+   "date": "2026-12-05"
+  }
+ ],
+ "cash": [
+  {
+   "id": "phantom-usdc-20261206",
+   "label": "Phantom (USDC)",
+   "amount": 5500,
+   "cur": "USD"
+  }
+ ]
+}

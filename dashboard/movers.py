@@ -47,9 +47,17 @@ def _px(p):
     return f"{p:,.0f} $".replace(",", " ") if p >= 100 else f"{p:.2f} $" if p >= 1 else f"{p:.4g} $"
 
 
+def _sh(sym):
+    try:
+        import sharia
+        return sharia.badge(sym)
+    except Exception:
+        return ""
+
+
 def _row(x, k="c24"):
     img = f'<img src="{esc(x["img"])}" width=18 height=18 style="border-radius:50%;vertical-align:middle;margin-right:6px" loading=lazy>' if x.get("img") else ""
-    return (f'<div class=kv><span>{img}<b>{esc(x["s"])}</b> <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}</span></span>'
+    return (f'<div class=kv><span>{img}<b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}</span></span>'
             f'<span>{_pc(x.get(k))}</span></div>')
 
 
@@ -106,13 +114,13 @@ def card():
     if al:
         html_ += '<div class=banner style="background:rgba(47,208,138,.14);margin:0 0 8px">' + "<br>".join(al) + "</div>"
     html_ += '<div class=sub style="margin:2px 0 4px">⭐ Tes cryptos (24 h · 7 j)</div>'
-    html_ += "".join(f'<div class=kv><span><b>{esc(x["s"])}</b> <span class=sub>{_px(x["p"])}</span></span><span>{_pc(x["c24"])} {_pc(x["c7"])}</span></div>' for x in w)
+    html_ += "".join(f'<div class=kv><span><b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>{_px(x["p"])}</span></span><span>{_pc(x["c24"])} {_pc(x["c7"])}</span></div>' for x in w)
     html_ += '<div class=sub style="margin:10px 0 4px">🚀 Top hausses 24 h</div>' + "".join(_row(x) for x in up)
     html_ += '<div class=sub style="margin:10px 0 4px">🩸 Top baisses 24 h</div>' + "".join(_row(x) for x in dn)
     html_ += '<div class=sub style="margin:10px 0 4px">📉 Plus grosses chutes sur 7 j (top 100)</div>' + "".join(_row(x, "c7") for x in dn7)
-    rec = lambda x, k: (f'<div class=kv><span><b>{esc(x["s"])}</b> <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}</span></span>'
+    rec = lambda x, k: (f'<div class=kv><span><b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}</span></span>'
                         f'<span class=sub>{"record " + _px(x[k])} · {_pc(x["c24"])}</span></div>')
     html_ += '<div class=sub style="margin:10px 0 4px">🏆 Nouveaux plus hauts historiques (ATH, 48 h)</div>' + ("".join(rec(x, "ath") for x in hi) or '<div class=sub>Aucun : normal en marché baissier.</div>')
     html_ += '<div class=sub style="margin:10px 0 4px">🕳️ Nouveaux plus bas historiques (ATL, 48 h)</div>' + ("".join(rec(x, "atl") for x in lo) or '<div class=sub>Aucun.</div>')
-    html_ += f'<div class=sub style="margin-top:8px">{breadth:.0f} % des cryptos liquides montent aujourd\'hui · capitalisation &gt; 100 M$, volume &gt; 5 M$ · CoinGecko, mis à jour toutes les 5 min. Information, pas un conseil.</div>'
+    html_ += f'<div class=sub style="margin-top:8px">{breadth:.0f} % des cryptos liquides montent aujourd\'hui · capitalisation &gt; 100 M$, volume &gt; 5 M$ · CoinGecko, mis à jour toutes les 5 min. ⛔/⚠️ = avis charia indicatif, pas une fatwa. Information, pas un conseil.</div>'
     return html_

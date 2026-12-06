@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T21:35:00+01:00",
+ "updated": "2026-12-06T21:45:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -349,22 +349,22 @@
    "pocket": "coeur",
    "sector": "Réserve de valeur",
    "signal": "suivre",
-   "entryZone": "Pas de dossier : tendance baissière confirmée (clôture hebdo < 73 k$).",
+   "entryZone": "Pas de dossier : tendance baissière (9 semaines de baisse probables) ; observer la reprise du prix réalisé ≈53 k$ (21Shares) en clôture hebdo.",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Clôture hebdo sous 73 k$ = poursuite de la tendance baissière.",
+   "invalidation": "Clôture hebdo sous 45 k$ = poursuite vers 39,6 k$ (niveau technique cité par Decrypt).",
    "catalysts": [
     {
-     "date": "2026-12-04",
-     "text": "Emploi US de novembre (13h30 UTC)"
-    },
-    {
      "date": "2026-12-09",
-     "text": "Décision de la Fed (19h00 UTC)"
+     "text": "FOMC (hausse 25 pb attendue)"
     },
     {
      "date": "2026-12-10",
-     "text": "Inflation US CPI (13h30 UTC)"
+     "text": "CPI US novembre"
+    },
+    {
+     "date": "2026-12-15",
+     "text": "PPI US novembre"
     }
    ],
    "yahoo": null
@@ -399,10 +399,6 @@
    "entry_hi": null,
    "invalidation": "Perte d'un contrat hyperscaler ou guide 2027 décevant.",
    "catalysts": [
-    {
-     "date": "2026-12-04",
-     "text": "Emploi US 04/12"
-    },
     {
      "date": "2026-12-09",
      "text": "FOMC 09/12"
@@ -489,12 +485,12 @@
    "invalidation": "Clôture sous 278 $ (zone du plus bas post-résultats du 25/11) ou nouvelle baisse du carnet IA annoncée. Déclencheur : clôture au-dessus de 297 $ maintenue après les auditions Nvidia du 03/12 et le rapport emploi du 04/12. Scénario favorable : retour vers 350-380 $ si le cycle IA se stabilise ; défavorable : rechute sous 278 $ si les marges ou la Fed (09/12) pèsent.",
    "catalysts": [
     {
-     "date": "2026-12-04",
-     "text": "Emploi US (14h30 Paris)"
+     "date": "2026-12-09",
+     "text": "FOMC (hausse 25 pb attendue)"
     },
     {
-     "date": "2026-12-09",
-     "text": "Broadcom + décision de la Fed"
+     "date": "2026-12-10",
+     "text": "CPI US novembre"
     }
    ],
    "yahoo": "DELL"
@@ -540,22 +536,22 @@
    "pocket": "coeur",
    "sector": "Blockchain de couche 1",
    "signal": "suivre",
-   "entryZone": "Pas de dossier : zone de suivi = plus bas 2026 ≈1 570 $ ; aucune tentative tant que la clôture hebdo reste < 1 600 $.",
+   "entryZone": "Pas de dossier : seuil ≈1 570 $ cassé ; aucune tentative tant que la clôture hebdo ne repasse pas au-dessus de 1 600 $.",
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Clôture hebdo sous ≈1 570 $ (plus bas annuel) = nouveau plus bas 2026.",
    "catalysts": [
     {
-     "date": "2026-12-04",
-     "text": "Emploi US de novembre (13h30 UTC)"
-    },
-    {
      "date": "2026-12-09",
-     "text": "Décision de la Fed (19h00 UTC)"
+     "text": "FOMC (hausse 25 pb attendue)"
     },
     {
      "date": "2026-12-10",
-     "text": "Inflation US CPI (13h30 UTC)"
+     "text": "CPI US novembre"
+    },
+    {
+     "date": "2026-12-15",
+     "text": "PPI US novembre"
     }
    ],
    "yahoo": null
@@ -1060,7 +1056,7 @@
    "entryZone": "Zone d'observation 10,0–10,5 $ invalidée le mois dernier (clôtures sous 10 $). Nouvelle zone de suivi : retour au-dessus de la MM50 ≈10,45 $ (cryptonews, 28/11) ; aucune entrée avant.",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Tenue sous 9 $ (plus bas de novembre ≈ 9 $ à confirmer).",
+   "invalidation": "Seuil 9 $ cassé (06/12 : 7,58 $) ; repère suivant : retour au-dessus de 9 $.",
    "catalysts": [],
    "yahoo": null
   },
@@ -1707,16 +1703,16 @@
    "invalidation": "n.d.",
    "catalysts": [
     {
-     "date": "2026-12-04",
-     "text": "Emploi US de novembre (13h30 UTC)"
-    },
-    {
      "date": "2026-12-09",
-     "text": "Décision de la Fed (19h00 UTC)"
+     "text": "FOMC (hausse 25 pb attendue)"
     },
     {
      "date": "2026-12-10",
-     "text": "Inflation US CPI (13h30 UTC)"
+     "text": "CPI US novembre"
+    },
+    {
+     "date": "2026-12-15",
+     "text": "PPI US novembre"
     }
    ],
    "yahoo": null
@@ -1857,10 +1853,6 @@
    "invalidation": "Clôture sous 120 $, moratoire texan sur les raccordements de data centers ou guide EBITDA 2027 abaissé. Déclencheur : deux clôtures au-dessus de 137 $ (résistance 133-137 $ testée 6 fois et MM50) ou nouveau contrat data center signé.",
    "catalysts": [
     {
-     "date": "2026-12-04",
-     "text": "Emploi US 04/12"
-    },
-    {
      "date": "2026-12-09",
      "text": "FOMC 09/12"
     }
@@ -1911,7 +1903,7 @@
    "entryZone": "n.d. — sous les MM 50/100/200 (≈1,13/1,20/1,30 $) ; support 0,86 $, résistance 1,01 $ (CMC/U.Today 29/11).",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Clôture sous 0,86 $ (plus bas de novembre).",
+   "invalidation": "Seuil 0,86 $ cassé le 04-05/12 ; prochain repère : retour au-dessus de 0,86 $ en clôture hebdo.",
    "catalysts": [
     {
      "date": "2026-12-09",

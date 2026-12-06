@@ -1,0 +1,118 @@
+"""Mouvements du jour : top hausses / baisses crypto, tes cryptos suivies et alerte DCA, d'un coup d'oeil."""
+import html, time, datetime
+import nexus
+
+WATCH = ["BTC", "ETH", "SOL", "HYPE"]
+SKIP = {"USDT", "STETH", "WSTETH", "WBTC", "WETH", "WEETH", "CBBTC", "BSC-USD", "USDS", "SUSDS", "BUIDL", "SUSDE", "JITOSOL", "MSOL", "RETH", "LBTC", "SOLVBTC", "CLBTC", "BNSOL",
+        "FIGR_HELOC", "USYC", "U", "USTB", "JAAA", "OUSG", "USDY", "SYRUPUSDC", "SYRUPUSDT", "USCC", "XAUT", "PAXG", "BFUSD"}
+esc = lambda s: html.escape(str(s or ""))
+
+
+def data():
+    def f():
+        out = []
+        for page in (1, 2):
+            j = nexus.get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250"
+                          f"&page={page}&price_change_percentage=24h,7d", timeout=20)
+            for x in j:
+                s = (x.get("symbol") or "").upper()
+                n = x.get("name") or ""
+                if s in nexus.STABLES or s in SKIP or "usd" in s.lower() or any(k in n.lower() for k in ("wrapped", "staked", "bridged", "tokenized", "(")):
+                    continue
+                out.append({"s": s, "n": n, "p": x.get("current_price"), "mc": x.get("market_cap") or 0, "v": x.get("total_volume") or 0,
+                            "r": x.get("market_cap_rank"), "c24": x.get("price_change_percentage_24h_in_currency"),
+                            "c7": x.get("price_change_percentage_7d_in_currency"), "img": x.get("image"),
+                            "ath": x.get("ath"), "athd": x.get("ath_date"), "athc": x.get("ath_change_percentage"),
+                            "atl": x.get("atl"), "atld": x.get("atl_date"), "atlc": x.get("atl_change_percentage")})
+        return out
+    return nexus.cached("movers", 300, f)["data"] or []
+
+
+def fng():
+    try:
+        return int(nexus.cached("fng1", 900, lambda: nexus.get("https://api.alternative.me/fng/?limit=1"))["data"]["data"][0]["value"])
+    except Exception:
+        return None
+
+
+def _pc(x):
+    if x is None:
+        return '<span class=sub>-</span>'
+    return f'<span class="chip {"up" if x >= 0 else "dn"}">{"+" if x >= 0 else ""}{x:.1f} %</span>'.replace(".", ",", 1)
+
+
+def _px(p):
+    if p is None:
+        return "-"
+    return f"{p:,.0f} $".replace(",", " ") if p >= 100 else f"{p:.2f} $" if p >= 1 else f"{p:.4g} $"
+
+
+def _row(x, k="c24"):
+    img = f'<img src="{esc(x["img"])}" width=18 height=18 style="border-radius:50%;vertical-align:middle;margin-right:6px" loading=lazy>' if x.get("img") else ""
+    return (f'<div class=kv><span>{img}<b>{esc(x["s"])}</b> <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}</span></span>'
+            f'<span>{_pc(x.get(k))}</span></div>')
+
+
+def _recent(iso, hours=48):
+    try:
+        t = datetime.datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp()
+        return time.time() - t < hours * 3600
+    except Exception:
+        return False
+
+
+def records(d):
+    d = [x for x in d if x["v"] >= 2e6 and abs(x.get("c7") or 0) >= 3]   # ecarte les jetons de rendement / quasi-stables
+    """Nouveaux plus hauts (ATH) et plus bas (ATL) historiques des 48 dernieres heures, ou a moins de 3 % du record."""
+    ath = [x for x in d if x["mc"] >= 50e6 and (_recent(x.get("athd")) or (x.get("athc") is not None and x["athc"] > -3))]
+    atl = [x for x in d if x["mc"] >= 50e6 and (_recent(x.get("atld")) or (x.get("atlc") is not None and x["atlc"] < 3))]
+    return sorted(ath, key=lambda x: x["r"] or 9999)[:6], sorted(atl, key=lambda x: x["r"] or 9999)[:6]
+
+
+def watchlist():
+    try:
+        import qg
+        syms = [p["sym"] for p in qg.pf_load().get("pos", []) if p.get("env") == "Crypto"]
+    except Exception:
+        syms = []
+    return list(dict.fromkeys(WATCH + syms))
+
+
+def card():
+    d = data()
+    if not d:
+        return ""
+    by = {}
+    for x in d:
+        by.setdefault(x["s"], x)
+    liquid = [x for x in d if x["c24"] is not None and x["mc"] >= 100e6 and x["v"] >= 5e6]
+    up = sorted(liquid, key=lambda x: -x["c24"])[:5]
+    dn = sorted(liquid, key=lambda x: x["c24"])[:5]
+    dn7 = sorted([x for x in liquid if x["c7"] is not None and (x["r"] or 999) <= 100], key=lambda x: x["c7"])[:5]
+    w = [by[s] for s in watchlist() if s in by]
+    # alertes
+    al = []
+    f = fng()
+    if f is not None and f <= 20:
+        al.append(f'🛒 <b>Zone de renfort DCA</b> : peur extrême ({f}/100). C\'est le moment prévu par ta règle (tranche normale + renfort).')
+    elif f is not None and f <= 30:
+        al.append(f'🟡 Peur ({f}/100) : tranche normale, pas encore de renfort.')
+    for x in w:
+        if (x["c24"] or 0) <= -8 or (x["c7"] or 0) <= -20:
+            al.append(f'🚨 <b>{esc(x["s"])}</b> {_px(x["p"])} : {(x["c24"] or 0):+.1f} % en 24 h, {(x["c7"] or 0):+.1f} % en 7 j'.replace(".", ","))
+    hi, lo = records(d)
+    breadth = sum(1 for x in liquid if x["c24"] > 0) / len(liquid) * 100 if liquid else 0
+    html_ = ""
+    if al:
+        html_ += '<div class=banner style="background:rgba(47,208,138,.14);margin:0 0 8px">' + "<br>".join(al) + "</div>"
+    html_ += '<div class=sub style="margin:2px 0 4px">⭐ Tes cryptos (24 h · 7 j)</div>'
+    html_ += "".join(f'<div class=kv><span><b>{esc(x["s"])}</b> <span class=sub>{_px(x["p"])}</span></span><span>{_pc(x["c24"])} {_pc(x["c7"])}</span></div>' for x in w)
+    html_ += '<div class=sub style="margin:10px 0 4px">🚀 Top hausses 24 h</div>' + "".join(_row(x) for x in up)
+    html_ += '<div class=sub style="margin:10px 0 4px">🩸 Top baisses 24 h</div>' + "".join(_row(x) for x in dn)
+    html_ += '<div class=sub style="margin:10px 0 4px">📉 Plus grosses chutes sur 7 j (top 100)</div>' + "".join(_row(x, "c7") for x in dn7)
+    rec = lambda x, k: (f'<div class=kv><span><b>{esc(x["s"])}</b> <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}</span></span>'
+                        f'<span class=sub>{"record " + _px(x[k])} · {_pc(x["c24"])}</span></div>')
+    html_ += '<div class=sub style="margin:10px 0 4px">🏆 Nouveaux plus hauts historiques (ATH, 48 h)</div>' + ("".join(rec(x, "ath") for x in hi) or '<div class=sub>Aucun : normal en marché baissier.</div>')
+    html_ += '<div class=sub style="margin:10px 0 4px">🕳️ Nouveaux plus bas historiques (ATL, 48 h)</div>' + ("".join(rec(x, "atl") for x in lo) or '<div class=sub>Aucun.</div>')
+    html_ += f'<div class=sub style="margin-top:8px">{breadth:.0f} % des cryptos liquides montent aujourd\'hui · capitalisation &gt; 100 M$, volume &gt; 5 M$ · CoinGecko, mis à jour toutes les 5 min. Information, pas un conseil.</div>'
+    return html_

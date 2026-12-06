@@ -28,13 +28,23 @@ def data():
     return nexus.cached("movers", 180, f)["data"] or []
 
 
-def trending():
-    """Cryptos les plus recherchees sur CoinGecko dans les dernieres 24 h."""
+def trending_full():
+    """Cryptos les plus recherchees sur CoinGecko (tout le marche) dans les dernieres 24 h."""
     try:
         j = nexus.cached("cgtrend", 600, lambda: nexus.get("https://api.coingecko.com/api/v3/search/trending"))["data"] or {}
-        return [c["item"]["symbol"].upper() for c in j.get("coins", [])]
+        out = []
+        for c in j.get("coins", []):
+            it = c["item"]
+            dd = it.get("data") or {}
+            out.append({"s": it["symbol"].upper(), "n": it.get("name"), "r": it.get("market_cap_rank"),
+                        "p": dd.get("price"), "c24": (dd.get("price_change_percentage_24h") or {}).get("usd")})
+        return out
     except Exception:
         return []
+
+
+def trending():
+    return [x["s"] for x in trending_full()]
 
 
 def hot(d):
@@ -78,6 +88,10 @@ def _sh(sym):
         return sharia.badge(sym)
     except Exception:
         return ""
+
+
+def _vol(v):
+    return (f"{v / 1e9:.1f} Md$" if v >= 1e9 else f"{v / 1e6:.0f} M$").replace(".", ",")
 
 
 def _row(x, k="c24"):
@@ -139,19 +153,32 @@ def card():
     if al:
         html_ += '<div class=banner style="background:rgba(47,208,138,.14);margin:0 0 8px">' + "<br>".join(al) + "</div>"
     hh = hot(d)
-    if hh:
-        html_ += '<div class=sub style="margin:2px 0 4px">🔥 Chaudes en ce moment (1 h · 24 h)</div>' + "".join(
-            f'<div class=kv><span><b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}{" · 🔎 très recherchée" if tr else ""} · volume {turn * 100:.0f} % de sa taille</span></span>'
-            f'<span>{_pc(x.get("c1h"))} {_pc(x["c24"])}</span></div>' for _, x, tr, turn in hh)
-        html_ += '<div style="height:8px"></div>'
-    html_ += '<div class=sub style="margin:2px 0 4px">⭐ Tes cryptos (24 h · 7 j)</div>'
-    html_ += "".join(f'<div class=kv><span><b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>{_px(x["p"])}</span></span><span>{_pc(x["c24"])} {_pc(x["c7"])}</span></div>' for x in w)
-    html_ += '<div class=sub style="margin:10px 0 4px">🚀 Top hausses 24 h</div>' + "".join(_row(x) for x in up)
-    html_ += '<div class=sub style="margin:10px 0 4px">🩸 Top baisses 24 h</div>' + "".join(_row(x) for x in dn)
-    html_ += '<div class=sub style="margin:10px 0 4px">📉 Plus grosses chutes sur 7 j (top 100)</div>' + "".join(_row(x, "c7") for x in dn7)
     rec = lambda x, k: (f'<div class=kv><span><b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}</span></span>'
                         f'<span class=sub>{"record " + _px(x[k])} · {_pc(x["c24"])}</span></div>')
-    html_ += '<div class=sub style="margin:10px 0 4px">🏆 Nouveaux plus hauts historiques (ATH, 48 h)</div>' + ("".join(rec(x, "ath") for x in hi) or '<div class=sub>Aucun : normal en marché baissier.</div>')
-    html_ += '<div class=sub style="margin:10px 0 4px">🕳️ Nouveaux plus bas historiques (ATL, 48 h)</div>' + ("".join(rec(x, "atl") for x in lo) or '<div class=sub>Aucun.</div>')
+    vol = sorted([x for x in liquid if not (abs(x["c24"] or 0) < 1 and (x["p"] or 0) > 0.97 and (x["p"] or 0) < 1.03)], key=lambda x: -x["v"])[:8]
+    volx = lambda x: (f'<div class=kv><span><b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}</span></span>'
+                      f'<span><span class=sub>{_vol(x["v"])}</span> {_pc(x["c24"])}</span></div>')
+    hotrow = lambda t: (f'<div class=kv><span><b>{esc(t[1]["s"])}</b>{_sh(t[1]["s"])} <span class=sub>#{t[1]["r"] or "?"} · {_px(t[1]["p"])}{" · 🔎" if t[2] else ""} · vol. {t[3] * 100:.0f} %</span></span>'
+                        f'<span>{_pc(t[1].get("c1h"))} {_pc(t[1]["c24"])}</span></div>')
+    tabs = [("🔥 Chaudes", "".join(hotrow(t) for t in hh) or "<div class=sub>Rien de spécial.</div>", "1 h · 24 h · 🔎 = très recherchée · vol. = volume / taille"),
+            ("🔎 Recherches", "".join(
+                f'<div class=kv><span><b>{i + 1}. {esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>{esc(x["n"])} · #{x["r"] or "?"}'
+                + (f' · {_px(x["p"])}' if isinstance(x["p"], (int, float)) else "") + f'</span></span><span>{_pc(x["c24"])}</span></div>'
+                for i, x in enumerate(trending_full()[:10])) or "<div class=sub>Indisponible.</div>", "les plus recherchées sur CoinGecko, tout le marché, 24 h"),
+            ("🚀 Hausses", "".join(_row(x) for x in up), "24 h"),
+            ("🩸 Baisses", "".join(_row(x) for x in dn), "24 h"),
+            ("📊 Volume", "".join(volx(x) for x in vol), "les plus échangées sur 24 h"),
+            ("📉 Chutes 7 j", "".join(_row(x, "c7") for x in dn7), "top 100, sur 7 jours"),
+            ("🏆 Records", '<div class=sub>Plus hauts historiques (48 h)</div>' + ("".join(rec(x, "ath") for x in hi) or '<div class=sub>Aucun.</div>')
+             + '<div class=sub style="margin-top:6px">Plus bas historiques (48 h)</div>' + ("".join(rec(x, "atl") for x in lo) or '<div class=sub>Aucun.</div>'), "")]
+    css = ("<style>.mvt input{display:none}.mvt .tl{display:flex;gap:4px;overflow-x:auto;margin:6px 0;scrollbar-width:none}"
+           ".mvt .tl label{flex:0 0 auto;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.06);font-size:12px;cursor:pointer;white-space:nowrap}"
+           ".mvt .tp{display:none}" + "".join(f"#mv{i}:checked~.tl label[for=mv{i}]{{background:#2fd08a;color:#08140e;font-weight:700}}#mv{i}:checked~.tp{i}{{display:block}}" for i in range(len(tabs)))
+           + "</style>")
+    html_ += css + '<div class=mvt>' + "".join(f'<input type=radio name=mvt id=mv{i}{" checked" if i == 0 else ""}>' for i in range(len(tabs)))
+    html_ += '<div class=tl>' + "".join(f'<label for=mv{i}>{n}</label>' for i, (n, _, _) in enumerate(tabs)) + "</div>"
+    html_ += "".join(f'<div class="tp tp{i}">' + (f'<div class=sub style="margin-bottom:2px">{s}</div>' if s else "") + f'{body}</div>' for i, (_, body, s) in enumerate(tabs)) + "</div>"
+    html_ += '<div class=sub style="margin:10px 0 4px">⭐ Tes cryptos (24 h · 7 j)</div>'
+    html_ += "".join(f'<div class=kv><span><b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>{_px(x["p"])}</span></span><span>{_pc(x["c24"])} {_pc(x["c7"])}</span></div>' for x in w)
     html_ += f'<div class=sub style="margin-top:8px">{breadth:.0f} % des cryptos liquides montent aujourd\'hui · capitalisation &gt; 100 M$, volume &gt; 5 M$ · CoinGecko, mis à jour toutes les 5 min. ⛔/⚠️ = avis charia indicatif, pas une fatwa. Information, pas un conseil.</div>'
     return html_

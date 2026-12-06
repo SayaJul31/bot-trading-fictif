@@ -60,3 +60,13 @@ Chemin : `dashboard/data/attendus.json`, réécrit entièrement à chaque passag
 
 - 5 à 10 projets, du plus attendu au moins attendu. Seulement des projets soutenus par des fonds sérieux (levée ≥ 10 M$).
 - `sharia` : `"x"` si le modèle repose sur le prêt à intérêt, le crédit, le jeu d'argent ; `"w"` si douteux (levier, paris, pur mème) ; sinon `""`. `sharia_why` : quelques mots.
+
+
+## Pourquoi le marché bouge (tâche quotidienne « 📰 Pourquoi le marché bouge »)
+
+Chemin : `dashboard/data/pourquoi.json`, réécrit chaque soir.
+
+```json
+{"updated": "2026-12-06T21:07:00+01:00",
+ "text": "Une ou deux phrases très simples, sans jargon : la vraie raison principale du mouvement du jour (avec le chiffre clé), et si c'est une peur fondée ou exagérée."}
+```

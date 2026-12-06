@@ -164,6 +164,13 @@ def today_page():
         parts.append(b_tape)
     except Exception:
         b_card = ""
+    # que faire aujourd'hui
+    try:
+        import plan
+        pb, plv = plan.card()
+        parts.append(card("🎯 Que faire aujourd" + chr(39) + "hui", pb, {0: B, 1: O, 2: G, 3: G}.get(plv, B)))
+    except Exception:
+        pass
     # services
     down = [lbl for s, lbl in (("quantum-alpha", "Quantum Alpha"), ("alertes", "Alertes"), ("fastbots", "Bots rapides"), ("veille", "Veille")) if D.svc(s) != "active"]
     parts.append(f'<div class=banner style="background:{R if down else G}">{"⚠️ À l" + chr(39) + "arrêt : " + ", ".join(down) if down else "✅ Tout tourne sur ton serveur"}</div>')

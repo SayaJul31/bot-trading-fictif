@@ -192,6 +192,14 @@ def today_page():
                           + (f'<div class=sub style="margin-top:6px">{esc(d.get("txt2"))}</div>' if d.get("txt2") else ""), col))
     except Exception:
         pass
+    # mouvements du jour
+    try:
+        import movers
+        mb = movers.card()
+        if mb:
+            parts.append(card("🔥 Mouvements du jour", mb, O))
+    except Exception:
+        pass
     # actions
     try:
         a = nexus.cached("actions", 120, actions.actions)["data"] or {"actions": []}

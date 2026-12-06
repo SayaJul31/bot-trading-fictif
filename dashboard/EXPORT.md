@@ -68,5 +68,6 @@ Chemin : `dashboard/data/pourquoi.json`, réécrit chaque soir.
 
 ```json
 {"updated": "2026-12-06T21:07:00+01:00",
- "text": "Une ou deux phrases très simples, sans jargon : la vraie raison principale du mouvement du jour (avec le chiffre clé), et si c'est une peur fondée ou exagérée."}
+ "text": "Une ou deux phrases très simples, sans jargon : la vraie raison principale du mouvement du jour (avec le chiffre clé), et si c'est une peur fondée ou exagérée.",
+ "avenir": "Une ou deux phrases : les 1 ou 2 événements des 7 prochains jours qui peuvent faire bouger le marché (Fed, inflation, SEC, décision de Trump, procès, gros déblocage de tokens, ETF...), avec le jour et dans quel sens ça pourrait jouer."}
 ```

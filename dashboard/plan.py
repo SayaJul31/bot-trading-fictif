@@ -1,12 +1,12 @@
-"""« Que faire aujourd'hui » : ta règle DCA traduite en montants concrets (tranches de 50 €), et alertes push + e-mail
+"""« Que faire aujourd'hui » : ta règle DCA traduite en montants concrets (tranches de 50 $), et alertes push + e-mail
 quand une de tes cryptos chute fortement. Information, pas un conseil : c'est toi qui achètes."""
 import os, json, time, datetime, html, smtplib
 from email.mime.text import MIMEText
 import nexus, movers
 
-MONTH = 500          # budget crypto par mois (€)
-OPP = 150            # dont poche d'opportunités (HYPE, autres)
-TR = 50              # une tranche = 50 €
+MONTH = 550          # budget crypto par mois ($, environ 500 €)
+OPP = 160            # dont poche d'opportunités (HYPE, autres)
+TR = 50              # une tranche = 50 $
 CORE = (("BTC", 0.5), ("ETH", 0.3), ("SOL", 0.2))
 DATA = os.path.expanduser("~/nexus-data")
 SENT = os.path.join(DATA, "plan_alerts.json")
@@ -26,7 +26,7 @@ def spent(days=None):
                 return (today - datetime.date.fromisoformat(d[:10])).days < days
             except Exception:
                 return False
-        return sum(qg.to_eur(p["qty"] * p["price"], p.get("cur", "USD"), fx) for p in qg.pf_load().get("pos", [])
+        return sum(qg.to_usd(p["qty"] * p["price"], p.get("cur", "USD"), fx) for p in qg.pf_load().get("pos", [])
                    if p.get("env") == "Crypto" and keep(str(p.get("date", ""))))
     except Exception:
         return 0.0
@@ -72,17 +72,17 @@ def plan():
     amount = min(max(0, n * TR - week), left)      # ce que tu as deja achete cette semaine est deduit
     amount = int(amount // 5 * 5)
     title = {0: "⚪ Rien d'urgent", 1: "🟡 Tranche normale", 2: "🟢 Renfort : peur extrême", 3: "🔥 Chute rare : grosse tranche"}[lv]
-    txt = {0: "Marché calme : ta tranche de la semaine (50 €) suffit, rien de plus.",
-           1: "Le marché a peur : une tranche de 50 € aujourd'hui.",
-           2: "Peur extrême : deux tranches (100 €) aujourd'hui, et tu gardes le reste pour plus bas.",
-           3: "Chute comme on en voit peu : jusqu'à 5 tranches (250 €), en une ou deux fois. Le prix peut encore baisser, c'est pour ça qu'on ne met pas tout."}[lv]
+    txt = {0: "Marché calme : ta tranche de la semaine (50 $) suffit, rien de plus.",
+           1: "Le marché a peur : une tranche de 50 $ aujourd'hui.",
+           2: "Peur extrême : deux tranches (100 $) aujourd'hui, et tu gardes le reste pour plus bas.",
+           3: "Chute comme on en voit peu : jusqu'à 5 tranches (250 $), en une ou deux fois. Le prix peut encore baisser, c'est pour ça qu'on ne met pas tout."}[lv]
     opp = None
     h = by.get("HYPE")
     if h and ((h.get("c7") or 0) <= -15 or (h.get("c24") or 0) <= -8) and lv >= 1:
         opp = ("HYPE", TR, f'HYPE {(h.get("c7") or 0):+.0f} % en 7 j'.replace(".", ","))
     if week >= 5 and n:
-        txt += f" Tu as déjà acheté {week:.0f} € ces 7 derniers jours : c'est déduit." + (" Rien de plus pour l'instant." if amount < 10 else "")
-    if amount < 10:
+        txt += f" Tu as déjà acheté {week:.0f} $ ces 7 derniers jours : c'est déduit." + (" Rien de plus pour l'instant." if amount < TR / 2 else "")
+    if amount < TR / 2:
         amount = 0
     return dict(lv=lv, f=f, why=why, title=title, txt=txt, amount=amount, split=split(amount) if amount else [],
                 spent=sp, left=left, opp=opp, by=by)
@@ -96,13 +96,13 @@ def card():
         body += f'<div class=sub>Pourquoi : {esc(" · ".join(p["why"]))}</div>'
     if p["split"]:
         body += '<div style="margin-top:8px">' + "".join(
-            f'<div class=kv><span>🛒 <b>{s}</b> <span class=sub>{movers._px((by.get(s) or {}).get("p"))}</span></span><b>{a} €</b></div>' for s, a in p["split"]) + "</div>"
+            f'<div class=kv><span>🛒 <b>{s}</b> <span class=sub>{movers._px((by.get(s) or {}).get("p"))}</span></span><b>{a} $</b></div>' for s, a in p["split"]) + "</div>"
     if p["opp"]:
-        body += f'<div class=kv><span>🎯 <b>Opportunité</b> <span class=sub>{esc(p["opp"][2])}, sur ta poche de {OPP} €</span></span><b>{p["opp"][1]} €</b></div>'
+        body += f'<div class=kv><span>🎯 <b>Opportunité</b> <span class=sub>{esc(p["opp"][2])}, sur ta poche de {OPP} $</span></span><b>{p["opp"][1]} $</b></div>'
     pct = min(100, p["spent"] / MONTH * 100)
-    body += (f'<div class=sub style="margin-top:8px">Budget du mois : <b>{p["spent"]:.0f} €</b> dépensés sur {MONTH} € · reste <b>{p["left"]:.0f} €</b></div>'
+    body += (f'<div class=sub style="margin-top:8px">Budget du mois : <b>{p["spent"]:.0f} $</b> dépensés sur {MONTH} $ · reste <b>{p["left"]:.0f} $</b></div>'
              f'<div class=bar style="margin-top:4px"><i style="width:{pct:.0f}%;background:#2fd08a"></i></div>'
-             '<div class=sub style="margin-top:6px">Achats en tranches de 50 € (Bitcoin 50 %, Ethereum 30 %, Solana 20 %). Ajoute tes achats dans Portefeuille pour que le budget se mette à jour. Information, pas un conseil.</div>')
+             '<div class=sub style="margin-top:6px">Achats en tranches de 50 $ (Bitcoin 50 %, Ethereum 30 %, Solana 20 %). Ajoute tes achats dans Portefeuille pour que le budget se mette à jour. Information, pas un conseil.</div>')
     return body, p["lv"]
 
 
@@ -148,7 +148,7 @@ def check_once():
     p = plan()
     by = p["by"]
     if p["lv"] >= 2:
-        lines = [p["txt"]] + [f"🛒 {s} : {a} €" for s, a in p["split"]] + [f'Budget restant du mois : {p["left"]:.0f} €']
+        lines = [p["txt"]] + [f"🛒 {s} : {a} $" for s, a in p["split"]] + [f'Budget restant du mois : {p["left"]:.0f} $']
         _alert(f"{day}:lv{p['lv']}", "🟢 DCA : moment de renforcer" if p["lv"] == 2 else "🔥 DCA : chute rare", lines, sent)
     for s in movers.watchlist():
         x = by.get(s)

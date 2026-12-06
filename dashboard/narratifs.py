@@ -104,7 +104,8 @@ def _p(x):
 
 def attendus():
     try:
-        return json.load(open(os.path.join(HERE, "data", "attendus.json"), encoding="utf-8"))
+        import actions
+        return actions.raw_json("attendus.json") or json.load(open(os.path.join(HERE, "data", "attendus.json"), encoding="utf-8"))
     except Exception:
         return {}
 

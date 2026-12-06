@@ -171,6 +171,14 @@ def today_page():
         parts.append(card("🎯 Que faire aujourd" + chr(39) + "hui", pb, {0: B, 1: O, 2: G, 3: G}.get(plv, B)))
     except Exception:
         pass
+    # heures de priere (Mosquee du Mirail)
+    try:
+        import priere
+        pb = priere.card()
+        if pb:
+            parts.append(card("🕌 Prière · Mosquée du Mirail", pb, G))
+    except Exception:
+        pass
     # pourquoi ca bouge
     try:
         import pourquoi

@@ -32,7 +32,8 @@ def _rss():
 
 def explication():
     try:
-        d = json.load(open(os.path.join(HERE, "data", "pourquoi.json"), encoding="utf-8"))
+        import actions          # lu en direct sur GitHub : la tache du soir met a jour sans redemarrage
+        d = actions.raw_json("pourquoi.json") or json.load(open(os.path.join(HERE, "data", "pourquoi.json"), encoding="utf-8"))
         return d if d.get("text") else None
     except Exception:
         return None

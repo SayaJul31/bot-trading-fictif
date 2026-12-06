@@ -233,7 +233,7 @@ def page():
         pfmt = f"{price:.4f}" if price < 1 else f"{price:.2f}"
         cards += (f'<div class=card style="border-left:5px solid {col}"><div style="display:flex;align-items:center;gap:10px">'
                   f'<img src="{esc(x.get("img"))}" width=34 height=34 style="border-radius:50%;background:#18222d" onerror="this.remove()">'
-                  f'<div style="flex:1"><b style="font-size:17px">{esc(x["sym"])}</b> {flames}<div class=sub>{esc(x["name"])} · rang {x.get("rank") or "?"}</div></div>'
+                  f'<div style="flex:1"><b style="font-size:17px">{esc(x["sym"])}</b> {flames}{_sh(x["sym"])}<div class=sub>{esc(x["name"])} · rang {x.get("rank") or "?"}</div></div>'
                   f'<div style="text-align:right"><b style="font-size:20px;color:{col}">{sc}</b><span class=sub>/100</span></div></div>'
                   f'<div class=bar style="margin:8px 0"><i style="width:{sc}%;background:{col}"></i></div>'
                   f'<div class=kv><span>Prix {pfmt.replace(".", ",")} $</span><span>{_pc(x["c24"])} 24 h · {_pc(x["c7"])} 7 j</span></div>'
@@ -259,8 +259,21 @@ def page():
               'Pénalités : beaucoup de tokens à débloquer (−10), déblocage proche (−15), déjà trop monté (−5 à −15), à −95 % de son plus haut (−10), volume suspect (−10). '
               'Non vérifiable gratuitement : la concentration des détenteurs, à regarder toi-même avant tout achat.</div></div>')
     import qg2
-    return qg2.D.shell('<h1>💎 Pépites</h1>' + qg2.tabs("pepites") + head + info + cards
+    try:
+        import narratifs
+        narr = narratifs.card()
+    except Exception:
+        narr = ""
+    return qg2.D.shell('<h1>💎 Pépites</h1>' + qg2.tabs("pepites") + narr + head + info + cards
                        + f'<div class=card><div class=t>🧪 Les pépites ont-elles vraiment monté ?</div>{bl}</div>' + method, refresh=900)
+
+
+def _sh(sym):
+    try:
+        import sharia
+        return sharia.badge(sym)
+    except Exception:
+        return ""
 
 
 def _pc(x):

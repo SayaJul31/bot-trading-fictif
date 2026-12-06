@@ -1,10 +1,10 @@
 # Quantum Alpha - bot adaptatif (argent fictif)
 
-Mis a jour : 06/12/2026 06:12 UTC
+Mis a jour : 06/12/2026 06:42 UTC
 
 **Capital : 1000.00 EUR (+0.00 %)** | liquidites 1000.00 | plus haut 1000.00 | actif
 
-**Regime du marche : accumulation_potentielle** {'vol_ratio': 0.71, 'tendance': -0.0, 'btc_15m': 0.14, 'btc_1h': 0.39, 'acheteurs_1h': 0.608, 'liquidations_x': 0.4}
+**Regime du marche : accumulation_potentielle** {'vol_ratio': 0.69, 'tendance': -0.1, 'btc_15m': -0.62, 'btc_1h': -0.71, 'acheteurs_1h': 0.519, 'liquidations_x': 2.2}
 
 Donnees : comptant OK | derives OK (OKX, secours) | OKX OK | donnees aberrantes rejetees : 0
 
@@ -20,7 +20,7 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 | rebond_liquidations | observation | 25 | -0.51 % | -1.10 % | 40 % | 0.65 |
 | funding_carry | observation - fictif | 0 | - | - | - | - |
 | arbitrage_plateformes | coupee (comportement change) - fictif | 98 | +0.26 % | +0.22 % | 100 % | - |
-| reference_hasard | reference (ne trade pas) | 306 | -0.37 % | -0.47 % | 27 % | 0.50 |
+| reference_hasard | reference (ne trade pas) | 307 | -0.37 % | -0.47 % | 27 % | 0.50 |
 | arbitrage_statistique | desactivee : necessite la vente a decouvert (interdite sans levier) : non activable honnetement | - | - | - | - | - |
 | market_making | desactivee : impossible a simuler de facon fiable sans position dans la file d'attente : non validable | - | - | - | - | - |
 
@@ -29,7 +29,7 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 | Strategie | Crypto | Entree | Prix | Latent | Pourquoi |
 |---|---|---|---|---|---|
 
-Signaux suivis en fantome en cours : 3 | Portages en cours : 0
+Signaux suivis en fantome en cours : 5 | Portages en cours : 0
 
 ## Risque
 

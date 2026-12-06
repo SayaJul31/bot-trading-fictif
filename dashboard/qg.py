@@ -265,11 +265,39 @@ def today_page():
 
 
 # ---------------- Portefeuille ----------------
+IMPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pf_import.json")
+
+
 def pf_load():
     try:
-        return json.load(open(PF, encoding="utf-8"))
+        p = json.load(open(PF, encoding="utf-8"))
     except Exception:
-        return {"cash": [], "pos": []}
+        p = {"cash": [], "pos": []}
+    return pf_import(p)
+
+
+def pf_import(p):
+    """Achats saisis pour toi depuis le chat (data/pf_import.json) : ajoutes une seule fois, tu peux ensuite les retirer."""
+    try:
+        imp = json.load(open(IMPORT, encoding="utf-8"))
+    except Exception:
+        return p
+    done, changed = set(p.get("imported", [])), False
+    for x in imp.get("pos", []):
+        if x.get("id") and x["id"] not in done:
+            p["pos"].append(x)
+            done.add(x["id"])
+            changed = True
+    for c in imp.get("cash", []):
+        k = "cash:" + c.get("id", c["label"])
+        if k not in done:
+            p["cash"] = [y for y in p["cash"] if y["label"] != c["label"]] + [{k2: c[k2] for k2 in ("label", "amount", "cur")}]
+            done.add(k)
+            changed = True
+    if changed:
+        p["imported"] = sorted(done)
+        pf_save(p)
+    return p
 
 
 def pf_save(p):

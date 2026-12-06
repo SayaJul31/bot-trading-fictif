@@ -171,6 +171,14 @@ def today_page():
         parts.append(card("🎯 Que faire aujourd" + chr(39) + "hui", pb, {0: B, 1: O, 2: G, 3: G}.get(plv, B)))
     except Exception:
         pass
+    # pourquoi ca bouge
+    try:
+        import pourquoi
+        pq = pourquoi.card()
+        if pq:
+            parts.append(card("📰 Pourquoi ça bouge", pq, B))
+    except Exception:
+        pass
     # cycle du marche
     try:
         import cycle

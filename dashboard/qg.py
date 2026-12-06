@@ -176,7 +176,7 @@ def today_page():
         import pourquoi
         pq = pourquoi.card()
         if pq:
-            parts.append(card("📰 Pourquoi ça bouge", pq, B))
+            parts.append(card("📰 Le marché en 2 phrases", pq, B))
     except Exception:
         pass
     # cycle du marche

@@ -13,19 +13,44 @@ def data():
         out = []
         for page in (1, 2):
             j = nexus.get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250"
-                          f"&page={page}&price_change_percentage=24h,7d", timeout=20)
+                          f"&page={page}&price_change_percentage=1h,24h,7d", timeout=20)
             for x in j:
                 s = (x.get("symbol") or "").upper()
                 n = x.get("name") or ""
                 if s in nexus.STABLES or s in SKIP or "usd" in s.lower() or any(k in n.lower() for k in ("wrapped", "staked", "bridged", "tokenized", "(")):
                     continue
                 out.append({"s": s, "n": n, "p": x.get("current_price"), "mc": x.get("market_cap") or 0, "v": x.get("total_volume") or 0,
-                            "r": x.get("market_cap_rank"), "c24": x.get("price_change_percentage_24h_in_currency"),
+                            "r": x.get("market_cap_rank"), "c24": x.get("price_change_percentage_24h_in_currency"), "c1h": x.get("price_change_percentage_1h_in_currency"),
                             "c7": x.get("price_change_percentage_7d_in_currency"), "img": x.get("image"),
                             "ath": x.get("ath"), "athd": x.get("ath_date"), "athc": x.get("ath_change_percentage"),
                             "atl": x.get("atl"), "atld": x.get("atl_date"), "atlc": x.get("atl_change_percentage")})
         return out
-    return nexus.cached("movers", 300, f)["data"] or []
+    return nexus.cached("movers", 180, f)["data"] or []
+
+
+def trending():
+    """Cryptos les plus recherchees sur CoinGecko dans les dernieres 24 h."""
+    try:
+        j = nexus.cached("cgtrend", 600, lambda: nexus.get("https://api.coingecko.com/api/v3/search/trending"))["data"] or {}
+        return [c["item"]["symbol"].upper() for c in j.get("coins", [])]
+    except Exception:
+        return []
+
+
+def hot(d):
+    """Chaudes en ce moment : beaucoup de volume par rapport a leur taille + mouvement sur 1 h + tres recherchees."""
+    tr = set(trending())
+    out = []
+    for x in d:
+        if x["mc"] < 50e6 or x["v"] < 10e6 or x.get("c1h") is None:
+            continue
+        if abs(x["c24"] or 0) < 1 and abs(x["c1h"]) < 0.3:      # rien ne bouge (stablecoins, jetons de rendement)
+            continue
+        turn = x["v"] / x["mc"]
+        s = min(turn, 2) * 30 + min(abs(x["c1h"]), 10) * 4 + min(abs(x["c24"] or 0), 40) * 0.5 + (25 if x["s"] in tr else 0)
+        out.append((s, x, x["s"] in tr, turn))
+    out.sort(key=lambda t: -t[0])
+    return out[:6]
 
 
 def fng():
@@ -113,6 +138,12 @@ def card():
     html_ = ""
     if al:
         html_ += '<div class=banner style="background:rgba(47,208,138,.14);margin:0 0 8px">' + "<br>".join(al) + "</div>"
+    hh = hot(d)
+    if hh:
+        html_ += '<div class=sub style="margin:2px 0 4px">🔥 Chaudes en ce moment (1 h · 24 h)</div>' + "".join(
+            f'<div class=kv><span><b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>#{x["r"] or "?"} · {_px(x["p"])}{" · 🔎 très recherchée" if tr else ""} · volume {turn * 100:.0f} % de sa taille</span></span>'
+            f'<span>{_pc(x.get("c1h"))} {_pc(x["c24"])}</span></div>' for _, x, tr, turn in hh)
+        html_ += '<div style="height:8px"></div>'
     html_ += '<div class=sub style="margin:2px 0 4px">⭐ Tes cryptos (24 h · 7 j)</div>'
     html_ += "".join(f'<div class=kv><span><b>{esc(x["s"])}</b>{_sh(x["s"])} <span class=sub>{_px(x["p"])}</span></span><span>{_pc(x["c24"])} {_pc(x["c7"])}</span></div>' for x in w)
     html_ += '<div class=sub style="margin:10px 0 4px">🚀 Top hausses 24 h</div>' + "".join(_row(x) for x in up)

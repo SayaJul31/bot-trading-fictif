@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-03T21:35:00+01:00",
+ "updated": "2026-12-06T21:45:00+01:00",
  "events": [
   {
    "sym": "BTC",
-   "date": "2026-12-04",
+   "date": "2026-12-09",
    "kind": "autre",
-   "title": "Emploi US de novembre (consensus 90 k), 13h30 UTC",
+   "title": "Décision de la Fed + projections FOMC, 19h00 UTC (consensus 4,25 %)",
    "source": "CoinMarketCap (calendrier d'événements)",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
@@ -13,47 +13,55 @@
    "sym": "BTC",
    "date": "2026-12-09",
    "kind": "autre",
-   "title": "Décision de la Fed + projections FOMC, 19h00 UTC",
+   "title": "Conférence de presse de la Fed, 19h30 UTC",
    "source": "CoinMarketCap (calendrier d'événements)",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
   {
-   "sym": "BTC",
+   "sym": "ETH",
    "date": "2026-12-10",
    "kind": "autre",
-   "title": "Inflation US (CPI) de novembre, 13h30 UTC",
+   "title": "Inflation US (CPI) de novembre, 13h30 UTC (sous-jacent attendu 2,9 %)",
+   "source": "CoinMarketCap (calendrier d'événements)",
+   "url": "https://coinmarketcap.com/currencies/ethereum/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2026-12-15",
+   "kind": "autre",
+   "title": "Prix à la production US (PPI) de novembre, 13h30 UTC",
    "source": "CoinMarketCap (calendrier d'événements)",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   }
  ],
  "trending": [
   {
-   "sym": "ZEC",
-   "narrative": "Quantum-Resistant"
+   "sym": "RENDER",
+   "narrative": "Gaming"
   },
   {
-   "sym": "STRK",
-   "narrative": "Quantum-Resistant"
+   "sym": "STX",
+   "narrative": "Gaming"
   },
   {
-   "sym": "INJ",
-   "narrative": "Quantum-Resistant"
-  },
-  {
-   "sym": "ALGO",
-   "narrative": "Quantum-Resistant"
-  },
-  {
-   "sym": "SUI",
-   "narrative": "Quantum-Resistant"
-  },
-  {
-   "sym": "XMR",
-   "narrative": "Privacy Coins"
+   "sym": "BEAM",
+   "narrative": "Gaming"
   },
   {
    "sym": "XRP",
-   "narrative": "SEC/CFTC Token"
+   "narrative": "SEC/CFTC Digital Commodities"
+  },
+  {
+   "sym": "ZEC",
+   "narrative": "Privacy Blockchain"
+  },
+  {
+   "sym": "CC",
+   "narrative": "Privacy Blockchain"
+  },
+  {
+   "sym": "INJ",
+   "narrative": "Privacy Blockchain"
   }
  ],
  "raises": []

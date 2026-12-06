@@ -5,5 +5,7 @@ cd ~/bot-trading-fictif && git pull -q
 sudo systemctl restart dashboard alertes quantum-alpha
 sleep 5
 for s in dashboard alertes quantum-alpha fastbots; do echo "$s : $(systemctl is-active $s)"; done
+echo "Version : $(git -C ~/bot-trading-fictif log -1 --format=%cd --date=format:%d/%m-%Hh%M)"
+python3 -c "import json,os;p=json.load(open(os.path.expanduser('~/nexus-data/portfolio.json')));print('Portefeuille :', ', '.join(f\"{x['sym']} {x['qty']}\" for x in p.get('pos',[])) or 'vide (ouvre la page une fois)')" 2>/dev/null || echo "Portefeuille : pas encore cree (ouvre la page Portefeuille une fois)"
 echo
 echo "=== TABLEAU DE BORD MIS A JOUR. Rouvre ton icone Mon QG. ==="

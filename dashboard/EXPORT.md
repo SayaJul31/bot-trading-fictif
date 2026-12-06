@@ -42,3 +42,21 @@ Toujours réécrire le fichier, même s'il n'y a aucune action (liste vide) : le
 - `due` : date limite AAAA-MM-JJ, ou null. Une action dont la date est passée depuis plus de 2 jours n'est plus affichée.
 - `prio` : `haute` ou `normale`. `title` court (60 caractères max), `detail` une ou deux phrases. `link` optionnel.
 - Seulement des actions concrètes que Julien doit faire lui-même. Jamais d'ordre d'achat présenté comme certain : écrire « à envisager ».
+
+
+## Cryptos très attendues (tâche hebdomadaire « 🚀 Cryptos attendues »)
+
+Chemin : `dashboard/data/attendus.json`, réécrit entièrement à chaque passage.
+
+```json
+{"updated": "2026-12-12T20:47:00+01:00",
+ "items": [
+  {"name": "Projet X", "sym": "XYZ", "when": "TGE prévue fin janvier 2027", "narratif": "IA",
+   "raised": "45 M$", "investors": "a16z, Paradigm, Binance Labs",
+   "why": "Une phrase : pourquoi il est attendu (testnet très utilisé, points/airdrop, gros partenaires).",
+   "sharia": "", "sharia_why": ""}
+ ]}
+```
+
+- 5 à 10 projets, du plus attendu au moins attendu. Seulement des projets soutenus par des fonds sérieux (levée ≥ 10 M$).
+- `sharia` : `"x"` si le modèle repose sur le prêt à intérêt, le crédit, le jeu d'argent ; `"w"` si douteux (levier, paris, pur mème) ; sinon `""`. `sharia_why` : quelques mots.

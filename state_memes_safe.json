@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-05 22:32",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-05 22:34",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-05 22:37",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-05 22:39",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-05 22:42",
    "equity": 946.17,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 946.17,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-06 19:40",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-06 19:42",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-06 19:45",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-06 19:47",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3036,7 +3036,6 @@
  "seen": {
   "F1aGWw6nDzqVYig3zpkALMgwX6PpoDRjfjoyShYdpump": 1796007737.6271622,
   "8xve5cvJqtX9YLmSemHKYMpzisMLZ1u7bM13KaxdiLdo": 1795983561.055562,
-  "7ecSKqwuqn5FrY7e4XB2hcPfhdp4xJJMbPaFLNpypump": 1795981513.1410825,
   "AdYMcUXF6weBiz4GiFuko2B5NLEH1qnk6qGfg91Xx4tE": 1795981709.1509624,
   "DL1K4HEdJy9ACFMEchHC6RDRpNM9PRvULJi34mxyzhub": 1795981709.1509624,
   "GnfuzBEKQG7bZ5nvFnUsrWydLzjL9Vd5zE5zW91Y5xQ7": 1795981709.1509624,
@@ -5533,7 +5532,9 @@
   "7onpTdBZTq6JTe6VnXaEe84xdqfhZphbCDphsYo5orYz": 1796585711.8264987,
   "6CXBGPveFKZV2UZDGDHx6TfzV7xATVE6maeuRbXZpump": 1796585711.8264987,
   "48mXKv3KBqqHUXMX4QQG5ugQkvpGnGjXZSdKyoxgHBA7": 1796585711.8264987,
-  "E1euZXxmhJU67yQ1TkrDm4X3uSmwXJruqQWEgJZPpump": 1796585833.268303
+  "E1euZXxmhJU67yQ1TkrDm4X3uSmwXJruqQWEgJZPpump": 1796585833.268303,
+  "At62pQuy77dmy7NDatW5DzZdMc5WkcJX7GVezfghpump": 1796586017.1550531,
+  "Af5DtM4SAeTkvjJRgh21hN7YKMzSdxYkwpQAAw39pump": 1796586017.1550531
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

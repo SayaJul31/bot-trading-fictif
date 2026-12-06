@@ -99,6 +99,12 @@ def card():
             f'<div class=kv><span>🛒 <b>{s}</b> <span class=sub>{movers._px((by.get(s) or {}).get("p"))}</span></span><b>{a} $</b></div>' for s, a in p["split"]) + "</div>"
     if p["opp"]:
         body += f'<div class=kv><span>🎯 <b>Opportunité</b> <span class=sub>{esc(p["opp"][2])}, sur ta poche de {OPP} $</span></span><b>{p["opp"][1]} $</b></div>'
+        try:
+            import sharia
+            if sharia.note(p["opp"][0]):
+                body += f'<div class=sub style="color:#ffd78a">{esc(sharia.note(p["opp"][0]))}</div>'
+        except Exception:
+            pass
     pct = min(100, p["spent"] / MONTH * 100)
     body += (f'<div class=sub style="margin-top:8px">Budget du mois : <b>{p["spent"]:.0f} $</b> dépensés sur {MONTH} $ · reste <b>{p["left"]:.0f} $</b></div>'
              f'<div class=bar style="margin-top:4px"><i style="width:{pct:.0f}%;background:#2fd08a"></i></div>'

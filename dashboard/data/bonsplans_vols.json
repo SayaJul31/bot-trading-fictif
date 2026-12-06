@@ -1,28 +1,36 @@
 {
- "updated": "2026-12-04T20:41:00+01:00",
+ "updated": "2026-12-06T20:41:00+01:00",
  "items": [
   {
    "cat": "vol",
-   "title": "Toulouse → Lisbonne (Ryanair)",
-   "price": "72 € A/R pour 2",
-   "detail": "11 → 14 déc. 2026, direct, petit sac seulement (habituel 145–248 € A/R/pers)",
-   "url": "https://www.opodo.fr/billets-avion/toulouse/TLS/",
+   "title": "Toulouse → Séville (low-cost)",
+   "price": "76 € A/R pour 2",
+   "detail": "23→30 janv. 2027, petit sac seul probable, dispo à 2 à vérifier",
+   "url": "https://www.skyscanner.fr/transport/vols/TLS/SVQ/20270123/20270130/?adultsv2=2&sortby=cheapest",
    "best": false
   },
   {
    "cat": "vol",
-   "title": "Toulouse → Marrakech (Ryanair)",
-   "price": "84 € A/R pour 2",
-   "detail": "4 → 11 janv. 2027, direct, petit sac seulement (moyenne 88 € A/R/pers)",
-   "url": "https://www.momondo.fr/vols/toulouse/maroc",
+   "title": "Toulouse → Venise-Trévise (low-cost)",
+   "price": "74 € A/R pour 2",
+   "detail": "17→22 janv. 2027, petit sac seul probable, dispo à 2 à vérifier",
+   "url": "https://www.skyscanner.fr/transport/vols/TLS/TSF/20270117/20270122/?adultsv2=2&sortby=cheapest",
    "best": false
   },
   {
    "cat": "vol",
-   "title": "Toulouse → Fès (Ryanair)",
-   "price": "98 € A/R pour 2",
-   "detail": "11 → 21 janv. 2027, direct, petit sac seulement (moyenne Maroc janv. ≈ 75 €/pers)",
-   "url": "https://www.opodo.fr/billets-avion/toulouse/TLS/",
+   "title": "Toulouse → Marrakech (low-cost)",
+   "price": "114 € A/R pour 2",
+   "detail": "23→27 janv. 2027, petit sac seul probable, dispo à 2 à vérifier",
+   "url": "https://www.skyscanner.fr/transport/vols/TLS/RAK/20270123/20270127/?adultsv2=2&sortby=cheapest",
+   "best": false
+  },
+  {
+   "cat": "vol",
+   "title": "Toulouse → Londres (low-cost)",
+   "price": "78 € A/R pour 2",
+   "detail": "24→30 janv. 2027, petit sac seul probable, dispo à 2 à vérifier",
+   "url": "https://www.skyscanner.fr/transport/vols/TLS/LON/20270124/20270130/?adultsv2=2&sortby=cheapest",
    "best": false
   }
  ]

@@ -260,7 +260,7 @@ def today_page():
     try:
         v = pf_value()
         if v["total"]:
-            parts.append(card("💼 Mon portefeuille", f'<div class=big>{money(v["total"], "€", 0)}</div><div class=line>Gain ou perte : {money(v["pnl"], "€", 0)} {pc(v["pnl_pct"])}</div>'))
+            parts.append(card("💼 Mon portefeuille", f'<div class=big>{money(v["total"], "$", 0)}</div><div class=line>Gain ou perte : {money(v["pnl"], "$", 0)} {pc(v["pnl_pct"])}</div>'))
         else:
             parts.append(card("💼 Mon portefeuille", '<div class=line>Il est encore vide. Dès ton premier achat (PEA, CTO ou crypto), ajoute-le ici : '
                               'tu verras ta valeur totale, tes gains et ta répartition en un coup d' + chr(39) + 'œil.</div>'
@@ -338,12 +338,18 @@ def quote(sym):
     return {"p": y["p"], "c1": y["c1"], "cur": y["cur"], "kind": "titre"}
 
 
-def to_eur(x, cur, fx):
+def to_usd(x, cur, fx):
+    """Tout le portefeuille est en dollars US (comme Phantom)."""
     if cur in ("USD", "USDT", "USDC", "$"):
-        return x / fx
+        return x
     if cur == "GBp":
-        return x / 100 * 1.17
-    return x
+        return x / 100 * 1.17 * fx
+    if cur == "CHF":
+        return x * 1.13
+    return x * fx          # EUR
+
+
+to_eur = to_usd            # ancien nom garde pour compatibilite
 
 
 def pf_value():
@@ -356,13 +362,13 @@ def pf_value():
             except Exception:
                 q = None
             cur = (q or {}).get("cur") or x.get("cur", "EUR")
-            val = to_eur(q["p"] * x["qty"], cur, fx) if q else None
-            c = to_eur(x["price"] * x["qty"], x.get("cur") or cur, fx)
+            val = to_usd(q["p"] * x["qty"], cur, fx) if q else None
+            c = to_usd(x["price"] * x["qty"], x.get("cur") or cur, fx)
             rows.append(dict(x, q=q, val=val, cost=c, pnl=(val - c) if val is not None else None))
             if val is not None:
                 tot += val
                 cost += c
-        cash = sum(to_eur(c["amount"], c.get("cur", "EUR"), fx) for c in p["cash"])
+        cash = sum(to_usd(c["amount"], c.get("cur", "EUR"), fx) for c in p["cash"])
         return {"rows": rows, "cash": cash, "cash_list": p["cash"], "total": tot + cash, "invested": tot,
                 "pnl": tot - cost, "pnl_pct": (tot / cost - 1) * 100 if cost else None, "fx": fx}
     return nexus.cached("pfv", 60, f)["data"]
@@ -373,11 +379,11 @@ def pf_page(msg=""):
     parts = ['<h1>💼 Mon portefeuille</h1>', tabs("pf")]
     if msg:
         parts.append(f'<div class=banner style="background:{B}">{esc(msg)}</div>')
-    parts.append(card("Valeur totale", f'<div class=big>{money(v["total"], "€", 0)}</div>'
-                      f'<div class=kv><span>💵 Liquidités</span><b>{money(v["cash"], "€", 0)}</b></div>'
-                      f'<div class=kv><span>📦 Placé</span><b>{money(v["invested"], "€", 0)}</b></div>'
-                      f'<div class=kv><span>Gain ou perte latent</span><b>{money(v["pnl"], "€", 0)} {pc(v["pnl_pct"])}</b></div>'
-                      f'<div class=sub style="margin-top:6px">Prix en direct (Binance, Yahoo). 1 € = {v["fx"]:.3f} $.</div>'))
+    parts.append(card("Valeur totale", f'<div class=big>{money(v["total"], "$", 0)}</div>'
+                      f'<div class=kv><span>💵 Liquidités</span><b>{money(v["cash"], "$", 0)}</b></div>'
+                      f'<div class=kv><span>📦 Placé</span><b>{money(v["invested"], "$", 0)}</b></div>'
+                      f'<div class=kv><span>Gain ou perte latent</span><b>{money(v["pnl"], "$", 0)} {pc(v["pnl_pct"])}</b></div>'
+                      f'<div class=sub style="margin-top:6px">Tout est en dollars US. Prix en direct (Binance, Yahoo). 1 € = {v["fx"]:.3f} $.</div>'))
     # répartition
     groups = {}
     for r in v["rows"]:
@@ -388,12 +394,12 @@ def pf_page(msg=""):
     if v["total"]:
         cols = {"PEA": G, "CTO": B, "Crypto": O, "Liquidités": "#8b9bab"}
         bar = "".join(f'<i style="width:{g / v["total"] * 100:.1f}%;background:{cols.get(k, B)}"></i>' for k, g in groups.items())
-        leg = "".join(f'<div class=kv><span><span style="color:{cols.get(k, B)}">●</span> {esc(k)}</span><span>{money(g)} · {g / v["total"] * 100:.0f} %</span></div>' for k, g in groups.items())
+        leg = "".join(f'<div class=kv><span><span style="color:{cols.get(k, B)}">●</span> {esc(k)}</span><span>{money(g, "$")} · {g / v["total"] * 100:.0f} %</span></div>' for k, g in groups.items())
         crypto = groups.get("Crypto", 0)
         stocks = groups.get("PEA", 0) + groups.get("CTO", 0)
         stress = crypto * 0.30 + stocks * 0.20
         parts.append(card("🧩 Répartition", f'<div class=bar>{bar}</div><div style="margin-top:8px">{leg}</div>'
-                          f'<div class=line style="margin-top:8px">🧯 <b>Si la crypto perd 30 % et les actions 20 %</b> : tu perdrais environ <b class=dn>{money(stress)}</b> '
+                          f'<div class=line style="margin-top:8px">🧯 <b>Si la crypto perd 30 % et les actions 20 %</b> : tu perdrais environ <b class=dn>{money(stress, "$")}</b> '
                           f'({(stress / v["total"] * 100) if v["total"] else 0:.0f} % du total).</div>'))
     # positions
     if v["rows"]:
@@ -402,7 +408,7 @@ def pf_page(msg=""):
             q = r["q"]
             rows += (f'<div class=kv><span><b>{esc(r["label"] or r["sym"])}</b> <span class=sub>{esc(r["env"])} · {r["qty"]:g} × {r["price"]:g} {esc(r.get("cur", ""))}</span>'
                      f'<br><span class=sub>{"jour " + pc(q["c1"]) if q else "cours indisponible"}</span></span>'
-                     f'<span style="text-align:right">{money(r["val"])}<br>{pc((r["pnl"] / r["cost"] * 100) if r["pnl"] is not None and r["cost"] else None)}'
+                     f'<span style="text-align:right">{money(r["val"], "$")}<br>{pc((r["pnl"] / r["cost"] * 100) if r["pnl"] is not None and r["cost"] else None)}'
                      f'<form method=post action="/pf" style="margin:4px 0 0"><input type=hidden name=act value=del><input type=hidden name=id value="{esc(r["id"])}">'
                      f'<button class=btn style="background:#3a2328;padding:4px 8px;font-size:12px">Retirer</button></form></span></div>')
         parts.append(card("📦 Mes positions", rows))

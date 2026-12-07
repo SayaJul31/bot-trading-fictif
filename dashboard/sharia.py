@@ -88,9 +88,8 @@ def badge(sym):
     if not f:
         return ""
     lv, why = f
-    if lv == "x":
-        return f' <span title="{why}" style="background:#5a1f26;color:#ffb3b3;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700">⛔ non halal ?</span>'
-    return f' <span title="{why}" style="background:#4a3a12;color:#ffd78a;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700">⚠️ charia ?</span>'
+    ico = "⛔" if lv == "x" else "⚠️"
+    return f' <span title="{why}" style="font-size:12px">{ico}</span>'
 
 
 def note(sym):

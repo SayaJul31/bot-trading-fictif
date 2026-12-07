@@ -1,5 +1,5 @@
 """📊 Bilan du dimanche : la semaine en un coup d'œil (patrimoine, muscu, calories, poids, DCA, Salwa, entretien),
-calculé par le serveur et envoyé par notification et e-mail, sans crédit Claude (une phrase de l'IA gratuite si elle est branchée)."""
+calculé par le serveur et affiché sur le site seulement, sans crédit Claude (une phrase de l'IA gratuite si elle est branchée)."""
 import os, json, time, datetime, html
 import nexus
 
@@ -125,8 +125,7 @@ def card():
 def run():
     b = compute()
     os.makedirs(DATA, exist_ok=True)
-    json.dump(b, open(FILE, "w"), ensure_ascii=False)
-    send(b)
+    json.dump(b, open(FILE, "w"), ensure_ascii=False)     # affiché sur le site seulement (pas de notification ni d'e-mail, à sa demande)
     try:
         __import__("fast").kick()
     except Exception:

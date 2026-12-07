@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-06 05:58",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-06 06:00",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-06 06:03",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-06 06:05",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-06 06:08",
    "equity": 950.0,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 950.0,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-07 03:06",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-07 03:08",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-07 03:11",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-07 03:13",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3021,7 +3021,6 @@
  ],
  "seen": {
   "Ht1Zp3yYmW4QNvYKHFa1hGwYMANU6YDrztSKFnudMMYn": 1796072378.7650533,
-  "2pzAL1WFNu6MJApbu5fQv1fzjbyoHNVUdFJ3Sgikpump": 1796008040.7620473,
   "8G4zKptxSX72dQV24FxpxWTRj4JgpWsZ3mD5xiZSpump": 1796009562.4689803,
   "3o5UNaSg2DDgXLqM8aRQMEg1hY31dNxLkkk4c6ar5xfm": 1796009562.4689803,
   "7NiQBuSDAwEVg3HuywiMehbGbC9kxJSuTKnBdbAEpump": 1796010001.6537802,
@@ -5519,7 +5518,10 @@
   "9YeVSmQssATfrNRsCcS8kA87bReB2AJ9L6EQnFdoHCaz": 1796611975.7589529,
   "8h7utURBcRQNUKQk5jri3Wvks8bbhJLR4YxTMugcfeet": 1796612160.4592912,
   "7EqY1xm4UzB7knWkSUy9qq8Cc5H8vgKT4pw88sSgpump": 1796612160.4592912,
-  "Bf1GjDfoG5yh8xXh9sAXhkk4AFJy93HwV5tCtb7Bpump": 1796612465.0727549
+  "Bf1GjDfoG5yh8xXh9sAXhkk4AFJy93HwV5tCtb7Bpump": 1796612465.0727549,
+  "BJQ4iP67YKKcDRxrKUyqMW7GkUwcQMHVDTNPKbfiE8ui": 1796612771.0697787,
+  "AZjYocLo1SC2gaAXzazLbD1KQSbch5ts6kbPxUFpump": 1796612892.3791978,
+  "EHngp44ZbNPLJCPLSypboZz7SLXCjfsVkx4gEnp7pump": 1796613073.2652526
  },
  "reserve": 0.0
 }

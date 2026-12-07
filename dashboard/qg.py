@@ -145,6 +145,12 @@ def meteo():
 
 
 # ---------------- Aujourd'hui ----------------
+def fold(title, body):
+    """Carte repliée : une seule ligne, on l'ouvre d'un appui (pour ce qu'on regarde moins souvent)."""
+    return (f'<details class=card style="padding:12px 14px"><summary class=t style="cursor:pointer;list-style:none;margin:0">{title} '
+            f'<span class=sub style="float:right">▾</span></summary><div style="margin-top:8px">{body}</div></details>')
+
+
 def card(title, body, col=None):
     st = f' style="border-left:4px solid {col};box-shadow:0 10px 30px rgba(0,0,0,.28),inset 4px 0 18px -10px {col}"' if col else ""
     return f'<div class=card{st}><div class=t>{title}</div>{body}</div>'
@@ -159,6 +165,11 @@ def today_page():
     except Exception:
         pass
     S = {"jour": [], "marche": [], "argent": [], "radar": []}
+    try:
+        import movers
+        parts.append(movers.searchbox())
+    except Exception:
+        pass
     try:
         import baleines
         b_tape, b_card = baleines.block()
@@ -245,10 +256,12 @@ def today_page():
     except Exception:
         pass
     if b_card:
-        S["radar"].append(b_card)
+        S["radar"].append(fold("🐋 Les baleines", b_card))
     try:
         import plus
-        S["radar"].append(plus.bons_plans_card())
+        bp = plus.bons_plans_card()
+        if bp:
+            S["radar"].append(fold("🎁 Bons plans d" + chr(39) + "hier", bp))
     except Exception:
         pass
     # prochains rendez-vous
@@ -262,7 +275,7 @@ def today_page():
                     ev.append((dd, c["t"]))
         ev.sort()
         if ev:
-            S["jour"].append(card("📅 Cette semaine et la suivante", "".join(
+            S["jour"].append(fold("📅 Cette semaine et la suivante", "".join(
                 f'<div class=kv><span>{esc(t)}</span><b>{"aujourd" + chr(39) + "hui" if dd == 0 else "demain" if dd == 1 else "J-" + str(dd)}</b></div>' for dd, t in ev[:5])))
     except Exception:
         pass
@@ -275,7 +288,7 @@ def today_page():
             if qa:
                 emo, txt, _ = D.REG.get(D.regime(), D.REG["chauffe"])
                 qa_line = f'<div class=kv><span>🧠 Quantum Alpha</span><span>{money(qa[1], "€", 2)} {D.pct(qa[1])}</span></div><div class=sub>{emo} {esc(txt)}</div>'
-            S["argent"].append(card("🤖 Mes bots (argent fictif)",
+            S["argent"].append(fold("🤖 Mes bots (argent fictif)",
                               f'<div class=kv><span>🥇 {esc(best[0])}</span><span>{money(best[1])} {D.pct(best[1])}</span></div>'
                               f'<div class=kv><span>🐢 {esc(worst[0])}</span><span>{money(worst[1])} {D.pct(worst[1])}</span></div>{qa_line}'
                               '<a class=btn href="/?t=trading" style="margin-top:10px">Voir le classement</a>'))

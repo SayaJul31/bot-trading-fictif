@@ -291,7 +291,9 @@ def trow(x, mid=None, hold=None):
         note = "" if x.get("y") else sharia.note(x["s"])
     except Exception:
         note = ""
-    links = (f'<a class=btn href="https://finance.yahoo.com/quote/{esc(x["y"])}" target=_blank>📈 Graphique</a>' if x.get("y") else
+    bell = (f'<button type=button class=btn style="background:#4a3a12;flex:0 0 auto" '
+            f'onclick="qgAl(\'{esc(x["s"])}\',\'{"a" if x.get("y") else "c"}\',\'{_px(x.get("p"))}\')">🔔</button>')
+    links = bell + (f'<a class=btn href="https://finance.yahoo.com/quote/{esc(x["y"])}" target=_blank>📈 Graphique</a>' if x.get("y") else
              f'<a class=btn href="https://www.tradingview.com/chart/?symbol={esc(x["s"])}USDT" target=_blank>📈 Graphique</a>'
              + (f'<a class=btn href="https://www.coingecko.com/fr/pi%C3%A8ces/{esc(x["id"])}" target=_blank style="background:#2a3542">ℹ️ Fiche</a>' if x.get("id") else ""))
     return (f'<details class=mr data-s="{esc(x["s"])}" data-p="{x.get("p") or 0}" data-m="{mval if isinstance(mval, (int, float)) else 0}" '
@@ -425,6 +427,9 @@ def card():
     except Exception:
         shm = {}
     import json as _j
+    out += ('<script>function qgAl(s,k,p){var v=prompt("🔔 Préviens-moi quand "+s+" atteint quel prix (en $) ?\\nPrix actuel : "+p,"");'
+            'if(!v)return;var f=document.createElement("form");f.method="post";f.action="/qg";[["act","pxadd"],["sym",s],["k",k],["px",v]].forEach(function(a){'
+            'var i=document.createElement("input");i.type="hidden";i.name=a[0];i.value=a[1];f.appendChild(i)});document.body.appendChild(f);f.submit()}</script>')
     out += JS.replace("__SH__", _j.dumps(shm, ensure_ascii=False)).replace("__HOLD__", _j.dumps({k: round(v, 6) for k, v in hold.items()}))
     out += ('<div class=sub style="margin-top:8px">Touche une ligne pour l' + chr(39) + 'aperçu (graphique 7 jours, records, volume, liens) · touche un titre de colonne pour trier. '
             'CoinGecko, mis à jour toutes les 3 min. ⛔/⚠️ = avis charia indicatif. Information, pas un conseil.</div>')

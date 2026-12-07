@@ -173,7 +173,65 @@ def watchlist():
         syms = [p["sym"] for p in qg.pf_load().get("pos", []) if p.get("env") == "Crypto"]
     except Exception:
         syms = []
-    return list(dict.fromkeys(WATCH + syms))
+    try:
+        import moi
+        wl = [x["label"].upper() for x in moi.load_wl() if x.get("env") == "Crypto"]
+    except Exception:
+        wl = []
+    return list(dict.fromkeys(WATCH + syms + wl))
+
+
+THEMES = {"SEMI": "Semi-conducteurs", "CLOUD": "Cloud et IA", "ENER": "Énergie", "DEF": "Défense", "SANTE": "Santé", "AUTRE": "Autre"}
+
+
+def stocks():
+    """Actions et ETF de la liste de suivi (Yahoo), prix convertis en dollars, variation 1 jour et 5 jours de bourse."""
+    import os, json, urllib.parse
+    disk = os.path.expanduser("~/nexus-data/stocks_last.json")
+    def f():
+        import moi
+        items = [x for x in moi.load_wl() if x.get("env") != "Crypto" and (x.get("src") or "").startswith("y:")]
+        syms = [x["src"][2:] for x in items] + ["EURUSD=X", "CNY=X", "KRW=X"]
+        res = {}
+        for i in range(0, len(syms), 20):
+            res.update(nexus.get("https://query1.finance.yahoo.com/v8/finance/spark?symbols=" + urllib.parse.quote(",".join(syms[i:i + 20]), safe=",")
+                                 + "&range=1mo&interval=1d", timeout=20) or {})
+            time.sleep(0.4)
+        last = lambda k: [c for c in ((res.get(k) or {}).get("close") or []) if c]
+        eur = (last("EURUSD=X") or [1.08])[-1]
+        cny = (last("CNY=X") or [7.2])[-1]
+        krw = (last("KRW=X") or [1400])[-1]
+        out = []
+        for x in items:
+            y = x["src"][2:]
+            c = last(y)
+            if len(c) < 2:
+                continue
+            k = 1.0
+            if y.endswith((".PA", ".AS", ".DE", ".MI")):
+                k = eur
+            elif y.endswith(".SS"):
+                k = 1 / cny
+            elif y.endswith(".KS"):
+                k = 1 / krw
+            out.append({"s": x["label"], "n": x["name"], "y": y, "p": c[-1] * k, "c24": (c[-1] / c[-2] - 1) * 100,
+                        "c7": (c[-1] / c[-6] - 1) * 100 if len(c) >= 6 else None, "c1h": None, "spark": c,
+                        "sub": THEMES.get(x.get("theme"), x.get("theme") or ""), "mc": 0, "v": 0})
+        if not out:
+            raise RuntimeError("Yahoo vide")
+        try:
+            os.makedirs(os.path.dirname(disk), exist_ok=True)
+            json.dump(out, open(disk, "w"))
+        except Exception:
+            pass
+        return out
+    d = nexus.cached("stocks_wl", 600, f)["data"]
+    if not d:
+        try:
+            d = json.load(open(disk))
+        except Exception:
+            d = []
+    return d or []
 
 
 def _holdings():
@@ -230,14 +288,15 @@ def trow(x, mid=None, hold=None):
         det.append(f'<div><span class=sub>30 jours</span><b>{x["c30"]:+.0f} %</b></div>'.replace(".", ","))
     try:
         import sharia
-        note = sharia.note(x["s"])
+        note = "" if x.get("y") else sharia.note(x["s"])
     except Exception:
         note = ""
-    links = (f'<a class=btn href="https://www.tradingview.com/chart/?symbol={esc(x["s"])}USDT" target=_blank>📈 Graphique</a>'
+    links = (f'<a class=btn href="https://finance.yahoo.com/quote/{esc(x["y"])}" target=_blank>📈 Graphique</a>' if x.get("y") else
+             f'<a class=btn href="https://www.tradingview.com/chart/?symbol={esc(x["s"])}USDT" target=_blank>📈 Graphique</a>'
              + (f'<a class=btn href="https://www.coingecko.com/fr/pi%C3%A8ces/{esc(x["id"])}" target=_blank style="background:#2a3542">ℹ️ Fiche</a>' if x.get("id") else ""))
     return (f'<details class=mr data-s="{esc(x["s"])}" data-p="{x.get("p") or 0}" data-m="{mval if isinstance(mval, (int, float)) else 0}" '
             f'data-d="{x.get("c24") or 0}" data-w="{x.get("c7") or 0}"><summary class=mrow>'
-            f'<span class=mc1>{_logo(x)}<span><b>{esc(x["s"])}</b><br><span class=sub>#{x.get("r") or "?"}{_sh(x["s"])}{mine}</span></span></span>'
+            f'<span class=mc1>{_logo(x)}<span><b>{esc(x["s"])}</b><br><span class=sub>{esc(x["sub"]) if x.get("sub") else "#" + str(x.get("r") or "?") + _sh(x["s"])}{mine}</span></span></span>'
             f'<span class=mpx>{_px(x.get("p"))}</span><span>{midcell}</span><span>{_chip(x.get("c24"))}</span><span>{_chip(x.get("c7"))}</span><span class=msp>{sp}</span></summary>'
             f'<div class=mdet><div style="display:flex;align-items:center;gap:10px">{_logo(x, 34)}<div><b style="font-size:16px">{esc(x.get("n") or x["s"])}</b>'
             f'<div class=sub>{_px(x.get("p"))} · 7 derniers jours</div></div></div>'
@@ -332,11 +391,16 @@ def card():
     for t in trending_full()[:10]:
         tr.append(dict(t, **{k: v for k, v in (by.get(t["s"]) or {}).items() if v is not None}))
     mine = [by[s] for s in watchlist() if s in by]
+    try:
+        stk = stocks()
+    except Exception:
+        stk = []
     H = lambda x: hold.get(x["s"])
     dist = lambda k: (lambda x: (k.upper(), x.get(k + "c"), f'<span class=sub style="font-size:12px">{(x.get(k + "c") or 0):+.0f}%</span>' + (" 🆕" if _recent(x.get(k + "d")) else "")))
     tabs = [
         ("🔥 Chaudes", [(t[1], ("1h", t[1].get("c1h"), None)) for t in hh], "Beaucoup de volume par rapport à leur taille, mouvement sur 1 h, 🔎 très recherchées."),
         ("⭐ Les miennes", [(x, None) for x in mine], "Tes cryptos et celles de ton portefeuille."),
+        ("📈 Mes actions", [(x, None) for x in stk], "Tes actions et ETF suivis, prix convertis en dollars · variation sur 1 jour et 5 jours de bourse (Yahoo)."),
         ("🔎 Recherches", [(x, None) for x in tr], "Les plus recherchées sur CoinGecko (tout le marché, 24 h)."),
         ("🚀 Hausses", [(x, None) for x in up], "Plus fortes hausses sur 24 h (capitalisation > 20 M$)."),
         ("🩸 Baisses", [(x, None) for x in dn], "Plus fortes baisses sur 24 h (capitalisation > 20 M$)."),

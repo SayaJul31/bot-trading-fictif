@@ -400,7 +400,11 @@ def plus_page():
         f'<span style="font-size:30px">{i}</span>{t}{f"<span class=dot>{b[k]}</span>" if b.get(k) else ""}</a>' for k, i, t, c in tiles)
     grid += ('<a href="/nexus" style="grid-column:1/3;display:flex;justify-content:center;align-items:center;gap:8px;padding:14px;border-radius:18px;'
              'background:color-mix(in srgb,#4f9bd9 18%,#141c27);border:1px solid color-mix(in srgb,#4f9bd9 40%,transparent);color:#fff;text-decoration:none;font-weight:800">📊 Market Nexus</a></div>')
-    parts = ['<h1>☰ Plus</h1>', tabs("plus"), grid, C.get("meteo", ""), C.get("rdv", "")]
+    link = ('<div class=card><div class=t>🔗 Adresse du site</div><div class=line id=qgurl style="word-break:break-all"></div>'
+            '<a class=btn id=qgsaf target=_blank style="margin-top:6px">📲 Ouvrir dans Safari</a>'
+            '<div class=sub style="margin-top:6px">Pour remettre l' + chr(39) + 'icône sur ton écran d' + chr(39) + 'accueil : ouvre dans Safari, bouton Partager, puis « Sur l' + chr(39) + 'écran d' + chr(39) + 'accueil ».</div>'
+            '<script>var o=location.origin+"/";document.getElementById("qgurl").textContent=o;document.getElementById("qgsaf").href=o</script></div>')
+    parts = ['<h1>☰ Plus</h1>', tabs("plus"), grid, C.get("meteo", ""), C.get("rdv", ""), link]
     return D.shell("".join(parts), refresh=600)
 
 

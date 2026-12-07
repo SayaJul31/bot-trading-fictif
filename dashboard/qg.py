@@ -204,10 +204,10 @@ def _blocks(want):
                 C["priere"] = card("🕌 Prière · Mosquée du Mirail", pb)
         except Exception:
             pass
-    if ok("pourquoi"):
+    if ok("pourquoi") or ok("pourquoi_court"):
         try:
             import pourquoi
-            pq = pourquoi.card()
+            pq = pourquoi.card(short=ok("pourquoi_court"))
             if pq:
                 C["pourquoi"] = card("📰 Le marché en 2 phrases", pq)
         except Exception:
@@ -345,7 +345,7 @@ def _secs(C, layout):
 
 def today_page():
     now = datetime.datetime.now()
-    C = _blocks({"search", "tape", "plan", "priere", "pourquoi", "cycle", "serveur", "marches", "afaire", "pf"})
+    C = _blocks({"search", "tape", "plan", "priere", "pourquoi_court", "cycle", "serveur", "marches", "afaire", "pf"})
     parts = [C.get("mood", ""), f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · {now:%H:%M}</div>', tabs("today")]
     try:
         import vie

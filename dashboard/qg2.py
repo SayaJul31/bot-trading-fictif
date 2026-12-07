@@ -324,6 +324,9 @@ def protocole_card(d):
 
 def post(form):
     g = lambda k: (form.get(k, [""])[0] or "").strip()
+    if g("act") == "dcabuy":
+        import plan
+        return qg.pf_page(plan.buy(form))
     if g("act") in ("pxadd", "pxdel"):
         import alertes_prix
         return alertes_prix.post(form)

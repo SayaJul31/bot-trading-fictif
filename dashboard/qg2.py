@@ -431,6 +431,9 @@ def protocole_card(d):
 
 def post(form):
     g = lambda k: (form.get(k, [""])[0] or "").strip()
+    if g("act") == "iaask":
+        import ia
+        return ia.post(form)
     if g("act") == "dcabuy":
         import plan
         return qg.pf_page(plan.buy(form))

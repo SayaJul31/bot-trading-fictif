@@ -255,6 +255,9 @@ def perso_page(msg=""):
 # ---------------- formulaires ----------------
 def post(form):
     g = lambda k: (form.get(k, [""])[0] or "").strip()
+    if g("act") in ("pxadd", "pxdel"):
+        import alertes_prix
+        return alertes_prix.post(form)
     if g("act") in ("memeadd", "memedel"):
         import memes
         return memes.post(form)

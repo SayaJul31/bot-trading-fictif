@@ -266,6 +266,31 @@ ENTRETIEN = [("torse", "Torse · tondeuse sabot 3-6 mm", 14, 21), ("aisselles", 
              ("crane", "Crâne · rasage court", 3, 5), ("esthe", "Dos, épaules, nuque · esthéticienne", 28, 35)]
 
 
+PHOTOS = os.path.join(DATA, "photos")
+
+
+def calphoto(b64, comment=""):
+    """Photo d'un repas : l'IA écrit ce qu'elle voit, puis le calcul habituel prend le relais (écran de vérification)."""
+    import base64 as _b, nutri, ia
+    raw_ = _b.b64decode(b64)
+    if len(raw_) > 4_000_000:
+        return False, "Photo trop lourde."
+    os.makedirs(PHOTOS, exist_ok=True)
+    name = datetime.datetime.now().strftime("%Y%m%d-%H%M%S") + ".jpg"
+    open(os.path.join(PHOTOS, name), "wb").write(raw_)
+    try:
+        txt, src = ia.vision(b64, comment[:200])
+    except Exception as e:
+        return False, f"L" + chr(39) + f"IA n" + chr(39) + f"a pas pu lire la photo ({e}). Réessaie ou écris ton repas."
+    if txt.strip().upper().startswith("RIEN"):
+        return False, "Je ne vois pas de nourriture sur cette photo."
+    items, unk = nutri.parse(txt + ((", " + comment) if comment else ""))
+    d = load()
+    d["calpend"] = {"day": datetime.date.today().isoformat(), "text": txt[:200], "items": items, "unk": unk[:6], "photo": name, "src": src}
+    save(d)
+    return True, "ok"
+
+
 def calories_card(d):
     import nutri
     today = datetime.date.today()
@@ -278,7 +303,7 @@ def calories_card(d):
     bars = "".join(f'<div class=kv style="padding:3px 6px"><span>{lbl}</span><span><b>{sm[m]}</b> / {MACRO_GOAL[m]} g</span></div>'
                    f'<div class=bar style="height:6px;margin:0 6px 4px"><i style="width:{min(100, sm[m] / MACRO_GOAL[m] * 100):.0f}%;background:{c}"></i></div>'
                    for m, lbl, c in (("p", "🥩 Protéines", "#5aa9ff"), ("l", "🥑 Lipides", "#e0a030"), ("g", "🍚 Glucides", "#8b6cff")))
-    rows = "".join(f'<div class=kv><span>{esc(x["n"])} <span class=sub>{x["k"]} kcal · P {x.get("p", 0):g} · L {x.get("l", 0):g} · G {x.get("g", 0):g}</span></span>'
+    rows = "".join(f'<div class=kv><span>{(chr(60) + "img src=/photo/" + esc(x["ph"]) + " style=" + chr(34) + "width:34px;height:34px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:6px" + chr(34) + ">") if x.get("ph") else ""}{esc(x["n"])} <span class=sub>{x["k"]} kcal · P {x.get("p", 0):g} · L {x.get("l", 0):g} · G {x.get("g", 0):g}</span></span>'
                    f'{form("caldel", {"i": str(i)}, "✕")}</div>' for i, x in enumerate(L))
     # aperçu en attente de confirmation
     pend = d.get("calpend")
@@ -293,7 +318,8 @@ def calories_card(d):
                     f'<select name=m{i} style="width:auto;padding:6px">{sel}</select></div>')
         unk = (f'<div class=sub style="color:#ffd78a">Pas reconnu : {esc(", ".join(pend["unk"]))}. Ajoute-le à la main en dessous si besoin.</div>' if pend.get("unk") else "")
         prev = ('<div style="background:rgba(90,169,255,.10);border-radius:12px;padding:8px 10px;margin:8px 0">'
-                f'<div class=sub>J' + chr(39) + f'ai compris « {esc(pend["text"])} » :</div>'
+                + (f'<img src="/photo/{esc(pend["photo"])}" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-bottom:6px">' if pend.get("photo") else "")
+                + f'<div class=sub>{"📷 L" + chr(39) + "IA voit" if pend.get("photo") else "J" + chr(39) + "ai compris"} « {esc(pend["text"])} » :</div>'
                 + (f'<form method=post action="/qg"><input type=hidden name=act value=calok>{its}{unk}'
                    '<div style="display:flex;gap:6px;margin-top:6px"><button class=btn style="flex:1">✅ Ajouter</button></form>'
                    + form("calcancel", {}, "Annuler") + '</div>' if pend["items"] else
@@ -307,6 +333,16 @@ def calories_card(d):
     return qg.card("🍽️ Calories du jour",
                    '<form method=post action="/qg" style="display:flex;gap:6px;margin-bottom:6px"><input type=hidden name=act value=calparse>'
                    '<input name=t placeholder="Qu' + chr(39) + 'as-tu mangé ? ex. 1 crêpe banane beurre de cacahuète" required autocomplete=off><button class=btn>Calculer</button></form>'
+                   + '<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><label class=btn style="flex:0 0 auto;padding:8px 12px;background:#24384d">📷 Photo'
+                   '<input type=file accept="image/*" id=calph style="display:none"></label><input id=calcm placeholder="Commentaire (facultatif) : grande portion, avec huile…" style="flex:1"></div>'
+                   '<div id=calst class=sub></div>'
+                   '<script>(function(){var i=document.getElementById("calph");if(!i)return;i.onchange=function(){var f=i.files[0];if(!f)return;'
+                   'var st=document.getElementById("calst");st.textContent="⏳ Analyse de la photo…";var im=new Image();im.onload=function(){'
+                   'var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);'
+                   'c.getContext("2d").drawImage(im,0,0,c.width,c.height);var b=c.toDataURL("image/jpeg",0.8).split(",")[1];'
+                   'fetch("/api/calphoto",{method:"POST",headers:{"Content-Type":"application/json","X-QG":"1"},body:JSON.stringify({img:b,c:document.getElementById("calcm").value})})'
+                   '.then(function(r){return r.json()}).then(function(j){if(j.ok){location.href="/?t=sante&r="+Date.now()}else{st.textContent="❌ "+(j.msg||"Erreur")}})'
+                   '.catch(function(){st.textContent="❌ Pas de réponse du serveur"})};im.onerror=function(){st.textContent="❌ Photo illisible"};im.src=URL.createObjectURL(f)}})()</script>'
                    + prev +
                    f'<div class=big>{tot} <span class=sub style="font-size:16px">/ {CAL_GOAL} kcal</span></div>'
                    f'<div class=bar style="margin:4px 0 8px"><i style="width:{pct:.0f}%;background:{col}"></i></div>{bars}'
@@ -499,7 +535,7 @@ def post(form):
             tk, tp, tl, tg = tk + kc, tp + p_, tl + l_, tg + g_
             names.append(nutri.label(k_) + ("" if m_ == 1 else f" ×{m_:g}"))
         if names:
-            d.setdefault("cal", {}).setdefault(today, []).append({"n": (pend.get("text") or ", ".join(names))[:80], "k": round(tk), "p": round(tp, 1), "l": round(tl, 1), "g": round(tg, 1)})
+            d.setdefault("cal", {}).setdefault(today, []).append({"ph": pend.get("photo", ""), "n": (pend.get("text") or ", ".join(names))[:80], "k": round(tk), "p": round(tp, 1), "l": round(tl, 1), "g": round(tg, 1)})
             d["cal"] = dict(sorted(d["cal"].items())[-60:])
         d.pop("calpend", None)
         back, msg = "sante", f"Ajouté : {round(tk)} kcal ✅"

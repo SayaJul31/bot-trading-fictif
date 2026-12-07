@@ -104,9 +104,18 @@ def _pc(x):
 
 
 def _px(p):
+    """Prix lisible, sans notation scientifique : 77 412 $ · 2,06 $ · 0,1123 $ · 0,00000377 $."""
     if p is None:
         return "-"
-    return f"{p:,.0f} $".replace(",", " ") if p >= 100 else f"{p:.2f} $" if p >= 1 else f"{p:.4g} $"
+    if p >= 100:
+        return f"{p:,.0f} $".replace(",", " ")
+    if p >= 1:
+        return f"{p:.2f} $".replace(".", ",")
+    if p <= 0:
+        return "0 $"
+    import math
+    dec = min(12, max(4, -int(math.floor(math.log10(p))) + 3))
+    return (f"{p:.{dec}f}".rstrip("0").rstrip(".") + " $").replace(".", ",")
 
 
 def _sh(sym):
@@ -251,7 +260,9 @@ CSS = ("<style>"
        ".mdet{padding:10px 8px 12px;margin:4px 0 8px;border-radius:12px;background:rgba(255,255,255,.04)}"
        ".mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mgrid div{display:flex;flex-direction:column;background:rgba(255,255,255,.04);padding:6px 8px;border-radius:8px}"
        ".mdet .btn{flex:1;text-align:center;padding:8px}"
-       "@media (max-width:420px){.mhead,.mrow{grid-template-columns:minmax(0,1.5fr) .95fr .75fr .75fr .75fr 48px}.msp svg{width:48px}}"
+       "@media (max-width:420px){.mhead,.mrow{grid-template-columns:minmax(0,1.5fr) .95fr .75fr .75fr .75fr 48px}.msp svg{width:48px}"
+       ".tp.h1 .mhead>span:nth-child(3),.tp.h1 .mrow>span:nth-child(3){display:none}"
+       ".tp.h1 .mhead,.tp.h1 .mrow{grid-template-columns:minmax(0,1.9fr) 1.1fr .8fr .8fr 48px}.mpx{font-size:12px}}"
        "#msq{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;font-size:15px}"
        "</style>")
 
@@ -339,7 +350,7 @@ def card():
     out += '<div class=tl>' + "".join(f'<label for=mv{i}>{n}</label>' for i, (n, _, _) in enumerate(tabs)) + "</div>"
     for i, (n, rows, note) in enumerate(tabs):
         mlab = (rows[0][1] or ("1h",))[0] if rows else "1h"
-        out += (f'<div class="tp tp{i}"><div class=sub style="margin:0 2px 4px">{note}</div>'
+        out += (f'<div class="tp tp{i}{" h1" if mlab == "1h" else ""}"><div class=sub style="margin:0 2px 4px">{note}</div>'
                 f'<div class=mhead><span data-k=s>Crypto</span><span data-k=p>Prix</span><span data-k=m>{mlab}</span><span data-k=d>24h</span><span data-k=w>7j</span><span>7 jours</span></div>'
                 + ("".join(trow(x, mid, H(x)) for x, mid in rows) or '<div class=sub style="padding:10px 2px">Rien pour l' + chr(39) + 'instant.</div>') + "</div>")
     out += "<style>" + "".join(f"#mv{i}:checked~.tl label[for=mv{i}]{{background:#5aa9ff;color:#07121d}}#mv{i}:checked~.tp{i}{{display:block}}" for i in range(len(tabs))) + "</style></div>"

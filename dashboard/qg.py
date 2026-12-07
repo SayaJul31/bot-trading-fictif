@@ -172,6 +172,14 @@ def card(title, body, col=None):
     return f'<div class=card{st}><div class=t>{title}</div>{body}</div>'
 
 
+def _due(n):
+    """Échéance lisible : en retard (2 j), aujourd'hui, demain, J-5."""
+    if n is None or n > 7:
+        return ""
+    t = f"en retard ({-n} j)" if n < 0 else "aujourd" + chr(39) + "hui" if n == 0 else "demain" if n == 1 else f"J-{n}"
+    return f' <b style="color:{R}">· {t}</b>'
+
+
 def _blocks(want):
     """Prépare les cartes demandées (chaque carte est indépendante : si l'une plante, les autres s'affichent)."""
     C = {}
@@ -262,7 +270,7 @@ def _blocks(want):
             L = a["actions"]
             icon = {"achat": "💰", "admin": "📅", "business": "🕌", "radar": "📊", "mail": "📧", "important": "📬", "facture": "🧾"}
             rows = "".join(f'<div class=line>{icon.get(x.get("type"), "📌")} {esc(x.get("title"))}'
-                           f'{" <b style=color:" + R + ">· J-" + str(x["in"]) + "</b>" if x.get("in") is not None and x["in"] <= 7 else ""}</div>' for x in L[:4])
+                           f'{_due(x.get("in"))}</div>' for x in L[:4])
             more = f'<div class=sub>… et {len(L) - 4} autre(s)</div>' if len(L) > 4 else ""
             body = (rows + more if L else '<div class=line>🎉 Rien à faire pour l' + chr(39) + 'instant.</div>') + '<a class=btn href="/nexus" style="margin-top:10px">Tout voir et cocher</a>'
             C["afaire"] = card(f"✅ À faire ({len(L)})", body)

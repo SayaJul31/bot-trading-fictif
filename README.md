@@ -1,10 +1,10 @@
 # Quantum Alpha - bot adaptatif (argent fictif)
 
-Mis a jour : 07/12/2026 18:12 UTC
+Mis a jour : 07/12/2026 18:42 UTC
 
 **Capital : 1000.00 EUR (+0.00 %)** | liquidites 1000.00 | plus haut 1000.00 | actif
 
-**Regime du marche : tendance_haussiere** {'vol_ratio': 0.6, 'tendance': 0.33, 'btc_15m': 0.64, 'btc_1h': 0.39, 'acheteurs_1h': 0.414, 'liquidations_x': 0}
+**Regime du marche : tendance_haussiere** {'vol_ratio': 0.63, 'tendance': 0.73, 'btc_15m': -0.64, 'btc_1h': 1.02, 'acheteurs_1h': 0.398, 'liquidations_x': 23.7}
 
 Donnees : comptant OK | derives OK (OKX, secours) | OKX OK | donnees aberrantes rejetees : 0
 
@@ -14,13 +14,13 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 
 | Strategie | Statut | Resultats | Esperance | Borne basse | Gagnants | Profit factor |
 |---|---|---|---|---|---|---|
-| desequilibre_flux | inactive (pas d'avantage) | 86 | -0.15 % | -0.32 % | 41 % | 0.75 |
+| desequilibre_flux | inactive (pas d'avantage) | 87 | -0.14 % | -0.30 % | 41 % | 0.77 |
 | retour_moyenne | inactive (pas d'avantage) | 242 | -0.47 % | -0.54 % | 34 % | 0.38 |
 | momentum_adaptatif | observation | 7 | -1.90 % | -3.34 % | 29 % | 0.27 |
 | rebond_liquidations | inactive (pas d'avantage) | 34 | -0.29 % | -0.74 % | 47 % | 0.75 |
 | funding_carry | observation - fictif | 0 | - | - | - | - |
 | arbitrage_plateformes | ACTIVE - fictif | 130 | +0.24 % | +0.20 % | 100 % | - |
-| reference_hasard | reference (ne trade pas) | 370 | -0.30 % | -0.38 % | 29 % | 0.60 |
+| reference_hasard | reference (ne trade pas) | 371 | -0.29 % | -0.38 % | 30 % | 0.60 |
 | arbitrage_statistique | desactivee : necessite la vente a decouvert (interdite sans levier) : non activable honnetement | - | - | - | - | - |
 | market_making | desactivee : impossible a simuler de facon fiable sans position dans la file d'attente : non validable | - | - | - | - | - |
 
@@ -29,7 +29,7 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 | Strategie | Crypto | Entree | Prix | Latent | Pourquoi |
 |---|---|---|---|---|---|
 
-Signaux suivis en fantome en cours : 5 | Portages en cours : 0
+Signaux suivis en fantome en cours : 6 | Portages en cours : 0
 
 ## Risque
 

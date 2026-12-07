@@ -582,6 +582,8 @@ if __name__ == "__main__":
     threading.Thread(target=alertes_prix.loop, daemon=True).start()
     import ia
     threading.Thread(target=ia.loop, daemon=True).start()
+    import bilan
+    threading.Thread(target=bilan.loop, daemon=True).start()
     import fast
     threading.Thread(target=fast.loop, daemon=True).start()
     threading.Thread(target=watcher, args=(srv,), daemon=True).start()

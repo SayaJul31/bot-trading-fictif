@@ -354,7 +354,8 @@ def _secs(C, layout):
 def today_page():
     now = datetime.datetime.now()
     C = _blocks({"search", "tape", "plan", "priere", "pourquoi_court", "cycle", "serveur", "marches", "afaire", "pf"})
-    parts = [C.get("mood", ""), f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · {now:%H:%M}</div>', tabs("today")]
+    parts = [C.get("mood", ""), f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · <span id=clk>{now:%H:%M}</span></div>'
+             '<script>(function(){function t(){var d=new Date(),e=document.getElementById("clk");if(e)e.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}t();setInterval(t,15000)})()</script>', tabs("today")]
     try:
         import vie
         parts.append(vie.resume_block())

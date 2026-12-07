@@ -64,6 +64,41 @@ def split(amount):
     return out
 
 
+def opportunities(by=None, n=3):
+    """Idées pour la poche d'opportunités : cryptos solides (top 150, grosse capitalisation) de ta liste de suivi,
+    des narratifs qui montent, ou du top 100, qui ont nettement baissé. Les cryptos marquées ⛔ sont écartées."""
+    by = by or {x["s"]: x for x in movers.data()}
+    pool = set(movers.watchlist())
+    try:
+        import narratifs
+        for nr in (narratifs.top() if hasattr(narratifs, "top") else [])[:4]:
+            pool.update(nr.get("coins", []))
+    except Exception:
+        pass
+    pool.update(s for s, x in by.items() if (x.get("r") or 999) <= 100)
+    core = {s for s, _ in CORE}
+    out = []
+    for s in pool:
+        x = by.get(s)
+        if not x or s in core or (x.get("r") or 999) > 150 or (x.get("mc") or 0) < 500e6:
+            continue
+        c7, c24 = x.get("c7") or 0, x.get("c24") or 0
+        if c7 > -15 and c24 > -8:
+            continue
+        if c24 <= -15 or c24 >= 20:          # chute encore en cours, ou rebond déjà parti : on attend
+            continue
+        try:
+            import sharia
+            f = sharia.flag(s)
+            if f and f[0] == "x":
+                continue
+        except Exception:
+            pass
+        score = -c7 + (10 if s in movers.watchlist() else 0) + (5 if c24 > 0 else 0)
+        out.append(dict(x, score=score))
+    return sorted(out, key=lambda x: -x["score"])[:n]
+
+
 def plan():
     lv, f, by, why = level()
     sp, week = spent(), spent(7)
@@ -77,9 +112,10 @@ def plan():
            2: "Peur extrême : deux tranches (100 $) aujourd'hui, et tu gardes le reste pour plus bas.",
            3: "Chute comme on en voit peu : jusqu'à 5 tranches (250 $), en une ou deux fois. Le prix peut encore baisser, c'est pour ça qu'on ne met pas tout."}[lv]
     opp = None
-    h = by.get("HYPE")
-    if h and ((h.get("c7") or 0) <= -15 or (h.get("c24") or 0) <= -8) and lv >= 1:
-        opp = ("HYPE", TR, f'HYPE {(h.get("c7") or 0):+.0f} % en 7 j'.replace(".", ","))
+    ideas = opportunities(by) if lv >= 1 else []
+    if ideas:
+        x = ideas[0]
+        opp = (x["s"], TR, f'{x["s"]} {(x.get("c7") or 0):+.0f} % en 7 j, rang {x.get("r")}'.replace(".", ","))
     if week >= 5 and n:
         if amount < TR / 2:
             title = "✅ Déjà fait cette semaine"
@@ -93,6 +129,44 @@ def plan():
                 spent=sp, left=left, opp=opp, by=by)
 
 
+def buy_button(p, small=False):
+    """Bouton « J'ai acheté » : enregistre l'achat proposé dans le Portefeuille (au prix du moment) et met le budget à jour."""
+    if not p.get("split"):
+        return ""
+    items = ",".join(f"{s}:{a}" for s, a in p["split"])
+    st = "padding:6px 10px;font-size:13px" if small else "width:100%;margin-top:8px"
+    return (f'<form method=post action="/qg" style="margin:0"><input type=hidden name=act value=dcabuy><input type=hidden name=items value="{esc(items)}">'
+            f'<button class=btn style="{st};background:linear-gradient(135deg,#2fd08a,#1f9e68)">✅ J' + chr(39) + f'ai acheté ({p["amount"]}\u00a0$)</button></form>')
+
+
+def buy(form):
+    """Ajoute au Portefeuille les achats du DCA du jour, au prix actuel, et retire le montant des liquidités Phantom."""
+    import qg
+    g = lambda k: (form.get(k, [""])[0] or "").strip()
+    by = {x["s"]: x for x in movers.data()}
+    pf = qg.pf_load()
+    tot, done = 0, []
+    for part in g("items").split(","):
+        try:
+            s, a = part.split(":")
+            s, a = s.strip().upper()[:12], float(a)
+        except Exception:
+            continue
+        px = (by.get(s) or {}).get("p")
+        if not px or a <= 0:
+            continue
+        pf["pos"].append({"id": f"{s}-{int(time.time() * 1000)}", "env": "Crypto", "sym": s, "label": s, "qty": round(a / px, 8),
+                          "price": px, "cur": "USD", "date": datetime.date.today().isoformat()})
+        tot += a
+        done.append(f"{s} {a:g} $")
+    for c in pf.get("cash", []):
+        if "phantom" in c.get("label", "").lower() and c.get("cur", "USD") == "USD":
+            c["amount"] = max(0, round(c["amount"] - tot, 2))
+            break
+    qg.pf_save(pf)
+    return ("Achat noté : " + ", ".join(done) + " ✅") if done else "Rien à noter."
+
+
 def card():
     p = plan()
     by = p["by"]
@@ -100,16 +174,22 @@ def card():
     if p["why"]:
         body += f'<div class=sub>Pourquoi : {esc(" · ".join(p["why"]))}</div>'
     if p["split"]:
-        body += '<div style="margin-top:8px">' + "".join(
+        body += ('<div class=line style="margin-top:8px;background:rgba(47,208,138,.12);border-radius:10px;padding:8px 10px">👉 <b>À acheter aujourd' + chr(39) + 'hui sur Phantom : '
+                 + f'{p["amount"]}\u00a0$</b></div>')
+        body += '<div style="margin-top:6px">' + "".join(
             f'<div class=kv><span>🛒 <b>{s}</b> <span class=sub>{movers._px((by.get(s) or {}).get("p"))}</span></span><b>{a} $</b></div>' for s, a in p["split"]) + "</div>"
+        body += buy_button(p)
     if p["opp"]:
-        body += f'<div class=kv><span>🎯 <b>Opportunité</b> <span class=sub>{esc(p["opp"][2])}, sur ta poche de {OPP} $</span></span><b>{p["opp"][1]} $</b></div>'
+        body += f'<div class=kv><span>🎯 <b>Opportunité : {esc(p["opp"][0])}</b> <span class=sub>{esc(p["opp"][2])}, sur ta poche de {OPP}\u00a0$</span></span><b>{p["opp"][1]}\u00a0$</b></div>'
         try:
             import sharia
             if sharia.note(p["opp"][0]):
                 body += f'<div class=sub style="color:#ffd78a">{esc(sharia.note(p["opp"][0]))}</div>'
         except Exception:
             pass
+        more = opportunities(by)[1:]
+        if more:
+            body += '<div class=sub>Autres idées : ' + ", ".join(f'{esc(x["s"])} {(x.get("c7") or 0):+.0f} %'.replace(".", ",") for x in more) + ' (7 j)</div>'
     pct = min(100, p["spent"] / MONTH * 100)
     body += (f'<div class=sub style="margin-top:8px">Budget du mois : <b>{p["spent"]:.0f} $</b> dépensés sur {MONTH} $ · reste <b>{p["left"]:.0f} $</b></div>'
              f'<div class=bar style="margin-top:4px"><i style="width:{pct:.0f}%;background:#2fd08a"></i></div>'

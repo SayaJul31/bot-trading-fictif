@@ -395,6 +395,11 @@ def today_page():
         parts.append(vie.resume_block())
     except Exception:
         pass
+    try:
+        import qg2
+        parts.append(qg2.coup_doeil())
+    except Exception:
+        pass
     parts.append(C.get("search", "") + C.get("tape", ""))
     parts.append(_secs(C, [("🕌 Ma journée", "#2fd08a", ["bilan", "priere", "afaire", "serveur"]),
                            ("💰 Mon argent", "#e0a030", ["plan", "pf"]),

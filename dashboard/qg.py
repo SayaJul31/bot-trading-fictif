@@ -240,6 +240,14 @@ def _blocks(want):
             C["serveur"] = f'<div class=banner style="background:{R if down else G}">{"⚠️ À l" + chr(39) + "arrêt : " + ", ".join(down) if down else "✅ Tout tourne sur ton serveur"}</div>'
         except Exception:
             pass
+    if ok("brief"):
+        try:
+            import ia
+            b = ia.brief_card()
+            if b:
+                C["brief"] = card("🤖 Le brief du jour", b + '<a href="/?t=marche" class=sub style="display:inline-block;margin-top:4px;color:var(--acc)">Poser une question →</a>', "#8b6cff")
+        except Exception:
+            pass
     if ok("marches"):
         try:
             d = moi.dca_hint()
@@ -369,7 +377,7 @@ def _secs(C, layout):
 
 def today_page():
     now = datetime.datetime.now()
-    C = _blocks({"search", "tape", "plan", "priere", "pourquoi_court", "cycle", "serveur", "marches", "afaire", "pf"})
+    C = _blocks({"search", "tape", "plan", "priere", "pourquoi_court", "cycle", "serveur", "marches", "afaire", "pf", "brief"})
     parts = [C.get("mood", ""), f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · <span id=clk>{now:%H:%M}</span></div>'
              '<script>(function(){function t(){var d=new Date(),e=document.getElementById("clk");if(e)e.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}t();setInterval(t,15000)})()</script>', tabs("today")]
     try:
@@ -380,7 +388,7 @@ def today_page():
     parts.append(C.get("search", "") + C.get("tape", ""))
     parts.append(_secs(C, [("🕌 Ma journée", "#2fd08a", ["priere", "afaire", "serveur"]),
                            ("💰 Mon argent", "#e0a030", ["plan", "pf"]),
-                           ("📊 Le marché", "#5aa9ff", ["pourquoi", "cycle", "marches"])]))
+                           ("📊 Le marché", "#5aa9ff", ["brief", "pourquoi", "cycle", "marches"])]))
     parts.append('<a class=histbtn href="/?t=marche" style="background:#4f9bd9">🔥 Voir le tableau du marché</a>')
     return D.shell("".join(parts), refresh=120)
 
@@ -393,7 +401,12 @@ def marche_page():
         al = card("🔔 Mes alertes de prix", al, "#e0a030") if al else ""
     except Exception:
         al = ""
-    parts = [C.get("mood", ""), '<h1>📊 Le marché</h1>', tabs("marche"), C.get("search", ""), al,
+    try:
+        import ia
+        iac = card("🤖 Assistant marché", ia.card("marche", 1), "#8b6cff")
+    except Exception:
+        iac = ""
+    parts = [C.get("mood", ""), '<h1>📊 Le marché</h1>', tabs("marche"), C.get("search", ""), iac, al,
              _secs(C, [("", "#5aa9ff", ["movers", "pourquoi", "marches", "cycle"])]),
              '<a class=histbtn href="/nexus" style="background:#4f9bd9">📊 Ouvrir Market Nexus</a>']
     return D.shell("".join(parts), refresh=180)

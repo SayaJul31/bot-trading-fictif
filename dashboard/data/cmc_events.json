@@ -1,67 +1,59 @@
 {
- "updated": "2026-12-06T21:45:00+01:00",
+ "updated": "2026-12-07T21:40:00+01:00",
  "events": [
   {
    "sym": "BTC",
    "date": "2026-12-09",
    "kind": "autre",
-   "title": "Décision de la Fed + projections FOMC, 19h00 UTC (consensus 4,25 %)",
-   "source": "CoinMarketCap (calendrier d'événements)",
+   "title": "Décision de taux de la Fed (hausse de 25 pb attendue) et conférence",
+   "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
   {
    "sym": "BTC",
-   "date": "2026-12-09",
-   "kind": "autre",
-   "title": "Conférence de presse de la Fed, 19h30 UTC",
-   "source": "CoinMarketCap (calendrier d'événements)",
-   "url": "https://coinmarketcap.com/currencies/bitcoin/"
-  },
-  {
-   "sym": "ETH",
    "date": "2026-12-10",
    "kind": "autre",
-   "title": "Inflation US (CPI) de novembre, 13h30 UTC (sous-jacent attendu 2,9 %)",
-   "source": "CoinMarketCap (calendrier d'événements)",
-   "url": "https://coinmarketcap.com/currencies/ethereum/"
+   "title": "Inflation américaine (IPC) de novembre",
+   "source": "CoinMarketCap",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
   {
    "sym": "BTC",
    "date": "2026-12-15",
    "kind": "autre",
-   "title": "Prix à la production US (PPI) de novembre, 13h30 UTC",
-   "source": "CoinMarketCap (calendrier d'événements)",
+   "title": "Prix à la production américains (PPI) de novembre",
+   "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   }
  ],
  "trending": [
   {
-   "sym": "RENDER",
-   "narrative": "Gaming"
+   "sym": "BTC",
+   "narrative": "US Strategic Crypto Reserve"
   },
   {
-   "sym": "STX",
-   "narrative": "Gaming"
-  },
-  {
-   "sym": "BEAM",
-   "narrative": "Gaming"
+   "sym": "ETH",
+   "narrative": "SEC/CFTC Token"
   },
   {
    "sym": "XRP",
-   "narrative": "SEC/CFTC Digital Commodities"
+   "narrative": "SEC/CFTC Token"
   },
   {
-   "sym": "ZEC",
-   "narrative": "Privacy Blockchain"
+   "sym": "LINK",
+   "narrative": "Bitcoin Ecosystem"
   },
   {
-   "sym": "CC",
-   "narrative": "Privacy Blockchain"
+   "sym": "SKY",
+   "narrative": "Bitcoin Ecosystem"
   },
   {
-   "sym": "INJ",
-   "narrative": "Privacy Blockchain"
+   "sym": "BNB",
+   "narrative": "Layer 1"
+  },
+  {
+   "sym": "SOL",
+   "narrative": "US Strategic Crypto Reserve"
   }
  ],
  "raises": []

@@ -278,6 +278,16 @@ def _blocks(want):
             rows = "".join(f'<div class=line>{icon.get(x.get("type"), "📌")} {esc(x.get("title"))}'
                            f'{_due(x.get("in"))}</div>' for x in L[:4])
             more = f'<div class=sub>… et {len(L) - 4} autre(s)</div>' if len(L) > 4 else ""
+            try:
+                import plan
+                pp = plan.plan()
+                if pp.get("split"):
+                    det = ", ".join(f"{s} {a} $" for s, a in pp["split"])
+                    rows = (f'<div class=line style="background:rgba(47,208,138,.10);border-radius:10px;padding:8px 10px">💰 <b>DCA du jour sur Phantom : {pp["amount"]} $</b>'
+                            f'<div class=sub>{det}</div><div style="margin-top:6px">{plan.buy_button(pp, True)}</div></div>') + rows
+                    L = [None] + L
+            except Exception:
+                pass
             body = (rows + more if L else '<div class=line>🎉 Rien à faire pour l' + chr(39) + 'instant.</div>') + '<a class=btn href="/nexus" style="margin-top:10px">Tout voir et cocher</a>'
             C["afaire"] = card(f"✅ À faire ({len(L)})", body)
         except Exception:

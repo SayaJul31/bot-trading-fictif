@@ -61,7 +61,7 @@ def badges():
 
 
 NAV = [("today", "🏠", "Accueil"), ("marche", "📊", "Marché"), ("pf", "💰", "Argent"), ("memes", "🐸", "Memes"), ("pepites", "🐋", "Radar"), ("plus", "☰", "Plus")]
-SUBS = {"biz", "sante", "perso", "trading"}
+SUBS = {"biz", "sante", "perso", "trading", "bp"}
 NAVCSS = """<style>.bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:rgba(10,15,22,.94);
 -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.09);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bnav a{position:relative;flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0 4px;color:#8a9bb0;text-decoration:none;font-size:11px;font-weight:700;border-radius:12px}
@@ -421,7 +421,7 @@ def plus_page():
     C = _blocks({"meteo", "rdv"})
     b = badges()
     tiles = [("biz", "🕌", "Business", "#2fd08a"), ("sante", "💪", "Santé", "#e0574c"), ("perso", "🏡", "Perso", "#e0a030"),
-             ("trading", "📈", "Trading et bots", "#8b6cff")]
+             ("trading", "📈", "Trading et bots", "#8b6cff"), ("bp", "🎁", "Bons plans", "#e0574c")]
     grid = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">' + "".join(
         f'<a href="/?t={k}" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:18px;'
         f'background:color-mix(in srgb,{c} 18%,#141c27);border:1px solid color-mix(in srgb,{c} 40%,transparent);color:#fff;text-decoration:none;font-weight:800">'

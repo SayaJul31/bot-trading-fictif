@@ -274,7 +274,7 @@ def trow(x, mid=None, hold=None):
     mlab, mval, mtxt = mid if mid else ("1h", x.get("c1h"), None)
     midcell = mtxt if mtxt is not None else _chip(mval)
     sp = _spark(x.get("spark"), 64, 24)
-    mine = f'<span class=sub> · tu en as {hold:g}</span>' if hold else ""
+    mine = f'<br><span class=sub style="color:#2fd08a">tu en as {hold:g}</span>' if hold else ""
     det = []
     if x.get("mc"):
         det.append(f'<div><span class=sub>Capitalisation</span><b>{_vol(x["mc"])}</b></div>')
@@ -352,7 +352,7 @@ JS = r"""<script>
  function sp(v,w,h,raw){if(!v||v.length<4)return '';if(!raw)v=v.filter(function(_,i){return i%6==0});var lo=Math.min.apply(0,v),hi=Math.max.apply(0,v),r=(hi-lo)||1,
   pts=v.map(function(y,i){return (i*w/(v.length-1)).toFixed(1)+','+(h-3-(y-lo)/r*(h-6)).toFixed(1)}).join(' '),c=v[v.length-1]>=v[0]?'#2fd08a':'#ff5c6c';
   return '<svg width='+w+' height='+h+'><polyline points="'+pts+'" fill=none stroke="'+c+'" stroke-width=2 /></svg>'}
- function row(x){var s=x.symbol.toUpperCase(),b=SH[s],sh=b?(' <span style="font-size:11px">'+(b[0]=='x'?'⛔':'⚠️')+'</span>'):'',mine=HOLD[s]?' · tu en as '+HOLD[s]:'';
+ function row(x){var s=x.symbol.toUpperCase(),b=SH[s],sh=b?(' <span style="font-size:11px">'+(b[0]=='x'?'⛔':'⚠️')+'</span>'):'',mine=HOLD[s]?'<br><span style="color:#2fd08a">tu en as '+HOLD[s]+'</span>':'';
   var sv=(x.sparkline_in_7d||{}).price;
   return '<details class=mr open><summary class=mrow><span class=mc1><img src="'+x.image+'" width=22 height=22 style="border-radius:50%"><span><b>'+s+'</b>'+sh+'<br><span class=sub>#'+(x.market_cap_rank||'?')+mine+'</span></span></span>'
    +'<span class=mpx>'+px(x.current_price)+'</span><span>'+ch(x.price_change_percentage_1h_in_currency)+'</span><span>'+ch(x.price_change_percentage_24h_in_currency)+'</span><span>'+ch(x.price_change_percentage_7d_in_currency)+'</span><span class=msp>'+sp(sv,64,24)+'</span></summary>'

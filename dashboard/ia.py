@@ -180,6 +180,52 @@ def ask(q, private=True):
     return "L'IA ne répond pas pour l'instant (" + ", ".join(errs) + "). Réessaie dans une minute.", ""
 
 
+VISION_PROMPT = ("Tu regardes la photo d'un repas pour un compteur de calories. Liste UNIQUEMENT les aliments et boissons visibles, "
+                 "avec une quantité estimée réaliste, en français, sur une seule ligne séparée par des virgules, sans phrase autour. "
+                 "Utilise des mots simples (riz, pâtes, poulet, steak haché, frites, salade, pain, fromage, sauce, huile…) et des grammes "
+                 "quand c'est possible, sinon des unités (1 crêpe, 2 œufs, 1 c. à soupe de beurre de cacahuète). "
+                 "Exemple : 250 g de riz, 150 g de poulet, 1 c. à soupe d'huile, salade. Si ce n'est pas de la nourriture, réponds seulement : RIEN.")
+_vis = {}
+
+
+def _groq_vision_model(key):
+    if "m" not in _vis:
+        req = urllib.request.Request("https://api.groq.com/openai/v1/models", headers={"Authorization": "Bearer " + key})
+        ids = [x["id"] for x in json.loads(urllib.request.urlopen(req, timeout=20).read().decode()).get("data", [])]
+        pick = [i for i in ids if any(w in i.lower() for w in ("scout", "maverick", "vision", "-vl", "llama-4"))]
+        _vis["m"] = sorted(pick, key=lambda i: ("maverick" not in i, "scout" not in i))[0] if pick else None
+    return _vis["m"]
+
+
+def vision(b64, comment=""):
+    """Décrit une photo de repas en une ligne « 250 g de riz, 150 g de poulet… ». Renvoie (texte, source)."""
+    k = keys()
+    prompt = VISION_PROMPT + (f" Précision de Julien : {comment}" if comment else "")
+    errs = []
+    if k["GROQ_API_KEY"]:
+        try:
+            m = _groq_vision_model(k["GROQ_API_KEY"])
+            if m:
+                j = _post("https://api.groq.com/openai/v1/chat/completions",
+                          {"model": m, "temperature": 0.2, "max_tokens": 300, "messages": [{"role": "user", "content": [
+                              {"type": "text", "text": prompt}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}}]}]},
+                          {"Authorization": "Bearer " + k["GROQ_API_KEY"]}, timeout=60)
+                return j["choices"][0]["message"]["content"].strip(), "Groq · " + m.split("/")[-1]
+            errs.append("Groq : pas de modèle photo")
+        except Exception as e:
+            errs.append(f"Groq {type(e).__name__}")
+    if k["GEMINI_API_KEY"]:
+        try:
+            _gemini([{"role": "user", "content": "ok"}], k["GEMINI_API_KEY"]) if "m" not in _gem_model else None
+            j = _post(f"https://generativelanguage.googleapis.com/v1beta/{_gem_model['m']}:generateContent?key={k['GEMINI_API_KEY']}",
+                      {"contents": [{"role": "user", "parts": [{"text": prompt}, {"inlineData": {"mimeType": "image/jpeg", "data": b64}}]}],
+                       "generationConfig": {"temperature": 0.2, "maxOutputTokens": 300}}, {}, timeout=60)
+            return j["candidates"][0]["content"]["parts"][0]["text"].strip(), "Gemini · " + _gem_model["m"].split("/")[-1]
+        except Exception as e:
+            errs.append(f"Gemini {type(e).__name__}")
+    raise RuntimeError(", ".join(errs) or "aucune clé IA")
+
+
 def hist():
     try:
         return json.load(open(HIST))

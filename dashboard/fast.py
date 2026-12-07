@@ -5,7 +5,7 @@ import time, threading
 PAGES = {}
 _busy = set()
 _lock = threading.Lock()
-ORDER = ["today", "pf", "biz", "perso", "sante", "pepites", "memes"]
+ORDER = ["today", "marche", "pf", "memes", "pepites", "plus", "biz", "perso", "sante"]
 
 
 def build(t):
@@ -20,6 +20,10 @@ def build(t):
         return qg2.perso_page()
     if t == "memes":
         return __import__("memes").page()
+    if t == "marche":
+        return qg.marche_page()
+    if t == "plus":
+        return qg.plus_page()
     if t == "pepites":
         return __import__("pepites").page()
     return qg.today_page()

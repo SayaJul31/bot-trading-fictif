@@ -264,7 +264,12 @@ def page():
         narr = narratifs.card()
     except Exception:
         narr = ""
-    return qg2.D.shell('<h1>💎 Pépites</h1>' + qg2.tabs("pepites") + narr + head + info + cards
+    try:
+        import qg as _qg
+        extra = _qg.radar_extra()
+    except Exception:
+        extra = ""
+    return qg2.D.shell('<h1>🐋 Radar</h1>' + qg2.tabs("pepites") + narr + head + info + cards + extra
                        + f'<div class=card><div class=t>🧪 Les pépites ont-elles vraiment monté ?</div>{bl}</div>' + method, refresh=900)
 
 

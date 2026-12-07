@@ -465,6 +465,54 @@ def protocole_card(d):
                    + fold(f"✂️ Entretien{' · ' + str(late) + ' à refaire' if late else ''}", s2) + fold("🌿 Belle peau et santé dans le temps", peau_sante_html()), "#8b6cff")
 
 
+
+PROGRAMME = {   # jour de la semaine (0 = lundi) : (nom, exercices « séries (reps) »)
+    0: ("Upper A · pecs et dos, lourd", ["DC machine prise serrée — 4 (5-8)", "Tractions — 3 (6-10)", "Dips penché — 3 (6-10)", "Bûcheron — 3 (8-12)",
+                                         "Tirage vertical large — 3 (8-12)", "Élévations latérales — 3 (12-20)", "Curl incliné — 2 (8-12)", "Triceps poulie — 2 (8-12)"]),
+    1: ("Lower A · jambes, lourd", ["Hack squat — 4 (5-8)", "Hyperextension — 3 (8-12)", "Hip thrust — 3 (6-10)", "Fentes marchées — 3 (8-12 par jambe)",
+                                    "Leg extension — 3 (10-15)", "Mollets — 3 (8-15)"]),
+    3: ("Upper B · hypertrophie", ["Développé incliné machine — 3 (8-12)", "Tirage vertical neutre — 3 (8-12)", "Chest press ou dips — 3 (8-12)", "Rowing — 3 (8-12)",
+                                   "Pec machine unilatérale — 3 (10-15)", "Élévations latérales — 3 (12-20)", "Face pull — 3 (15-20)", "Curl marteau — 2 (8-12)", "Triceps corde — 2 (10-15)"]),
+    4: ("Lower B · hypertrophie", ["Presse à cuisses — 3 (10-15)", "Hip thrust — 3 (8-12)", "Split squat bulgare — 3 (8-12)", "Leg extension — 3 (10-15)",
+                                   "Leg curl — 3 (10-15)", "Mollets — 3 (10-15)"]),
+}
+JOURS_FR = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
+
+
+def coup_doeil():
+    """Bande « Aujourd'hui » de l'accueil : séance du jour (avec ses exercices), calories et protéines, pesée le dimanche."""
+    d = load()
+    today = datetime.date.today()
+    wd = today.weekday()
+    pill = lambda inner, col: (f'<div style="flex:1 1 150px;min-width:0;background:color-mix(in srgb,{col} 14%,#141c27);border:1px solid color-mix(in srgb,{col} 40%,transparent);'
+                               f'border-radius:14px;padding:9px 11px">{inner}</div>')
+    out = []
+    # séance
+    if wd in PROGRAMME:
+        nom, ex = PROGRAMME[wd]
+        done = today.isoformat() in d.get("seances", [])
+        st = "✅ faite" if done else form("seance", {"back": "today"}, "Je l" + chr(39) + "ai faite")
+        out.append(pill(f'<details><summary style="list-style:none;cursor:pointer"><b>🏋️ {JOURS_FR[wd]} · {esc(nom)}</b> <span class=sub>▾ exercices</span></summary>'
+                        + "".join(f'<div class=sub style="margin:3px 0">{i + 1}. {esc(e)}</div>' for i, e in enumerate(ex))
+                        + '<div class=sub style="margin-top:4px">RIR 1-2, 2-3 min de repos sur les gros mouvements.</div></details>'
+                        f'<div style="margin-top:6px">{st}</div>', "#2fd08a" if done else "#e0a030"))
+    else:
+        nxt = next(((k - wd) % 7 for k in sorted(PROGRAMME, key=lambda k: (k - wd) % 7) if (k - wd) % 7 > 0), None)
+        nk = (wd + nxt) % 7 if nxt else None
+        out.append(pill(f'<b>😴 {JOURS_FR[wd]} · repos</b><div class=sub>Prochaine séance : {JOURS_FR[nk].lower()} ({esc(PROGRAMME[nk][0])})</div>' if nk is not None else '<b>😴 Repos</b>', "#5aa9ff"))
+    # calories
+    L = d.get("cal", {}).get(today.isoformat(), [])
+    kc, pr = sum(x["k"] for x in L), round(sum(x.get("p", 0) for x in L))
+    out.append(pill(f'<a href="/?t=sante" style="color:inherit;text-decoration:none"><b>🍽️ {kc} / {CAL_GOAL} kcal</b>'
+                    f'<div class=bar style="height:6px;margin:5px 0"><i style="width:{min(100, kc / CAL_GOAL * 100):.0f}%;background:{G if kc <= CAL_GOAL else O}"></i></div>'
+                    f'<div class=sub>Protéines {pr} / {MACRO_GOAL["p"]} g · {"ajoute un repas ›" if not L else "détail ›"}</div></a>', "#8b6cff"))
+    # pesée du dimanche
+    if wd == 6 and not any(x["d"] == today.isoformat() for x in d.get("poids", [])):
+        out.append(pill('<b>⚖️ Pesée du dimanche</b><form method=post action="/qg" style="display:flex;gap:6px;margin-top:6px"><input type=hidden name=act value=poids>'
+                        '<input type=hidden name=back value=today><input name=kg inputmode=decimal placeholder="kg à jeun" required style="padding:7px"><button class=btn style="padding:6px 10px">OK</button></form>', "#5aa9ff"))
+    return '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px">' + "".join(out) + "</div>"
+
+
 def post(form):
     g = lambda k: (form.get(k, [""])[0] or "").strip()
     if g("act") == "bilannow":
@@ -570,6 +618,8 @@ def post(form):
     else:
         msg = "Action inconnue."
     save(d)
+    if g("back") == "today":
+        return qg.today_page()
     return {"biz": biz_page, "sante": sante_page, "perso": perso_page}.get(back, biz_page)(msg)
 
 

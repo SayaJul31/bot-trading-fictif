@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-06 23:02",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-06 23:04",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-06 23:07",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-06 23:09",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-06 23:12",
    "equity": 950.0,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 950.0,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-07 20:11",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-07 20:13",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-07 20:16",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-07 20:18",
+   "equity": 950.0,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3022,7 +3022,6 @@
  "seen": {
   "Ht1Zp3yYmW4QNvYKHFa1hGwYMANU6YDrztSKFnudMMYn": 1796072378.7650533,
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.728604,
-  "ACx7Lmup1NnockLw5naNjvUyY8vFaEr6CCBjAXhwpump": 1796069418.2293565,
   "CuPF4UMptRc1fHV7wPNPPBrBVDhosEad8dnmNsR7nZko": 1796070216.360539,
   "ECA5hJipdirG5bx2xdVuZ63Hgu1yR2FxBG88ExEcN2eQ": 1796070340.7472,
   "HFzG1RQysCUJWun91JHvAub4HeWPQJiwv2UAjdQ6pump": 1796071141.8362727,
@@ -5444,7 +5443,10 @@
   "5M9Pe5p6G2De8NcjZX5EXyZQL6Qzk72T2yHA7VKUpump": 1796673817.6548314,
   "FAA8rHoZMvDZnrcFDVYTEmsTYQns8X94x3H6Uobgbeep": 1796674119.0239568,
   "8DGmMRiKbuNzou67Ko37ovdja25k7CJ8hcPtkESdpump": 1796674119.0239568,
-  "Ed5fr6TL8wqWrL6EH3XxafZnUwRTr46SAUWPsoC2pump": 1796674119.0239568
+  "Ed5fr6TL8wqWrL6EH3XxafZnUwRTr46SAUWPsoC2pump": 1796674119.0239568,
+  "8MLPKrzMWioowMy24b4LqUmDx1tSWiBv125fvCVMpump": 1796674302.7317884,
+  "DRwirsnj4wtbgmMocZe97zFRMk2qjwbkiUUeJzbopump": 1796674302.7317884,
+  "FbeQuNo7GystSXg2WctBuCrBECGrqxEMd928Muo2pump": 1796674302.7317884
  },
  "reserve": 0.0
 }

@@ -309,7 +309,7 @@ def shell(inner, refresh=60):
     return f"""<!doctype html><html lang=fr><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=refresh content={refresh}>
 <meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Mon QG">
-<title>Mon QG</title><style>
+<title>Mon QG</title><link rel=apple-touch-icon href=/icon.png><link rel=icon href=/icon.png><style>
 :root{{--bg:#0a0f16;--card:#141c27;--card2:#1a2433;--line:rgba(255,255,255,.07);--mut:#93a3b5;--acc:#5aa9ff;--acc2:#8b6cff;--up:#2fd08a;--dn:#ff5c6c}}
 body{{margin:0;color:#eaf0f6;font:16px/1.45 -apple-system,system-ui,sans-serif;background:var(--bg);
 background-image:radial-gradient(900px 500px at 10% -10%,var(--mood1,rgba(90,169,255,.16)),transparent 60%),radial-gradient(700px 500px at 110% 10%,var(--mood2,rgba(139,108,255,.14)),transparent 60%);background-attachment:fixed;min-height:100vh}}
@@ -399,7 +399,7 @@ def hist_page():
 LOGIN = """<!doctype html><html lang=fr><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Mon QG">
-<title>Mon QG</title><style>
+<title>Mon QG</title><link rel=apple-touch-icon href=/icon.png><link rel=icon href=/icon.png><style>
 body{margin:0;background:#0f1720;color:#e8edf2;font:17px/1.45 -apple-system,system-ui,sans-serif}
 .box{max-width:360px;margin:16vh auto 0;padding:24px;background:#18222d;border-radius:18px}
 h1{font-size:24px;margin:0 0 18px;text-align:center}
@@ -499,6 +499,11 @@ class Hnd(BaseHTTPRequestHandler):
         self.login_page(err=True)
 
     def do_GET(self):
+        if self.path.startswith(("/icon.png", "/apple-touch-icon")):
+            try:
+                return self.send(200, open(os.path.join(os.path.dirname(ME), "icon.png"), "rb").read(), "image/png", extra=[("Cache-Control", "max-age=86400")])
+            except Exception:
+                return self.send(404, b"")
         if self.path.startswith("/logout"):
             return self.send(303, b"", extra=[("Set-Cookie", "qg=; Max-Age=0; Path=/"), ("Location", "/")])
         if not self.logged():
@@ -554,6 +559,8 @@ if __name__ == "__main__":
     threading.Thread(target=sharia.loop, daemon=True).start()
     import memes
     threading.Thread(target=memes.loop, daemon=True).start()
+    import alertes_prix
+    threading.Thread(target=alertes_prix.loop, daemon=True).start()
     import fast
     threading.Thread(target=fast.loop, daemon=True).start()
     threading.Thread(target=watcher, args=(srv,), daemon=True).start()

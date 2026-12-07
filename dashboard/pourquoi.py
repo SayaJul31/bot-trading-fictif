@@ -39,7 +39,17 @@ def explication():
         return None
 
 
-def card():
+def _first(t):
+    """Garde seulement la première phrase (coupe au premier point ou point-virgule)."""
+    t = (t or "").strip()
+    cuts = [i for i in (t.find(". "), t.find(" ; ")) if 40 < i < len(t) - 5]
+    if not cuts:
+        return t
+    i = min(cuts)
+    return t[:i].rstrip(" ;.") + "."
+
+
+def card(short=False):
     """Deux petits cadrans cote a cote : pourquoi ca bouge / ce qui arrive. Les titres de presse sont replies."""
     by = {x["s"]: x for x in movers.data()}
     b = by.get("BTC") or {}
@@ -47,9 +57,13 @@ def card():
     e = explication() or {}
     why = e.get("text") or (f'Le Bitcoin {"monte" if (c24 or 0) >= 0 else "baisse"} de {abs(c24 or 0):.1f} % sur 24 h.'.replace(".", ",", 1) if c24 is not None else "")
     nxt = e.get("avenir") or "Pas d'événement majeur repéré pour les prochains jours."
+    if short:
+        why, nxt = _first(why), _first(nxt)
     box = lambda t, txt, col: (f'<div style="flex:1;min-width:150px;background:rgba(255,255,255,.04);border-left:3px solid {col};border-radius:10px;padding:8px 10px">'
                                f'<div class=sub style="margin-bottom:3px"><b>{t}</b></div><div style="font-size:14px;line-height:1.35">{esc(txt)}</div></div>')
     body = '<div style="display:flex;gap:8px;flex-wrap:wrap">' + box("💡 Pourquoi ça bouge", why, "#5aa9ff") + box("🔮 À venir", nxt, "#e0a030") + "</div>"
+    if short:
+        return body + '<a href="/?t=marche" class=sub style="display:inline-block;margin-top:6px;color:var(--acc)">Lire la suite et les titres →</a>'
     news = nexus.cached("rssfr", 900, _rss)["data"] or []
     if news:
         body += ('<details style="margin-top:6px"><summary class=sub>📰 Derniers titres</summary>' + "".join(

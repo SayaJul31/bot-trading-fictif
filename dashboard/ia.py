@@ -188,13 +188,21 @@ VISION_PROMPT = ("Tu regardes la photo d'un repas pour un compteur de calories. 
 _vis = {}
 
 
-def _groq_vision_model(key):
+def _groq_vision_models(key):
     if "m" not in _vis:
         req = urllib.request.Request("https://api.groq.com/openai/v1/models", headers={"Authorization": "Bearer " + key})
         ids = [x["id"] for x in json.loads(urllib.request.urlopen(req, timeout=20).read().decode()).get("data", [])]
-        pick = [i for i in ids if any(w in i.lower() for w in ("scout", "maverick", "vision", "-vl", "llama-4"))]
-        _vis["m"] = sorted(pick, key=lambda i: ("maverick" not in i, "scout" not in i))[0] if pick else None
+        pick = [i for i in ids if any(w in i.lower() for w in ("scout", "maverick", "vision", "-vl", "llama-4"))
+                and not any(w in i.lower() for w in ("guard", "whisper", "tts", "embed"))]
+        _vis["m"] = sorted(pick, key=lambda i: ("maverick" not in i, "scout" not in i))
     return _vis["m"]
+
+
+def _err(e):
+    try:
+        return f"{getattr(e, 'code', '')} {e.read().decode()[:160]}"
+    except Exception:
+        return type(e).__name__
 
 
 def vision(b64, comment=""):
@@ -204,16 +212,20 @@ def vision(b64, comment=""):
     errs = []
     if k["GROQ_API_KEY"]:
         try:
-            m = _groq_vision_model(k["GROQ_API_KEY"])
-            if m:
+            ms = _groq_vision_models(k["GROQ_API_KEY"])
+        except Exception as e:
+            ms, _ = [], errs.append("Groq liste " + _err(e))
+        for m in ms[:3]:
+            try:
                 j = _post("https://api.groq.com/openai/v1/chat/completions",
-                          {"model": m, "temperature": 0.2, "max_tokens": 300, "messages": [{"role": "user", "content": [
+                          {"model": m, "temperature": 0.2, "max_completion_tokens": 300, "messages": [{"role": "user", "content": [
                               {"type": "text", "text": prompt}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}}]}]},
                           {"Authorization": "Bearer " + k["GROQ_API_KEY"]}, timeout=60)
                 return j["choices"][0]["message"]["content"].strip(), "Groq · " + m.split("/")[-1]
-            errs.append("Groq : pas de modèle photo")
-        except Exception as e:
-            errs.append(f"Groq {type(e).__name__}")
+            except Exception as e:
+                errs.append(f"Groq {m.split('/')[-1]} {_err(e)}")
+        if not ms:
+            errs.append("Groq : aucun modèle photo disponible")
     if k["GEMINI_API_KEY"]:
         try:
             _gemini([{"role": "user", "content": "ok"}], k["GEMINI_API_KEY"]) if "m" not in _gem_model else None
@@ -222,8 +234,8 @@ def vision(b64, comment=""):
                        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 300}}, {}, timeout=60)
             return j["candidates"][0]["content"]["parts"][0]["text"].strip(), "Gemini · " + _gem_model["m"].split("/")[-1]
         except Exception as e:
-            errs.append(f"Gemini {type(e).__name__}")
-    raise RuntimeError(", ".join(errs) or "aucune clé IA")
+            errs.append(f"Gemini {_err(e)}")
+    raise RuntimeError(" | ".join(errs) or "aucune clé IA")
 
 
 def hist():

@@ -2,6 +2,8 @@
 """Tableau de bord simple et lisible (style des e-mails). Se met a jour tout seul."""
 import os, json, csv, html, base64, time, re, imaplib, email, threading, datetime, sys, hmac, hashlib, urllib.parse
 from email.header import decode_header, make_header
+os.environ["TZ"] = "Europe/Paris"   # l'heure affichee est celle de Paris (le serveur est en heure de Londres)
+time.tzset()
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 H = os.path.expanduser("~")
@@ -312,7 +314,7 @@ def shell(inner, refresh=60):
 body{{margin:0;color:#eaf0f6;font:16px/1.45 -apple-system,system-ui,sans-serif;background:var(--bg);
 background-image:radial-gradient(900px 500px at 10% -10%,var(--mood1,rgba(90,169,255,.16)),transparent 60%),radial-gradient(700px 500px at 110% 10%,var(--mood2,rgba(139,108,255,.14)),transparent 60%);background-attachment:fixed;min-height:100vh}}
 .wrap{{max-width:640px;margin:auto;padding:12px 12px 40px}}
-h1{{font-size:26px;margin:8px 4px 8px;font-weight:800;letter-spacing:-.3px;background:linear-gradient(90deg,#fff,#b9d6ff);-webkit-background-clip:text;background-clip:text;color:transparent}}
+h1{{font-size:26px;margin:8px 4px 8px;font-weight:800;letter-spacing:-.3px;color:#fff}}
 .banner{{color:#fff;font-weight:700;padding:12px 14px;border-radius:16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}}
 .card{{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:15px 16px;margin-bottom:14px;
 box-shadow:0 10px 30px rgba(0,0,0,.28);animation:up .45s ease both;position:relative;overflow:hidden}}

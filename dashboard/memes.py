@@ -36,14 +36,28 @@ def _oi():
     return {x["instId"][:-10]: float(x.get("oiUsd") or 0) for x in j.get("data", []) if x.get("instId", "").endswith("-USDT-SWAP")}
 
 
+def _get(url):
+    """CoinGecko refuse parfois (trop de demandes) : on réessaie une fois après une pause."""
+    try:
+        return nexus.get(url, timeout=25)
+    except Exception:
+        time.sleep(8)
+        return nexus.get(url, timeout=25)
+
+
 def data():
+    disk = os.path.expanduser("~/nexus-data/memes_last.json")
     def f():
-        top = nexus.get(CG + "&category=meme-token&order=volume_desc&per_page=40&page=1", timeout=25)
+        top = _get(CG + "&category=meme-token&order=volume_desc&per_page=40&page=1")
         rows = [_norm(x) for x in top if (x.get("market_cap") or 0) >= 10e6][:15]
         have = {r["s"] for r in rows}
         miss = [s for s in watch() if s not in have]
         if miss:
-            for x in nexus.get(CG + "&symbols=" + urllib.parse.quote(",".join(s.lower() for s in miss)), timeout=25):
+            try:
+                extra = _get(CG + "&symbols=" + urllib.parse.quote(",".join(s.lower() for s in miss)))
+            except Exception:
+                extra = []
+            for x in extra:
                 r = _norm(x)
                 if r["s"] in miss and r["s"] not in have:
                     rows.append(r)
@@ -55,8 +69,19 @@ def data():
         for r in rows:
             r["oi"] = oi.get(r["s"])
             r.update(zip(("light", "why"), light(r)))
+        try:
+            os.makedirs(os.path.dirname(disk), exist_ok=True)
+            json.dump(rows, open(disk, "w"))
+        except Exception:
+            pass
         return rows
-    return nexus.cached("memes", 300, f)["data"] or []
+    d = nexus.cached("memes", 300, f)["data"]
+    if not d:
+        try:
+            d = json.load(open(disk))
+        except Exception:
+            d = []
+    return d or []
 
 
 def light(r):

@@ -1,0 +1,14 @@
+{
+ "updated": "2026-12-07T08:13:00+01:00",
+ "actions": [
+  {
+   "id": "admin-pea-premier-versement-2026-12-31",
+   "type": "admin",
+   "title": "PEA Bourse Direct : faire le 1er versement",
+   "detail": "Sur boursedirect.fr, avant le 31/12 : le 1er versement fixe la date d'ouverture. Oubli : pas de pénalité, mais les 5 ans démarrent en 2027.",
+   "due": "2026-12-31",
+   "prio": "normale",
+   "link": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385"
+  }
+ ]
+}

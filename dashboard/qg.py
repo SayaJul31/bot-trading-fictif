@@ -240,16 +240,6 @@ def _blocks(want):
             C["serveur"] = f'<div class=banner style="background:{R if down else G}">{"⚠️ À l" + chr(39) + "arrêt : " + ", ".join(down) if down else "✅ Tout tourne sur ton serveur"}</div>'
         except Exception:
             pass
-    if ok("bilan"):
-        try:
-            import bilan
-            wd = datetime.date.today().weekday()
-            if wd in (6, 0):
-                b = bilan.card()
-                if b:
-                    C["bilan"] = card("📊 Bilan de ta semaine", b, "#2fd08a")
-        except Exception:
-            pass
     if ok("brief"):
         try:
             import ia
@@ -387,7 +377,7 @@ def _secs(C, layout):
 
 def today_page():
     now = datetime.datetime.now()
-    C = _blocks({"search", "tape", "plan", "priere", "pourquoi_court", "cycle", "serveur", "marches", "afaire", "pf", "brief", "bilan"})
+    C = _blocks({"search", "tape", "plan", "priere", "pourquoi_court", "cycle", "serveur", "marches", "afaire", "pf", "brief"})
     parts = [C.get("mood", ""), f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · <span id=clk>{now:%H:%M}</span></div>'
              '<script>(function(){function t(){var d=new Date(),e=document.getElementById("clk");if(e)e.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}t();setInterval(t,15000)})()</script>', tabs("today")]
     try:
@@ -401,7 +391,7 @@ def today_page():
     except Exception:
         pass
     parts.append(C.get("search", "") + C.get("tape", ""))
-    parts.append(_secs(C, [("🕌 Ma journée", "#2fd08a", ["bilan", "priere", "afaire", "serveur"]),
+    parts.append(_secs(C, [("🕌 Ma journée", "#2fd08a", ["priere", "afaire", "serveur"]),
                            ("💰 Mon argent", "#e0a030", ["plan", "pf"]),
                            ("📊 Le marché", "#5aa9ff", ["brief", "pourquoi", "cycle", "marches"])]))
     parts.append('<a class=histbtn href="/?t=marche" style="background:#4f9bd9">🔥 Voir le tableau du marché</a>')
@@ -442,15 +432,7 @@ def plus_page():
             '<a class=btn id=qgsaf target=_blank style="margin-top:6px">📲 Ouvrir dans Safari</a>'
             '<div class=sub style="margin-top:6px">Pour remettre l' + chr(39) + 'icône sur ton écran d' + chr(39) + 'accueil : ouvre dans Safari, bouton Partager, puis « Sur l' + chr(39) + 'écran d' + chr(39) + 'accueil ».</div>'
             '<script>var o=location.origin+"/";document.getElementById("qgurl").textContent=o;document.getElementById("qgsaf").href=o</script></div>')
-    try:
-        import bilan
-        bc = bilan.card()
-        bilan_c = card("📊 Bilan de la semaine", (bc or '<div class=sub>Ton premier bilan apparaît ici et sur laccueil dimanche vers 19 h 30.</div>')
-                       + '<form method=post action="/qg" style="margin-top:8px"><input type=hidden name=act value=bilannow>'
-                       '<button class=btn style="padding:6px 10px;font-size:13px">🔄 Calculer maintenant</button></form>', "#2fd08a")
-    except Exception:
-        bilan_c = ""
-    parts = ['<h1>☰ Plus</h1>', tabs("plus"), bilan_c, grid, C.get("meteo", ""), C.get("rdv", ""), link]
+    parts = ['<h1>☰ Plus</h1>', tabs("plus"), grid, C.get("meteo", ""), C.get("rdv", ""), link]
     return D.shell("".join(parts), refresh=600)
 
 

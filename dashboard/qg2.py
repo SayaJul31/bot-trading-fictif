@@ -258,37 +258,139 @@ def perso_page(msg=""):
 
 # ---------------- Calories et Le Protocole (onglet Santé) ----------------
 CAL_GOAL = 1530          # apport visé en semaine (repère donné par Julien)
-CAL_PRESETS = [("Petit-déj combo", 490, 30), ("Sandwich thon", 420, 28), ("Sandwich poulet", 430, 30),
-               ("Poisson + riz", 480, 35), ("Poulet + riz", 520, 42), ("3 œufs au plat", 270, 19), ("Fromage blanc 16 h", 180, 18)]
+MACRO_GOAL = {"p": 130, "l": 55, "g": 125}      # repères pour ~1 530 kcal et ~72 kg : protéines ~1,8 g/kg, lipides ~0,75 g/kg, le reste en glucides
+CAL_PRESETS = [("Petit-déj combo", 490, 30, 16, 60), ("Sandwich thon", 420, 28, 12, 48), ("Sandwich poulet", 430, 30, 12, 48),
+               ("Poisson + riz", 480, 35, 6, 70), ("Poulet + riz", 520, 46, 6, 70), ("3 œufs au plat", 270, 19, 21, 1), ("Fromage blanc 16 h", 180, 18, 3, 15)]
 ENTRETIEN = [("torse", "Torse · tondeuse sabot 3-6 mm", 14, 21), ("aisselles", "Aisselles · sabot 3-6 mm", 14, 21),
              ("intime", "Zone intime · tondeuse corps", 14, 21), ("barbe", "Barbe · contours et longueur", 7, 10),
              ("crane", "Crâne · rasage court", 3, 5), ("esthe", "Dos, épaules, nuque · esthéticienne", 28, 35)]
 
 
 def calories_card(d):
+    import nutri
     today = datetime.date.today()
     cal = d.get("cal", {})
     L = cal.get(today.isoformat(), [])
-    tot, prot = sum(x["k"] for x in L), sum(x.get("p", 0) for x in L)
+    tot = sum(x["k"] for x in L)
+    sm = {m: round(sum(x.get(m, 0) for x in L)) for m in ("p", "l", "g")}
     pct = min(100, tot / CAL_GOAL * 100)
     col = G if tot <= CAL_GOAL else O
-    rows = "".join(f'<div class=kv><span>{esc(x["n"])} <span class=sub>{x["k"]} kcal · {x.get("p", 0)} g prot.</span></span>'
+    bars = "".join(f'<div class=kv style="padding:3px 6px"><span>{lbl}</span><span><b>{sm[m]}</b> / {MACRO_GOAL[m]} g</span></div>'
+                   f'<div class=bar style="height:6px;margin:0 6px 4px"><i style="width:{min(100, sm[m] / MACRO_GOAL[m] * 100):.0f}%;background:{c}"></i></div>'
+                   for m, lbl, c in (("p", "🥩 Protéines", "#5aa9ff"), ("l", "🥑 Lipides", "#e0a030"), ("g", "🍚 Glucides", "#8b6cff")))
+    rows = "".join(f'<div class=kv><span>{esc(x["n"])} <span class=sub>{x["k"]} kcal · P {x.get("p", 0):g} · L {x.get("l", 0):g} · G {x.get("g", 0):g}</span></span>'
                    f'{form("caldel", {"i": str(i)}, "✕")}</div>' for i, x in enumerate(L))
+    # aperçu en attente de confirmation
+    pend = d.get("calpend")
+    prev = ""
+    if pend and pend.get("day") == today.isoformat():
+        opts = (0.5, 1, 1.5, 2, 3)
+        its = ""
+        for i, (k, gr, lab) in enumerate(pend["items"]):
+            kc = nutri.macros(k, gr)[0]
+            sel = "".join(f'<option value={o}{" selected" if o == 1 else ""}>×{o:g}</option>' for o in opts)
+            its += (f'<div class=kv><span><b>{esc(nutri.label(k)).capitalize()}</b> <span class=sub>{esc(lab)} · {kc} kcal</span></span>'
+                    f'<select name=m{i} style="width:auto;padding:6px">{sel}</select></div>')
+        unk = (f'<div class=sub style="color:#ffd78a">Pas reconnu : {esc(", ".join(pend["unk"]))}. Ajoute-le à la main en dessous si besoin.</div>' if pend.get("unk") else "")
+        prev = ('<div style="background:rgba(90,169,255,.10);border-radius:12px;padding:8px 10px;margin:8px 0">'
+                f'<div class=sub>J' + chr(39) + f'ai compris « {esc(pend["text"])} » :</div>'
+                + (f'<form method=post action="/qg"><input type=hidden name=act value=calok>{its}{unk}'
+                   '<div style="display:flex;gap:6px;margin-top:6px"><button class=btn style="flex:1">✅ Ajouter</button></form>'
+                   + form("calcancel", {}, "Annuler") + '</div>' if pend["items"] else
+                   f'{unk}<div style="margin-top:6px">{form("calcancel", {}, "OK")}</div>') + '</div>')
     quick = "".join(f'<form method=post action="/qg" style="display:inline"><input type=hidden name=act value=caladd><input type=hidden name=n value="{esc(n)}">'
-                    f'<input type=hidden name=k value={k}><input type=hidden name=p value={p}>'
-                    f'<button class=btn style="padding:6px 9px;font-size:12px;margin:3px 3px 0 0;background:#24384d">+ {esc(n)}</button></form>' for n, k, p in CAL_PRESETS)
+                    f'<input type=hidden name=k value={k}><input type=hidden name=p value={p}><input type=hidden name=l value={l}><input type=hidden name=g value={g_}>'
+                    f'<button class=btn style="padding:6px 9px;font-size:12px;margin:3px 3px 0 0;background:#24384d">+ {esc(n)}</button></form>' for n, k, p, l, g_ in CAL_PRESETS)
     days = [sum(x["k"] for x in cal.get((today - datetime.timedelta(days=i)).isoformat(), [])) for i in range(1, 8)]
     days = [x for x in days if x]
-    avg = f'Moyenne des 7 derniers jours notés : <b>{sum(days) / len(days):.0f} kcal</b>' if days else "Note tes repas quelques jours pour voir ta moyenne."
+    avg = f'Moyenne 7 jours : <b>{sum(days) / len(days):.0f} kcal</b>' if days else ""
     return qg.card("🍽️ Calories du jour",
+                   '<form method=post action="/qg" style="display:flex;gap:6px;margin-bottom:6px"><input type=hidden name=act value=calparse>'
+                   '<input name=t placeholder="Qu' + chr(39) + 'as-tu mangé ? ex. 1 crêpe banane beurre de cacahuète" required autocomplete=off><button class=btn>Calculer</button></form>'
+                   + prev +
                    f'<div class=big>{tot} <span class=sub style="font-size:16px">/ {CAL_GOAL} kcal</span></div>'
-                   f'<div class=bar style="margin:4px 0 6px"><i style="width:{pct:.0f}%;background:{col}"></i></div>'
-                   f'<div class=sub>Protéines : <b>{prot} g</b> · {avg}</div>{rows}'
-                   f'<div style="margin-top:8px">{quick}</div>'
+                   f'<div class=bar style="margin:4px 0 8px"><i style="width:{pct:.0f}%;background:{col}"></i></div>{bars}'
+                   + (f'<div class=sub style="margin:4px 0">{avg}</div>' if avg else "") + rows +
+                   f'<details style="margin-top:8px"><summary class=sub>⚡ Repas habituels en un toucher · saisie à la main</summary><div style="margin-top:6px">{quick}</div>'
                    '<form method=post action="/qg" style="margin-top:8px"><input type=hidden name=act value=caladd>'
-                   '<div class=f2><input name=n placeholder="Autre aliment" required><input name=k inputmode=numeric placeholder="kcal" required></div>'
-                   '<div class=f2><input name=p inputmode=numeric placeholder="Protéines (g), facultatif"><button class=btn>Ajouter</button></div></form>'
-                   '<div class=sub style="margin-top:6px">Valeurs des boutons estimées pour tes portions habituelles. Repère : environ 1 530 kcal en semaine.</div>')
+                   '<div class=f2><input name=n placeholder="Aliment" required><input name=k inputmode=numeric placeholder="kcal" required></div>'
+                   '<div class=f2><input name=p inputmode=decimal placeholder="Protéines (g)"><input name=l inputmode=decimal placeholder="Lipides (g)"></div>'
+                   '<div class=f2><input name=g inputmode=decimal placeholder="Glucides (g)"><button class=btn>Ajouter</button></div></form></details>'
+                   '<div class=sub style="margin-top:6px">Valeurs moyennes estimées pour des portions courantes : ajuste avec ×½, ×2… Repères : ~1 530 kcal, 130 g de protéines, 55 g de lipides, 125 g de glucides.</div>')
+
+
+
+WARDROBE = {
+    "tee": [("t-shirt écru", "ecru"), ("t-shirt noir", "noir"), ("t-shirt anthracite", "anthracite"), ("t-shirt marine (Fincut)", "marine"),
+            ("t-shirt blanc", "blanc"), ("t-shirt kaki", "olive"), ("t-shirt gris", "gris")],
+    "chic": [("polo en maille marine", "marine"), ("chemise blanc cassé", "ecru")],
+    "couche": [("surchemise olive", "olive"), ("sweat anthracite", "anthracite"), ("blouson noir", "noir")],
+    "bas": [("jean brut droit", "brut"), ("jean noir droit", "noir"), ("pantalon toile beige", "beige"), ("pantalon toile olive", "olive")],
+    "pieds": [("sneakers blanches", "blanc"), ("New Balance grises", "gris")],
+}
+CLASH = {("olive", "olive"), ("beige", "beige"), ("brut", "marine"), ("anthracite", "noir")}
+
+
+def outfits(n=3):
+    """Tenues du jour tirées de ta garde-robe, selon la météo et le jour (cran 1 semaine, 3 le vendredi, 2-3 le week-end)."""
+    import random
+    today = datetime.date.today()
+    rnd = random.Random(today.toordinal())
+    try:
+        w = qg.meteo() or {}
+        t = w.get("max", w.get("t", 15))
+    except Exception:
+        w, t = {}, 15
+    wd = today.weekday()
+    cran = 3 if wd == 4 else (2 if wd >= 5 else 1)
+    out, seen = [], set()
+    for _ in range(40):
+        top = rnd.choice(WARDROBE["chic"] if cran == 3 else WARDROBE["tee"] + (WARDROBE["chic"] if cran == 2 else []))
+        bas = rnd.choice(WARDROBE["bas"])
+        if (top[1], bas[1]) in CLASH or top[1] == bas[1]:
+            continue
+        lay = []
+        if t < 9:
+            lay = [rnd.choice([c for c in WARDROBE["couche"] if c[0] != "surchemise olive"])] + [WARDROBE["couche"][2]]
+            lay = list(dict.fromkeys(lay))
+        elif t < 16 or cran == 2:
+            c = rnd.choice(WARDROBE["couche"])
+            if c[1] != bas[1] and c[1] != top[1]:
+                lay = [c]
+        pieds = rnd.choice(WARDROBE["pieds"])
+        key = (top[0], bas[0], tuple(x[0] for x in lay))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(" + ".join([top[0]] + [x[0] for x in lay] + [bas[0], pieds[0], "ta montre"]))
+        if len(out) >= n:
+            break
+    why = (f"{t:.0f} °C au plus chaud · " if w else "") + {1: "cran 1 : simple et propre", 2: "cran 2 : une pièce en plus", 3: "cran 3 : vendredi, plus habillé"}[cran]
+    return out, why
+
+
+def outfit_html():
+    L, why = outfits()
+    if not L:
+        return ""
+    import json as _j
+    return (f'<div class=line id=ootd style="font-size:15px">👕 {esc(L[0])}</div><div class=sub>{esc(why)}</div>'
+            f'<button type=button class=btn style="padding:6px 10px;font-size:13px;margin-top:6px" onclick="var L={esc(_j.dumps(L, ensure_ascii=False))},e=document.getElementById(\'ootd\');'
+            'this.i=((this.i||0)+1)%L.length;e.textContent=\'👕 \'+L[this.i]">🔄 Autre idée</button>')
+
+
+def peau_sante_html():
+    age = (datetime.date.today() - datetime.date(1991, 8, 24)).days // 365
+    return (f'<div class=sub style="margin-bottom:4px">À {age} ans, ce qui compte le plus pour bien vieillir, par ordre d' + chr(39) + 'impact :</div>'
+            '<div class=line>☀️ <b>Le solaire tous les jours</b>, même l' + chr(39) + 'hiver et sous les nuages : c' + chr(39) + 'est le premier anti-rides et anti-taches. Crâne et oreilles compris.</div>'
+            '<div class=line>🌙 <b>Un rétinoïde le soir</b>, plus tard : quand la peau ne rougit plus depuis 2-3 mois, 2 soirs par semaine pour commencer (rétinal ou rétinol doux).</div>'
+            '<div class=line>🍊 <b>Vitamine C le matin</b> sous le solaire, facultatif : éclat et protection en plus.</div>'
+            '<div class=line>😴 <b>7 à 8 h de sommeil</b>, de l' + chr(39) + 'eau, assez de protéines, peu de sucre et d' + chr(39) + 'ultra-transformé : ça se voit sur la peau en quelques semaines.</div>'
+            '<div class=line>🚭 Le tabac et les écrans tard le soir accélèrent le vieillissement de la peau et du sommeil.</div>'
+            '<div class=line>🏃 <b>Muscu + marche</b> (8 000 à 10 000 pas) : cœur, os, testostérone et tour de taille.</div>'
+            '<div class=line>🩺 <b>Bilan une fois par an</b> : prise de sang (glycémie, cholestérol, vitamine D, ferritine), tension, dentiste ; '
+            'un contrôle des grains de beauté chez le dermato tous les 1 à 2 ans avec le soleil du Sud-Ouest.</div>'
+            '<div class=sub>Conseils généraux, pas un avis médical.</div>')
 
 
 def protocole_card(d):
@@ -319,7 +421,12 @@ def protocole_card(d):
           '<div class=line><b>3 crans</b> : 1 t-shirt du quotidien · 2 + surchemise ou blouson · 3 polo en maille, sans casquette, un seul accessoire en plus de la montre.</div>')
     fold = lambda t, b, o="": f'<details{o} style="margin:6px 0"><summary class=t style="font-size:16px;margin:0">{t} <span class=sub style="float:right">▾</span></summary><div style="margin-top:6px">{b}</div></details>'
     late = sum(1 for k, _, lo, hi in ENTRETIEN if ent.get(k) and (today - datetime.date.fromisoformat(ent[k])).days >= hi)
-    return qg.card("✨ Le Protocole", fold("🧴 Soins du jour", s1, " open") + fold(f"✂️ Entretien{' · ' + str(late) + ' à refaire' if late else ''}", s2) + fold("👕 Garde-robe", s3), "#8b6cff")
+    try:
+        s3 = outfit_html() + '<div style="height:8px"></div>' + s3
+    except Exception:
+        pass
+    return qg.card("✨ Le Protocole", fold("🧴 Soins du jour", s1, " open") + fold("👕 Tenue du jour", s3, " open")
+                   + fold(f"✂️ Entretien{' · ' + str(late) + ' à refaire' if late else ''}", s2) + fold("🌿 Belle peau et santé dans le temps", peau_sante_html()), "#8b6cff")
 
 
 def post(form):
@@ -365,11 +472,37 @@ def post(form):
         d["poids"] = [x for x in d["poids"] if x["d"] != today] + [{"d": today, "kg": kg}]
         back, msg = "sante", f"{kg:g} kg noté."
     elif act == "caladd":
-        k = int(float(g("k").replace(",", ".") or 0))
-        p_ = int(float(g("p").replace(",", ".") or 0)) if g("p") else 0
-        d.setdefault("cal", {}).setdefault(today, []).append({"n": g("n")[:40], "k": k, "p": p_})
+        num = lambda k_: float(g(k_).replace(",", ".")) if g(k_) else 0
+        k = int(num("k"))
+        d.setdefault("cal", {}).setdefault(today, []).append({"n": g("n")[:60], "k": k, "p": round(num("p"), 1), "l": round(num("l"), 1), "g": round(num("g"), 1)})
         d["cal"] = dict(sorted(d["cal"].items())[-60:])
         back, msg = "sante", f"{g('n')[:40]} ajouté ({k} kcal)."
+    elif act == "calparse":
+        import nutri
+        items, unk = nutri.parse(g("t")[:200])
+        d["calpend"] = {"day": today, "text": g("t")[:200], "items": items, "unk": unk[:6]}
+        back, msg = "sante", ("Vérifie les quantités puis ajoute." if items else "Je n" + chr(39) + "ai rien reconnu, essaie avec d" + chr(39) + "autres mots ou saisis à la main.")
+    elif act == "calok":
+        import nutri
+        pend = d.get("calpend") or {}
+        tk = tp = tl = tg = 0
+        names = []
+        for i, (k_, gr, lab) in enumerate(pend.get("items", [])):
+            try:
+                m_ = float(g(f"m{i}") or 1)
+            except Exception:
+                m_ = 1
+            kc, p_, l_, g_ = nutri.macros(k_, gr * m_)
+            tk, tp, tl, tg = tk + kc, tp + p_, tl + l_, tg + g_
+            names.append(nutri.label(k_) + ("" if m_ == 1 else f" ×{m_:g}"))
+        if names:
+            d.setdefault("cal", {}).setdefault(today, []).append({"n": (pend.get("text") or ", ".join(names))[:80], "k": round(tk), "p": round(tp, 1), "l": round(tl, 1), "g": round(tg, 1)})
+            d["cal"] = dict(sorted(d["cal"].items())[-60:])
+        d.pop("calpend", None)
+        back, msg = "sante", f"Ajouté : {round(tk)} kcal ✅"
+    elif act == "calcancel":
+        d.pop("calpend", None)
+        back, msg = "sante", "Annulé."
     elif act == "caldel":
         L = d.setdefault("cal", {}).get(today, [])
         i = int(g("i") or -1)

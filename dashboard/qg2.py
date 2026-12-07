@@ -467,6 +467,12 @@ def protocole_card(d):
 
 def post(form):
     g = lambda k: (form.get(k, [""])[0] or "").strip()
+    if g("act") == "bilannow":
+        import bilan, json as _j
+        b = bilan.compute()
+        os.makedirs(DATA, exist_ok=True)
+        _j.dump(b, open(bilan.FILE, "w"), ensure_ascii=False)
+        return qg.plus_page()
     if g("act") == "iaask":
         import ia
         return ia.post(form)

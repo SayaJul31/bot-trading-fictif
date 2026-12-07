@@ -62,6 +62,8 @@ F = {
     "avocat": (["avocat"], "1/2 avocat", 70, 160, 2, 15, 2),
     "huile": (["huile", "huile d olive"], "1 c. à soupe", 10, 900, 0, 100, 0),
     "beurre": (["beurre"], "1 noisette (10 g)", 10, 740, 0.7, 82, 0.6),
+    "creme": (["sauce creme fraiche", "sauce a la creme fraiche", "creme fraiche", "creme", "sauce creme", "sauce a la creme", "creme fraiche epaisse"], "2 c. à soupe (30 g)", 30, 290, 2.5, 30, 3),
+    "echalote": (["echalote", "oignon"], "1 portion (30 g)", 30, 70, 2, 0.1, 15),
     "mayo": (["mayonnaise", "mayo"], "1 c. à soupe", 15, 700, 1, 76, 1),
     "ketchup": (["ketchup"], "1 c. à soupe", 15, 100, 1, 0, 24),
     "sauce": (["sauce blanche", "sauce algerienne", "sauce samourai", "sauce"], "1 portion", 30, 400, 1, 40, 8),
@@ -146,7 +148,7 @@ def macros(k, grams):
     return round(kc * f), round(p * f, 1), round(l * f, 1), round(g * f, 1)
 
 
-NAMES = {'crepe': 'crêpe', 'pb': 'beurre de cacahuète', 'pate_tartiner': 'pâte à tartiner', 'fb0': 'fromage blanc', 'yaourt_grec': 'yaourt grec', 'avoine': "flocons d'avoine", 'cereales': 'céréales', 'pain_mie': 'pain de mie', 'pain_choc': 'pain au chocolat', 'gateau': 'gâteau', 'choco_noir': 'chocolat noir', 'choco_lait': 'chocolat', 'oeuf': 'œuf', 'oeuf_plat': 'œufs au plat', 'pates': 'pâtes', 'pdt': 'pomme de terre', 'patate_douce': 'patate douce', 'pois_chiche': 'pois chiches', 'steak': 'steak haché', 'emmental': 'fromage', 'mozza': 'mozzarella', 'mayo': 'mayonnaise', 'noix': 'fruits secs', 'legumes': 'légumes', 'barre_prot': 'barre protéinée', 'coca': 'soda', 'cafe': 'café', 'crevette': 'crevettes', 'datte': 'dattes', 'fraise': 'fruits rouges', 'lentilles': 'lentilles', 'olive': 'olives'}
+NAMES = {"creme": "crème fraîche", "echalote": "échalote", 'crepe': 'crêpe', 'pb': 'beurre de cacahuète', 'pate_tartiner': 'pâte à tartiner', 'fb0': 'fromage blanc', 'yaourt_grec': 'yaourt grec', 'avoine': "flocons d'avoine", 'cereales': 'céréales', 'pain_mie': 'pain de mie', 'pain_choc': 'pain au chocolat', 'gateau': 'gâteau', 'choco_noir': 'chocolat noir', 'choco_lait': 'chocolat', 'oeuf': 'œuf', 'oeuf_plat': 'œufs au plat', 'pates': 'pâtes', 'pdt': 'pomme de terre', 'patate_douce': 'patate douce', 'pois_chiche': 'pois chiches', 'steak': 'steak haché', 'emmental': 'fromage', 'mozza': 'mozzarella', 'mayo': 'mayonnaise', 'noix': 'fruits secs', 'legumes': 'légumes', 'barre_prot': 'barre protéinée', 'coca': 'soda', 'cafe': 'café', 'crevette': 'crevettes', 'datte': 'dattes', 'fraise': 'fruits rouges', 'lentilles': 'lentilles', 'olive': 'olives'}
 
 
 def label(k):

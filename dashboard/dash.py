@@ -550,6 +550,8 @@ if __name__ == "__main__":
     threading.Thread(target=plan.loop, daemon=True).start()
     import sharia
     threading.Thread(target=sharia.loop, daemon=True).start()
+    import memes
+    threading.Thread(target=memes.loop, daemon=True).start()
     import fast
     threading.Thread(target=fast.loop, daemon=True).start()
     threading.Thread(target=watcher, args=(srv,), daemon=True).start()

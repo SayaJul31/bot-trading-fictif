@@ -70,6 +70,12 @@ NAVCSS = """<style>.bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;displ
 body{padding-bottom:86px}.back{display:inline-block;margin:-2px 4px 10px;color:var(--acc);text-decoration:none;font-weight:700}</style>"""
 
 
+SWIPE = """<script>(function(){var N=["today","marche","pf","memes","pepites","plus"],cur="__ACT__",x0=null,y0,ok;
+document.addEventListener("touchstart",function(e){var t=e.target,X=e.touches[0].clientX;ok=!(t.closest&&t.closest(".tl,.tabs,input,textarea,select,.mbig,.bnav"))&&X>25&&X<innerWidth-25;x0=ok?X:null;y0=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+if(Math.abs(dx)>90&&Math.abs(dy)<45){var i=N.indexOf(cur)+(dx<0?1:-1);if(i>=0&&i<N.length)location.href="/?t="+N[i]}},{passive:true})})()</script>"""
+
+
 def tabs(cur):
     b = dict(badges())
     sub = sum(b.get(k, 0) for k in SUBS)
@@ -79,7 +85,7 @@ def tabs(cur):
     nav = '<nav class=bnav>' + "".join(
         f'<a href="/?t={k}" class="{"on" if k == act else ""}"><i>{i}</i>{t}{f"<span class=dot>{b[k]}</span>" if b.get(k) and k != act else ""}</a>' for k, i, t in NAV) + "</nav>"
     back = '<a class=back href="/?t=plus">‹ Plus</a>' if cur in SUBS else ""
-    return CSS + NAVCSS + back + nav
+    return CSS + NAVCSS + back + nav + SWIPE.replace("__ACT__", act)
 
 
 # ---------------- petits graphiques ----------------
@@ -371,7 +377,13 @@ def today_page():
 
 def marche_page():
     C = _blocks({"search", "movers", "pourquoi", "marches", "cycle"})
-    parts = [C.get("mood", ""), '<h1>📊 Le marché</h1>', tabs("marche"), C.get("search", ""),
+    try:
+        import alertes_prix
+        al = alertes_prix.card()
+        al = card("🔔 Mes alertes de prix", al, "#e0a030") if al else ""
+    except Exception:
+        al = ""
+    parts = [C.get("mood", ""), '<h1>📊 Le marché</h1>', tabs("marche"), C.get("search", ""), al,
              _secs(C, [("", "#5aa9ff", ["movers", "pourquoi", "marches", "cycle"])]),
              '<a class=histbtn href="/nexus" style="background:#4f9bd9">📊 Ouvrir Market Nexus</a>']
     return D.shell("".join(parts), refresh=180)
@@ -476,6 +488,46 @@ def to_usd(x, cur, fx):
 to_eur = to_usd            # ancien nom garde pour compatibilite
 
 
+PFH = os.path.join(DATA, "pf_hist.json")
+
+
+def pf_snapshot():
+    """Photo de la valeur du portefeuille : une valeur par jour (la dernière de la journée), pour la courbe."""
+    v = pf_value()
+    if not v.get("total"):
+        return
+    try:
+        h = json.load(open(PFH))
+    except Exception:
+        h = {}
+    h[datetime.date.today().isoformat()] = round(v["total"], 2)
+    os.makedirs(DATA, exist_ok=True)
+    json.dump(dict(sorted(h.items())[-730:]), open(PFH, "w"))
+
+
+def pf_curve():
+    try:
+        h = sorted(json.load(open(PFH)).items())
+    except Exception:
+        h = []
+    if len(h) < 2:
+        return card("📈 Évolution du portefeuille", '<div class=sub>La courbe se remplit toute seule : une valeur par jour à partir d' + chr(39) + 'aujourd' + chr(39) + 'hui. Reviens dans quelques jours.</div>')
+    vals = [v for _, v in h]
+    lo, hi = min(vals), max(vals)
+    r = (hi - lo) or 1
+    W, H = 320, 110
+    pts = " ".join(f"{i * W / (len(vals) - 1):.1f},{H - 6 - (v - lo) / r * (H - 12):.1f}" for i, v in enumerate(vals))
+    up = vals[-1] >= vals[0]
+    col = "#2fd08a" if up else "#ff5c6c"
+    chg = (vals[-1] / vals[0] - 1) * 100 if vals[0] else 0
+    d0 = datetime.date.fromisoformat(h[0][0])
+    svg = (f'<svg viewBox="0 0 {W} {H}" style="width:100%;height:auto"><polyline points="0,{H} {pts} {W},{H}" fill="{col}" opacity=".12" stroke=none />'
+           f'<polyline points="{pts}" fill=none stroke="{col}" stroke-width=2.5 stroke-linejoin=round /></svg>')
+    return card("📈 Évolution du portefeuille", svg + f'<div class=kv><span class=sub>Depuis le {d0:%d/%m} ({len(vals)} jours)</span>'
+                f'<b style="color:{col}">{chg:+.1f} %</b></div>'.replace(".", ",", 1)
+                + f'<div class=sub>Plus bas {money(lo, "$", 0)} · plus haut {money(hi, "$", 0)}</div>')
+
+
 def pf_value():
     def f():
         p, fx = pf_load(), eurusd()
@@ -555,6 +607,11 @@ def pf_page(msg=""):
 <div class=f2><select name=cur><option>USD</option><option>EUR</option></select><button class=btn>Enregistrer</button></div></form>
 <div class=sub>Les USDT/USDC comptent comme des dollars. Même nom = montant remplacé.</div>'''))
     parts.append('<div class=sub style="text-align:center;margin:14px">Tes données restent sur ton serveur. Information, pas un conseil.</div>')
+    try:
+        pf_snapshot()
+        parts.insert(4 if msg else 3, pf_curve())
+    except Exception:
+        pass
     parts.append(argent_extra())
     return D.shell("".join(parts), refresh=300)
 

@@ -108,14 +108,14 @@ def _px(p):
     if p is None:
         return "-"
     if p >= 100:
-        return f"{p:,.0f} $".replace(",", " ")
+        return f"{p:,.0f}\u00a0$".replace(",", "\u202f")
     if p >= 1:
-        return f"{p:.2f} $".replace(".", ",")
+        return f"{p:.2f}\u00a0$".replace(".", ",")
     if p <= 0:
-        return "0 $"
+        return "0\u00a0$"
     import math
     dec = min(12, max(4, -int(math.floor(math.log10(p))) + 3))
-    return (f"{p:.{dec}f}".rstrip("0").rstrip(".") + " $").replace(".", ",")
+    return (f"{p:.{dec}f}".rstrip("0").rstrip(".") + "\u00a0$").replace(".", ",")
 
 
 def _sh(sym):
@@ -237,7 +237,7 @@ def trow(x, mid=None, hold=None):
              + (f'<a class=btn href="https://www.coingecko.com/fr/pi%C3%A8ces/{esc(x["id"])}" target=_blank style="background:#2a3542">ℹ️ Fiche</a>' if x.get("id") else ""))
     return (f'<details class=mr data-s="{esc(x["s"])}" data-p="{x.get("p") or 0}" data-m="{mval if isinstance(mval, (int, float)) else 0}" '
             f'data-d="{x.get("c24") or 0}" data-w="{x.get("c7") or 0}"><summary class=mrow>'
-            f'<span class=mc1>{_logo(x)}<span><b>{esc(x["s"])}</b>{_sh(x["s"])}<br><span class=sub>#{x.get("r") or "?"}{mine}</span></span></span>'
+            f'<span class=mc1>{_logo(x)}<span><b>{esc(x["s"])}</b><br><span class=sub>#{x.get("r") or "?"}{_sh(x["s"])}{mine}</span></span></span>'
             f'<span class=mpx>{_px(x.get("p"))}</span><span>{midcell}</span><span>{_chip(x.get("c24"))}</span><span>{_chip(x.get("c7"))}</span><span class=msp>{sp}</span></summary>'
             f'<div class=mdet><div style="display:flex;align-items:center;gap:10px">{_logo(x, 34)}<div><b style="font-size:16px">{esc(x.get("n") or x["s"])}</b>'
             f'<div class=sub>{_px(x.get("p"))} · 7 derniers jours</div></div></div>'
@@ -255,7 +255,7 @@ CSS = ("<style>"
        ".mhead{font-size:11px;opacity:.6;padding:4px 2px;border-bottom:1px solid rgba(255,255,255,.08)}.mhead span{cursor:pointer}"
        ".mrow{padding:7px 2px;cursor:pointer;list-style:none;border-bottom:1px solid rgba(255,255,255,.05)}.mrow::-webkit-details-marker{display:none}"
        ".mc1{display:flex;align-items:center;gap:7px;min-width:0}.mc1>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}"
-       ".mpx{font-size:13px}.mrow .chip{font-size:11px;padding:2px 5px}"
+       ".mpx{font-size:13px;white-space:nowrap;letter-spacing:-.2px}.mrow .chip{font-size:11px;padding:2px 5px}"
        ".mr[open]>.mrow{background:rgba(90,169,255,.10);border-radius:10px}"
        ".mdet{padding:10px 8px 12px;margin:4px 0 8px;border-radius:12px;background:rgba(255,255,255,.04)}"
        ".mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mgrid div{display:flex;flex-direction:column;background:rgba(255,255,255,.04);padding:6px 8px;border-radius:8px}"

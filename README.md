@@ -1,11 +1,11 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 06/12/2026 21:53 UTC
+Mis a jour : 07/12/2026 00:38 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
 | 1 | 3 indicateurs (4h) | 1020.96 EUR | +2.1 % | 48 | 12/22 | PEPE, BTC, XRP, TRUMP |
-| 2 | Zero Lag 1h | 995.22 EUR | -0.5 % | 103 | 20/53 | aucune |
+| 2 | Zero Lag 1h | 995.11 EUR | -0.5 % | 104 | 20/53 | RWUSD |
 | 3 | Flux acheteurs strict (z>2.5, 1h) | 994.62 EUR | -0.5 % | 2 | 0/1 | aucune |
 | 4 | Zero Lag 4h (top 100) | 991.61 EUR | -0.8 % | 65 | 13/32 | TRUMP |
 | 5 | Flux acheteurs (z>2, 1h) | 983.92 EUR | -1.6 % | 6 | 0/3 | aucune |
@@ -17,7 +17,7 @@ Mis a jour : 06/12/2026 21:53 UTC
 | 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 950.00 EUR | -5.0 % | 2 | 0/1 | aucune |
 | 12 | Memecoins Solana (Pump Fun) | 946.17 EUR | -5.4 % | 4 | 0/2 | aucune |
 | 13 | Memecoins securise (reserve 50 %, frein -20 %) | 946.17 EUR | -5.4 % | 4 | 0/2 | aucune |
-| 14 | Volume 4h (achat des chutes) | 860.09 EUR | -14.0 % | 108 | 24/51 | XRP, BTC, FIL, DOT, ONDO, TRX |
+| 14 | Volume 4h (achat des chutes) | 859.83 EUR | -14.0 % | 108 | 24/51 | XRP, BTC, FIL, DOT, ONDO, TRX |
 | 15 | Narratifs (4h) | 819.79 EUR | -18.0 % | 224 | 54/115 | ARB, CKB, STRK, PEPE, DOGE, TRUMP |
 | 16 | Momentum (4h) | 809.88 EUR | -19.0 % | 95 | 22/49 | SUI, ZEC, NEAR, PEPE, ENA |
 | 17 | Copy trading Hyperliquid (4h) | 795.84 EUR | -20.4 % | 39 | 5/18 | ENA, XMR, XPL |

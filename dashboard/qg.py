@@ -445,7 +445,7 @@ def plus_page():
     try:
         import bilan
         bc = bilan.card()
-        bilan_c = card("📊 Bilan de la semaine", (bc or '<div class=sub>Ton premier bilan arrive dimanche vers 19 h 30, par notification et e-mail.</div>')
+        bilan_c = card("📊 Bilan de la semaine", (bc or '<div class=sub>Ton premier bilan apparaît ici et sur laccueil dimanche vers 19 h 30.</div>')
                        + '<form method=post action="/qg" style="margin-top:8px"><input type=hidden name=act value=bilannow>'
                        '<button class=btn style="padding:6px 10px;font-size:13px">🔄 Calculer maintenant</button></form>', "#2fd08a")
     except Exception:

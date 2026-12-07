@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T21:45:00+01:00",
+ "updated": "2026-12-07T21:40:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -49,7 +49,7 @@
    "catalysts": [
     {
      "date": "2027-01-13",
-     "text": "Procès ITC contre Joby"
+     "text": "procès ITC"
     }
    ],
    "yahoo": "ACHR"
@@ -85,12 +85,8 @@
    "invalidation": "Objectif ~870 livraisons ou guide EBIT ~7,5 Md€ abaissé.",
    "catalysts": [
     {
-     "date": "2026-12-07",
-     "text": "Livraisons officielles de novembre (82-88 estimées)"
-    },
-    {
      "date": "2027-02-18",
-     "text": "Résultats annuels 2026"
+     "text": "résultats annuels"
     }
    ],
    "yahoo": "AIR.PA"
@@ -201,8 +197,8 @@
    "sector": "Publicité mobile / IA",
    "signal": "suivre",
    "entryZone": "Aucune : possible repère au comblement partiel du gap du 05/11 (appui 330-340 $), à confirmer.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 330.0,
+   "entry_hi": 340.0,
    "invalidation": "Nouvelles accusations étayées ou enquête officielle.",
    "catalysts": [],
    "yahoo": "APP"
@@ -249,8 +245,8 @@
    "sector": "Équipements lithographie",
    "signal": "suivre",
    "entryZone": "Pas encore de dossier ; zone d'observation 1 200–1 300 €.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 1200.0,
+   "entry_hi": 1300.0,
    "invalidation": "n.a.",
    "catalysts": [],
    "yahoo": "ASML.AS"
@@ -269,7 +265,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": "ASPT.DE"
+   "yahoo": null
   },
   {
    "id": "aster",
@@ -319,7 +315,7 @@
    "catalysts": [
     {
      "date": "2026-12-09",
-     "text": "09/12/2026 (StockAnalysis) — même jour que la Fed"
+     "text": "Résultats T4 FY26"
     }
    ],
    "yahoo": "AVGO"
@@ -356,15 +352,15 @@
    "catalysts": [
     {
      "date": "2026-12-09",
-     "text": "FOMC (hausse 25 pb attendue)"
+     "text": "Décision de la Fed"
     },
     {
      "date": "2026-12-10",
-     "text": "CPI US novembre"
+     "text": "Inflation US (IPC) de novembre"
     },
     {
      "date": "2026-12-15",
-     "text": "PPI US novembre"
+     "text": "Prix à la production US"
     }
    ],
    "yahoo": null
@@ -401,7 +397,7 @@
    "catalysts": [
     {
      "date": "2026-12-09",
-     "text": "FOMC 09/12"
+     "text": "Décision de la Fed"
     }
    ],
    "yahoo": "CEG"
@@ -432,8 +428,8 @@
    "sector": "Logiciel d'entreprise",
    "signal": "risque",
    "entryZone": "200-215 $ : zone correspondant à un PER fwd ≈14,5-15,6 et à un FCF yield ≥ 8 % (repère de valorisation, pas d'appui technique sourcé). Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités, poche cœur).",
-   "entry_lo": 200.0,
-   "entry_hi": 215.0,
+   "entry_lo": null,
+   "entry_hi": null,
    "invalidation": "cRPO < +10 % ou guide FY27 abaissé le 02/12 ; clôture sous 195 $. Déclencheur : cRPO ≥ +12 % et guide maintenu le 02/12.",
    "catalysts": [],
    "yahoo": "CRM"
@@ -486,11 +482,11 @@
    "catalysts": [
     {
      "date": "2026-12-09",
-     "text": "FOMC (hausse 25 pb attendue)"
+     "text": "Décision de la Fed"
     },
     {
      "date": "2026-12-10",
-     "text": "CPI US novembre"
+     "text": "Inflation US (IPC) de novembre"
     }
    ],
    "yahoo": "DELL"
@@ -521,8 +517,8 @@
    "sector": "Construction électrique / centres de données",
    "signal": "suivre",
    "entryZone": "Repère proposé si promotion : 580-635 $ (entre le plus bas du 05/11 à 579,48 $ et l'appui 631,7 $), PER ≈16-18. Pas de dossier tant qu'aucun catalyseur daté.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 580.0,
+   "entry_hi": 635.0,
    "invalidation": "Ralentissement des prises de commandes.",
    "catalysts": [],
    "yahoo": "EME"
@@ -543,15 +539,15 @@
    "catalysts": [
     {
      "date": "2026-12-09",
-     "text": "FOMC (hausse 25 pb attendue)"
+     "text": "Décision de la Fed"
     },
     {
      "date": "2026-12-10",
-     "text": "CPI US novembre"
+     "text": "Inflation US (IPC) de novembre"
     },
     {
      "date": "2026-12-15",
-     "text": "PPI US novembre"
+     "text": "Prix à la production US"
     }
    ],
    "yahoo": null
@@ -630,8 +626,8 @@
    "sector": "Cloud / IA / publicité",
    "signal": "suivre",
    "entryZone": "Pas encore : appui 264-278 $ (plus bas du 20/11 et appui repris le 23/11) à confirmer sur plusieurs séances.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 264.0,
+   "entry_hi": 278.0,
    "invalidation": "Nouveau trimestre de FCF négatif sans accélération du Cloud.",
    "catalysts": [],
    "yahoo": "GOOGL"
@@ -699,12 +695,8 @@
    "invalidation": "n.d.",
    "catalysts": [
     {
-     "date": "2026-12-06",
-     "text": "06/12 : déblocage ≈9"
-    },
-    {
      "date": "2026-12-09",
-     "text": "FOMC 09/12"
+     "text": "Décision de la Fed"
     }
    ],
    "yahoo": null
@@ -739,7 +731,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": "WDEF.MI"
+   "yahoo": null
   },
   {
    "id": "ie000i8krll9",
@@ -821,7 +813,7 @@
    "catalysts": [
     {
      "date": "2027-01-08",
-     "text": "Atteinte des 6 mois d'existence (08/01/2027) et de 50 M€ d'encours"
+     "text": "Atteinte des 6 mois d'existence"
     }
    ],
    "yahoo": null
@@ -840,7 +832,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": "JEDI.DE"
+   "yahoo": null
   },
   {
    "id": "ie00b3wjkg14",
@@ -856,7 +848,7 @@
    "entry_hi": null,
    "invalidation": "n.a.",
    "catalysts": [],
-   "yahoo": "IUIT.L"
+   "yahoo": null
   },
   {
    "id": "ie00b53szb19",
@@ -872,7 +864,7 @@
    "entry_hi": null,
    "invalidation": "n.a.",
    "catalysts": [],
-   "yahoo": "CNDX.L"
+   "yahoo": null
   },
   {
    "id": "ie00bd1f4n50",
@@ -936,7 +928,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": "2B76.DE"
+   "yahoo": null
   },
   {
    "id": "iren",
@@ -1018,7 +1010,7 @@
    "catalysts": [
     {
      "date": "2027-03-03",
-     "text": "Plan industriel 2027-31"
+     "text": "Plan industriel 2027-31 le"
     }
    ],
    "yahoo": "LDO.MI"
@@ -1036,12 +1028,7 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Suppression confirmée du financement HALEU ou nouvelle levée importante.",
-   "catalysts": [
-    {
-     "date": "2026-12-07",
-     "text": "07/12/2026 9h00 ET (15h Paris) à Piketon : stratégie"
-    }
-   ],
+   "catalysts": [],
    "yahoo": "LEU"
   },
   {
@@ -1054,8 +1041,8 @@
    "sector": "Oracles / interopérabilité",
    "signal": "suivre",
    "entryZone": "Zone d'observation 10,0–10,5 $ invalidée le mois dernier (clôtures sous 10 $). Nouvelle zone de suivi : retour au-dessus de la MM50 ≈10,45 $ (cryptonews, 28/11) ; aucune entrée avant.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 10.0,
+   "entry_hi": 10.5,
    "invalidation": "Seuil 9 $ cassé (06/12 : 7,58 $) ; repère suivant : retour au-dessus de 9 $.",
    "catalysts": [],
    "yahoo": null
@@ -1070,8 +1057,8 @@
    "sector": "Pharma / obésité",
    "signal": "suivre",
    "entryZone": "Pas de zone : recul de −5,6 % seulement. À revoir vers 1 230-1 260 $ (ancienne résistance devenue support) ou si PER fwd ≤ 25.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 1230.0,
+   "entry_hi": 1260.0,
    "invalidation": "n.a. (suivre)",
    "catalysts": [],
    "yahoo": "LLY"
@@ -1170,7 +1157,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": "DEFS.PA"
+   "yahoo": null
   },
   {
    "id": "lu3047998896",
@@ -1186,7 +1173,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": "GUARD.PA"
+   "yahoo": null
   },
   {
    "id": "meta",
@@ -1198,8 +1185,8 @@
    "sector": "Plateformes / IA",
    "signal": "suivre",
    "entryZone": "À définir : appuis CMC 575-586 $ puis 554-561 $ ; pas de catalyseur daté.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 575.0,
+   "entry_hi": 586.0,
    "invalidation": "Hausse du capex 2027 sans croissance publicitaire équivalente.",
    "catalysts": [],
    "yahoo": "META"
@@ -1230,8 +1217,8 @@
    "sector": "Aéronautique / défense",
    "signal": "suivre",
    "entryZone": "Pas de zone tant que le titre reste sous ses moyennes ; repères : support 319-324 $ (testé 2 fois, dernier test 25/11) et creux 305,81 $ du 05/11.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 319.0,
+   "entry_hi": 324.0,
    "invalidation": "Clôture hebdo sous 305 $ ou guide FY27 abaissé (sous +8 % de croissance).",
    "catalysts": [],
    "yahoo": "MOG-A"
@@ -1294,8 +1281,8 @@
    "sector": "Cloud / IA",
    "signal": "suivre",
    "entryZone": "Zone observable 475-495 $ : moyenne mobile 200 j (478 $), plus bas du 20/11 (481,03 $) et appui 478,5 $ (CMC). PER fwd ≈23. Ligne ≤ 500 $ (cœur) en 2-3 fois, seulement si déclenchement.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 475.0,
+   "entry_hi": 495.0,
    "invalidation": "Deux clôtures sous 475 $ (sous la MM200 et l'appui) ou ralentissement d'Azure sous +35 %. Déclencheur : deux clôtures au-dessus de 506,7 $ (ancien appui devenu résistance) après un PCE (25/11) non inflationniste.",
    "catalysts": [],
    "yahoo": "MSFT"
@@ -1316,7 +1303,7 @@
    "catalysts": [
     {
      "date": "2026-12-17",
-     "text": "17/12/2026"
+     "text": "Résultats T1 FY27"
     }
    ],
    "yahoo": "MU"
@@ -1365,8 +1352,17 @@
    "entryZone": "Pas de zone : signal « risque » (auditions au Congrès 01-03/12, examen SEC rapporté, soupçons de puces Blackwell en Chine). L'ancienne zone 175–190 $ est caduque.",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Plus bas 52 sem. désormais 124,50 $ (StockAnalysis, 27/11) : l'ancien seuil de 148,80 $ a été cassé. Clôture sous 124,50 $ = nouvelle jambe baissière. Retour possible en « suivre » si les auditions ne débouchent ni sur des sanctions ni sur un durcissement des exportations.",
-   "catalysts": [],
+   "invalidation": "Clôture sous 124,50 $ (plus bas 52 sem.) = nouvelle jambe baissière. Retour en « suivre » seulement si le 10-Q est déposé le 09/12 sans retraitement des comptes.",
+   "catalysts": [
+    {
+     "date": "2026-12-09",
+     "text": "Date limite de dépôt du 10-Q"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Audition de Jensen Huang (Chambre)"
+    }
+   ],
    "yahoo": "NVDA"
   },
   {
@@ -1383,7 +1379,7 @@
    "entry_hi": null,
    "invalidation": "Guide 2027 en baisse de CA ; nouvelle révision baissière des prix US.",
    "catalysts": [],
-   "yahoo": "NVO"
+   "yahoo": null
   },
   {
    "id": "oklo",
@@ -1401,7 +1397,7 @@
    "catalysts": [
     {
      "date": "2027-03-17",
-     "text": "résultats annuels ≈17/03/2027"
+     "text": "résultats annuels ≈"
     }
    ],
    "yahoo": "OKLO"
@@ -1438,7 +1434,7 @@
    "catalysts": [
     {
      "date": "2026-12-09",
-     "text": "résultats Oracle 09/12"
+     "text": "Résultats Oracle"
     }
    ],
    "yahoo": "ORCL"
@@ -1596,7 +1592,7 @@
    "pocket": "speculatif",
    "sector": "Spatial",
    "signal": "suivre",
-   "entryZone": "Pas de zone : valorisation tendue (P/S ≈46).",
+   "entryZone": "Pas de zone : valorisation tendue (P/S 48).",
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Nouveau report de Neutron ou dilution supplémentaire importante.",
@@ -1616,12 +1612,7 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": null,
-   "catalysts": [
-    {
-     "date": "2026-12-07",
-     "text": "Livraisons Airbus de novembre"
-    }
-   ],
+   "catalysts": [],
    "yahoo": "SAF.PA"
   },
   {
@@ -1704,15 +1695,15 @@
    "catalysts": [
     {
      "date": "2026-12-09",
-     "text": "FOMC (hausse 25 pb attendue)"
+     "text": "Décision de la Fed"
     },
     {
      "date": "2026-12-10",
-     "text": "CPI US novembre"
+     "text": "Inflation US (IPC) de novembre"
     },
     {
      "date": "2026-12-15",
-     "text": "PPI US novembre"
+     "text": "Prix à la production US"
     }
    ],
    "yahoo": null
@@ -1759,8 +1750,8 @@
    "sector": "IA décentralisée",
    "signal": "suivre",
    "entryZone": "Aucune : support 212–213 $ cassé ; pas de zone tant que la tendance reste baissière.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 212.0,
+   "entry_hi": 213.0,
    "invalidation": "n.d. (pas de dossier)",
    "catalysts": [],
    "yahoo": null
@@ -1797,11 +1788,11 @@
    "catalysts": [
     {
      "date": "2026-12-10",
-     "text": "CA de novembre vers le 10/12"
+     "text": "CA de novembre (date estimée)"
     },
     {
      "date": "2027-01-14",
-     "text": "résultats T4 estimés le 14/01/2027"
+     "text": "Résultats T4 (date estimée)"
     }
    ],
    "yahoo": "TSM"
@@ -1832,8 +1823,8 @@
    "sector": "Refroidissement / électricité centres de données",
    "signal": "suivre",
    "entryZone": "Annulée : l'invalidation (clôture < 175 $) a été touchée le 20/11 (166,24 $). Nouvelle zone à reconstruire après stabilisation au-dessus de 187-189 $.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 187.0,
+   "entry_hi": 189.0,
    "invalidation": "Capex des clients revu en baisse, moratoire data centers au Texas.",
    "catalysts": [],
    "yahoo": "VRT"
@@ -1854,7 +1845,7 @@
    "catalysts": [
     {
      "date": "2026-12-09",
-     "text": "FOMC 09/12"
+     "text": "Décision de la Fed"
     }
    ],
    "yahoo": "VST"
@@ -1907,11 +1898,11 @@
    "catalysts": [
     {
      "date": "2026-12-09",
-     "text": "SingleAssetVault (XLS-65) ≈09/12"
+     "text": "Vote SingleAssetVault (XLS-65), date estimée"
     },
     {
      "date": "2026-12-11",
-     "text": "LendingProtocol (XLS-66) au plus tôt 11/12 vers 14h22 UTC si le soutien des vali"
+     "text": "LendingProtocol (XLS-66), au plus tôt"
     }
    ],
    "yahoo": null

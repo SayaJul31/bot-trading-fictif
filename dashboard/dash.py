@@ -448,6 +448,19 @@ class Hnd(BaseHTTPRequestHandler):
         self.send(200, LOGIN.replace("%ERR%", msg).encode())
 
     def do_POST(self):
+        if self.path.startswith("/api/calphoto"):
+            if not self.logged() or self.headers.get("X-QG") != "1":
+                return self.send(401, b'{"ok":false}', "application/json")
+            n = min(int(self.headers.get("Content-Length", 0) or 0), 6_000_000)
+            try:
+                b = json.loads(self.rfile.read(n).decode() or "{}")
+                import qg2, fast
+                ok, msg = qg2.calphoto(b.get("img", ""), (b.get("c") or "").strip())
+                if ok:
+                    fast._rebuild("sante")
+                return self.send(200, json.dumps({"ok": ok, "msg": msg}, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            except Exception as e:
+                return self.send(200, json.dumps({"ok": False, "msg": type(e).__name__}).encode(), "application/json")
         if self.path.startswith("/api/done"):
             if not self.logged() or self.headers.get("X-QG") != "1":
                 return self.send(401, b'{"ok":false}', "application/json")
@@ -517,6 +530,12 @@ class Hnd(BaseHTTPRequestHandler):
                 return self.send(200, body, "application/json; charset=utf-8")
             except Exception as e:
                 return self.send(500, json.dumps({"err": repr(e), "data": None}).encode(), "application/json")
+        if self.path.startswith("/photo/"):
+            nm = self.path[7:].split("?")[0]
+            pth = os.path.join(os.path.expanduser("~/nexus-data/photos"), nm)
+            if re.fullmatch(r"[0-9-]+\.jpg", nm) and os.path.exists(pth):
+                return self.send(200, open(pth, "rb").read(), "image/jpeg", extra=[("Cache-Control", "max-age=86400")])
+            return self.send(404, b"")
         if self.path.startswith("/nexus"):
             return self.send(200, open(os.path.join(os.path.dirname(ME), "nexus.html"), "rb").read())
         try:

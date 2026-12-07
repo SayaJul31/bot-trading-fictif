@@ -9,11 +9,23 @@ esc = lambda s: html.escape(str(s or ""))
 
 
 def data():
+    import os, json
+    disk = os.path.expanduser("~/nexus-data/movers_last.json")
     def f():
-        out = []
+        out, err = [], None
         for page in (1, 2, 3, 4):
-            j = nexus.get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250"
-                          f"&page={page}&price_change_percentage=1h,24h,7d,30d&sparkline=true", timeout=30)
+            url = ("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250"
+                   f"&page={page}&price_change_percentage=1h,24h,7d,30d&sparkline=true")
+            j = None
+            for essai in (0, 1):
+                try:
+                    j = nexus.get(url, timeout=30)
+                    break
+                except Exception as e:
+                    err = e
+                    time.sleep(6)
+            if j is None:
+                break
             for x in j:
                 s = (x.get("symbol") or "").upper()
                 n = x.get("name") or ""
@@ -25,8 +37,22 @@ def data():
                             "c7": x.get("price_change_percentage_7d_in_currency"), "img": x.get("image"),
                             "ath": x.get("ath"), "athd": x.get("ath_date"), "athc": x.get("ath_change_percentage"),
                             "atl": x.get("atl"), "atld": x.get("atl_date"), "atlc": x.get("atl_change_percentage")})
+            time.sleep(1.5)
+        if not out:
+            raise err or RuntimeError("CoinGecko vide")
+        try:
+            os.makedirs(os.path.dirname(disk), exist_ok=True)
+            json.dump(out, open(disk, "w"))
+        except Exception:
+            pass
         return out
-    return nexus.cached("movers", 180, f)["data"] or []
+    d = nexus.cached("movers", 180, f)["data"]
+    if not d:
+        try:
+            d = json.load(open(disk))
+        except Exception:
+            d = []
+    return d or []
 
 
 def trending_full():

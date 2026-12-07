@@ -60,10 +60,26 @@ def badges():
     return nexus.cached("badges", 60, f)["data"] or {}
 
 
+NAV = [("today", "🏠", "Accueil"), ("marche", "📊", "Marché"), ("pf", "💰", "Argent"), ("memes", "🐸", "Memes"), ("pepites", "🐋", "Radar"), ("plus", "☰", "Plus")]
+SUBS = {"biz", "sante", "perso", "trading"}
+NAVCSS = """<style>.bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:rgba(10,15,22,.94);
+-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.09);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav a{position:relative;flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0 4px;color:#8a9bb0;text-decoration:none;font-size:11px;font-weight:700;border-radius:12px}
+.bnav a i{font-style:normal;font-size:22px;line-height:1;filter:grayscale(.6);opacity:.8}.bnav a.on{color:#fff;background:rgba(90,169,255,.18)}.bnav a.on i{filter:none;opacity:1}
+.dot{position:absolute;top:-2px;right:16%;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#ff4d5e;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center}
+body{padding-bottom:86px}.back{display:inline-block;margin:-2px 4px 10px;color:var(--acc);text-decoration:none;font-weight:700}</style>"""
+
+
 def tabs(cur):
-    b = badges()
-    return CSS + '<div class=tabs>' + "".join(
-        f'<a href="/?t={k}" class="{"on" if k == cur else ""}">{v}{f"<span class=dot>{b[k]}</span>" if b.get(k) and k != cur else ""}</a>' for k, v in TABS) + "</div>"
+    b = dict(badges())
+    sub = sum(b.get(k, 0) for k in SUBS)
+    if sub:
+        b["plus"] = sub
+    act = "plus" if cur in SUBS else cur
+    nav = '<nav class=bnav>' + "".join(
+        f'<a href="/?t={k}" class="{"on" if k == act else ""}"><i>{i}</i>{t}{f"<span class=dot>{b[k]}</span>" if b.get(k) and k != act else ""}</a>' for k, i, t in NAV) + "</nav>"
+    back = '<a class=back href="/?t=plus">‹ Plus</a>' if cur in SUBS else ""
+    return CSS + NAVCSS + back + nav
 
 
 # ---------------- petits graphiques ----------------
@@ -156,175 +172,226 @@ def card(title, body, col=None):
     return f'<div class=card{st}><div class=t>{title}</div>{body}</div>'
 
 
+def _blocks(want):
+    """Prépare les cartes demandées (chaque carte est indépendante : si l'une plante, les autres s'affichent)."""
+    C = {}
+    ok = lambda k: k in want
+    if ok("search"):
+        try:
+            import movers
+            C["search"] = movers.searchbox()
+        except Exception:
+            pass
+    if ok("tape") or ok("baleines"):
+        try:
+            import baleines
+            b_tape, b_card = baleines.block()
+            C["tape"], C["baleines"] = b_tape, (card("🐋 Les baleines", b_card) if b_card else "")
+        except Exception:
+            pass
+    if ok("plan"):
+        try:
+            import plan
+            pb, plv = plan.card()
+            C["plan"] = card("🎯 Que faire aujourd" + chr(39) + "hui", pb)
+        except Exception:
+            pass
+    if ok("priere"):
+        try:
+            import priere
+            pb = priere.card()
+            if pb:
+                C["priere"] = card("🕌 Prière · Mosquée du Mirail", pb)
+        except Exception:
+            pass
+    if ok("pourquoi"):
+        try:
+            import pourquoi
+            pq = pourquoi.card()
+            if pq:
+                C["pourquoi"] = card("📰 Le marché en 2 phrases", pq)
+        except Exception:
+            pass
+    if ok("cycle"):
+        try:
+            import cycle
+            cb, ccol = cycle.card()
+            if cb:
+                C["cycle"] = card("🧭 Où en est le cycle", cb)
+        except Exception:
+            pass
+    if ok("serveur"):
+        try:
+            down = [lbl for s, lbl in (("quantum-alpha", "Quantum Alpha"), ("alertes", "Alertes"), ("fastbots", "Bots rapides"), ("veille", "Veille")) if D.svc(s) != "active"]
+            C["serveur"] = f'<div class=banner style="background:{R if down else G}">{"⚠️ À l" + chr(39) + "arrêt : " + ", ".join(down) if down else "✅ Tout tourne sur ton serveur"}</div>'
+        except Exception:
+            pass
+    if ok("marches"):
+        try:
+            d = moi.dca_hint()
+            m = nexus.cached("markets", 120, nexus.markets)["data"] or []
+            q = {x["sym"]: x for x in m if not x.get("err")}
+            btc = nexus.cached("btc1", 120, lambda: nexus.get(nexus.BIN + "/api/v3/ticker/24hr?symbol=BTCUSDT"))["data"] or {}
+            lines = []
+            def row(key, name, price, chg, cur):
+                pct = ("+" if chg >= 0 else "") + f"{chg:.1f}".replace(".", ",")
+                return (f'<div class=mk data-k="{key}" data-v="{price}"><span><b>{name}</b><div class=sub>{money(price, cur, 0)}</div></span>'
+                        f'{spark(series(key))}<span class="chip {"up" if chg >= 0 else "dn"}">{pct} %</span></div>')
+            if btc:
+                bchg = float(btc["priceChangePercent"])
+                lines.append(row("BTC", "₿ Bitcoin", float(btc["lastPrice"]), bchg, "$"))
+                C["mood"] = "<style>:root{--mood1:%s;--mood2:%s}</style>" % (("rgba(47,208,138,.20)", "rgba(90,169,255,.14)") if bchg >= 0 else ("rgba(255,92,108,.20)", "rgba(139,108,255,.14)"))
+            for s_, n in (("^GSPC", "🇺🇸 S&P 500"), ("^FCHI", "🇫🇷 CAC 40"), ("GC=F", "🥇 Or")):
+                if s_ in q:
+                    lines.append(row(s_, n, q[s_]["price"], q[s_]["chg"] or 0, ""))
+            col = {"g": G, "o": O, "b": B, "r": R}.get(d.get("col"), B)
+            C["marches"] = card("📊 Les marchés en bref", gauge(d.get("fng")) + f'<div class=line>{esc(d.get("txt"))}</div>' + "".join(lines)
+                                + (f'<div class=sub style="margin-top:6px">{esc(d.get("txt2"))}</div>' if d.get("txt2") else ""), col)
+        except Exception:
+            pass
+    if ok("movers"):
+        try:
+            import movers
+            mb = movers.card()
+        except Exception as e:
+            mb = f'<div class=sub>Tableau momentanément indisponible ({esc(type(e).__name__)}). Il revient tout seul dans quelques minutes.</div>'
+        C["movers"] = card("🔥 Mouvements du marché", mb or '<div class=sub>CoinGecko ne répond pas pour l' + chr(39) + 'instant. Le tableau revient tout seul dans quelques minutes.</div>')
+    if ok("afaire"):
+        try:
+            a = nexus.cached("actions", 120, actions.actions)["data"] or {"actions": []}
+            L = a["actions"]
+            icon = {"achat": "💰", "admin": "📅", "business": "🕌", "radar": "📊", "mail": "📧", "important": "📬", "facture": "🧾"}
+            rows = "".join(f'<div class=line>{icon.get(x.get("type"), "📌")} {esc(x.get("title"))}'
+                           f'{" <b style=color:" + R + ">· J-" + str(x["in"]) + "</b>" if x.get("in") is not None and x["in"] <= 7 else ""}</div>' for x in L[:4])
+            more = f'<div class=sub>… et {len(L) - 4} autre(s)</div>' if len(L) > 4 else ""
+            body = (rows + more if L else '<div class=line>🎉 Rien à faire pour l' + chr(39) + 'instant.</div>') + '<a class=btn href="/nexus" style="margin-top:10px">Tout voir et cocher</a>'
+            C["afaire"] = card(f"✅ À faire ({len(L)})", body)
+        except Exception:
+            pass
+    if ok("bonsplans"):
+        try:
+            import plus
+            bp = plus.bons_plans_card()
+            if bp:
+                C["bonsplans"] = card("🎁 Bons plans d" + chr(39) + "hier", bp)
+        except Exception:
+            pass
+    if ok("rdv"):
+        try:
+            today = datetime.date.today()
+            ev = []
+            for x in moi.load_wl():
+                for c in x["cats"]:
+                    dd = (datetime.date.fromisoformat(c["d"]) - today).days
+                    if 0 <= dd <= 14:
+                        ev.append((dd, c["t"]))
+            ev.sort()
+            if ev:
+                C["rdv"] = card("📅 Cette semaine et la suivante", "".join(
+                    f'<div class=kv><span>{esc(t)}</span><b>{"aujourd" + chr(39) + "hui" if dd == 0 else "demain" if dd == 1 else "J-" + str(dd)}</b></div>' for dd, t in ev[:5]))
+        except Exception:
+            pass
+    if ok("bots"):
+        try:
+            ranking, qa = D.bots()
+            if ranking:
+                best, worst = ranking[0], ranking[-1]
+                qa_line = ""
+                if qa:
+                    emo, txt, _ = D.REG.get(D.regime(), D.REG["chauffe"])
+                    qa_line = f'<div class=kv><span>🧠 Quantum Alpha</span><span>{money(qa[1], "€", 2)} {D.pct(qa[1])}</span></div><div class=sub>{emo} {esc(txt)}</div>'
+                C["bots"] = card("🤖 Mes bots (argent fictif)",
+                                 f'<div class=kv><span>🥇 {esc(best[0])}</span><span>{money(best[1])} {D.pct(best[1])}</span></div>'
+                                 f'<div class=kv><span>🐢 {esc(worst[0])}</span><span>{money(worst[1])} {D.pct(worst[1])}</span></div>{qa_line}'
+                                 '<a class=btn href="/?t=trading" style="margin-top:10px">Voir le classement</a>')
+        except Exception:
+            pass
+    if ok("pf"):
+        try:
+            v = pf_value()
+            if v["total"]:
+                C["pf"] = card("💼 Mon portefeuille", f'<div class=big>{money(v["total"], "$", 0)}</div><div class=line>Gain ou perte : {money(v["pnl"], "$", 0)} {pc(v["pnl_pct"])}</div>'
+                               '<a class=btn href="/?t=pf" style="margin-top:6px">Voir le détail</a>')
+            else:
+                C["pf"] = card("💼 Mon portefeuille", '<div class=line>Il est encore vide. Ajoute tes positions pour voir ta valeur totale et tes gains.</div>'
+                               '<a class=btn href="/?t=pf" style="margin-top:8px">➕ Ajouter mes positions</a>', B)
+        except Exception:
+            pass
+    if ok("meteo"):
+        try:
+            w = meteo()
+            if w:
+                C["meteo"] = card("🌡️ Météo à Toulouse", f'<div class=line><b style="font-size:20px">{WMO.get(w["code"], "🌡️")} · {w["t"]:.0f} °C</b></div>'
+                                  f'<div class=sub>Aujourd' + chr(39) + f'hui de {w["min"]:.0f} à {w["max"]:.0f} °C · risque de pluie {w["rain"]} %</div>')
+        except Exception:
+            pass
+    return C
+
+
+SECCSS = ("<style>.sec{display:flex;align-items:center;gap:10px;margin:22px 2px 10px;padding:10px 14px;border-radius:14px;"
+          "background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),transparent);border-left:6px solid var(--c);"
+          "font-size:19px;font-weight:800;letter-spacing:.3px}"
+          ".secw .card{border-left:4px solid var(--c)!important}</style>")
+
+
+def _secs(C, layout):
+    out = SECCSS
+    for t, c, keys in layout:
+        body = "".join(C.get(k, "") for k in keys)
+        if body:
+            out += (f'<div class=sec style="--c:{c}">{t}</div>' if t else "") + f'<div class=secw style="--c:{c}">{body}</div>'
+    return out
+
+
 def today_page():
     now = datetime.datetime.now()
-    parts = [f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · {now:%H:%M}</div>', tabs("today")]
+    C = _blocks({"search", "tape", "plan", "priere", "pourquoi", "cycle", "serveur", "marches", "afaire", "pf"})
+    parts = [C.get("mood", ""), f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · {now:%H:%M}</div>', tabs("today")]
     try:
         import vie
         parts.append(vie.resume_block())
     except Exception:
         pass
-    S = {"jour": [], "marche": [], "argent": [], "radar": []}
-    try:
-        import movers
-        parts.append(movers.searchbox())
-    except Exception:
-        pass
-    try:
-        import baleines
-        b_tape, b_card = baleines.block()
-        parts.append(b_tape)
-    except Exception:
-        b_card = ""
-    # que faire aujourd'hui
-    try:
-        import plan
-        pb, plv = plan.card()
-        S["argent"].append(card("🎯 Que faire aujourd" + chr(39) + "hui", pb))
-    except Exception:
-        pass
-    # heures de priere (Mosquee du Mirail)
-    try:
-        import priere
-        pb = priere.card()
-        if pb:
-            S["jour"].append(card("🕌 Prière · Mosquée du Mirail", pb))
-    except Exception:
-        pass
-    # pourquoi ca bouge
-    try:
-        import pourquoi
-        pq = pourquoi.card()
-        if pq:
-            S["marche"].append(card("📰 Le marché en 2 phrases", pq))
-    except Exception:
-        pass
-    # cycle du marche
-    try:
-        import cycle
-        cb, ccol = cycle.card()
-        if cb:
-            S["marche"].append(card("🧭 Où en est le cycle", cb))
-    except Exception:
-        pass
-    # services
-    down = [lbl for s, lbl in (("quantum-alpha", "Quantum Alpha"), ("alertes", "Alertes"), ("fastbots", "Bots rapides"), ("veille", "Veille")) if D.svc(s) != "active"]
-    S["jour"].append(f'<div class=banner style="background:{R if down else G}">{"⚠️ À l" + chr(39) + "arrêt : " + ", ".join(down) if down else "✅ Tout tourne sur ton serveur"}</div>')
-    # marché + DCA
-    try:
-        d = moi.dca_hint()
-        m = nexus.cached("markets", 120, nexus.markets)["data"] or []
-        q = {x["sym"]: x for x in m if not x.get("err")}
-        btc = nexus.cached("btc1", 120, lambda: nexus.get(nexus.BIN + "/api/v3/ticker/24hr?symbol=BTCUSDT"))["data"] or {}
-        lines = []
-        def row(key, name, price, chg, cur):
-            pct = ("+" if chg >= 0 else "") + f"{chg:.1f}".replace(".", ",")
-            return (f'<div class=mk data-k="{key}" data-v="{price}"><span><b>{name}</b><div class=sub>{money(price, cur, 0)}</div></span>'
-                    f'{spark(series(key))}<span class="chip {"up" if chg >= 0 else "dn"}">{pct} %</span></div>')
-        bchg = None
-        if btc:
-            bchg = float(btc["priceChangePercent"])
-            lines.append(row("BTC", "₿ Bitcoin", float(btc["lastPrice"]), bchg, "$"))
-        for s_, n in (("^GSPC", "🇺🇸 S&P 500"), ("^FCHI", "🇫🇷 CAC 40"), ("GC=F", "🥇 Or")):
-            if s_ in q:
-                lines.append(row(s_, n, q[s_]["price"], q[s_]["chg"] or 0, ""))
-        col = {"g": G, "o": O, "b": B, "r": R}.get(d.get("col"), B)
-        if bchg is not None:
-            parts.insert(1, "<style>:root{--mood1:%s;--mood2:%s}</style>" % (("rgba(47,208,138,.20)", "rgba(90,169,255,.14)") if bchg >= 0 else ("rgba(255,92,108,.20)", "rgba(139,108,255,.14)")))
-        S["marche"].insert(1, card("📊 Les marchés en bref", gauge(d.get("fng")) + f'<div class=line>{esc(d.get("txt"))}</div>' + "".join(lines)
-                          + (f'<div class=sub style="margin-top:6px">{esc(d.get("txt2"))}</div>' if d.get("txt2") else ""), col))
-    except Exception:
-        pass
-    # mouvements du jour
-    try:
-        import movers
-        mb = movers.card()
-        if mb:
-            S["marche"].append(card("🔥 Mouvements du jour", mb))
-    except Exception:
-        pass
-    # actions
-    try:
-        a = nexus.cached("actions", 120, actions.actions)["data"] or {"actions": []}
-        L = a["actions"]
-        icon = {"achat": "💰", "admin": "📅", "business": "🕌", "radar": "📊", "mail": "📧", "important": "📬", "facture": "🧾"}
-        rows = "".join(f'<div class=line>{icon.get(x.get("type"), "📌")} {esc(x.get("title"))}'
-                       f'{" <b style=color:" + R + ">· J-" + str(x["in"]) + "</b>" if x.get("in") is not None and x["in"] <= 7 else ""}</div>' for x in L[:4])
-        more = f'<div class=sub>… et {len(L) - 4} autre(s)</div>' if len(L) > 4 else ""
-        body = (rows + more if L else '<div class=line>🎉 Rien à faire pour l' + chr(39) + 'instant.</div>') + '<a class=btn href="/nexus" style="margin-top:10px">Tout voir et cocher</a>'
-        S["jour"].append(card(f"✅ À faire ({len(L)})", body))
-    except Exception:
-        pass
-    if b_card:
-        S["radar"].append(fold("🐋 Les baleines", b_card))
-    try:
-        import plus
-        bp = plus.bons_plans_card()
-        if bp:
-            S["radar"].append(fold("🎁 Bons plans d" + chr(39) + "hier", bp))
-    except Exception:
-        pass
-    # prochains rendez-vous
-    try:
-        today = datetime.date.today()
-        ev = []
-        for x in moi.load_wl():
-            for c in x["cats"]:
-                dd = (datetime.date.fromisoformat(c["d"]) - today).days
-                if 0 <= dd <= 14:
-                    ev.append((dd, c["t"]))
-        ev.sort()
-        if ev:
-            S["jour"].append(fold("📅 Cette semaine et la suivante", "".join(
-                f'<div class=kv><span>{esc(t)}</span><b>{"aujourd" + chr(39) + "hui" if dd == 0 else "demain" if dd == 1 else "J-" + str(dd)}</b></div>' for dd, t in ev[:5])))
-    except Exception:
-        pass
-    # bots
-    try:
-        ranking, qa = D.bots()
-        if ranking:
-            best, worst = ranking[0], ranking[-1]
-            qa_line = ""
-            if qa:
-                emo, txt, _ = D.REG.get(D.regime(), D.REG["chauffe"])
-                qa_line = f'<div class=kv><span>🧠 Quantum Alpha</span><span>{money(qa[1], "€", 2)} {D.pct(qa[1])}</span></div><div class=sub>{emo} {esc(txt)}</div>'
-            S["argent"].append(fold("🤖 Mes bots (argent fictif)",
-                              f'<div class=kv><span>🥇 {esc(best[0])}</span><span>{money(best[1])} {D.pct(best[1])}</span></div>'
-                              f'<div class=kv><span>🐢 {esc(worst[0])}</span><span>{money(worst[1])} {D.pct(worst[1])}</span></div>{qa_line}'
-                              '<a class=btn href="/?t=trading" style="margin-top:10px">Voir le classement</a>'))
-    except Exception:
-        pass
-    # portefeuille
-    try:
-        v = pf_value()
-        if v["total"]:
-            S["argent"].append(card("💼 Mon portefeuille", f'<div class=big>{money(v["total"], "$", 0)}</div><div class=line>Gain ou perte : {money(v["pnl"], "$", 0)} {pc(v["pnl_pct"])}</div>'))
-        else:
-            S["argent"].append(card("💼 Mon portefeuille", '<div class=line>Il est encore vide. Dès ton premier achat (PEA, CTO ou crypto), ajoute-le ici : '
-                              'tu verras ta valeur totale, tes gains et ta répartition en un coup d' + chr(39) + 'œil.</div>'
-                              '<a class=btn href="/?t=pf" style="margin-top:8px">➕ Ajouter mes positions</a>', B))
-    except Exception:
-        pass
-    # météo
-    try:
-        w = meteo()
-        if w:
-            S["jour"].append(card("🌡️ Météo à Toulouse", f'<div class=line><b style="font-size:20px">{WMO.get(w["code"], "🌡️")} · {w["t"]:.0f} °C</b></div>'
-                              f'<div class=sub>Aujourd' + chr(39) + f'hui de {w["min"]:.0f} à {w["max"]:.0f} °C · risque de pluie {w["rain"]} %</div>'))
-    except Exception:
-        pass
-    SECS = [("jour", "🕌 Ma journée", "#2fd08a"), ("marche", "📊 Le marché", "#5aa9ff"),
-            ("argent", "💰 Mon argent", "#e0a030"), ("radar", "🐋 Radar & bons plans", "#a26bff")]
-    parts.append("<style>.sec{display:flex;align-items:center;gap:10px;margin:26px 2px 10px;padding:10px 14px;border-radius:14px;"
-                 "background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),transparent);border-left:6px solid var(--c);"
-                 "font-size:19px;font-weight:800;letter-spacing:.3px}"
-                 ".secw .card{border-left:4px solid var(--c)!important;box-shadow:0 10px 30px rgba(0,0,0,.28),inset 4px 0 18px -10px var(--c)!important}"
-                 ".secw{padding-bottom:6px;border-bottom:2px solid color-mix(in srgb,var(--c) 35%,transparent);margin-bottom:6px}</style>")
-    for k, t, c in SECS:
-        if S[k]:
-            parts.append(f'<div class=sec style="--c:{c}">{t}</div><div class=secw style="--c:{c}">' + "".join(S[k]) + "</div>")
-    parts.append('<a class=histbtn href="/nexus" style="background:#4f9bd9">📊 Ouvrir Market Nexus</a>')
+    parts.append(C.get("search", "") + C.get("tape", ""))
+    parts.append(_secs(C, [("🕌 Ma journée", "#2fd08a", ["priere", "afaire", "serveur"]),
+                           ("💰 Mon argent", "#e0a030", ["plan", "pf"]),
+                           ("📊 Le marché", "#5aa9ff", ["pourquoi", "cycle", "marches"])]))
+    parts.append('<a class=histbtn href="/?t=marche" style="background:#4f9bd9">🔥 Voir le tableau du marché</a>')
     return D.shell("".join(parts), refresh=120)
+
+
+def marche_page():
+    C = _blocks({"search", "movers", "pourquoi", "marches", "cycle"})
+    parts = [C.get("mood", ""), '<h1>📊 Le marché</h1>', tabs("marche"), C.get("search", ""),
+             _secs(C, [("", "#5aa9ff", ["movers", "pourquoi", "marches", "cycle"])]),
+             '<a class=histbtn href="/nexus" style="background:#4f9bd9">📊 Ouvrir Market Nexus</a>']
+    return D.shell("".join(parts), refresh=180)
+
+
+def plus_page():
+    C = _blocks({"meteo", "rdv"})
+    b = badges()
+    tiles = [("biz", "🕌", "Business", "#2fd08a"), ("sante", "💪", "Santé", "#e0574c"), ("perso", "🏡", "Perso", "#e0a030"),
+             ("trading", "📈", "Trading et bots", "#8b6cff")]
+    grid = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">' + "".join(
+        f'<a href="/?t={k}" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:18px;'
+        f'background:color-mix(in srgb,{c} 18%,#141c27);border:1px solid color-mix(in srgb,{c} 40%,transparent);color:#fff;text-decoration:none;font-weight:800">'
+        f'<span style="font-size:30px">{i}</span>{t}{f"<span class=dot>{b[k]}</span>" if b.get(k) else ""}</a>' for k, i, t, c in tiles)
+    grid += ('<a href="/nexus" style="grid-column:1/3;display:flex;justify-content:center;align-items:center;gap:8px;padding:14px;border-radius:18px;'
+             'background:color-mix(in srgb,#4f9bd9 18%,#141c27);border:1px solid color-mix(in srgb,#4f9bd9 40%,transparent);color:#fff;text-decoration:none;font-weight:800">📊 Market Nexus</a></div>')
+    parts = ['<h1>☰ Plus</h1>', tabs("plus"), grid, C.get("meteo", ""), C.get("rdv", "")]
+    return D.shell("".join(parts), refresh=600)
+
+
+def radar_extra():
+    """Baleines et bons plans, en bas de l'onglet Radar (pépites)."""
+    C = _blocks({"baleines", "bonsplans"})
+    return _secs(C, [("🐋 Baleines et bons plans", "#a26bff", ["baleines", "bonsplans"])])
+
+
+def argent_extra():
+    """Les bots, dans l'onglet Argent."""
+    return _blocks({"bots"}).get("bots", "")
 
 
 # ---------------- Portefeuille ----------------
@@ -479,6 +546,7 @@ def pf_page(msg=""):
 <div class=f2><select name=cur><option>USD</option><option>EUR</option></select><button class=btn>Enregistrer</button></div></form>
 <div class=sub>Les USDT/USDC comptent comme des dollars. Même nom = montant remplacé.</div>'''))
     parts.append('<div class=sub style="text-align:center;margin:14px">Tes données restent sur ton serveur. Information, pas un conseil.</div>')
+    parts.append(argent_extra())
     return D.shell("".join(parts), refresh=300)
 
 

@@ -281,7 +281,13 @@ def calphoto(b64, comment=""):
     try:
         txt, src = ia.vision(b64, comment[:200])
     except Exception as e:
-        return False, f"L" + chr(39) + f"IA n" + chr(39) + f"a pas pu lire la photo ({e}). Réessaie ou écris ton repas."
+        try:
+            open(os.path.join(DATA, "ia_vision_err.txt"), "w").write(str(e))
+        except Exception:
+            pass
+        if not comment:
+            return False, "L" + chr(39) + "IA n" + chr(39) + "a pas pu lire la photo. Ajoute un commentaire (ex. riz poulet sauce crème) et réessaie, ou écris ton repas."
+        txt, src, comment = comment, "", ""      # repli : on calcule à partir du commentaire
     if txt.strip().upper().startswith("RIEN"):
         return False, "Je ne vois pas de nourriture sur cette photo."
     items, unk = nutri.parse(txt + ((", " + comment) if comment else ""))

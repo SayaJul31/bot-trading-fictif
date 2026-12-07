@@ -81,7 +81,12 @@ def plan():
     if h and ((h.get("c7") or 0) <= -15 or (h.get("c24") or 0) <= -8) and lv >= 1:
         opp = ("HYPE", TR, f'HYPE {(h.get("c7") or 0):+.0f} % en 7 j'.replace(".", ","))
     if week >= 5 and n:
-        txt += f" Tu as déjà acheté {week:.0f} $ ces 7 derniers jours : c'est déduit." + (" Rien de plus pour l'instant." if amount < TR / 2 else "")
+        if amount < TR / 2:
+            title = "✅ Déjà fait cette semaine"
+            txt = (f"Tu as déjà acheté {week:.0f} $ ces 7 derniers jours : c'est ce que demandait ce niveau de marché. Rien de plus pour l'instant. "
+                   "Si ça rechute fort, la carte te le dira.")
+        else:
+            txt += f" Tu as déjà acheté {week:.0f} $ ces 7 derniers jours : c'est déduit."
     if amount < TR / 2:
         amount = 0
     return dict(lv=lv, f=f, why=why, title=title, txt=txt, amount=amount, split=split(amount) if amount else [],

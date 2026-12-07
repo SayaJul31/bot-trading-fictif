@@ -293,7 +293,8 @@ def trow(x, mid=None, hold=None):
         note = ""
     bell = (f'<button type=button class=btn style="background:#4a3a12;flex:0 0 auto" '
             f'onclick="qgAl(\'{esc(x["s"])}\',\'{"a" if x.get("y") else "c"}\',\'{_px(x.get("p"))}\')">🔔</button>')
-    links = bell + (f'<a class=btn href="https://finance.yahoo.com/quote/{esc(x["y"])}" target=_blank>📈 Graphique</a>' if x.get("y") else
+    expl = (f'<button type=button class=btn style="background:#3a2d6b;flex:0 0 auto" onclick="qgIA(\'{esc(x["s"])}\')">🤖</button>')
+    links = bell + expl + (f'<a class=btn href="https://finance.yahoo.com/quote/{esc(x["y"])}" target=_blank>📈 Graphique</a>' if x.get("y") else
              f'<a class=btn href="https://www.tradingview.com/chart/?symbol={esc(x["s"])}USDT" target=_blank>📈 Graphique</a>'
              + (f'<a class=btn href="https://www.coingecko.com/fr/pi%C3%A8ces/{esc(x["id"])}" target=_blank style="background:#2a3542">ℹ️ Fiche</a>' if x.get("id") else ""))
     return (f'<details class=mr data-s="{esc(x["s"])}" data-p="{x.get("p") or 0}" data-m="{mval if isinstance(mval, (int, float)) else 0}" '
@@ -427,6 +428,9 @@ def card():
     except Exception:
         shm = {}
     import json as _j
+    out += ('<script>function qgIA(s){var f=document.createElement("form");f.method="post";f.action="/qg";'
+            '[["act","iaask"],["back","marche"],["q","Explique-moi simplement pourquoi "+s+" bouge comme ça en ce moment, et si ça m\\u0027intéresse pour mon DCA ou pas."]].forEach(function(a){'
+            'var i=document.createElement("input");i.type="hidden";i.name=a[0];i.value=a[1];f.appendChild(i)});document.body.appendChild(f);f.submit()}</script>')
     out += ('<script>function qgAl(s,k,p){var v=prompt("🔔 Préviens-moi quand "+s+" atteint quel prix (en $) ?\\nPrix actuel : "+p,"");'
             'if(!v)return;var f=document.createElement("form");f.method="post";f.action="/qg";[["act","pxadd"],["sym",s],["k",k],["px",v]].forEach(function(a){'
             'var i=document.createElement("input");i.type="hidden";i.name=a[0];i.value=a[1];f.appendChild(i)});document.body.appendChild(f);f.submit()}</script>')

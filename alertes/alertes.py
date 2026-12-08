@@ -209,14 +209,69 @@ def liq_check():
                   "https://www.coinglass.com/LiquidationData", urgent=v >= 60e6, cooldown=2 * 3600)
 
 
+# Adresses Bitcoin connues des plateformes (liste publique, partielle). On peut en ajouter une par ligne
+# dans ~/alertes-data/btc_exchanges.txt sous la forme  adresse Plateforme
+EXBTC = {"34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": "Binance", "bc1qm34lsc65zpw79lxes69zkqmk6ee3ewf0j77s3h": "Binance",
+         "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6": "Binance", "39884E3j6KZj82FK4vcCrkUvWYL5MQaS3v": "Binance",
+         "3LYJfcfHPXYJreMsASk2jkn69LWEYKzexb": "Binance",
+         "bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97": "Bitfinex", "3D2oetdNuZUqQHPJmcMDDHYoqkyNVsFk9r": "Bitfinex"}
+FLOWS = os.path.join(DATA, "btc_flows.json")
+
+
+def _exbtc():
+    d = dict(EXBTC)
+    try:
+        for l in open(os.path.join(DATA, "btc_exchanges.txt")):
+            p = l.split()
+            if len(p) >= 2:
+                d[p[0]] = " ".join(p[1:])
+    except Exception:
+        pass
+    return d
+
+
+def _flow(direction, btc, where, h):
+    """Ajoute un mouvement identifie au resume du jour (pas d'e-mail, juste le site)."""
+    try:
+        with lock:
+            try:
+                f = json.load(open(FLOWS, encoding="utf-8"))
+            except Exception:
+                f = {}
+            day = datetime.datetime.now(TZ).strftime("%Y-%m-%d")
+            d = f.setdefault(day, {"in": 0.0, "out": 0.0, "n_in": 0, "n_out": 0, "big": []})
+            if any(x.get("h") == h for x in d["big"]):
+                return
+            d[direction] += btc
+            d["n_" + direction] += 1
+            d["big"] = sorted(d["big"] + [{"h": h, "dir": direction, "btc": round(btc), "where": where, "t": time.time()}], key=lambda x: -x["btc"])[:8]
+            keep = sorted(f)[-14:]
+            json.dump({k: f[k] for k in keep}, open(FLOWS, "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception as e:
+        log(f"btc flows: {e!r}")
+
+
 def btc_whales():
+    """Gros transferts Bitcoin : on ne garde que ceux qui entrent sur une plateforme connue ou en sortent.
+    Les simples deplacements (sans direction connue) sont ignores. Aucun e-mail : resume du jour sur le site."""
     def on_msg(ws, m):
         try:
             x = json.loads(m)["x"]
-            btc = sum(o["value"] for o in x["out"]) / 1e8
-            if btc >= 500:
-                alert(f"btc-{x['hash']}", "alerte", "🐋", f"Baleine Bitcoin : {btc:,.0f} BTC deplaces".replace(",", " "),
-                      "Grosse transaction en attente sur la blockchain Bitcoin.", f"https://mempool.space/tx/{x['hash']}", cooldown=10 ** 9)
+            ex = _exbtc()
+            ins = {(i.get("prev_out") or {}).get("addr") for i in x.get("inputs", [])}
+            from_ex = next((ex[a] for a in ins if a in ex), None)
+            to_ex_btc, to_ex, other_btc = 0.0, None, 0.0
+            for o in x.get("out", []):
+                v = o.get("value", 0) / 1e8
+                if o.get("addr") in ex:
+                    to_ex_btc += v
+                    to_ex = to_ex or ex[o["addr"]]
+                elif o.get("addr") not in ins:
+                    other_btc += v
+            if from_ex and not to_ex and other_btc >= 500:
+                _flow("out", other_btc, from_ex, x["hash"])
+            elif to_ex and not from_ex and to_ex_btc >= 500:
+                _flow("in", to_ex_btc, to_ex, x["hash"])
         except Exception:
             pass
     while True:

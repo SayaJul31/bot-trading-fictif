@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-07 19:31",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-07 19:33",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-07 19:36",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-07 19:38",
-   "equity": 946.17,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-07 19:41",
    "equity": 946.17,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 946.17,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-08 16:38",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-08 16:40",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-08 16:43",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-08 16:45",
+   "equity": 946.17,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3035,8 +3035,6 @@
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509938.1511927,
-  "HMmoYuxoLnRFybxC4eQcADPiTCF5DTBS9YQ7cQTB4fun": 1796143256.45747,
-  "HpKjCnvJbgZ2ymjDvae5ZZ29t21FqECWN8ohWCFcpump": 1796143556.7318366,
   "9D7F2sHX7pkQ6YewctsWWLXVg8APBgdUg6XAkQunpump": 1796143678.025594,
   "8rzyfynapRpprpH15wQ7ULLBLcsjaBrfaKnxAn1ypump": 1796143861.6257288,
   "EjBxRGmRSn4oaBKsswzDbSfARt8wRZkP5Ay6LP9SkUa6": 1796144593.1389682,
@@ -5419,7 +5417,10 @@
   "4hbwTg7HfswCWV9js8P3j5RyxxuueVoVBnxniwjQpump": 1796745310.1528132,
   "AFurWKeoGyzjvbd2HVQcdbQQmMQJynmcjusbvQSepump": 1796746109.1339066,
   "F1YkD4GF1vzAjKpoFKi46o8BQUU2tXqnpPJz34hfpump": 1796747329.9364753,
-  "UH6JUkZdovsjrW5FbNZ4iHvgGT1MPhCgxtvF8SMpump": 1796747752.2323153
+  "UH6JUkZdovsjrW5FbNZ4iHvgGT1MPhCgxtvF8SMpump": 1796747752.2323153,
+  "6pP8Xv4bMDS6Zvve2xt34bnpRrQQRV9CF1hqL89qpump": 1796748359.8427196,
+  "63VaDEYCnXg1C212Xc95n6Nd2xvL2QpcjUc2i2Zipump": 1796748359.8427196,
+  "EaRswZ9QNYLbrPQKbmNfYFeTFmJamKyebeDCPmDhpump": 1796748359.8427196
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

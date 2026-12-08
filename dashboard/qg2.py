@@ -519,6 +519,20 @@ def coup_doeil():
     return '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px">' + "".join(out) + "</div>"
 
 
+READY = re.compile(r"([^·—\n]*?[A-Za-zÀ-ÿ'][^·—\n]*?)\s*[—–:·,-]?\s*(\d+)\s*kcal\s*[·,;-]?\s*P\s*(\d+(?:[.,]\d+)?)\s*[·,;-]?\s*L\s*(\d+(?:[.,]\d+)?)\s*[·,;-]?\s*G\s*(\d+(?:[.,]\d+)?)", re.I)
+
+
+def _ready_lines(text):
+    """Lignes prêtes à copier : « Nom · 500 kcal · P 19 · L 13 · G 76 » (une ou plusieurs, collées d'un coup)."""
+    f = lambda s: round(float(s.replace(",", ".")), 1)
+    out = []
+    for m in READY.finditer(text or ""):
+        name = m.group(1).strip(" ,;·—-\t")
+        if name:
+            out.append((name, int(m.group(2)), f(m.group(3)), f(m.group(4)), f(m.group(5))))
+    return out
+
+
 def post(form):
     g = lambda k: (form.get(k, [""])[0] or "").strip()
     if g("act") == "iaask":
@@ -570,6 +584,13 @@ def post(form):
         d.setdefault("cal", {}).setdefault(today, []).append({"n": g("n")[:60], "k": k, "p": round(num("p"), 1), "l": round(num("l"), 1), "g": round(num("g"), 1)})
         d["cal"] = dict(sorted(d["cal"].items())[-60:])
         back, msg = "sante", f"{g('n')[:40]} ajouté ({k} kcal)."
+    elif act == "calparse" and _ready_lines(g("t")):
+        meals = _ready_lines(g("t"))
+        for n_, k_, p_, l_, g_ in meals:
+            d.setdefault("cal", {}).setdefault(today, []).append({"n": n_[:60], "k": k_, "p": p_, "l": l_, "g": g_})
+        d["cal"] = dict(sorted(d["cal"].items())[-60:])
+        d.pop("calpend", None)
+        back, msg = "sante", f"{len(meals)} repas ajouté(s) ({sum(m[1] for m in meals)} kcal)."
     elif act == "calparse":
         import nutri
         items, unk = nutri.parse(g("t")[:200])

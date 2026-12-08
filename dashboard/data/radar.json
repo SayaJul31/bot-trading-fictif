@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T21:40:00+01:00",
+ "updated": "2026-12-08T21:35:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -173,7 +173,7 @@
   },
   {
    "id": "anthropic",
-   "ticker": "ANTHROPIC",
+   "ticker": "ANT",
    "name": "Anthropic",
    "type": "ipo",
    "envelope": "CTO",
@@ -184,8 +184,13 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Clôture durable sous 83 $ (prix d'IPO) = signal de demande insuffisante.",
-   "catalysts": [],
-   "yahoo": null
+   "catalysts": [
+    {
+     "date": "2026-12-15",
+     "text": "Déblocage de ≈303 M d'actions (lock-up)"
+    }
+   ],
+   "yahoo": "ANT"
   },
   {
    "id": "app",
@@ -356,11 +361,7 @@
     },
     {
      "date": "2026-12-10",
-     "text": "Inflation US (IPC) de novembre"
-    },
-    {
-     "date": "2026-12-15",
-     "text": "Prix à la production US"
+     "text": "IPC américain (novembre)"
     }
    ],
    "yahoo": null
@@ -427,10 +428,10 @@
    "pocket": "coeur",
    "sector": "Logiciel d'entreprise",
    "signal": "risque",
-   "entryZone": "200-215 $ : zone correspondant à un PER fwd ≈14,5-15,6 et à un FCF yield ≥ 8 % (repère de valorisation, pas d'appui technique sourcé). Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités, poche cœur).",
+   "entryZone": "Aucune : la condition d'invalidation (cRPO < +10 %) est atteinte via le guide T4 (≈+9 %).",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "cRPO < +10 % ou guide FY27 abaissé le 02/12 ; clôture sous 195 $. Déclencheur : cRPO ≥ +12 % et guide maintenu le 02/12.",
+   "invalidation": "Thèse « décote + croissance stable » invalidée le 02/12 (guide cRPO ≈+9 %). Repasserait en « suivre » si le cRPO réaccélère au-dessus de +12 % (résultats T4, fin février 2027).",
    "catalysts": [],
    "yahoo": "CRM"
   },
@@ -443,10 +444,10 @@
    "pocket": "coeur",
    "sector": "Cybersécurité",
    "signal": "suivre",
-   "entryZone": "Aucune.",
+   "entryZone": "Aucune : P/S ≈44 trop tendu après le rebond de +26 % depuis le 25/11.",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Clôture sous 200,53 $ (plus bas du 23/11) = rupture d'appui ; guide retiré ou ralentissement de l'ARR net nouveau.",
+   "invalidation": "Clôture sous 229-232 $ (appui testé 3 fois, gap du 03/12) ; échec du rachat de Zscaler ou guide retiré.",
    "catalysts": [],
    "yahoo": "CRWD"
   },
@@ -486,7 +487,7 @@
     },
     {
      "date": "2026-12-10",
-     "text": "Inflation US (IPC) de novembre"
+     "text": "IPC américain (novembre)"
     }
    ],
    "yahoo": "DELL"
@@ -543,11 +544,7 @@
     },
     {
      "date": "2026-12-10",
-     "text": "Inflation US (IPC) de novembre"
-    },
-    {
-     "date": "2026-12-15",
-     "text": "Prix à la production US"
+     "text": "IPC américain (novembre)"
     }
    ],
    "yahoo": null
@@ -625,7 +622,7 @@
    "pocket": "coeur",
    "sector": "Cloud / IA / publicité",
    "signal": "suivre",
-   "entryZone": "Pas encore : appui 264-278 $ (plus bas du 20/11 et appui repris le 23/11) à confirmer sur plusieurs séances.",
+   "entryZone": "Pas encore : appui 276-278 $ tenu ; plus bas annuel 262,73 $ (25/11). Résistance 294-298 $.",
    "entry_lo": 264.0,
    "entry_hi": 278.0,
    "invalidation": "Nouveau trimestre de FCF négatif sans accélération du Cloud.",
@@ -1184,7 +1181,7 @@
    "pocket": "coeur",
    "sector": "Plateformes / IA",
    "signal": "suivre",
-   "entryZone": "À définir : appuis CMC 575-586 $ puis 554-561 $ ; pas de catalyseur daté.",
+   "entryZone": "Pas de zone : le titre est remonté au-dessus de ses moyennes 20/50/200 j ; repère de repli 616-628 $ (appui testé 4 fois, dernier le 04/12).",
    "entry_lo": 575.0,
    "entry_hi": 586.0,
    "invalidation": "Hausse du capex 2027 sans croissance publicitaire équivalente.",
@@ -1280,10 +1277,10 @@
    "pocket": "coeur",
    "sector": "Cloud / IA",
    "signal": "suivre",
-   "entryZone": "Zone observable 475-495 $ : moyenne mobile 200 j (478 $), plus bas du 20/11 (481,03 $) et appui 478,5 $ (CMC). PER fwd ≈23. Ligne ≤ 500 $ (cœur) en 2-3 fois, seulement si déclenchement.",
-   "entry_lo": 475.0,
-   "entry_hi": 495.0,
-   "invalidation": "Deux clôtures sous 475 $ (sous la MM200 et l'appui) ou ralentissement d'Azure sous +35 %. Déclencheur : deux clôtures au-dessus de 506,7 $ (ancien appui devenu résistance) après un PCE (25/11) non inflationniste.",
+   "entryZone": "475-495 $ annulée (clôtures sous 475 $). Nouveau repère d'observation : appui 444-448 $ (plus bas du 04/12 à 446,13 $), PER fwd ≈21-22. Pas de dossier tant que le cours reste sous la MM200 (478,5 $).",
+   "entry_lo": null,
+   "entry_hi": null,
+   "invalidation": "Deux clôtures sous 444 $ (rupture du plus bas de décembre) ou Azure < +35 %. Déclencheur : retour en clôture au-dessus de 478-482 $ (MM200 et ancien appui).",
    "catalysts": [],
    "yahoo": "MSFT"
   },
@@ -1430,11 +1427,11 @@
    "entryZone": "Aucune.",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Thèse fragilisée ; passerait en risque si nouvelle annulation de contrat majeur ou dégradation de note de crédit.",
+   "invalidation": "Thèse fragilisée ; passerait en risque si nouvelle annulation de contrat majeur, dégradation de note ou FCF encore plus négatif le 14/12.",
    "catalysts": [
     {
-     "date": "2026-12-09",
-     "text": "Résultats Oracle"
+     "date": "2026-12-14",
+     "text": "Résultats T2 FY27 (date non confirmée)"
     }
    ],
    "yahoo": "ORCL"
@@ -1676,7 +1673,16 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Hausse des défauts sur prêts personnels.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2026-12-09",
+     "text": "Décision de la Fed"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "IPC américain (novembre)"
+    }
+   ],
    "yahoo": "SOFI"
   },
   {
@@ -1699,11 +1705,7 @@
     },
     {
      "date": "2026-12-10",
-     "text": "Inflation US (IPC) de novembre"
-    },
-    {
-     "date": "2026-12-15",
-     "text": "Prix à la production US"
+     "text": "IPC américain (novembre)"
     }
    ],
    "yahoo": null
@@ -1810,7 +1812,16 @@
    "entry_lo": 207.0,
    "entry_hi": 220.0,
    "invalidation": "Deux clôtures sous 207 $, ou résultats T3 sans relèvement du guide FY27.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2026-12-09",
+     "text": "Décision de la Fed"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "IPC américain (novembre)"
+    }
+   ],
    "yahoo": "TTWO"
   },
   {
@@ -1822,9 +1833,9 @@
    "pocket": "coeur",
    "sector": "Refroidissement / électricité centres de données",
    "signal": "suivre",
-   "entryZone": "Annulée : l'invalidation (clôture < 175 $) a été touchée le 20/11 (166,24 $). Nouvelle zone à reconstruire après stabilisation au-dessus de 187-189 $.",
-   "entry_lo": 187.0,
-   "entry_hi": 189.0,
+   "entryZone": "Pas de zone : reconstruire après une stabilisation au-dessus de 187-189 $ (ancien appui cassé le 07/12). Appuis 169-172 $ puis 158-165 $ (plus bas du 25/11 à 160,03 $).",
+   "entry_lo": null,
+   "entry_hi": null,
    "invalidation": "Capex des clients revu en baisse, moratoire data centers au Texas.",
    "catalysts": [],
    "yahoo": "VRT"

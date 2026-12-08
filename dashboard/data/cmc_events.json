@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-07T21:40:00+01:00",
+ "updated": "2026-12-08T21:35:00+01:00",
  "events": [
   {
    "sym": "BTC",
    "date": "2026-12-09",
    "kind": "autre",
-   "title": "Décision de taux de la Fed (hausse de 25 pb attendue) et conférence",
+   "title": "Décision de la Fed et projections (hausse à 4,25 % attendue)",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
@@ -13,47 +13,35 @@
    "sym": "BTC",
    "date": "2026-12-10",
    "kind": "autre",
-   "title": "Inflation américaine (IPC) de novembre",
-   "source": "CoinMarketCap",
-   "url": "https://coinmarketcap.com/currencies/bitcoin/"
-  },
-  {
-   "sym": "BTC",
-   "date": "2026-12-15",
-   "kind": "autre",
-   "title": "Prix à la production américains (PPI) de novembre",
+   "title": "IPC américain de novembre (13h30 UTC)",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   }
  ],
  "trending": [
   {
-   "sym": "BTC",
-   "narrative": "US Strategic Crypto Reserve"
+   "sym": "ZEC",
+   "narrative": "Quantum-Resistant"
   },
   {
-   "sym": "ETH",
-   "narrative": "SEC/CFTC Token"
+   "sym": "TAO",
+   "narrative": "Quantum-Resistant"
+  },
+  {
+   "sym": "ALGO",
+   "narrative": "Quantum-Resistant"
   },
   {
    "sym": "XRP",
    "narrative": "SEC/CFTC Token"
   },
   {
-   "sym": "LINK",
-   "narrative": "Bitcoin Ecosystem"
-  },
-  {
-   "sym": "SKY",
-   "narrative": "Bitcoin Ecosystem"
-  },
-  {
    "sym": "BNB",
    "narrative": "Layer 1"
   },
   {
-   "sym": "SOL",
-   "narrative": "US Strategic Crypto Reserve"
+   "sym": "LINK",
+   "narrative": "Ethereum Ecosystem"
   }
  ],
  "raises": []

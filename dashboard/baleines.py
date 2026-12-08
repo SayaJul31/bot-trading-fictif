@@ -5,6 +5,7 @@ import os, re, json, time, datetime, html, threading, urllib.request, urllib.par
 import nexus
 
 LOG = os.path.expanduser("~/alertes-data/log.jsonl")
+FLOWS = os.path.expanduser("~/alertes-data/btc_flows.json")
 DATA = os.path.expanduser("~/nexus-data")
 CRF = os.path.join(DATA, "cryptorank.json")
 STABLES = {"USDT", "USDC", "DAI", "FDUSD", "USDE", "USD1", "PYUSD", "TUSD", "RLUSD"}
@@ -45,9 +46,8 @@ def parse_line(a):
             return dict(coin=coin, side="buy" if m.group(2) == "RECOIT" else "sell", qty=qty, usd=None, who=_who(m.group(1)), t=t, url=url,
                         verb="reçoit" if m.group(2) == "RECOIT" else "envoie")
     if emo == "🐋":
-        m = re.search(r"Baleine Bitcoin : ([\d\s.,]+) BTC", title)
-        if m:
-            return dict(coin="BTC", side="move", qty=_num(m.group(1)), usd=None, who="Baleine Bitcoin", t=t, url=url, verb="déplace")
+        if "Baleine Bitcoin" in title:
+            return None   # simples déplacements sans direction : ignorés (voir btc_flows)
         m = re.search(r"Transfert geant : ([\d\s.,]+) M (\w+)", title)
         if m:
             coin, usd = m.group(2).upper(), _num(m.group(1)) * 1e6
@@ -214,6 +214,33 @@ def cmc_data():
     return {"events": ev, "trending": d.get("trending", []), "raises": raises, "updated": d.get("updated")}
 
 
+def btc_flows_html():
+    """Résumé : BTC entrés sur les plateformes (🔴 vente possible) et sortis (🟢 mise de côté)."""
+    try:
+        f = json.load(open(FLOWS, encoding="utf-8"))
+    except Exception:
+        f = {}
+    today = datetime.date.today().isoformat()
+    d = f.get(today, {})
+    wk = [f[k] for k in sorted(f)[-7:]]
+    win, wout = sum(x.get("in", 0) for x in wk), sum(x.get("out", 0) for x in wk)
+    def n(v):
+        return f"{v:,.0f}".replace(",", "\u00a0")
+    def net(i, o):
+        if not i and not o:
+            return '<span class=sub>rien de capté</span>'
+        v = o - i
+        if v > 0:
+            return f'<b class=up>{n(v)} BTC sortis en net</b> · plutôt de l’accumulation'
+        return f'<b class=dn>{n(-v)} BTC entrés en net</b> · pression vendeuse possible'
+    big = "".join(f'<div class=sub>{"🔴" if x["dir"] == "in" else "🟢"} {n(x["btc"])} BTC {"vers" if x["dir"] == "in" else "depuis"} {esc(x["where"])} · '
+                  f'<a href="https://mempool.space/tx/{esc(x["h"])}" target=_blank>voir</a></div>' for x in d.get("big", [])[:3])
+    return ('<div class=t>₿ Bitcoin sur les plateformes</div>'
+            f'<div class=line>Aujourd’hui : 🔴 {n(d.get("in", 0))} entrés · 🟢 {n(d.get("out", 0))} sortis → {net(d.get("in", 0), d.get("out", 0))}</div>'
+            f'<div class=line>7 jours : 🔴 {n(win)} entrés · 🟢 {n(wout)} sortis → {net(win, wout)}</div>' + big
+            + '<div class=sub style="margin:4px 0 12px">Seuls les transferts ≥ 500 BTC vers ou depuis une plateforme connue (Binance, Bitfinex…) sont comptés. Les simples déplacements sont ignorés.</div>')
+
+
 def flames(usd):
     return "🔥🔥🔥" if usd >= 50e6 else "🔥🔥" if usd >= 10e6 else "🔥" if usd >= 2e6 else ""
 
@@ -340,14 +367,14 @@ def card(s=None):
     trow = ('<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">' + "".join(
         f'<span style="display:inline-flex;align-items:center;gap:5px;background:#18222d;border-radius:10px;padding:4px 8px">{icon(x["sym"], 18)}{esc(x["sym"])}'
         f'{" 🔥" if x["sym"] in {c for c, _, _ in s["hot"]} else ""}</span>' for x in trend) + '</div>') if trend else ""
-    return ('<div class=card style="border-left:5px solid #e0a030"><div class=t>🐋 Les baleines cette semaine</div>' + rows + mint
+    return ('<div class=card style="border-left:5px solid #e0a030">' + btc_flows_html() + '<div class=t>🐋 Les baleines cette semaine</div>' + rows + mint
             + (f'<div class=t style="margin-top:14px">🆕 Cotations annoncées</div>{lrows}' if lrows else "")
             + (f'<div class=t style="margin-top:14px">📅 À venir (CoinMarketCap, 14 jours)</div>{erows}' if erows else "")
             + (f'<div class=t style="margin-top:14px">💰 Grosses levées de fonds (7 jours, ≥ 10 M$)</div>{rrows}' if rrows else "")
             + (f'<div class=t style="margin-top:14px">📈 Tendance sur CryptoRank et CoinMarketCap</div>{trow}' if trow else "")
             + _bilan()
             + '<div class=sub style="margin-top:8px">🔥 = achats nets ≥ 2 M$, 🔥🔥 ≥ 10 M$, 🔥🔥🔥 ≥ 50 M$. Les baleines suivies : World Liberty (Trump), '
-              'grosses transactions Bitcoin, top traders Hyperliquid et stablecoins. Quand l' + chr(39) + 'alerte arrive, le prix a souvent déjà bougé : '
+              'Bitcoin entrant ou sortant des plateformes, top traders Hyperliquid et stablecoins. Quand l' + chr(39) + 'alerte arrive, le prix a souvent déjà bougé : '
               'c' + chr(39) + 'est un indice, pas un signal d' + chr(39) + 'achat.</div></div>')
 
 

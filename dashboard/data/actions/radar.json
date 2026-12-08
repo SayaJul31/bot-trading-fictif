@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T21:40:00+01:00",
+ "updated": "2026-12-08T21:35:00+01:00",
  "actions": [
   {
    "id": "radar-dell",
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier DELL",
-   "detail": "Zone d'entrée 297-317 $ (≈337 $ le 07/12), déclenchement sur une clôture tenue au-dessus de 297 $ après la Fed du 09/12. Invalidation sur une clôture sous 278 $ ou une baisse du carnet IA.",
+   "detail": "Zone d'entrée à envisager 297-317 $ (clôture 07/12 : 334,14 $), déclenchement sur une clôture au-dessus de 297 $ après la Fed du 09/12. Invalidation : clôture sous 278 $ ou nouvelle baisse du carnet IA.",
    "due": null
   },
   {
@@ -14,7 +14,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier TTWO",
-   "detail": "Zone d'entrée 207-220 $ (232,38 $ au 04/12), déclenchement sur un retour dans la zone avec tenue du support 207-210 $. Invalidation sur deux clôtures sous 207 $ ou des résultats T3 sans relèvement du guide FY27.",
+   "detail": "Zone d'entrée à envisager 207-220 $ (clôture 07/12 : 232,03 $), entrée fractionnée sur repli dans la zone. Invalidation : deux clôtures sous 207 $ ou résultats T3 sans relèvement du guide FY27.",
    "due": null
   }
  ]

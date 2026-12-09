@@ -310,3 +310,4 @@ date_utc,action,strategie,crypto,valeur,detail
 2026-12-09 12:05:09,REGIME,,,indecis,"{""vol_ratio"": 0.69, ""tendance"": 0.23, ""btc_15m"": 0.17, ""btc_1h"": 0.08, ""acheteurs_1h"": 0.512, ""liquidations_x"": 1.8}"
 2026-12-09 13:06:17,REGIME,,,tendance_haussiere,"{""vol_ratio"": 1.03, ""tendance"": 0.93, ""btc_15m"": 0.62, ""btc_1h"": 2.67, ""acheteurs_1h"": 0.533, ""liquidations_x"": 0.1}"
 2026-12-09 19:05:00,OPPORTUNITE,arbitrage_plateformes,NEARUSDT,0.024 %,ecart Binance/OKX net des couts (fictif)
+2026-12-09 19:08:03,REGIME,,,panique,"{""vol_ratio"": 1.37, ""tendance"": -0.12, ""btc_15m"": -2.59, ""btc_1h"": -2.54, ""acheteurs_1h"": 0.409, ""liquidations_x"": 7.7}"

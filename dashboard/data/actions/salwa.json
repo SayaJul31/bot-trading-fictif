@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-02T19:47:00+01:00",
+ "updated": "2026-12-09T19:47:00+01:00",
  "actions": [
   {
-   "id": "salwa-2026-S49",
+   "id": "salwa-2026-S50",
    "type": "business",
    "prio": "haute",
-   "title": "Relancer Nerissa : envoi échantillons + délai prod",
-   "detail": "Ouvrir les 2 images Alibaba (01-02/12) et répondre : \"When do you think the new samples and the color swatches can be sent, and could you share the tracking number? If I approve them mid-December, could the 200 pcs be ready and shipped by air before Chinese New Year?\"",
-   "due": "2026-12-06"
+   "title": "Relancer Nerissa : suivi échantillons + délai prod",
+   "detail": "Objectif : valider les échantillons et payer l'acompte d'ici le ~20/12 pour un stock avant le ramadan (8/02). Brouillon : \"Hi Nerissa, thanks for sending the samples! Do you have the tracking number? And if I approve them around Dec 20, when do you think the 200 pcs could be ready and shipped by air before Chinese New Year?\"",
+   "due": "2026-12-13"
   },
   {
-   "id": "salwa-2026-S49-1",
+   "id": "salwa-2026-S50-1",
    "type": "business",
    "prio": "normale",
-   "title": "Activer paiements Shopify + fiche produit",
-   "detail": "Fiche NUIT + AURORE à 24,90 €.",
+   "title": "Préparer la fiche produit Shopify",
+   "detail": "Textes et prix 24,90 € prêts pour ajouter les photos dès réception des échantillons.",
    "due": null
   },
   {
-   "id": "salwa-2026-S49-2",
+   "id": "salwa-2026-S50-2",
    "type": "business",
    "prio": "normale",
-   "title": "Créer le compte Instagram Salwa Paris",
-   "detail": "Pour pouvoir teaser dès début janvier, avant le ramadan (8 fév.).",
+   "title": "Activer les paiements Shopify",
+   "detail": "Indispensable avant toute mise en ligne.",
    "due": null
   }
  ]

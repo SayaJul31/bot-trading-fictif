@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T21:35:00+01:00",
+ "updated": "2026-12-09T21:50:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -397,8 +397,8 @@
    "invalidation": "Perte d'un contrat hyperscaler ou guide 2027 décevant.",
    "catalysts": [
     {
-     "date": "2026-12-09",
-     "text": "Décision de la Fed"
+     "date": "2026-12-10",
+     "text": "IPC US (novembre)"
     }
    ],
    "yahoo": "CEG"
@@ -1024,7 +1024,7 @@
    "entryZone": "n.d. (signal suivre)",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Suppression confirmée du financement HALEU ou nouvelle levée importante.",
+   "invalidation": "Suppression confirmée du financement HALEU ou nouvelle levée importante (financement externe évoqué à l'Investor Day du 07/12).",
    "catalysts": [],
    "yahoo": "LEU"
   },
@@ -1739,7 +1739,16 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Révision en baisse des objectifs 2026, ou détérioration de la notation (S&P A, Moody's A2).",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-02-08",
+     "text": "Clôture de l'offre sur Shelly Group"
+    },
+    {
+     "date": "2027-02-18",
+     "text": "Résultats annuels 2026"
+    }
+   ],
    "yahoo": "SU.PA"
   },
   {
@@ -1855,8 +1864,8 @@
    "invalidation": "Clôture sous 120 $, moratoire texan sur les raccordements de data centers ou guide EBITDA 2027 abaissé. Déclencheur : deux clôtures au-dessus de 137 $ (résistance 133-137 $ testée 6 fois et MM50) ou nouveau contrat data center signé.",
    "catalysts": [
     {
-     "date": "2026-12-09",
-     "text": "Décision de la Fed"
+     "date": "2026-12-10",
+     "text": "IPC US (novembre)"
     }
    ],
    "yahoo": "VST"

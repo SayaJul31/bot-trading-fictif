@@ -1,47 +1,63 @@
 {
- "updated": "2026-12-08T21:35:00+01:00",
+ "updated": "2026-12-09T21:50:00+01:00",
  "events": [
-  {
-   "sym": "BTC",
-   "date": "2026-12-09",
-   "kind": "autre",
-   "title": "Décision de la Fed et projections (hausse à 4,25 % attendue)",
-   "source": "CoinMarketCap",
-   "url": "https://coinmarketcap.com/currencies/bitcoin/"
-  },
   {
    "sym": "BTC",
    "date": "2026-12-10",
    "kind": "autre",
-   "title": "IPC américain de novembre (13h30 UTC)",
+   "title": "IPC américain de novembre (14h30 Paris), consensus sous-jacent 2,9 %",
+   "source": "CoinMarketCap",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  },
+  {
+   "sym": "ETH",
+   "date": "2026-12-15",
+   "kind": "autre",
+   "title": "Indice des prix à la production américain (novembre)",
+   "source": "CoinMarketCap",
+   "url": "https://coinmarketcap.com/currencies/ethereum/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2026-12-23",
+   "kind": "autre",
+   "title": "Indice PCE américain de novembre (14h30 Paris)",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   }
  ],
  "trending": [
   {
-   "sym": "ZEC",
-   "narrative": "Quantum-Resistant"
+   "sym": "BTC",
+   "narrative": "SEC/CFTC Token Taxonomy"
   },
   {
-   "sym": "TAO",
-   "narrative": "Quantum-Resistant"
-  },
-  {
-   "sym": "ALGO",
-   "narrative": "Quantum-Resistant"
-  },
-  {
-   "sym": "XRP",
-   "narrative": "SEC/CFTC Token"
-  },
-  {
-   "sym": "BNB",
+   "sym": "ETH",
    "narrative": "Layer 1"
   },
   {
-   "sym": "LINK",
-   "narrative": "Ethereum Ecosystem"
+   "sym": "XRP",
+   "narrative": "US Strategic Crypto Reserve"
+  },
+  {
+   "sym": "SOL",
+   "narrative": "US Strategic Crypto Reserve"
+  },
+  {
+   "sym": "BNB",
+   "narrative": "Binance Ecosystem"
+  },
+  {
+   "sym": "ADA",
+   "narrative": "US Strategic Crypto Reserve"
+  },
+  {
+   "sym": "HYPE",
+   "narrative": "Layer 1"
+  },
+  {
+   "sym": "INJ",
+   "narrative": "Layer 1"
   }
  ],
  "raises": []

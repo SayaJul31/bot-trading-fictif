@@ -435,6 +435,34 @@ def peau_sante_html():
             '<div class=sub>Conseils généraux, pas un avis médical.</div>')
 
 
+PRESENCE = [
+    ("🧍", "Posture ouverte", "épaules en arrière, buste droit, gestes amples : en speed dating, les postures ouvertes obtiennent plus de « oui » (études d'observation, Vacharkulksemsuk 2016)."),
+    ("🙂", "Sourire sincère et regard", "un vrai sourire (qui plisse les yeux) et un contact visuel tenu quelques secondes rendent plus sympathique et plus digne de confiance dès la première impression."),
+    ("🗣️", "Voix posée", "parler un peu plus lentement, sans monter en fin de phrase : une voix calme et naturellement grave est jugée plus assurée. Ne force pas la voix, ça s'entend."),
+    ("😴", "Sommeil", "après une nuit courte, les visages sont jugés moins attirants et plus fatigués (essai contrôlé, Axelsson 2010, BMJ). Le sommeil est le soin le moins cher."),
+    ("🥦", "Odeur et alimentation", "une hygiène nette, un parfum léger (2 pulvérisations) et une alimentation riche en fruits et légumes rendent l'odeur corporelle plus agréable (Zuniga 2017, petit échantillon)."),
+    ("🏋️", "Silhouette", "le rapport épaules-taille compte beaucoup : ta muscu (épaules, dos) et la perte de ventre jouent directement dessus."),
+    ("👔", "Style ajusté", "des vêtements à ta taille, propres et simples font plus d'effet qu'une marque ; une tenue soignée améliore la première impression de compétence."),
+    ("😄", "Humour et gentillesse", "dans les grandes enquêtes, la gentillesse et l'humour (savoir faire rire et rire aux blagues de l'autre) arrivent parmi les qualités les plus recherchées."),
+]
+
+
+def presence_html():
+    rows = "".join(f'<div class=line>{e} <b>{esc(t)}</b> · {esc(x)}</div>' for e, t, x in PRESENCE)
+    try:
+        st = (actions.raw_json("presence.json") or {}).get("studies", [])[:6]
+    except Exception:
+        st = []
+    srows = "".join(
+        f'<div class=line>🔬 <b>{esc(s.get("title", ""))}</b> <span class=sub>({esc(s.get("date", ""))})</span><br>{esc(s.get("finding", ""))}'
+        f'<div class=sub>{esc(s.get("level", ""))}</div>'
+        + (f'<div>👉 {esc(s["tip"])}</div>' if s.get("tip") else "")
+        + (f'<a href="{esc(s["url"])}" target=_blank>Lire l' + chr(39) + 'étude</a>' if s.get("url") else "") + '</div>' for s in st)
+    return (rows + '<div class=t style="margin-top:12px">Dernières études</div>'
+            + (srows or '<div class=sub>Les nouvelles études arrivent ici chaque dimanche.</div>')
+            + '<div class=sub style="margin-top:6px">Ce sont des tendances moyennes, souvent mesurées sur de petits groupes : pas des règles.</div>')
+
+
 def protocole_card(d):
     today = datetime.date.today()
     ent = d.get("entretien", {})
@@ -468,7 +496,8 @@ def protocole_card(d):
     except Exception:
         pass
     return qg.card("✨ Le Protocole", fold("🧴 Soins du jour", s1, " open") + fold("👕 Tenue du jour", s3, " open")
-                   + fold(f"✂️ Entretien{' · ' + str(late) + ' à refaire' if late else ''}", s2) + fold("🌿 Belle peau et santé dans le temps", peau_sante_html()), "#8b6cff")
+                   + fold(f"✂️ Entretien{' · ' + str(late) + ' à refaire' if late else ''}", s2) + fold("🌿 Belle peau et santé dans le temps", peau_sante_html())
+                   + fold("🧠 Mindset et présence", presence_html()), "#8b6cff")
 
 
 

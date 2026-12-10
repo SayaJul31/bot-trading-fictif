@@ -442,11 +442,11 @@ def protocole_card(d):
     def chk(k, lbl):
         return f'<span>✅ {lbl}</span>' if k in soins else form("soin", {"k": k}, lbl)
     s1 = (f'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">{chk("matin", "Matin fait")}{chk("soir", "Soir fait")}</div>'
-          '<div class=line><b>Matin</b> · nettoyant doux, hydratant fluide sur peau humide, <b>SPF 50</b> en dernier (visage, crâne, oreilles, nuque), brossage barbe.</div>'
+          '<div class=line><b>Matin</b> · gel nettoyant zinc-concombre, <b>sérum acide hyaluronique</b> sur peau humide, une <b>fine</b> couche de crème collagène, <b>baume solaire SPF 50</b> en dernier (visage, crâne, oreilles, nuque), brossage barbe.</div>'
           '<div class=line><b>Après la douche</b> · tamponner, hydratant corps, <b>huile</b> barbe jusqu' + chr(39) + 'à la peau (3-5 gouttes), puis <b>baume</b> sur les longueurs.</div>'
-          '<div class=line><b>Soir</b> · nettoyant, hydratant, nettoyer la peau sous la barbe, bien sécher.</div>'
-          '<div class=sub>Produits actuels : La Roche-Posay Toleriane (nettoyant), Avène Cleanance Hydra, Anthelios UVMune 400 SPF 50+ sans parfum. '
-          'Un seul produit nouveau à la fois. Nouvelle skincare bientôt : dis-moi les produits et je mets à jour.</div>')
+          '<div class=line><b>Soir</b> · gel nettoyant, sérum acide hyaluronique, un peu de crème collagène, nettoyer la peau sous la barbe, bien sécher. Baume lèvres coco.</div>'
+          '<div class=sub>Produits actuels (Aroma-Zone) : gel nettoyant doux zinc & concombre, sérum acide hyaluronique 3,5 %, crème riche collagène, baume solaire minéral SPF 50, baume lèvres coco, crème mains vanille. '
+          'En test depuis le 10/12 : si des boutons reviennent, réduis d' + chr(39) + 'abord la crème riche et le baume solaire (textures grasses).</div>')
     rows = ""
     for k, lbl, lo, hi in ENTRETIEN:
         last = ent.get(k)

@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-09 03:07",
-   "equity": 946.17,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-09 03:09",
-   "equity": 946.17,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-09 03:12",
-   "equity": 946.17,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-09 03:14",
-   "equity": 946.17,
-   "positions": 0
-  },
-  {
    "day": "2026-12-09 03:17",
    "equity": 946.17,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2026-12-10 00:10",
    "equity": 898.87,
    "positions": 0
+  },
+  {
+   "day": "2026-12-10 00:12",
+   "equity": 898.87,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-10 00:15",
+   "equity": 898.87,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-10 00:17",
+   "equity": 898.87,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-10 00:20",
+   "equity": 898.87,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2549,7 +2549,6 @@
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.2526014,
-  "DvSm9ThyzWRXQr1QAXgtzsthsE9XhTtACDrXSsoMpump": 1796256627.2340174,
   "EWUHx9DrPszzt3hjCoawnWGC3mVVAoU9KqfHnQdXpump": 1796257730.2317376,
   "Cm4jZ64kZLWUShpaG6aJfMSqPDQr56vxQQ8eGtPzpump": 1796258049.159224,
   "DygFEkGX3p2P7ES5rVfHczJ2tS9uHU981Y9SxsNvhYDm": 1796258049.159224,
@@ -4865,6 +4864,12 @@
   "28f5iZ2saL6HhREWdDfBGe3VvLWH4GuAiXE9Z6pipump": 1796860941.6338806,
   "a3rbeeDf11oByTeVKdstaPgE3YCP9Df7FwZAQNdpump": 1796861243.9479203,
   "8JkY8VVTKzgU9vNVgWxhve8jiC9t9BYMHk6oe7FCpump": 1796861243.9479203,
-  "ozaqrPhFxstdCscpb8aVdb3jiFQ1i3PzunY8Zjvpump": 1796861423.8337653
+  "ozaqrPhFxstdCscpb8aVdb3jiFQ1i3PzunY8Zjvpump": 1796861423.8337653,
+  "3imyW46ZTYeCzYgppZFuA3yErDtc49h3sGriWbhkpump": 1796861549.7370143,
+  "h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump": 1796861549.7370143,
+  "3QwamwHicJGzzzsUpCShX2BMpKezscVc9g7SCUMzpump": 1796861549.7370143,
+  "59jU6EkwKm7izjxpJ4wsax1Vw9L6Gb5Uj9qTS5X9pump": 1796861549.7370143,
+  "2pj6QmbmWgZV25JaPswoReQQhSCsJcHgynTSojMwpump": 1796861549.7370143,
+  "F6nFcPfRUv4hKwg8MvwNXxkcxXb5ynuQbrTJ1q6Wpump": 1796861549.7370143
  }
 }

@@ -125,8 +125,7 @@ def alert(key, kind, emoji, title, text, url="", urgent=False, cooldown=3 * 3600
     except Exception:
         pass
     log(f"ALERTE {'URGENTE ' if urgent else ''}{title} | {text}")
-    if urgent:
-        send(f"🚨 {title}", [a])
+    if urgent:   # plus d'e-mail (Julien ne les lit pas) : notification telephone + site seulement
         try:
             topic = open(os.path.expanduser("~/.ntfy_topic")).read().strip()
             body = {"topic": topic, "title": f"{emoji} {title}"[:120], "message": (text or "")[:400], "priority": 4, "tags": ["rotating_light"]}
@@ -482,7 +481,7 @@ def loop():
                 with lock:
                     batch, st["digest"] = st["digest"], []
                 st["last_digest"] = time.time()
-                send(f"🔔 {len(batch)} alerte(s) de l'heure", batch, "Regroupement horaire. Les urgences partent a part, tout de suite.")
+                pass   # plus d'e-mail horaire : tout est deja sur le site (log.jsonl)
             lp = os.path.join(DATA, "log.jsonl")
             if os.path.exists(lp) and os.path.getsize(lp) > 400000:
                 keep = open(lp, encoding="utf-8").read().splitlines()[-500:]

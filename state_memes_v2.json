@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-09 02:57",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-09 02:59",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-09 03:02",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-09 03:04",
-   "equity": 950.0,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-09 03:07",
    "equity": 950.0,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 902.5,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-10 00:02",
+   "equity": 902.5,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-10 00:05",
+   "equity": 902.5,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-10 00:07",
+   "equity": 902.5,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-10 00:10",
+   "equity": 902.5,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3035,10 +3035,6 @@
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.728604,
-  "AzeZdSxF6g7BxDiemMmzKhfiSXXdoD3MALGqeJNR9Rrp": 1796256506.3371189,
-  "h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump": 1796256506.3371189,
-  "8fFvaVd2SXgGDgEFBEpCEvcC8qqAXsY9Wdab1TAiMAFq": 1796256506.3371189,
-  "2VD6pf5gNiQbGFutZDLMkXSEw6mqF9sG3uYyEvCzpump": 1796256506.3371189,
   "DvSm9ThyzWRXQr1QAXgtzsthsE9XhTtACDrXSsoMpump": 1796256627.7244723,
   "EWUHx9DrPszzt3hjCoawnWGC3mVVAoU9KqfHnQdXpump": 1796257730.7751398,
   "Cm4jZ64kZLWUShpaG6aJfMSqPDQr56vxQQ8eGtPzpump": 1796258049.7320914,
@@ -5352,7 +5348,11 @@
   "GqerDpuixo3ArYbhRzNsgB6i846b9QhyHJ7RxpXKpump": 1796860211.2266464,
   "Dogo3G6ekTSUVPv9Hqg9cqyz7HrBqNz9Enrm1LUDyGSG": 1796860515.6504102,
   "BVqJRt9JZXrg7UDCfL9vJxygipNrPijoC8bpd5Mn9KQV": 1796860816.5701685,
-  "AV58rr7KbSYbUndD7typm5WiLjgajzWiufq837Ucpump": 1796860816.5701685
+  "AV58rr7KbSYbUndD7typm5WiLjgajzWiufq837Ucpump": 1796860816.5701685,
+  "28f5iZ2saL6HhREWdDfBGe3VvLWH4GuAiXE9Z6pipump": 1796860942.1528556,
+  "a3rbeeDf11oByTeVKdstaPgE3YCP9Df7FwZAQNdpump": 1796861244.4531627,
+  "8JkY8VVTKzgU9vNVgWxhve8jiC9t9BYMHk6oe7FCpump": 1796861244.4531627,
+  "ozaqrPhFxstdCscpb8aVdb3jiFQ1i3PzunY8Zjvpump": 1796861424.3608756
  },
  "reserve": 0.0
 }

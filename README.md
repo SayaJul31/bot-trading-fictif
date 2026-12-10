@@ -1,10 +1,10 @@
 # Quantum Alpha - bot adaptatif (argent fictif)
 
-Mis a jour : 10/12/2026 18:53 UTC
+Mis a jour : 10/12/2026 19:23 UTC
 
 **Capital : 1000.00 EUR (+0.00 %)** | liquidites 1000.00 | plus haut 1000.00 | actif
 
-**Regime du marche : indecis** {'vol_ratio': 0.65, 'tendance': -0.28, 'btc_15m': -0.07, 'btc_1h': -0.4, 'acheteurs_1h': 0.491, 'liquidations_x': 2.1}
+**Regime du marche : indecis** {'vol_ratio': 0.71, 'tendance': -0.12, 'btc_15m': -0.09, 'btc_1h': -0.55, 'acheteurs_1h': 0.496, 'liquidations_x': 0.0}
 
 Donnees : comptant OK | derives OK (OKX, secours) | OKX OK | donnees aberrantes rejetees : 0
 
@@ -14,10 +14,10 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 
 | Strategie | Statut | Resultats | Esperance | Borne basse | Gagnants | Profit factor |
 |---|---|---|---|---|---|---|
-| desequilibre_flux | inactive (pas d'avantage) | 100 | -0.16 % | -0.31 % | 39 % | 0.72 |
-| retour_moyenne | inactive (pas d'avantage) | 341 | -0.49 % | -0.55 % | 34 % | 0.36 |
+| desequilibre_flux | inactive (pas d'avantage) | 101 | -0.17 % | -0.31 % | 39 % | 0.72 |
+| retour_moyenne | inactive (pas d'avantage) | 342 | -0.46 % | -0.53 % | 34 % | 0.39 |
 | momentum_adaptatif | observation | 16 | -1.42 % | -2.17 % | 31 % | 0.28 |
-| rebond_liquidations | inactive (pas d'avantage) | 49 | -0.24 % | -0.55 % | 47 % | 0.75 |
+| rebond_liquidations | inactive (pas d'avantage) | 50 | -0.25 % | -0.56 % | 46 % | 0.73 |
 | funding_carry | observation - fictif | 1 | - | - | - | - |
 | arbitrage_plateformes | coupee (comportement change) - fictif | 132 | +0.24 % | +0.20 % | 100 % | - |
 | reference_hasard | reference (ne trade pas) | 500 | -0.30 % | -0.38 % | 30 % | 0.58 |
@@ -29,7 +29,7 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 | Strategie | Crypto | Entree | Prix | Latent | Pourquoi |
 |---|---|---|---|---|---|
 
-Signaux suivis en fantome en cours : 8 | Portages en cours : 0
+Signaux suivis en fantome en cours : 6 | Portages en cours : 0
 
 ## Risque
 

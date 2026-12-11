@@ -4,7 +4,7 @@
   "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
    "sym": "PUMPCHAN",
    "entry": 0.000143067,
-   "last": 0.0001395,
+   "last": 0.0001227,
    "peak": 0.0001584,
    "cost": 44.943254644296985,
    "t": 1796951836.0359213,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-10 05:23",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 05:26",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 05:29",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 05:31",
-   "equity": 898.87,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 05:34",
    "equity": 898.87,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-11 02:28",
    "equity": 897.74,
    "positions": 1
+  },
+  {
+   "day": "2026-12-11 02:31",
+   "equity": 896.99,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 02:33",
+   "equity": 896.68,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 02:36",
+   "equity": 891.9,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 02:38",
+   "equity": 892.47,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2566,8 +2566,6 @@
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.2526014,
-  "AgKvbGaNyF92F4r6qYHjuhzrNjkQmCjy3x8BVhYApump": 1796351513.9356136,
-  "Eq8tWeftn1oECjfoF27QmEcckUWb3CN6QWfXNVwxpump": 1796351513.9356136,
   "2m9EQzaCtXHE9U8fzNPXnvjYBnCu5dtbsU1xAyYLpump": 1796351939.2330885,
   "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": 1796352117.7363076,
   "CJ67QC8GSoWYq9yNG7tw3F9ERGmBPV2cqFubKiVtVRUS": 1796352437.2369967,
@@ -5030,6 +5028,9 @@
   "B8pArkjH4zqqwQNZELYHNtsV3rEKFn9Zr4dgwjEupump": 1796955693.1312857,
   "GTBKH1mKTpT7bPdnTcgUz5BD44HYyeBk11E4gCJepump": 1796955814.5339708,
   "HQ78zXB7SRtahktgPGwFoWfjHSVKb1kwaZor9gEkwrKJ": 1796955814.5339708,
-  "DRaaXQnaphZQxbJZH5uQ5bv38MXk7eZh8e8LfFBnpump": 1796955997.2362478
+  "DRaaXQnaphZQxbJZH5uQ5bv38MXk7eZh8e8LfFBnpump": 1796955997.2362478,
+  "GgWz1TRAESF3XuEAHmmvpVJV95Uiorwzmp73JZoepump": 1796956303.3653483,
+  "BibMKBi9RQDxabiWuEBwLN9LKdpYhaJFRYAjktr1MB7w": 1796956303.3653483,
+  "5jHTH7T3PZVdd2d2aSG4XjdFNKgRQfTr7dRAj5s4pump": 1796956424.8334432
  }
 }

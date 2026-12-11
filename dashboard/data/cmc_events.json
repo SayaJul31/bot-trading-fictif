@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-09T21:50:00+01:00",
+ "updated": "2026-12-11T21:35:00+01:00",
  "events": [
   {
    "sym": "BTC",
-   "date": "2026-12-10",
+   "date": "2026-12-15",
    "kind": "autre",
-   "title": "IPC américain de novembre (14h30 Paris), consensus sous-jacent 2,9 %",
+   "title": "Indice des prix à la production américain (novembre), 14h30 Paris",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
   {
-   "sym": "ETH",
-   "date": "2026-12-15",
+   "sym": "BTC",
+   "date": "2026-12-16",
    "kind": "autre",
-   "title": "Indice des prix à la production américain (novembre)",
+   "title": "Ventes au détail américaines (novembre), 14h30 Paris",
    "source": "CoinMarketCap",
-   "url": "https://coinmarketcap.com/currencies/ethereum/"
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
   {
    "sym": "BTC",
@@ -37,15 +37,15 @@
   },
   {
    "sym": "XRP",
-   "narrative": "US Strategic Crypto Reserve"
+   "narrative": "SEC/CFTC Token Taxonomy"
+  },
+  {
+   "sym": "BNB",
+   "narrative": "Layer 1"
   },
   {
    "sym": "SOL",
    "narrative": "US Strategic Crypto Reserve"
-  },
-  {
-   "sym": "BNB",
-   "narrative": "Binance Ecosystem"
   },
   {
    "sym": "ADA",
@@ -56,8 +56,8 @@
    "narrative": "Layer 1"
   },
   {
-   "sym": "INJ",
-   "narrative": "Layer 1"
+   "sym": "PUMP",
+   "narrative": "Pump Fun Ecosystem"
   }
  ],
  "raises": []

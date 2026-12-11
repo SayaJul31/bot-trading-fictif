@@ -4,7 +4,7 @@
   "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
    "sym": "PUMPCHAN",
    "entry": 0.000143067,
-   "last": 9.112e-05,
+   "last": 8.733e-05,
    "peak": 0.0001584,
    "cost": 44.943254644296985,
    "t": 1796951836.0359213,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-10 10:58",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 11:00",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 11:03",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 11:05",
-   "equity": 898.87,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 11:08",
    "equity": 898.87,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-11 08:04",
    "equity": 882.55,
    "positions": 1
+  },
+  {
+   "day": "2026-12-11 08:07",
+   "equity": 883.01,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 08:09",
+   "equity": 882.47,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 08:12",
+   "equity": 881.04,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 08:14",
+   "equity": 881.36,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2566,8 +2566,6 @@
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.2526014,
-  "9DReGGDKtFHbiB3dBiTQLpuoEiSBcWMHFyMPCdZVpump": 1796371603.9280157,
-  "HXnHoL9KN8FQDdGDKhgNLZsvP3SABXWUc12hzBrcpump": 1796371603.9280157,
   "GCgWQ21gwAF7YejX6o4P7h51kswCiyP7rTbcMd187wtJ": 1796373549.3679285,
   "7VUxhw3GnYcFqrZPjCa4jhH9xVES9rKU3WtHAWDdpump": 1796373549.3679285,
   "6upYm27ntuqCpe9P6XvAaGR9PUCVCCHJb45ZPaeLpump": 1796377791.5354624,
@@ -5025,6 +5023,7 @@
   "BqTBCdLsQQUvMprCu2W45g47zCK2WtDVGiyGjMLzc2Ea": 1796974934.3619132,
   "Ev4ctkf6zBMSPVRNF8949Nb5gBextvsL3krcoRhxpump": 1796974934.3619132,
   "88Za6KNkiWK6Cke2Fsc3oRtmXgEeXXW1ETKc7SgKmine": 1796975548.6344595,
-  "23dvPwEZaGZbRgehheAJu2PzM4hk5FFEvAuyBpL1pump": 1796975980.2443724
+  "23dvPwEZaGZbRgehheAJu2PzM4hk5FFEvAuyBpL1pump": 1796975980.2443724,
+  "FHHKkSMsbmzoUGDcaX9p2aSLX62xcDknEdDaKkNwpump": 1796976778.0326462
  }
 }

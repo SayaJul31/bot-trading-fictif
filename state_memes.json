@@ -1,37 +1,7 @@
 {
- "cash": 853.9218382416427,
- "pos": {
-  "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
-   "sym": "PUMPCHAN",
-   "entry": 0.000143067,
-   "last": 7.414e-05,
-   "peak": 0.0001584,
-   "cost": 44.943254644296985,
-   "t": 1796951836.0359213,
-   "url": "https://dexscreener.com/solana/cztecfbnqcgfiv5qwtjsnmpr5eqvp85zmml93ukmtxan"
-  }
- },
+ "cash": 874.9408604442461,
+ "pos": {},
  "history": [
-  {
-   "day": "2026-12-10 11:59",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 12:01",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 12:04",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 12:06",
-   "equity": 898.87,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 12:09",
    "equity": 898.87,
@@ -2511,6 +2481,26 @@
    "day": "2026-12-11 09:06",
    "equity": 877.21,
    "positions": 1
+  },
+  {
+   "day": "2026-12-11 09:09",
+   "equity": 877.1,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 09:11",
+   "equity": 874.94,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-11 09:14",
+   "equity": 874.94,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-11 09:16",
+   "equity": 874.94,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2562,6 +2552,13 @@
    "sym": "PUMPCHAN",
    "price": 0.000143067,
    "amount": 44.94
+  },
+  {
+   "day": "2026-12-11 09:11",
+   "side": "VENTE",
+   "sym": "PUMPCHAN",
+   "pnl": -0.5323,
+   "why": "stop -50 %"
   }
  ],
  "seen": {
@@ -5033,6 +5030,8 @@
   "EHtGiS4HdnCrKpA1hEc4iL8RwYrVCaHZqKB7G2oEpump": 1796979538.6328716,
   "39iazMQSch4P8WnvkqzU8pLKDGgQsKBSse35cK3cpump": 1796979538.6328716,
   "HAGFXDCUFztoPGvZzrBn2QfiB2DuotGPmRt3LcwajyDr": 1796979538.6328716,
-  "23xY8hk7K7CY8fkXqdYrebGLPYbauDJ2YcmpTF6kpump": 1796979841.031187
+  "23xY8hk7K7CY8fkXqdYrebGLPYbauDJ2YcmpTF6kpump": 1796979841.031187,
+  "9PjVeywZNMR8prDYZy29eDxeQdEcsP52dwXyKi6LEZMc": 1796980447.6323252,
+  "7U8uD2R7ttyiPHaFhHNQK3jfMCmRvA95Graegmjapump": 1796980569.03376
  }
 }

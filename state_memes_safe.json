@@ -1,31 +1,17 @@
 {
- "cash": 874.9408604442461,
- "pos": {},
+ "cash": 831.1938174220338,
+ "pos": {
+  "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU": {
+   "sym": "TA",
+   "entry": 0.000448153,
+   "last": 0.000448153,
+   "peak": 0.000448153,
+   "cost": 43.74704302221231,
+   "t": 1797030358.6570969,
+   "url": "https://dexscreener.com/solana/45yztfonhrkgvg2udmcggalhycarvxutu3c3y4bwbkwx"
+  }
+ },
  "history": [
-  {
-   "day": "2026-12-11 01:40",
-   "equity": 886.18,
-   "reserve": 0.0,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-11 01:42",
-   "equity": 885.71,
-   "reserve": 0.0,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-11 01:45",
-   "equity": 886.75,
-   "reserve": 0.0,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-11 01:47",
-   "equity": 887.53,
-   "reserve": 0.0,
-   "positions": 1
-  },
   {
    "day": "2026-12-11 01:50",
    "equity": 887.6,
@@ -3001,6 +2987,30 @@
    "equity": 874.94,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-11 22:58",
+   "equity": 874.94,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-11 23:00",
+   "equity": 874.94,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-11 23:03",
+   "equity": 874.94,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-11 23:05",
+   "equity": 874.94,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3059,6 +3069,13 @@
    "sym": "PUMPCHAN",
    "pnl": -0.5323,
    "why": "stop -50 %"
+  },
+  {
+   "day": "2026-12-11 23:05",
+   "side": "ACHAT",
+   "sym": "TA",
+   "price": 0.000448153,
+   "amount": 43.75
   }
  ],
  "seen": {
@@ -5477,7 +5494,32 @@
   "3mrGGkRPdxSJ8Vtut7mXknQLq4gFSEr2KffaL196sdSD": 1797029141.8616297,
   "6t5ExFsPVW4DLQH6QfZaTeJLAc4ey3LQgSgF1o4Qaq8b": 1797029141.8616297,
   "eKJLLykfh1ZMAA9NuqLAiyhYH2ki5npWLXro2tYd18z": 1797029448.7689972,
-  "GATcmKh5yUPN9oqcDMPBt2m7k2JhjjtMH9iyxQmUAYmr": 1797029448.7689972
+  "GATcmKh5yUPN9oqcDMPBt2m7k2JhjjtMH9iyxQmUAYmr": 1797029448.7689972,
+  "3umHFkiMHyphCkLxtbf8Aabie8r5hxn86QeBAovTpump": 1797029935.987389,
+  "CuZ2RPSs2J8ayEHKJGM5R34oBFxQrqqPqqjNEUAYpump": 1797029935.987389,
+  "5zuqBYh7RT5JpbAwaypagnd4ANwLUhdYByF2DP3npump": 1797029935.987389,
+  "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU": 1797030358.6570969,
+  "ErZmw5fEyv4aP2ML84snTX8Xz7ibXCTGiutNeNKcpump": 1797030358.6570969,
+  "3149mi55v9XhXEkiauH5wDKnw37ZNqavAfJhXEhmr1SL": 1797030358.6570969,
+  "HDUYdPf3WCRd9avF8UxZ6FYxEhsXeki64SUfGkoopump": 1797030358.6570969,
+  "5AfKh5h6eVbZUDyt4TN9zWovr4Dx4eYrXs8Bik29pump": 1797030358.6570969,
+  "7k2XXjjKKn2vsEymJ2H2iPJ1rjGuZrAodpNEtGg1pump": 1797030358.6570969,
+  "F6HfJ6YT1BrfiX6hMsAV1he9rYwabLzBQ2duUMzGpump": 1797030358.6570969,
+  "4jen7UzpcuEwejUFLUyUouKRmabmTMoajcHscBWKpump": 1797030358.6570969,
+  "CXrfQG7Q69v55xp1UAT4pu5oMwjHM8BxQXmrxBaYpump": 1797030358.6570969,
+  "3VfEBSXQe4x13XJFSnt1GJHxvH8DMBjbGbTuEE4kpump": 1797030358.6570969,
+  "HtD3BtV6yBzUEiKfH1kXSqws6Wf8kmbZmLFqQmezpump": 1797030358.6570969,
+  "GXscfeKRxjJVvrDyXiGbQVvALHRBevextEUhsiGqpump": 1797030358.6570969,
+  "vNVg48i67d8gnqPRU43fEzkHqCgmn54myaobFzVpump": 1797030358.6570969,
+  "tPpJcb3wNjUoen3RUdNrJJEueqSD7bSk7JwAWS4pump": 1797030358.6570969,
+  "D7ywiC9UU3qteR1EjwMcaDjBmoHD7asAjD8sxbRWpump": 1797030358.6570969,
+  "873CPAL6kgHgMjnSbP3EdDy9p3LJAAoF8cj1rtW5pump": 1797030358.6570969,
+  "8HipoeQJ482fmrxURn6db3BEMN99D5dhEbUZuXhspump": 1797030358.6570969,
+  "6VgukydcPcySKZcUKufJVLPE25ThrEoineim3TeVpump": 1797030358.6570969,
+  "B1gUdBcKsDSu3HYz2wLsx2T5d3wXs7iyqzuNtcnMvDvB": 1797030358.6570969,
+  "5J1Q3Qf6PxUoP3x2QGN7GQu5UFk7YwCB7atMEMZRpump": 1797030358.6570969,
+  "Ck8bgyu2F8wvDLvwteVvA6NM9zbznQKDmsEPUCpzpump": 1797030358.6570969,
+  "CDVf3AcabFJvH7W3eF3QibJ3rdX23SnR1LniZyLdpump": 1797030358.6570969
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

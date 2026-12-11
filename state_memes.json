@@ -4,7 +4,7 @@
   "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
    "sym": "PUMPCHAN",
    "entry": 0.000143067,
-   "last": 0.0001526,
+   "last": 0.0001407,
    "peak": 0.0001584,
    "cost": 44.943254644296985,
    "t": 1796951836.0359213,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-10 05:03",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 05:05",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 05:08",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 05:10",
-   "equity": 898.87,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 05:13",
    "equity": 898.87,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-11 02:08",
    "equity": 901.86,
    "positions": 1
+  },
+  {
+   "day": "2026-12-11 02:11",
+   "equity": 897.3,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 02:13",
+   "equity": 899.91,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 02:16",
+   "equity": 897.46,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 02:18",
+   "equity": 898.12,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2566,11 +2566,6 @@
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.2526014,
-  "4QV31UeJJyUVWP2f1qgEz8gUPkf6WyPZyAmGdT8UD8Ld": 1796350123.2296984,
-  "8t1N7h6MTjNpBxdiUXCRXAHTcgyZgce37QJMeuzspump": 1796350123.2296984,
-  "Hs6nAuGFjzZKRuaN922LotgEkBv9aPEuGpbM6a6Jpump": 1796350302.3325438,
-  "64tbhe6oprWwoaSMzNAHtZanzWGyaZhV8JLvuVQ6pump": 1796350302.3325438,
-  "FAyVbACRwhpwYim4SdhEppN4TGrtum26z2cyRaw1pump": 1796350423.6327403,
   "5BCxuqaibLTBqQxUrch8FFieKqe8pdk5DPFc3P9J7Qsv": 1796350728.534661,
   "AwZrnJqMwNr2xpsLYyiHnS4BXcJtRmN2oMoKYxtdnAjE": 1796350908.2328224,
   "4kRD57veMmGtVSawmLnUYhfQVPVUHxPSwdtyF37Rpump": 1796351029.542676,
@@ -5030,6 +5025,9 @@
   "6LCcrc9yR5K8oY9bquQTYo29SzJNt1XwLpJ2RzGtpump": 1796953242.6353126,
   "EJxMqw87Kpzefwg2tscV4VcrMufp2ToztkJa2WSCpump": 1796953242.6353126,
   "3qq6eo1QGTAs9idejNJkLfjUFibRpQofHSozcjhQpump": 1796954464.2332723,
-  "D5qPK8vb1cmvF2Vq5Fy6MXmRKueWBmzMLVo4m6DMpump": 1796954464.2332723
+  "D5qPK8vb1cmvF2Vq5Fy6MXmRKueWBmzMLVo4m6DMpump": 1796954464.2332723,
+  "4Xrq4XynMzzWrWmNqcoBTEeb4acHyCPdBjmm83HUETCH": 1796955076.9351172,
+  "DPmTgcDLsiyLVWmEFe4A3gZALuX9nNAQc7HnK5m9pump": 1796955198.43223,
+  "9UJNGFkmm8CfTHDvcuvEZr7EY7kvL5gvGLfH3QB5pump": 1796955507.9315188
  }
 }

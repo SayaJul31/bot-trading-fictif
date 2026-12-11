@@ -4,7 +4,7 @@
   "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
    "sym": "PUMPCHAN",
    "entry": 0.000143067,
-   "last": 9.233e-05,
+   "last": 8.971e-05,
    "peak": 0.0001584,
    "cost": 44.943254644296985,
    "t": 1796951836.9420884,
@@ -12,30 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-10 09:47",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 09:49",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 09:52",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 09:54",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 09:57",
    "equity": 898.87,
@@ -3011,6 +2987,30 @@
    "equity": 882.93,
    "reserve": 0.0,
    "positions": 1
+  },
+  {
+   "day": "2026-12-11 06:56",
+   "equity": 882.28,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 06:58",
+   "equity": 882.13,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 07:01",
+   "equity": 881.85,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 07:03",
+   "equity": 882.1,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -5534,7 +5534,8 @@
   "D1RUWwoMBvZow7cyJ7yBTMv2fe4qC3LCfMY5vxfYpump": 1796970051.9279437,
   "B9KAjAU4F2q7EmFDL8wnDqF2JS2nopAjAXeZzoSppump": 1796970359.2431393,
   "DuKQid67JMBbwKciyLyb3mcGGsnXYYP5NaPWH5zb35ax": 1796970784.0586967,
-  "GjQxGckbzUAzZijYkcG9AkqKp4rnX1b16TZfd39zdots": 1796970969.361812
+  "GjQxGckbzUAzZijYkcG9AkqKp4rnX1b16TZfd39zdots": 1796970969.361812,
+  "5cwXu7uGFv84Up9cF1XRQtK5GfAYdkisPakp2vZYpump": 1796972192.9536502
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

@@ -4,7 +4,7 @@
   "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
    "sym": "PUMPCHAN",
    "entry": 0.000143067,
-   "last": 9.327e-05,
+   "last": 9.269e-05,
    "peak": 0.0001584,
    "cost": 44.943254644296985,
    "t": 1796951836.9420884,
@@ -12,30 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-10 10:37",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 10:39",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 10:43",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 10:45",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 10:48",
    "equity": 898.87,
@@ -3011,6 +2987,30 @@
    "equity": 883.22,
    "reserve": 0.0,
    "positions": 1
+  },
+  {
+   "day": "2026-12-11 07:47",
+   "equity": 883.36,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 07:49",
+   "equity": 883.36,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 07:52",
+   "equity": 882.94,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 07:54",
+   "equity": 883.04,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3066,7 +3066,6 @@
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509938.1511927,
-  "E89wEvBSvTYVg6RAbt7HbeQ9BtMasJXJMKokKCZ7pump": 1796370390.0724866,
   "5mY22SG46PY6nnawsqM6E4HL2fh1ECKNRqiEFd2Ppump": 1796370996.756238,
   "CjjTuMvppjPDWvjPP7AtVgKj5LUtTbbvfBbZmCBYzjew": 1796370996.756238,
   "A28Pp7bx9GxAEFTEb9Yn4582f2g1yvXYjaJjrzzpump": 1796371301.5322378,
@@ -5527,7 +5526,8 @@
   "4ds76kfW25CtPggzZEVsPjhDmUjGyHFyX2RT4DWyMxXt": 1796974935.5610752,
   "6GKsbKkmU4CN3UufacPFdghtnxGLLeELBEDReXXmbBxS": 1796974935.5610752,
   "BqTBCdLsQQUvMprCu2W45g47zCK2WtDVGiyGjMLzc2Ea": 1796974935.5610752,
-  "Ev4ctkf6zBMSPVRNF8949Nb5gBextvsL3krcoRhxpump": 1796974935.5610752
+  "Ev4ctkf6zBMSPVRNF8949Nb5gBextvsL3krcoRhxpump": 1796974935.5610752,
+  "88Za6KNkiWK6Cke2Fsc3oRtmXgEeXXW1ETKc7SgKmine": 1796975549.8471296
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

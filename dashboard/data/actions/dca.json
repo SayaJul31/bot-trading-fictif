@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T21:50:00+01:00",
+ "updated": "2026-12-11T21:45:00+01:00",
  "actions": [
   {
-   "id": "dca-2026-12-07-smh",
+   "id": "dca-2026-12-11-smh",
    "type": "achat",
    "prio": "haute",
    "title": "Tranche DCA SMH UCITS à envisager (≈ 150 €)",
-   "detail": "CTO, poche cœur (IE00BMC38736) : semi-conducteurs −5 % en séance, SOXX ≈−40 % vs pic. Tranche 2 ≈150 € le 10/12 si 10-Q Nvidia sans retraitement ; suspendre sinon.",
-   "due": "2026-12-10"
+   "detail": "CTO, poche cœur (IE00BMC38736) : semis −5 % le 10/12 après S&P −2,9 % ; 10-Q Nvidia sans retraitement. Invalidation : retraitement Nvidia ou guide TSMC abaissé.",
+   "due": "2026-12-14"
   }
  ]
 }

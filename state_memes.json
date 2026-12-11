@@ -4,7 +4,7 @@
   "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
    "sym": "PUMPCHAN",
    "entry": 0.000143067,
-   "last": 9.859e-05,
+   "last": 9.845e-05,
    "peak": 0.0001584,
    "cost": 44.943254644296985,
    "t": 1796951836.0359213,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-10 07:55",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 07:57",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 08:00",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 08:02",
-   "equity": 898.87,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 08:05",
    "equity": 898.87,
@@ -2510,6 +2490,26 @@
   {
    "day": "2026-12-11 05:01",
    "equity": 884.89,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 05:04",
+   "equity": 885.87,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 05:06",
+   "equity": 885.78,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 05:09",
+   "equity": 885.29,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 05:11",
+   "equity": 884.85,
    "positions": 1
   }
  ],
@@ -5049,6 +5049,7 @@
   "JArBLT6oqAheS6mH1rxHjT3Ar6DG44TUAKz1vhdEpump": 1796965169.9343498,
   "HMgFEWkvhMZYDhZxDp65WCW5ymvwcby5BLo6FA5hpump": 1796965169.9343498,
   "CLChp3Fyk1Ey1mLykLEs1jZRnEvAed8DUpDgeAy4pump": 1796965169.9343498,
-  "GCmsH9BShW3Ji43CShrGYp1fvTf44abiQuPLe8L1pump": 1796965169.9343498
+  "GCmsH9BShW3Ji43CShrGYp1fvTf44abiQuPLe8L1pump": 1796965169.9343498,
+  "BvTp29eLk6MM3WqfdVfdtD1uoknkNM2joRfMPwUopump": 1796965597.434811
  }
 }

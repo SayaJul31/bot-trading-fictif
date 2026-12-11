@@ -4,7 +4,7 @@
   "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
    "sym": "PUMPCHAN",
    "entry": 0.000143067,
-   "last": 0.000101,
+   "last": 9.859e-05,
    "peak": 0.0001584,
    "cost": 44.943254644296985,
    "t": 1796951836.0359213,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-10 07:45",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 07:47",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 07:50",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 07:52",
-   "equity": 898.87,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 07:55",
    "equity": 898.87,
@@ -2510,6 +2490,26 @@
   {
    "day": "2026-12-11 04:51",
    "equity": 885.65,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:54",
+   "equity": 886.5,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:56",
+   "equity": 884.34,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:59",
+   "equity": 884.89,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 05:01",
+   "equity": 884.89,
    "positions": 1
   }
  ],
@@ -5041,6 +5041,14 @@
   "4YjkuUwZGSMMXQeYX6vQS5HWwQbnk7GRdWSgTxcPpump": 1796964261.7385182,
   "3hUqphvAhF67tLZMqjQHZV7uVQRcvUvcjKrzJb8Zpump": 1796964261.7385182,
   "DR1SmmFtQ21SHkJREW5DBApXAPBBWzjvVifDBwy9pump": 1796964261.7385182,
-  "CJKKtJEJYkP7nTvBXDi6FyhzopiZ5kKAc5mrT4j1pump": 1796964261.7385182
+  "CJKKtJEJYkP7nTvBXDi6FyhzopiZ5kKAc5mrT4j1pump": 1796964261.7385182,
+  "DAxAKKtriLDmaSpUH7XkokarcAS18FwHP53MaZDzpump": 1796964865.5489466,
+  "5TQ5jFwWUTXfg6Yx8DTryNJK94Go4M78Kjh6oA3rpump": 1796964865.5489466,
+  "4Hn2FsdkAMwek1uBzYFm4iS3pNAgCL6ftwh8rMP5xP7a": 1796965169.9343498,
+  "DGMwsKYUeh2E4xdP7Tz1YgLjc8bG8sYm1E8s9phrpump": 1796965169.9343498,
+  "JArBLT6oqAheS6mH1rxHjT3Ar6DG44TUAKz1vhdEpump": 1796965169.9343498,
+  "HMgFEWkvhMZYDhZxDp65WCW5ymvwcby5BLo6FA5hpump": 1796965169.9343498,
+  "CLChp3Fyk1Ey1mLykLEs1jZRnEvAed8DUpDgeAy4pump": 1796965169.9343498,
+  "GCmsH9BShW3Ji43CShrGYp1fvTf44abiQuPLe8L1pump": 1796965169.9343498
  }
 }

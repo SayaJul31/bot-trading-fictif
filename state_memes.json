@@ -4,7 +4,7 @@
   "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
    "sym": "PUMPCHAN",
    "entry": 0.000143067,
-   "last": 9.622e-05,
+   "last": 0.0001009,
    "peak": 0.0001584,
    "cost": 44.943254644296985,
    "t": 1796951836.0359213,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-10 06:55",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 06:57",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 07:00",
-   "equity": 898.87,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 07:02",
-   "equity": 898.87,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 07:05",
    "equity": 898.87,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-11 04:00",
    "equity": 884.15,
    "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:03",
+   "equity": 882.91,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:05",
+   "equity": 882.56,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:08",
+   "equity": 883.68,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:10",
+   "equity": 885.62,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2566,9 +2566,6 @@
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.2526014,
-  "43nNqPpwqbgoiHpsCwg71KneX83Xq4o1Yh4gYFpBpump": 1796356992.8473592,
-  "BApCGoWyxt14tjARZ8GmnnM1XvDcngR5G9ZWug631Lnq": 1796356992.8473592,
-  "4CZuQ8DbAf7abPwuXCRA6gJxsQEyCHJrw3vhDahGpump": 1796357297.1315475,
   "3zudEWRr98dnuPvRigEv1rcL3UeA1W5T4Ho9V3fspump": 1796357718.8320081,
   "CC5k8jEsW3PmLUPiF8yfahpQQS8ycA4qNZy7smJSpump": 1796357718.8320081,
   "4kKN2WHvTqzZWdCSHLF9wx65vDoq8UqQTdHPvRXbpump": 1796357718.8320081,
@@ -5039,6 +5036,7 @@
   "6kUiz67vqqj1eD5fr4nmaE7NwWjeWJWDPyp98PEfhook": 1796960568.029654,
   "93ST8mtD16FhyurhPtDcw7gzQBxC4cxLukde5U4Qpump": 1796960871.8304198,
   "NVq5xhdeC2G6hfp5Lz9P3iS9buzLepRbKgtQ9aApump": 1796960871.8304198,
-  "GPR5AEz8mY3zbB5qfx5mNWGGG78oBWB5o5tddAVYgrxV": 1796961301.7447143
+  "GPR5AEz8mY3zbB5qfx5mNWGGG78oBWB5o5tddAVYgrxV": 1796961301.7447143,
+  "DUU7TW4FyDon2uyMGTGx6miDMUfEdmE52SEz43vepump": 1796962099.536527
  }
 }

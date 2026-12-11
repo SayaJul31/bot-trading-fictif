@@ -4,7 +4,7 @@
   "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump": {
    "sym": "PUMPCHAN",
    "entry": 0.000143067,
-   "last": 0.0001009,
+   "last": 9.089e-05,
    "peak": 0.0001584,
    "cost": 44.943254644296985,
    "t": 1796951836.9420884,
@@ -12,30 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-10 07:05",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 07:07",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 07:10",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-10 07:12",
-   "equity": 898.87,
-   "reserve": 0.0,
-   "positions": 0
-  },
   {
    "day": "2026-12-10 07:15",
    "equity": 898.87,
@@ -3011,6 +2987,30 @@
    "equity": 885.62,
    "reserve": 0.0,
    "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:13",
+   "equity": 880.59,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:15",
+   "equity": 881.6,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:18",
+   "equity": 882.15,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-11 04:20",
+   "equity": 882.47,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3066,19 +3066,6 @@
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509938.1511927,
-  "3zudEWRr98dnuPvRigEv1rcL3UeA1W5T4Ho9V3fspump": 1796357719.7688994,
-  "CC5k8jEsW3PmLUPiF8yfahpQQS8ycA4qNZy7smJSpump": 1796357719.7688994,
-  "4kKN2WHvTqzZWdCSHLF9wx65vDoq8UqQTdHPvRXbpump": 1796357719.7688994,
-  "EXGhL2ZAD8c1BESEDpTh5TmJ5punM2XGUCSoGPcVpump": 1796357719.7688994,
-  "3Rk4PpzAvZqkqhsv8AtyEBRMe4jAq96BJnoHfgXTpump": 1796357719.7688994,
-  "6Qew6gTHh5jgKqe8VBdaHhnjNcE1Y1H3rb6rDw2ipump": 1796357719.7688994,
-  "2pzWMVGRTxSjZsNndi13LU9XoU1iDeKS92TYdzwPpump": 1796357719.7688994,
-  "EY8QRJ95S56JgwMzeRp5wc4Wyvb4rMY7Z1cTnVB6pump": 1796357719.7688994,
-  "2MrFmzHKf8qwKzxHgvifqHWD8CmkQDWsvvXfhJkYaEY9": 1796357719.7688994,
-  "Fid3CG9k3zh1z7Eny2zKm1tVbrZoYPYRKC7LHG4hbdKN": 1796357719.7688994,
-  "4sofRqYtoAL88t6WVXXvoJnx5uAFKWFq7YdumXfQpump": 1796357719.7688994,
-  "3wPaN9MWngnwqZFnipW5m2zBhtXK4uA6DBKPYqW5pump": 1796357719.7688994,
-  "Ab7qr3b7pTrwYGpfYFQTp149Y5wTButKCmJxNxjtpump": 1796357902.867433,
   "PL6Cj8sGLB7TpRvofg4gJi5ZSfL3En4RKxppz4kpump": 1796358204.1473892,
   "Fa9ASfq1oTMkC9yVwXjFbHPCcdnkFZHy9aZ9DE1qpump": 1796358325.4452498,
   "9rCwx3igkmPk1WaZenitthbKKy6YisvUeYsFktxBpump": 1796358509.527963,

@@ -7,16 +7,62 @@ esc = lambda s: html.escape(str(s or ""))
 DATA = os.path.expanduser("~/nexus-data")
 FILE = os.path.join(DATA, "bp_hist.json")
 KEEP = 7 * 86400
-RUBS = [("pokemon", "🃏 Pokémon"), ("montre", "⌚ Montres"), ("vintage", "🕰️ Vintage : montres, stylos, briquets"), ("promo", "👕 Mode et sneakers"), ("sortie", "👟 Sorties à venir"),
-        ("vol", "✈️ Vols"), ("forfait", "📱 Forfaits et abonnements")]
+from urllib.parse import quote
+
+NV = [("neuf", "Neuf"), ("vintage", "Vintage")]
+TABS = [("pokemon", "🃏 Pokémon", [("offres", "Offres"), ("ext", "Extensions")]),
+        ("montre", "⌚ Montres", NV), ("stylo", "🖋️ Stylos", NV), ("briquet", "🔥 Briquets", NV),
+        ("acc", "👜 Accessoires", NV), ("bag", "🧳 Bagagerie", NV),
+        ("mode", "👕 Mode", [("promo", "Promos"), ("sortie", "Sorties")]), ("vol", "✈️ Vols", []), ("forfait", "📱 Forfaits", [])]
+RUBS = [(k, n) for k, n, _ in TABS]
+WORDS = (("stylo", "stylo"), ("briquet", "briquet"), ("bagagerie", "bag"), ("accessoire", "acc"), ("montre", "montre"))
+
+
+def _s(site, q):
+    q = quote(q)
+    return {"Catawiki": f"https://www.catawiki.com/fr/s?q={q}", "eBay": f"https://www.ebay.fr/sch/i.html?_nkw={q}",
+            "Vinted": f"https://www.vinted.fr/catalog?search_text={q}", "Vestiaire": f"https://fr.vestiairecollective.com/search/?q={q}",
+            "Chrono24": f"https://www.chrono24.fr/search/index.htm?query={q}"}[site]
+
+
+V4 = ("Catawiki", "eBay", "Vinted", "Vestiaire")
+LINKS = {
+    "pokemon": [("Réassorts et promos", [("Dealabs Pokémon", "https://www.dealabs.com/groupe/pokemon"),
+                                          ("Fnac", "https://www.fnac.com/SearchResult/ResultList.aspx?Search=pokemon%20display"),
+                                          ("Cultura", "https://www.cultura.com/search/results?search_query=pokemon%20coffret")]),
+                ("Cotes des cartes", [("Cardmarket", "https://www.cardmarket.com/fr/Pokemon"), ("Pokécardex", "https://www.pokecardex.com/")])],
+    "montre": [(m, [(s, _s(s, m)) for s in ("Chrono24", "Catawiki", "eBay", "Vinted")]) for m in
+               ("Omega Seamaster vintage", "Omega Constellation", "Longines vintage", "Zenith vintage", "Cartier Santos", "Jaeger-LeCoultre vintage", "Seiko 6139", "A. Lange & Söhne")],
+    "stylo": [(m, [(s, _s(s, m)) for s in V4]) for m in
+              ("Montblanc Meisterstück 149", "Montblanc Meisterstück 146", "Cartier stylo", "S.T. Dupont stylo", "Chopard stylo", "Dior stylo", "Yves Saint Laurent stylo", "Montblanc édition limitée")],
+    "briquet": [(m, [(s, _s(s, m)) for s in V4]) for m in
+                ("S.T. Dupont Ligne 2", "S.T. Dupont laque de Chine", "Cartier briquet", "Dior briquet", "Yves Saint Laurent briquet", "Chopard briquet")],
+    "acc": [(m, [(s, _s(s, m)) for s in V4]) for m in
+            ("Cartier boutons de manchette", "Must de Cartier porte-cartes", "Hermès ceinture", "Hermès carré", "Louis Vuitton porte-cartes", "Chanel vintage", "Bottega Veneta portefeuille", "Prada vintage")],
+    "bag": [(m, [(s, _s(s, m)) for s in V4]) for m in
+            ("Louis Vuitton Keepall", "Goyard sac", "Hermès sac de voyage", "Gucci vintage sac", "Dior vintage sac", "Celine vintage sac", "Fendi vintage", "Prada sac de voyage")],
+}
 
 
 def _rub(x):
-    t = ((x.get("title") or "") + " " + (x.get("detail") or "")).lower()
-    if "pokémon" in t or "pokemon" in t:
-        return "pokemon"
+    """Renvoie (onglet, sous-onglet)."""
+    ti = (x.get("title") or "").lower().strip()
+    t = ti + " " + (x.get("detail") or "").lower()
     c = x.get("cat") or "promo"
-    return c if c in dict(RUBS) else "promo"
+    if "pokémon" in t or "pokemon" in t:
+        return "pokemon", ("ext" if c == "sortie" else "offres")
+    for w, k in WORDS:
+        if ti.startswith(w) and (c in ("vintage", "luxe", "montre") or "vintage" in ti[:30] or "neuf" in ti[:30]):
+            return k, ("vintage" if (c == "vintage" or "vintage" in ti[:30]) else "neuf")
+    if c == "vintage":
+        return "acc", "vintage"
+    if c == "montre":
+        return "montre", "neuf"
+    if c in ("promo", "sortie"):
+        return "mode", c
+    if c in ("vol", "forfait"):
+        return c, ""
+    return "mode", "promo"
 
 
 def refresh():
@@ -47,31 +93,57 @@ def _age(t):
     return "aujourd" + chr(39) + "hui" if d < 1 else "hier" if d < 2 else f"il y a {int(d)} j"
 
 
+def _row(x, now):
+    badge = ('<span style="background:#5a1f26;color:#ffb3b3;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800">🔥 exceptionnel</span> ' if x.get("best") else "")
+    badge += ('<span style="background:#1d3b2c;color:#8ff0bf;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800">nouveau</span> ' if now - x.get("first", 0) < 86400 else "")
+    price = f'<div style="margin-top:2px"><b class=up>{esc(x["price"])}</b></div>' if x.get("price") else ""
+    u = esc(x.get("url"))
+    title = f'<a href="{u}" target=_blank style="color:#eaf0f6"><b>{esc(x.get("title"))}</b></a> <a href="{u}" target=_blank style="font-size:12px">Voir ↗</a>' if x.get("url") else f'<b>{esc(x.get("title"))}</b>'
+    return (f'<div style="padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.07)">{badge}{title}{price}'
+            f'<div class=sub>{esc(x.get("detail") or "")}</div><div class=sub style="font-size:11px;margin-top:2px">{_age(x.get("first", now))}</div></div>')
+
+
+def _links(k):
+    L = LINKS.get(k)
+    if not L:
+        return ""
+    rows = "".join(f'<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)"><b style="font-size:13px">{esc(n)}</b>'
+                   '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">'
+                   + "".join(f'<a href="{esc(u)}" target=_blank style="padding:4px 9px;border-radius:9px;background:#24384d;color:#eaf0f6;text-decoration:none;font-size:12px">{esc(s)} ↗</a>' for s, u in sites)
+                   + '</div></div>' for n, sites in L)
+    return f'<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">🔗 Liens directs pour chercher toi-même</summary>{rows}</details>'
+
+
+BTN = "flex:0 0 auto;padding:7px 11px;border-radius:12px;border:0;background:rgba(255,255,255,.07);color:#eaf0f6;font-size:13px;font-weight:700;cursor:pointer"
+EMPTY = '<div class=sub style="padding:6px 0">Rien pour l' + chr(39) + 'instant : seulement les vraies affaires vérifiées.</div>'
+
+
 def page():
     import qg
     h = refresh()
+    now = time.time()
     by = {}
     for x in sorted(h.values(), key=lambda x: (not x.get("best"), -x.get("first", 0))):
-        by.setdefault(_rub(x), []).append(x)
-    now = time.time()
+        k, s = _rub(x)
+        by.setdefault(k, {}).setdefault(s, []).append(x)
     nav = '<div style="display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px">' + "".join(
-        f'<a href="#bp-{k}" style="flex:0 0 auto;padding:7px 11px;border-radius:12px;background:rgba(255,255,255,.07);color:#eaf0f6;text-decoration:none;font-size:13px;font-weight:700">'
-        f'{n} <span class=sub>{len(by[k])}</span></a>' for k, n in RUBS if by.get(k)) + "</div>"
+        f'<button class=bpt data-t="{k}" style="{BTN}">{n} <span class=sub>{sum(len(v) for v in by.get(k, {}).values())}</span></button>' for k, n, _ in TABS) + "</div>"
     body = ""
-    for k, n in RUBS:
-        L = by.get(k)
-        if not L:
-            continue
-        rows = ""
-        for x in L:
-            badge = ('<span style="background:#5a1f26;color:#ffb3b3;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800">🔥 exceptionnel</span> ' if x.get("best") else "")
-            badge += ('<span style="background:#1d3b2c;color:#8ff0bf;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800">nouveau</span> ' if now - x.get("first", 0) < 86400 else "")
-            price = f'<div style="margin-top:2px"><b class=up>{esc(x["price"])}</b></div>' if x.get("price") else ""
-            title = f'<a href="{esc(x.get("url"))}" target=_blank style="color:#eaf0f6"><b>{esc(x.get("title"))}</b></a>' if x.get("url") else f'<b>{esc(x.get("title"))}</b>'
-            rows += (f'<div style="padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.07)">{badge}{title}{price}'
-                     f'<div class=sub>{esc(x.get("detail") or "")}</div><div class=sub style="font-size:11px;margin-top:2px">{_age(x.get("first", now))}</div></div>')
-        body += f'<div id="bp-{k}">' + qg.card(f"{n} <span class=sub>({len(L)})</span>", rows) + "</div>"
-    if not body:
-        body = qg.card("🎁 Rien pour l" + chr(39) + "instant", '<div class=sub>Les tâches du soir remplissent cette page vers 20 h 30 : seulement les vraies affaires vérifiées.</div>')
-    info = '<div class=sub style="margin:0 4px 10px">Toutes les offres trouvées chaque soir par tes tâches et ta veille, gardées 7 jours. Prix et stocks à vérifier sur le site du vendeur.</div>'
-    return D.shell('<h1>🎁 Bons plans</h1>' + qg.tabs("bp") + info + nav + body, refresh=900)
+    for k, n, subs in TABS:
+        d = by.get(k, {})
+        if subs:
+            inner = ('<div style="display:flex;gap:6px;margin-bottom:8px">' + "".join(
+                f'<button class=bps data-p="{k}" data-s="{s}" style="{BTN};font-size:12px">{sl} <span class=sub>{len(d.get(s, []))}</span></button>' for s, sl in subs) + "</div>"
+                + "".join(f'<div class=bpsub data-p="{k}" data-s="{s}">' + ("".join(_row(x, now) for x in d.get(s, [])) or EMPTY) + "</div>" for s, _ in subs))
+        else:
+            inner = "".join(_row(x, now) for L in d.values() for x in L) or EMPTY
+        body += f'<div class=bptab data-t="{k}">' + qg.card(n, inner + _links(k)) + "</div>"
+    js = """<script>(function(){var T=document.querySelectorAll('.bpt'),P=document.querySelectorAll('.bptab'),A='#4b6cff',N='rgba(255,255,255,.07)';
+function sub(p,s){document.querySelectorAll('.bpsub[data-p="'+p+'"]').forEach(function(e){e.style.display=e.dataset.s==s?'':'none'});
+document.querySelectorAll('.bps[data-p="'+p+'"]').forEach(function(b){b.style.background=b.dataset.s==s?A:N})}
+function show(t){P.forEach(function(e){e.style.display=e.dataset.t==t?'':'none'});T.forEach(function(b){b.style.background=b.dataset.t==t?A:N});try{localStorage.bpt=t}catch(e){}}
+T.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+var seen={};document.querySelectorAll('.bps').forEach(function(b){b.onclick=function(){sub(b.dataset.p,b.dataset.s)};if(!seen[b.dataset.p]){seen[b.dataset.p]=1;sub(b.dataset.p,b.dataset.s)}});
+var t='pokemon';try{t=localStorage.bpt||t}catch(e){}if(!document.querySelector('.bptab[data-t="'+t+'"]'))t='pokemon';show(t)})()</script>"""
+    info = '<div class=sub style="margin:0 4px 10px">Offres trouvées chaque soir par tes tâches, gardées 7 jours. Prix et stocks à vérifier sur le site du vendeur.</div>'
+    return D.shell('<h1>🎁 Bons plans</h1>' + qg.tabs("bp") + info + nav + body + js, refresh=900)

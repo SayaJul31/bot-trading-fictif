@@ -9,7 +9,7 @@ FILE = os.path.join(DATA, "bp_hist.json")
 KEEP = 7 * 86400
 from urllib.parse import quote
 
-NV = [("neuf", "Neuf"), ("vintage", "Vintage")]
+NV = [("neuf", "Neuf"), ("vintage", "Vintage"), ("enchere", "⏳ Enchères")]
 TABS = [("pokemon", "🃏 Pokémon", [("offres", "Offres"), ("ext", "Extensions")]),
         ("montre", "⌚ Montres", NV), ("stylo", "🖋️ Stylos", NV), ("briquet", "🔥 Briquets", NV),
         ("acc", "👜 Accessoires", NV), ("bag", "🧳 Bagagerie", NV),
@@ -52,7 +52,9 @@ def _rub(x):
     if "pokémon" in t or "pokemon" in t:
         return "pokemon", ("ext" if c == "sortie" else "offres")
     for w, k in WORDS:
-        if ti.startswith(w) and (c in ("vintage", "luxe", "montre") or "vintage" in ti[:30] or "neuf" in ti[:30]):
+        if ti.startswith(w) and (c in ("vintage", "luxe", "montre", "enchere") or any(m in ti[:30] for m in ("vintage", "neuf", "enchère", "enchere"))):
+            if c == "enchere" or "enchère" in ti[:30] or "enchere" in ti[:30]:
+                return k, "enchere"
             return k, ("vintage" if (c == "vintage" or "vintage" in ti[:30]) else "neuf")
     if c == "vintage":
         return "acc", "vintage"

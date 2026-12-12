@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-12 01:00",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 01:02",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 01:05",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 01:07",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
    "day": "2026-12-12 01:10",
    "equity": 872.92,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2026-12-12 22:12",
    "equity": 872.92,
    "positions": 0
+  },
+  {
+   "day": "2026-12-12 22:15",
+   "equity": 872.92,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-12 22:17",
+   "equity": 872.92,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-12 22:20",
+   "equity": 872.92,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-12 22:22",
+   "equity": 872.92,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2578,10 +2578,6 @@
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.2526014,
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
-  "434tNTr9XrobFbZuj2FJZ3Eap9qYossmReqFxSxRpump": 1796508846.229078,
-  "6fuHhYg2oq5Mm8igLg1D2DZC8PSEWdBjrgEpAQQtpump": 1796508846.229078,
-  "HW5gsU6e8rmzpb2ymkgYckR34Jxc67swbhqvsPo3pump": 1796508846.229078,
-  "9MQwUoRgW1UqVQQn8woeovx5VVtxU6GuYPaM4eW8YP5c": 1796509026.2450793,
   "7Pd68FYRTemuaY2EDBP92wZk9GYAwCrrBBSaV8TVpump": 1796509937.2526014,
   "4WatvGBoGaprQPhqqjvVk6KvSQ4PE2kJJVE8keakpump": 1796510557.028268,
   "nnmbggqGAeH3pEH4SJXEboBwXAnHL6rzSxTsPkzpump": 1796510557.028268,
@@ -5015,6 +5011,10 @@
   "4YFFy2yWMFrUWvFeCVxgxyGyKDBrFs8CkgXA8PDLpump": 1797111898.727284,
   "EemqQ1v6bo5yb7Fpxrv2LiuWXHrRYPk9fhT7Qppip37Q": 1797112801.1321905,
   "HS5WgQDDHZvBTpcH9JyEs1zX7z7dewcvYASYonyFpump": 1797113119.7385736,
-  "tJdk7nSHY6rhZ6c8RoT6vtc3ckSWfitzabTBkqupump": 1797113241.0407763
+  "tJdk7nSHY6rhZ6c8RoT6vtc3ckSWfitzabTBkqupump": 1797113241.0407763,
+  "Fb84piiyeXFTqFXfwZtM4tfYKYbnEGAXquADmqXgN5tN": 1797113860.7314591,
+  "wC6fzFe5RvV521v6MRAUa4Vm2wWogCM4oyhJcLNk98f": 1797113860.7314591,
+  "7bNNig61ErvATWniDtWC1DfbeRm1JegXx1zChGGq7rRu": 1797113860.7314591,
+  "YafWhjzR5mFLr4A26Dr26uCfFm7MRWXncfLSKTjpump": 1797114039.835789
  }
 }

@@ -1,37 +1,7 @@
 {
- "cash": 831.1938174220338,
- "pos": {
-  "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU": {
-   "sym": "TA",
-   "entry": 0.000448153,
-   "last": 0.000537,
-   "peak": 0.0007409,
-   "cost": 43.74704302221231,
-   "t": 1797030357.637746,
-   "url": "https://dexscreener.com/solana/45yztfonhrkgvg2udmcggalhycarvxutu3c3y4bwbkwx"
-  }
- },
+ "cash": 872.9175573860814,
+ "pos": {},
  "history": [
-  {
-   "day": "2026-12-11 03:12",
-   "equity": 898.31,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-11 03:14",
-   "equity": 898.31,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-11 03:17",
-   "equity": 895.67,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-11 03:19",
-   "equity": 896.58,
-   "positions": 1
-  },
   {
    "day": "2026-12-11 03:22",
    "equity": 900.45,
@@ -2511,6 +2481,26 @@
    "day": "2026-12-12 00:27",
    "equity": 883.61,
    "positions": 1
+  },
+  {
+   "day": "2026-12-12 00:30",
+   "equity": 876.83,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-12 00:32",
+   "equity": 875.56,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-12 00:35",
+   "equity": 875.65,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-12 00:37",
+   "equity": 872.92,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2576,11 +2566,17 @@
    "sym": "TA",
    "price": 0.000448153,
    "amount": 43.75
+  },
+  {
+   "day": "2026-12-12 00:37",
+   "side": "VENTE",
+   "sym": "TA",
+   "pnl": -0.0463,
+   "why": "stop suiveur (-40 % du pic, pic x1.7)"
   }
  ],
  "seen": {
   "44sHXMkPeciUpqhecfCysVs7RcaxeM24VPMauQouBREV": 1796509937.2526014,
-  "DLF6q3cELwFWWciCFjzBiRLM7ydMmPmAHy2gAEXDpump": 1796430812.936084,
   "7iy7U61EYgaQz8RYTnCHJnPq275tFRXTJJPj5t6R3Cd9": 1796431431.4329221,
   "HrffULvNPSmJb3h69ZSvRQMJorjjJJoa37aQKzY6pump": 1796431731.6328425,
   "3RgEEW3pRicrCPXLw27KWJBzhr11Bg7eWaDZqU42pump": 1796432157.3373415,

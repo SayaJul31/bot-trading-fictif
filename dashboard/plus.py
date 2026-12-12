@@ -30,7 +30,7 @@ def _task_items(name):
 
 
 def bons_plans():
-    items = _task_items("bonsplans_vols.json") + _task_items("bonsplans_promos.json")
+    items = _task_items("bonsplans_vols.json") + _task_items("bonsplans_promos.json") + _task_items("bonsplans_extra.json")
     cut = time.time() - 36 * 3600
     try:
         for l in open(LOG, encoding="utf-8").read().splitlines()[-1500:]:

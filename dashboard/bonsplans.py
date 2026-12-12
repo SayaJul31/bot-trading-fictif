@@ -7,7 +7,7 @@ esc = lambda s: html.escape(str(s or ""))
 DATA = os.path.expanduser("~/nexus-data")
 FILE = os.path.join(DATA, "bp_hist.json")
 KEEP = 7 * 86400
-RUBS = [("pokemon", "🃏 Pokémon"), ("montre", "⌚ Montres"), ("promo", "👕 Mode et sneakers"), ("sortie", "👟 Sorties à venir"),
+RUBS = [("pokemon", "🃏 Pokémon"), ("montre", "⌚ Montres"), ("vintage", "🕰️ Vintage : montres, stylos, briquets"), ("promo", "👕 Mode et sneakers"), ("sortie", "👟 Sorties à venir"),
         ("vol", "✈️ Vols"), ("forfait", "📱 Forfaits et abonnements")]
 
 

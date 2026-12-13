@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-12 20:33",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 20:35",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 20:38",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 20:40",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
    "day": "2026-12-12 20:43",
    "equity": 872.92,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2026-12-13 17:46",
    "equity": 847.9,
    "positions": 0
+  },
+  {
+   "day": "2026-12-13 17:49",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 17:51",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 17:54",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 17:56",
+   "equity": 847.9,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2592,9 +2592,6 @@
  "seen": {
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797096686.3425665,
-  "DoHoFUfQsY5tKdeiPQhbeLit64WXoxNsvmhcB4Ctpump": 1796579324.9303684,
-  "FwSpEEsztSpncGJHDYHamtaYzYryy6X255awNsqZpump": 1796579626.6497068,
-  "3SQJ9DKZqGExzKPN9vHM4dtQrhwAePsxt53YR6ompump": 1796579748.131027,
   "FvoZTU6URHrXQXDUFwnp6v1zPEcSFnqRzEqrLJvRpump": 1796579932.8407576,
   "EW732qDnfToXmndZAjKSWKbF9XFoYHjPtvv5oahxpump": 1796580054.3403506,
   "2X2NitajanV7fZ2CVTBApfpqe1LM72P3ZCUu62tspump": 1796580540.4401991,
@@ -5041,6 +5038,10 @@
   "BEchty1xzAiKynFFECgMpVU5gYrHnxJzhLb7467Apump": 1797182751.231653,
   "6E5Ut2mB8yHovxATLxwEhspqHhkK2XJ4gRXTxTVntM9K": 1797182751.231653,
   "6GDZDod7AwA1usZNLYcFqfXRjX4k6Uc1SdKLEGYFpump": 1797183058.1301727,
-  "9awaTf4VgpeuQm59CuiFUjVx4a9z8GpoBkt1vCYwpump": 1797183368.1390553
+  "9awaTf4VgpeuQm59CuiFUjVx4a9z8GpoBkt1vCYwpump": 1797183368.1390553,
+  "HVFuuUUHENjRffurqJbyXYZckc9CLmxM7D37kLQ2FGi6": 1797184480.0387294,
+  "D3F9PNWrdprG1vk1YSK4XHDfVVK2MKXJZ6uimakxK75h": 1797184480.0387294,
+  "5gzq6MHQBhkMudSo8MyEbJHxF67aKazHyAZdUjQFqREa": 1797184480.0387294,
+  "7sdFHJaabVhp3x1b8z2GZcbR92qZ9Er4o5RTs34iwhbk": 1797184480.0387294
  }
 }

@@ -4,7 +4,7 @@
   "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH": {
    "sym": "BROK",
    "entry": 0.000671045,
-   "last": 0.0003775,
+   "last": 0.0004149,
    "peak": 0.0007894,
    "cost": 42.39478594062387,
    "t": 1797198597.9327512,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 01:20",
-   "equity": 853.3,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 01:22",
-   "equity": 853.26,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 01:25",
-   "equity": 852.64,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 01:27",
-   "equity": 857.63,
-   "positions": 1
-  },
   {
    "day": "2026-12-13 01:30",
    "equity": 857.8,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-13 22:32",
    "equity": 829.35,
    "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:35",
+   "equity": 830.12,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:37",
+   "equity": 828.33,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:40",
+   "equity": 828.66,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:42",
+   "equity": 831.71,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2610,7 +2610,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185722.7331388,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
-  "BjYi9x2TXvcwrzMxNVqDdQszZGURNq3qxn2i3dxpump": 1796596353.339239,
   "28XczUtv3RQzVoK55Vnhyceg9URVpTAeqz9RjUfmpump": 1796596959.9270344,
   "BaFjQmatcbrj1BXuLZx7AFT1ovTEJG5fSLTVU3HhCALL": 1796598900.5331094,
   "3ym98FSAQmEkZvViXvMmE9NhCwwtPJKGZdoUnFYkpump": 1796598900.5331094,
@@ -5060,6 +5059,7 @@
   "EFMCQGuT7uMLVjwDwUkUbeL7rTLZCLYmhk1UtjTUpump": 1797200239.3615348,
   "4fEaX3jEVbkAhKeFGcQsdqazgm69jcoT7gNJ8Yatpump": 1797200542.0317934,
   "F8bshvkJ9zxEFwAUBPcW3NUp4zqC7XcQvtcCsB49pump": 1797200542.0317934,
-  "CfKa7btUGXoGtXf21JkorqwgMFd9kMTeJ5ZXr9Vbpump": 1797201028.83246
+  "CfKa7btUGXoGtXf21JkorqwgMFd9kMTeJ5ZXr9Vbpump": 1797201028.83246,
+  "7ZyYXGe5UNdzbGoTb6w1o4YDwYeQEEq7fgswpqG9Rc39": 1797201335.0433834
  }
 }

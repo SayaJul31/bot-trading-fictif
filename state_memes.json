@@ -4,7 +4,7 @@
   "7nutA3kwRriaeaMXqNgGBaKZFRFNPZ1c1P6QV9KAETCH": {
    "sym": "TAIL",
    "entry": 0.00022072900000000002,
-   "last": 0.0001434,
+   "last": 0.0001425,
    "peak": 0.00022072900000000002,
    "cost": 43.64587786930407,
    "t": 1797122056.2296267,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-12 04:13",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 04:15",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 04:18",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 04:20",
-   "equity": 872.92,
-   "positions": 0
-  },
   {
    "day": "2026-12-12 04:23",
    "equity": 872.92,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-13 01:27",
    "equity": 857.63,
    "positions": 1
+  },
+  {
+   "day": "2026-12-13 01:30",
+   "equity": 857.8,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 01:32",
+   "equity": 858.14,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 01:35",
+   "equity": 856.62,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 01:37",
+   "equity": 857.45,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2594,7 +2594,6 @@
  ],
  "seen": {
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
-  "BULLENxRbvuwjo4DLBKBbh23cNQ4ZbpDeQKuoVXL7exN": 1796520555.0296478,
   "5bQ6G7WScKMQALvWuqqBuotNeUGBFyqhwwPDZec2pump": 1796522076.631476,
   "HJoTr5woa5nymd8TLmNTv9wBsJsrWMwh5qrinmUrpump": 1796522686.3481965,
   "2o53h6wWfhfdoy4V83KjUJ4oDYUNW7KwF4j21nKTpump": 1796522686.3481965,
@@ -5037,6 +5036,8 @@
   "647AbjEoCWNpC7cQemhfAFC2hUaXcZBZ9WX61WSJpump": 1797123577.9341612,
   "BbDpeco82944tEwZ613dcr43LCKMSEDvnN8A91Yrpump": 1797124324.441113,
   "6siMmnfxnQzWGg5CKzKc6jpdGjr2NwVNJjCaVzEjETCH": 1797124324.441113,
-  "H4Sewz1gkyFZPMVgfsq7k7akpSExNjwYBUbAvwPHpump": 1797124933.5329096
+  "H4Sewz1gkyFZPMVgfsq7k7akpSExNjwYBUbAvwPHpump": 1797124933.5329096,
+  "C2muMLpuXAP7tTsuXnUypG41bPHvrNrmZDKFn79Xpump": 1797125544.6340518,
+  "Hxo4Wv19fcGTQN5YbEDS5a9ghEBDNwcSXMfoCcYypump": 1797125544.6340518
  }
 }

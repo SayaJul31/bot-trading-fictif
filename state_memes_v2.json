@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-12 06:16",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 06:18",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 06:21",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 06:23",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
    "day": "2026-12-12 06:26",
    "equity": 902.99,
    "reserve": 0.24,
@@ -3001,6 +2977,30 @@
    "equity": 902.99,
    "reserve": 0.24,
    "positions": 0
+  },
+  {
+   "day": "2026-12-13 03:31",
+   "equity": 902.99,
+   "reserve": 0.24,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 03:33",
+   "equity": 902.99,
+   "reserve": 0.24,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 03:36",
+   "equity": 902.99,
+   "reserve": 0.24,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 03:38",
+   "equity": 902.99,
+   "reserve": 0.24,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3049,7 +3049,6 @@
  ],
  "seen": {
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.4706595,
-  "3B5YMFkvHnMpK1Mo6Q6o4JatNRMtdKrKVGipNuywYGCi": 1796527978.9272661,
   "5Sa6dUUcwmWPdqGMX4yDuLour7gh1VdbQ6npBNznaUiC": 1796529384.6513722,
   "uf6MCnaNuEsDYheUmCLMBBtssDweMyaiRtnCLMVpump": 1796529384.6513722,
   "9iJ5HubdQyDS3Lt7iieMGMT7SPGgyt6G2n5D15AJpump": 1796529810.5414584,
@@ -5485,7 +5484,10 @@
   "59uvJjAacYAY7MzzrvBeMt3mviXQq55v3ch4VbEvpump": 1797131905.2534468,
   "7GyNaTLGakFdo9nPyFwSqsr371AsYZkNZQNYjSPwpump": 1797131905.2534468,
   "EkWHGxo3xrZKrpxH7xjUnYnoKCrecwHrkWrdzLwXG7UP": 1797131905.2534468,
-  "5WKoW9Bheef6x2zzRA2PYoahvEPNNXozH2by6Hzcpump": 1797132510.3686643
+  "5WKoW9Bheef6x2zzRA2PYoahvEPNNXozH2by6Hzcpump": 1797132510.3686643,
+  "7EP9isysHWtVJBAE1yN8kWwekXdk3qcnSyh9o7Vmpump": 1797132693.4644904,
+  "DrrM7nxWwiGL7TSL3nUJbT9JGde6WQRVsXzZchxepump": 1797132993.2607458,
+  "593oJpmpSuZX6eEiHURRQfkWVnRiMa8QLezgwFhQSTNK": 1797133114.6832583
  },
  "reserve": 0.24440237206935578
 }

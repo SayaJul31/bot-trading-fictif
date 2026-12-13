@@ -4,7 +4,7 @@
   "7nutA3kwRriaeaMXqNgGBaKZFRFNPZ1c1P6QV9KAETCH": {
    "sym": "TAIL",
    "entry": 0.00022072900000000002,
-   "last": 0.0001192,
+   "last": 0.0001191,
    "peak": 0.00022072900000000002,
    "cost": 43.64587786930407,
    "t": 1797122056.2296267,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-12 05:25",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 05:27",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 05:30",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 05:32",
-   "equity": 872.92,
-   "positions": 0
-  },
   {
    "day": "2026-12-12 05:35",
    "equity": 872.92,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-13 02:38",
    "equity": 852.84,
    "positions": 1
+  },
+  {
+   "day": "2026-12-13 02:41",
+   "equity": 852.84,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 02:43",
+   "equity": 852.55,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 02:46",
+   "equity": 852.86,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 02:48",
+   "equity": 852.82,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2594,11 +2594,6 @@
  ],
  "seen": {
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
-  "28ok6PicBgLSE2oJZTP9QqJADCrN5XrRzerreckDpump": 1796524809.5340974,
-  "GQPeQW8F5vkVjaek8UZkhz5hQqzuifWCjRRfq6Z5dyAk": 1796524809.5340974,
-  "4gG5SHaZan7z7cRHNYTFeVZryKA7Zqm2T2jFXYVHpump": 1796524809.5340974,
-  "HzDK1ADRNHJTTceGFRDLXWa7J99RdgXPjBaC535gpump": 1796524809.5340974,
-  "Fm4r41eXEBjHi6cipV8Az8QMzhfRjonrZGcxbtFXpump": 1796524931.1334827,
   "termzuk23GVuXjCwPJyATngM7GLXg2uMfw5KxM6uNiY": 1796525723.9454815,
   "F6gXbFp6zHzVgTdbHVhLYcE98sFJxnYG4ePLAHaNYow1": 1796525723.9454815,
   "A7gfS9h1RJjfRc6RGJHhWytYKoFGd2zNFKw63YWnpump": 1796525845.53976,
@@ -5027,6 +5022,9 @@
   "BBczUEAbeju1xBsZo8x6oSLyPzaEuaWp3AwYbLyYaMNg": 1797128452.4562235,
   "AuncPJuNbb2u7WBv1WEJ7icDiHge73N4fwZJtiVGLJRZ": 1797128452.4562235,
   "Hr7YXqPR5CVFaWXAns3GwZryyJgF5wJ815Sg6DkRyXfB": 1797128452.4562235,
-  "2BkB8WUsdq8riPzMzWqR8PVz2rDYwV5o8zTJJhaWbhs7": 1797128452.4562235
+  "2BkB8WUsdq8riPzMzWqR8PVz2rDYwV5o8zTJJhaWbhs7": 1797128452.4562235,
+  "8DTHTeyLoJ9Q6k41toibuj9VR1taYgy1rHKs6M6H28tM": 1797129964.1315713,
+  "CZFuSZCZfSr97vXE9bWLomqaRiDzjwsQtrsz7VNMR52s": 1797129964.1315713,
+  "7qQRYFn6xmfiSSVLkxUEtmcrBjoeYVTd7g9TLAC5pump": 1797129964.1315713
  }
 }

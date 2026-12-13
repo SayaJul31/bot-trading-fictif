@@ -4,7 +4,7 @@
   "7nutA3kwRriaeaMXqNgGBaKZFRFNPZ1c1P6QV9KAETCH": {
    "sym": "TAIL",
    "entry": 0.00022072900000000002,
-   "last": 0.0001839,
+   "last": 0.0001371,
    "peak": 0.00022072900000000002,
    "cost": 43.64587786930407,
    "t": 1797122056.2296267,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-12 03:43",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 03:45",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 03:48",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 03:50",
-   "equity": 872.92,
-   "positions": 0
-  },
   {
    "day": "2026-12-12 03:53",
    "equity": 872.92,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-13 00:56",
    "equity": 865.64,
    "positions": 1
+  },
+  {
+   "day": "2026-12-13 00:59",
+   "equity": 860.22,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 01:01",
+   "equity": 855.1,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 01:04",
+   "equity": 856.48,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 01:06",
+   "equity": 856.38,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2594,8 +2594,6 @@
  ],
  "seen": {
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
-  "7xJyitSgMkx9uM9Wxsc5bukhXaeRah7W4LwkL3nWkbH5": 1796518735.8369956,
-  "4LhijBps8se5DdpxuCaBmTZei9eEUt1ck7DryGgdpump": 1796518735.8369956,
   "8c2jmbi6c6NLJ8BQUz9AYq7mJ7Bbj8V7jFoVsnBrpump": 1796519646.2282617,
   "EwT5EVSerLpmJmNmKcojbf8WzT3k6fsNytAe1vR6CKdX": 1796520254.2370934,
   "BULLENxRbvuwjo4DLBKBbh23cNQ4ZbpDeQKuoVXL7exN": 1796520555.0296478,
@@ -5037,6 +5035,7 @@
   "DmgXxjh5o4GX1y5NVG5x77F9GvKAYsXT3maMvQq38Xyu": 1797123091.930167,
   "DUCfPg19TYoTuShT1BD8T7FYujRkW3sJ8548PZnoKGM3": 1797123091.930167,
   "9C8T8U9owcMSQoY5XmdC7nKPZbv5eBFqjCSjrUbGkKDX": 1797123091.930167,
-  "FdUFkdZYhV3YL2en9vCAhySLZkLNsfBwzN49xaC1BNqi": 1797123091.930167
+  "FdUFkdZYhV3YL2en9vCAhySLZkLNsfBwzN49xaC1BNqi": 1797123091.930167,
+  "647AbjEoCWNpC7cQemhfAFC2hUaXcZBZ9WX61WSJpump": 1797123577.9341612
  }
 }

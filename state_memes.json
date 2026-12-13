@@ -1,37 +1,7 @@
 {
- "cash": 805.5009328718535,
- "pos": {
-  "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH": {
-   "sym": "BROK",
-   "entry": 0.000671045,
-   "last": 0.0004149,
-   "peak": 0.0007894,
-   "cost": 42.39478594062387,
-   "t": 1797198597.9327512,
-   "url": "https://dexscreener.com/solana/2hazasb63kgthf2bvhomxosugwk8mvkdwudvxgnllkq4"
-  }
- },
+ "cash": 825.43376344342,
+ "pos": {},
  "history": [
-  {
-   "day": "2026-12-13 01:30",
-   "equity": 857.8,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 01:32",
-   "equity": 858.14,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 01:35",
-   "equity": 856.62,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 01:37",
-   "equity": 857.45,
-   "positions": 1
-  },
   {
    "day": "2026-12-13 01:40",
    "equity": 858.36,
@@ -2511,6 +2481,26 @@
    "day": "2026-12-13 22:42",
    "equity": 831.71,
    "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:45",
+   "equity": 834.34,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:47",
+   "equity": 834.37,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:50",
+   "equity": 830.77,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:52",
+   "equity": 825.43,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2604,13 +2594,19 @@
    "sym": "BROK",
    "price": 0.000671045,
    "amount": 42.39
+  },
+  {
+   "day": "2026-12-13 22:52",
+   "side": "VENTE",
+   "sym": "BROK",
+   "pnl": -0.5298,
+   "why": "stop -50 %"
   }
  ],
  "seen": {
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185722.7331388,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
-  "28XczUtv3RQzVoK55Vnhyceg9URVpTAeqz9RjUfmpump": 1796596959.9270344,
   "BaFjQmatcbrj1BXuLZx7AFT1ovTEJG5fSLTVU3HhCALL": 1796598900.5331094,
   "3ym98FSAQmEkZvViXvMmE9NhCwwtPJKGZdoUnFYkpump": 1796598900.5331094,
   "DXEzXkNqjrFE33VVeXkBDRhU5KsUUZ5yQQbxRgUmpump": 1796598900.5331094,
@@ -5060,6 +5056,19 @@
   "4fEaX3jEVbkAhKeFGcQsdqazgm69jcoT7gNJ8Yatpump": 1797200542.0317934,
   "F8bshvkJ9zxEFwAUBPcW3NUp4zqC7XcQvtcCsB49pump": 1797200542.0317934,
   "CfKa7btUGXoGtXf21JkorqwgMFd9kMTeJ5ZXr9Vbpump": 1797201028.83246,
-  "7ZyYXGe5UNdzbGoTb6w1o4YDwYeQEEq7fgswpqG9Rc39": 1797201335.0433834
+  "7ZyYXGe5UNdzbGoTb6w1o4YDwYeQEEq7fgswpqG9Rc39": 1797201335.0433834,
+  "4UaMimRxbL3fRemehteyBNYDyCbHsA5aUR8U4UxWFhYx": 1797202244.3384805,
+  "2uwmVmbwKVqS92avfESFKprfLGqekDX5jazWxvd2VGFx": 1797202244.3384805,
+  "2nG3JgtwhbF5mQXVXHxbuXjauDC8ygqroN4SHUnF9Mby": 1797202244.3384805,
+  "GhwbeQQSEzFGzhKxj2z84QnzNDNtCCCi4eB19WseWxJR": 1797202244.3384805,
+  "7ZCrfsj9vqz6URc1tmgN7dBRAev8amBE8YoovzkDvp2": 1797202244.3384805,
+  "GjmdJMadKZuJKXGZueEgC144oiJw5f7wcfeg7JUv5kdj": 1797202244.3384805,
+  "HscoD3zFHJbi7TdyctDkY92KqLRDBYuarkc8fN9veq27": 1797202244.3384805,
+  "CLMuJVTufus2QPwAoCYve3fEwGcTg6TseBidaVrWUjvD": 1797202244.3384805,
+  "CMmxmgXFCHbCgATizyipMkSuNeJfYqp4pqZkTkUXVsqR": 1797202244.3384805,
+  "DFMdBKnsKBSQUgLx1jyAKcqdvraHbpbdaNBha368bdon": 1797202244.3384805,
+  "5hEfTFvRFYezTeZa74tokhA9C5qwv28Gqn2LJiS7unnw": 1797202244.3384805,
+  "6cn5BYh8qeDeiVsB9a875WP1hV7z4uAd38zgCKBMUQDJ": 1797202244.3384805,
+  "BUd3592UotSj5Wg8TscbUyi2AoLYx6r3zGQcPyG9UyiN": 1797202244.3384805
  }
 }

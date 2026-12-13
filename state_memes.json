@@ -4,7 +4,7 @@
   "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH": {
    "sym": "BROK",
    "entry": 0.000671045,
-   "last": 0.0006607,
+   "last": 0.0004352,
    "peak": 0.0007894,
    "cost": 42.39478594062387,
    "t": 1797198597.9327512,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 00:59",
-   "equity": 860.22,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 01:01",
-   "equity": 855.1,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 01:04",
-   "equity": 856.48,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 01:06",
-   "equity": 856.38,
-   "positions": 1
-  },
   {
    "day": "2026-12-13 01:10",
    "equity": 856.93,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-13 22:12",
    "equity": 847.24,
    "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:15",
+   "equity": 846.84,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:17",
+   "equity": 841.11,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:20",
+   "equity": 832.98,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 22:22",
+   "equity": 833.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2610,8 +2610,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185722.7331388,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
-  "Cu7UgYXspvL3TCmD27A6rhYttvLjHWps5h732MF1pump": 1796595142.0287232,
-  "QUANTbYNgqoRwpsmv9HrnQCUUMegSSqBPtyWMBL1RRf": 1796595142.0287232,
   "EwUVBpdM5vw1CJHRMSLywzVjyQSJZpy6qboxEPBKpump": 1796595868.7357605,
   "BjYi9x2TXvcwrzMxNVqDdQszZGURNq3qxn2i3dxpump": 1796596353.339239,
   "28XczUtv3RQzVoK55Vnhyceg9URVpTAeqz9RjUfmpump": 1796596959.9270344,
@@ -5057,6 +5055,11 @@
   "8Zj8QKbTXaSdD8HQiDZJK7isLhBQiBgL5mKEvP57pump": 1797198597.9327512,
   "2LGjPg9FjRbYGZKTSuaPqMdv4KcELpFHfv3u98HxtMwa": 1797198903.1409678,
   "5X5UVN3jnwmvKYV5vUYqSbKp7R3rn6uQrj7znMBapump": 1797199510.2417717,
-  "FiNJUBiyTe6RH93rV582zQgRr4QQASVk9KssDq2wETCH": 1797199510.2417717
+  "FiNJUBiyTe6RH93rV582zQgRr4QQASVk9KssDq2wETCH": 1797199510.2417717,
+  "B4hwAYBxe2ADVCC3oijEWvQuTGKm5suzoJBTh8NMpump": 1797200117.5374782,
+  "8WCp1tuMZDSywUNraVEi3E1RgFGKfQQPiuhQqccjETCH": 1797200239.3615348,
+  "EFMCQGuT7uMLVjwDwUkUbeL7rTLZCLYmhk1UtjTUpump": 1797200239.3615348,
+  "4fEaX3jEVbkAhKeFGcQsdqazgm69jcoT7gNJ8Yatpump": 1797200542.0317934,
+  "F8bshvkJ9zxEFwAUBPcW3NUp4zqC7XcQvtcCsB49pump": 1797200542.0317934
  }
 }

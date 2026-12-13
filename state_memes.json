@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-12 20:04",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 20:07",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 20:09",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-12 20:12",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
    "day": "2026-12-12 20:14",
    "equity": 872.92,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2026-12-13 17:18",
    "equity": 847.9,
    "positions": 0
+  },
+  {
+   "day": "2026-12-13 17:20",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 17:23",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 17:25",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 17:28",
+   "equity": 847.9,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2592,8 +2592,6 @@
  "seen": {
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797096686.3425665,
-  "GEvH6EK2hwcBYvPCtf2A3TL4g7nUw777EyanDPJ2pump": 1796577623.7459974,
-  "CDPDcWa2WhkyEmF3VzNBTxxvRPWfS4GGyX4cU9sWm4xK": 1796578109.9338481,
   "FZn8YubMe7q8GKQGB4SKr4gPxYczi2v7asu4sxnWpump": 1796578411.6334705,
   "5etP8nhG4J9J1o8aYV8uKdUkkxiq37NtTa6FM1A2pump": 1796579140.3326938,
   "DoHoFUfQsY5tKdeiPQhbeLit64WXoxNsvmhcB4Ctpump": 1796579324.9303684,
@@ -5039,6 +5037,10 @@
   "BbJsBTzUPUL6hkxfq3WeBiqZ1D2fUk4Cc5zz6brSpump": 1797180815.0341504,
   "7MFoHgMMGUTZib5D91WNGMWYuehthGhiDUpvzNZGpump": 1797181236.5388505,
   "6HaMimoCPDwZgpd3uq9jiwP5BzfTBPD8oM8hh1Kzpump": 1797181707.932476,
-  "A5aX9DqN6pyZ48FTcZdQvXRLez3A1CcbAiFpAsQPETgE": 1797181707.932476
+  "A5aX9DqN6pyZ48FTcZdQvXRLez3A1CcbAiFpAsQPETgE": 1797181707.932476,
+  "7T9p9VZ6N7rnTNekjRL8s1PGypcc5okuQMEo7PT6pump": 1797182448.5336547,
+  "Cys5Ty6RAf9YQwiSa8AVgUJJHk46jj8Vi354BJvTpump": 1797182751.231653,
+  "BEchty1xzAiKynFFECgMpVU5gYrHnxJzhLb7467Apump": 1797182751.231653,
+  "6E5Ut2mB8yHovxATLxwEhspqHhkK2XJ4gRXTxTVntM9K": 1797182751.231653
  }
 }

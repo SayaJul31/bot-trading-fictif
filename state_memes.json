@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-12 23:58",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 00:00",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 00:03",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 00:05",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
    "day": "2026-12-13 00:08",
    "equity": 872.92,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2026-12-13 21:11",
    "equity": 847.9,
    "positions": 0
+  },
+  {
+   "day": "2026-12-13 21:14",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 21:16",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 21:19",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 21:21",
+   "equity": 847.9,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2592,11 +2592,7 @@
  "seen": {
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185722.7331388,
-  "9BVn3Y8tPghbnGuuuxoj2mGekqgSQV1M7nALF7brpump": 1796591500.3381326,
-  "3gLn1Z5GqzFkYp2zKhmGcMsrpnpJc92R7pmcDzBcBtPp": 1796591500.3381326,
-  "3XEe11RMNqNTka33ik2yEmr3siUWmFQWSESP9Ejepump": 1796591500.3381326,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
-  "6UmpTrfqxGx9LcjkuD3DuYoSKjrPxuSmPdDh7c9Wpump": 1796591923.0369544,
   "Fqg2GkGyEiasiJ8sW8hX4pd4T5noqaJpEd8LVwB7pump": 1796592106.9369905,
   "3emTFwvSzn8EQ2SyjBUFNteSvsoSBiXXQHTrAJWwpump": 1796592530.1303885,
   "CnKv7swE1BRMDSXv3WS5J96pUUDwuebA7WpXUTELpump": 1796592530.1303885,
@@ -5046,6 +5042,8 @@
   "FxZNcLJfs8Phs5zGegbTdomHpSm4shP6jsfKHixZpump": 1797194660.9679918,
   "GnvDE6CTwuKV16uasRTbkXGtCEoMavj4NgmvVnhapump": 1797195082.6401546,
   "DXA1nJYYEgwD3DuHPuNsPtPx2kTZprEPQB25263Uig3U": 1797195994.8416107,
-  "6BS9upcimVfjPoUkLLUnBGFAtLwRidiYewREBPeWpump": 1797196295.9306288
+  "6BS9upcimVfjPoUkLLUnBGFAtLwRidiYewREBPeWpump": 1797196295.9306288,
+  "AyUXzWBfebwSSdu4jw5ENQwhPC5qHu7cRARenL4bpump": 1797196600.92971,
+  "CLTsQzJp5aQhhUcYF84jc6H9vixojmXa9UBnFtaRpump": 1797196780.6316419
  }
 }

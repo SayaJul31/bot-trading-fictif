@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-13 01:10",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 01:12",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 01:15",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 01:17",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
    "day": "2026-12-13 01:20",
    "equity": 902.99,
    "reserve": 0.24,
@@ -3001,6 +2977,30 @@
    "equity": 902.99,
    "reserve": 0.24,
    "positions": 0
+  },
+  {
+   "day": "2026-12-13 22:25",
+   "equity": 902.99,
+   "reserve": 0.24,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 22:27",
+   "equity": 902.99,
+   "reserve": 0.24,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 22:30",
+   "equity": 902.99,
+   "reserve": 0.24,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 22:32",
+   "equity": 902.99,
+   "reserve": 0.24,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3051,7 +3051,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.4706595,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185723.2606113,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.1735883,
-  "EwUVBpdM5vw1CJHRMSLywzVjyQSJZpy6qboxEPBKpump": 1796595747.8546903,
   "BjYi9x2TXvcwrzMxNVqDdQszZGURNq3qxn2i3dxpump": 1796596353.761485,
   "28XczUtv3RQzVoK55Vnhyceg9URVpTAeqz9RjUfmpump": 1796596960.358725,
   "BaFjQmatcbrj1BXuLZx7AFT1ovTEJG5fSLTVU3HhCALL": 1796598900.970789,
@@ -5501,7 +5500,8 @@
   "8WCp1tuMZDSywUNraVEi3E1RgFGKfQQPiuhQqccjETCH": 1797200240.345097,
   "EFMCQGuT7uMLVjwDwUkUbeL7rTLZCLYmhk1UtjTUpump": 1797200240.345097,
   "4fEaX3jEVbkAhKeFGcQsdqazgm69jcoT7gNJ8Yatpump": 1797200542.7304556,
-  "F8bshvkJ9zxEFwAUBPcW3NUp4zqC7XcQvtcCsB49pump": 1797200542.7304556
+  "F8bshvkJ9zxEFwAUBPcW3NUp4zqC7XcQvtcCsB49pump": 1797200542.7304556,
+  "CfKa7btUGXoGtXf21JkorqwgMFd9kMTeJ5ZXr9Vbpump": 1797201029.4591856
  },
  "reserve": 0.24440237206935578
 }

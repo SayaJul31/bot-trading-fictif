@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T21:35:00+01:00",
+ "updated": "2026-12-13T21:45:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -345,18 +345,26 @@
    "pocket": "coeur",
    "sector": "Réserve de valeur",
    "signal": "suivre",
-   "entryZone": "Pas de dossier : tendance baissière (9 semaines de baisse probables) ; observer la reprise du prix réalisé ≈53 k$ (21Shares) en clôture hebdo.",
+   "entryZone": "Pas de dossier : sous le prix réalisé (≈50 k$, NodeWitness 13/12). Déclencheur à surveiller : clôture hebdo au-dessus de ≈50 k$ avec flux ETF positifs.",
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Clôture hebdo sous 45 k$ = poursuite vers 39,6 k$ (niveau technique cité par Decrypt).",
    "catalysts": [
     {
      "date": "2026-12-15",
-     "text": "PPI américain (novembre)"
+     "text": "PPI US (novembre)"
+    },
+    {
+     "date": "2026-12-17",
+     "text": "BCE (+25 pb attendus)"
+    },
+    {
+     "date": "2026-12-18",
+     "text": "BoJ (+25 pb attendus)"
     },
     {
      "date": "2026-12-23",
-     "text": "PCE américain (novembre)"
+     "text": "PCE US (novembre)"
     }
    ],
    "yahoo": null
@@ -466,18 +474,14 @@
    "pocket": "coeur",
    "sector": "Serveurs IA",
    "signal": "etudier",
-   "entryZone": "297–317 $ : entre la clôture post-résultats du 25/11 (297,06 $) et la clôture du 27/11 (316,96 $). Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités).",
+   "entryZone": "297–317 $ (inchangée) : entre la clôture post-résultats du 25/11 (297,06 $) et la clôture du 27/11 (316,96 $). Prix dans la zone depuis le 11/12. Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités).",
    "entry_lo": 297.0,
    "entry_hi": 317.0,
-   "invalidation": "Clôture sous 278 $ (zone du plus bas post-résultats du 25/11) ou nouvelle baisse du carnet IA annoncée. Déclencheur : clôture au-dessus de 297 $ maintenue après les auditions Nvidia du 03/12 et le rapport emploi du 04/12. Scénario favorable : retour vers 350-380 $ si le cycle IA se stabilise ; défavorable : rechute sous 278 $ si les marges ou la Fed (09/12) pèsent.",
+   "invalidation": "Clôture sous 278 $, ou confirmation que Nvidia garde la propriété d'une part significative des systèmes IA (perte de ventes pour Dell). Déclencheur : deux clôtures au-dessus de 297 $ ET réponse de Dell/Nvidia au rapport du WSJ. Favorable : retour vers 350 $ si le rapport est démenti ou limité ; défavorable : rechute sous 278 $.",
    "catalysts": [
     {
      "date": "2026-12-15",
-     "text": "PPI américain (novembre)"
-    },
-    {
-     "date": "2026-12-16",
-     "text": "Ventes au détail US (novembre)"
+     "text": "PPI US (novembre)"
     }
    ],
    "yahoo": "DELL"
@@ -530,11 +534,19 @@
    "catalysts": [
     {
      "date": "2026-12-15",
-     "text": "PPI américain (novembre)"
+     "text": "PPI US (novembre)"
+    },
+    {
+     "date": "2026-12-17",
+     "text": "BCE (+25 pb attendus)"
+    },
+    {
+     "date": "2026-12-18",
+     "text": "BoJ (+25 pb attendus)"
     },
     {
      "date": "2026-12-23",
-     "text": "PCE américain (novembre)"
+     "text": "PCE US (novembre)"
     }
    ],
    "yahoo": null
@@ -1104,7 +1116,16 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.d.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2026-12-14",
+     "text": "Rotation post-quantique des portefeuilles LTC de Coinbase"
+    },
+    {
+     "date": "2026-12-15",
+     "text": "PPI US (novembre)"
+    }
+   ],
    "yahoo": null
   },
   {
@@ -1707,11 +1728,19 @@
    "catalysts": [
     {
      "date": "2026-12-15",
-     "text": "PPI américain (novembre)"
+     "text": "PPI US (novembre)"
+    },
+    {
+     "date": "2026-12-17",
+     "text": "BCE (+25 pb attendus)"
+    },
+    {
+     "date": "2026-12-18",
+     "text": "BoJ (+25 pb attendus)"
     },
     {
      "date": "2026-12-23",
-     "text": "PCE américain (novembre)"
+     "text": "PCE US (novembre)"
     }
    ],
    "yahoo": null

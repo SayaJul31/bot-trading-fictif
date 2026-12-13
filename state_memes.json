@@ -1,27 +1,17 @@
 {
- "cash": 847.8957188124773,
- "pos": {},
+ "cash": 805.5009328718535,
+ "pos": {
+  "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH": {
+   "sym": "BROK",
+   "entry": 0.000671045,
+   "last": 0.0007894,
+   "peak": 0.0007894,
+   "cost": 42.39478594062387,
+   "t": 1797198597.9327512,
+   "url": "https://dexscreener.com/solana/2hazasb63kgthf2bvhomxosugwk8mvkdwudvxgnllkq4"
+  }
+ },
  "history": [
-  {
-   "day": "2026-12-13 00:29",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 00:31",
-   "equity": 872.92,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 00:34",
-   "equity": 872.92,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 00:36",
-   "equity": 870.14,
-   "positions": 1
-  },
   {
    "day": "2026-12-13 00:39",
    "equity": 871.01,
@@ -2501,6 +2491,26 @@
    "day": "2026-12-13 21:41",
    "equity": 847.9,
    "positions": 0
+  },
+  {
+   "day": "2026-12-13 21:44",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 21:46",
+   "equity": 847.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-13 21:49",
+   "equity": 847.9,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-13 21:51",
+   "equity": 855.37,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2587,14 +2597,19 @@
    "sym": "TAIL",
    "pnl": -0.5733,
    "why": "stop -50 %"
+  },
+  {
+   "day": "2026-12-13 21:49",
+   "side": "ACHAT",
+   "sym": "BROK",
+   "price": 0.000671045,
+   "amount": 42.39
   }
  ],
  "seen": {
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185722.7331388,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
-  "DxTdzVQuedcXZYZEDsfnaZq28xNb5oHRd8b3veyDpump": 1796593442.3365173,
-  "4DpbLrG2pZzU9gyy1o8thNU6W1qmcrZpPjVxBcegpump": 1796593743.6342514,
   "GJ4GR93VgWnkArzkoap3P7ofKaUxMWXQ4p3iKfq3pump": 1796594229.2318726,
   "C3wCv3NwTTLW9czPXgQWEC8DuhYvtwfQTzduxTkppump": 1796594836.3409853,
   "DqT3VVhe3ux3bXeBMUNmCBaj4R7QQaHanzJjnr7Wpump": 1796594836.3409853,
@@ -5042,6 +5057,12 @@
   "AyUXzWBfebwSSdu4jw5ENQwhPC5qHu7cRARenL4bpump": 1797196600.92971,
   "CLTsQzJp5aQhhUcYF84jc6H9vixojmXa9UBnFtaRpump": 1797196780.6316419,
   "yPKdGNBD41vWouG1Dp6cMF1oLtAc9eN4TeUEmz3pump": 1797197812.6458921,
-  "4gwZpCh8bdUvE4uAqXcuTGEYkgcX4BEiNsuW6qsspump": 1797197992.2365186
+  "4gwZpCh8bdUvE4uAqXcuTGEYkgcX4BEiNsuW6qsspump": 1797197992.2365186,
+  "GL5L72AC5QSEaw8rKcpM9ki5gVksMrta7GrugX17pump": 1797198297.3335137,
+  "2e1Rmgnx5u6xAzQMUQxdXP6ce2KLB4PRmzd4dWUgpump": 1797198297.3335137,
+  "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH": 1797198597.9327512,
+  "9eiYvC6jUDNBwjBDG7EeLPMvR2mSfTh87NPrBF12pump": 1797198597.9327512,
+  "C3qxGUU2ZwFmc5vGU9whfoMZJp8wzJNhNUDHYD2PGjza": 1797198597.9327512,
+  "8Zj8QKbTXaSdD8HQiDZJK7isLhBQiBgL5mKEvP57pump": 1797198597.9327512
  }
 }

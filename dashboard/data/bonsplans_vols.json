@@ -1,28 +1,36 @@
 {
- "updated": "2026-12-11T20:41:00+01:00",
+ "updated": "2026-12-13T20:41:25+01:00",
  "items": [
   {
    "cat": "vol",
    "title": "Toulouse → Venise-Trévise (low-cost)",
    "price": "66 € A/R pour 2",
-   "detail": "17→22 janv. 2027, petit sac seul probable ; prix relevé le 08/12, à revérifier",
-   "url": "https://www.skyscanner.fr/transport/vols/TLS/TSF/20270117/20270122/?adultsv2=2&sortby=cheapest",
+   "detail": "17→22 janv. 2027, petit sac seulement, ≈ -60 % vs prix habituel",
+   "url": "https://www.voyagespirates.fr/vols/les-vols-aller-retour-de-derniere-minute-les-moins-chers",
+   "best": false
+  },
+  {
+   "cat": "vol",
+   "title": "Toulouse → Séville (low-cost)",
+   "price": "90 € A/R pour 2",
+   "detail": "23→30 janv. 2027, petit sac seulement, ≈ -50 % vs prix habituel",
+   "url": "https://www.voyagespirates.fr/vols/les-vols-aller-retour-de-derniere-minute-les-moins-chers",
    "best": false
   },
   {
    "cat": "vol",
    "title": "Toulouse → Naples (low-cost)",
    "price": "70 € A/R pour 2",
-   "detail": "11→16 janv. 2027, petit sac seul probable ; prix relevé le 08/12, à revérifier",
-   "url": "https://www.skyscanner.fr/transport/vols/TLS/NAP/20270111/20270116/?adultsv2=2&sortby=cheapest",
+   "detail": "11→16 janv. 2027, petit sac seulement",
+   "url": "https://www.voyagespirates.fr/vols/les-vols-aller-retour-de-derniere-minute-les-moins-chers",
    "best": false
   },
   {
    "cat": "vol",
-   "title": "Toulouse → Londres (low-cost)",
-   "price": "106 € A/R pour 2",
-   "detail": "24→30 janv. 2027, petit sac seul probable ; prix relevé le 08/12, à revérifier",
-   "url": "https://www.skyscanner.fr/transport/vols/TLS/LON/20270124/20270130/?adultsv2=2&sortby=cheapest",
+   "title": "Madrid → Costa Rica / Panama / Lima / Santa Cruz (Avianca)",
+   "price": "780 € A/R pour 2",
+   "detail": "janv.→mai 2027, bagage soute non précisé ; Toulouse-Madrid Volotea ≈ 140 € pour 2 → total ≈ 920 € ; billets séparés, marge ou nuit sur place",
+   "url": "https://www.fly4free.com/flight-deals/europe/flights-from-madrid-to-central-south-america-e390/",
    "best": false
   }
  ]

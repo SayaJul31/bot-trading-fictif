@@ -1,46 +1,42 @@
 {
- "updated": "2026-12-13T21:45:00+01:00",
+ "updated": "2026-12-14T21:45:00+01:00",
  "events": [
-  {
-   "sym": "LTC",
-   "date": "2026-12-14",
-   "kind": "autre",
-   "title": "Coinbase lance la rotation post-quantique de ses portefeuilles LTC",
-   "source": "CoinMarketCap News",
-   "url": "https://coinmarketcap.com/community/articles/6b1ede4e46a70e303febed9a"
-  },
   {
    "sym": "BTC",
    "date": "2026-12-15",
    "kind": "autre",
-   "title": "Indice des prix à la production US (novembre), 14h30 Paris",
+   "title": "PPI américain de novembre (consensus −0,2 % m/m)",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
   {
    "sym": "BTC",
-   "date": "2026-12-16",
+   "date": "2026-12-22",
    "kind": "autre",
-   "title": "Coinbase poursuit la rotation de ses portefeuilles BTC (transferts internes)",
-   "source": "CoinMarketCap News",
-   "url": "https://coinmarketcap.com/community/articles/6b1ede4e46a70e303febed9a"
+   "title": "Emploi ADP de décembre (États-Unis)",
+   "source": "CoinMarketCap",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
   {
    "sym": "BTC",
    "date": "2026-12-23",
    "kind": "autre",
-   "title": "Indice PCE US (novembre), 14h30 Paris",
+   "title": "Indices PCE de novembre (États-Unis)",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   }
  ],
  "trending": [
   {
-   "sym": "BTC",
+   "sym": "HYPE",
    "narrative": "Layer 1"
   },
   {
-   "sym": "ETH",
+   "sym": "ZEC",
+   "narrative": "Layer 1"
+  },
+  {
+   "sym": "TAO",
    "narrative": "Layer 1"
   },
   {
@@ -48,24 +44,12 @@
    "narrative": "SEC/CFTC Token Taxonomy"
   },
   {
-   "sym": "SOL",
-   "narrative": "SEC/CFTC Digital Commodities"
-  },
-  {
-   "sym": "LTC",
-   "narrative": "SEC/CFTC Digital Commodities"
+   "sym": "ADA",
+   "narrative": "US Strategic Crypto Reserve"
   },
   {
    "sym": "BNB",
    "narrative": "Binance Ecosystem"
-  },
-  {
-   "sym": "ZEC",
-   "narrative": "Layer 1"
-  },
-  {
-   "sym": "NMR",
-   "narrative": "Asset Management"
   }
  ],
  "raises": []

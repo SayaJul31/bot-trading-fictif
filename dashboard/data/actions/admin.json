@@ -1,14 +1,32 @@
 {
- "updated": "2026-12-07T08:13:00+01:00",
+ "updated": "2026-12-14T08:13:00+01:00",
  "actions": [
   {
-   "id": "admin-pea-premier-versement-2026-12-31",
+   "id": "admin-cfe-1447c-2026-12-31",
    "type": "admin",
-   "title": "PEA Bourse Direct : faire le 1er versement",
-   "detail": "Sur boursedirect.fr, avant le 31/12 : le 1er versement fixe la date d'ouverture. Oubli : pas de pénalité, mais les 5 ans démarrent en 2027.",
+   "title": "Envoyer la déclaration CFE 1447-C au SIE",
+   "detail": "Par courrier au SIE (case micro-entrepreneur + exonération de création cadre D1). Obligatoire même sans CFE 2026 ; sert à calculer la CFE 2027.",
    "due": "2026-12-31",
    "prio": "normale",
-   "link": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385"
+   "link": "https://www.impots.gouv.fr/professionnel/questions/jutilise-une-piece-de-mon-habitation-principale-pour-mon-activite"
+  },
+  {
+   "id": "admin-urssaf-ca-2026-12-31",
+   "type": "admin",
+   "title": "Déclarer le CA de novembre à l'URSSAF (0 €)",
+   "detail": "Sur autoentrepreneur.urssaf.fr. Oubli : pénalité de 60,10 € par déclaration manquante, même à 0 €.",
+   "due": "2026-12-31",
+   "prio": "normale",
+   "link": "https://www.autoentrepreneur.urssaf.fr"
+  },
+  {
+   "id": "admin-pea-versement-2026-12-31",
+   "type": "admin",
+   "title": "Premier versement sur le PEA Bourse Direct",
+   "detail": "Depuis l'espace Bourse Direct. C'est le premier versement qui lance le délai de 5 ans ; sinon il démarre en 2027 (pas de pénalité).",
+   "due": "2026-12-31",
+   "prio": "normale",
+   "link": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/pea-et-pea-pme-limportance-du-premier-versement-pour-valider-la-date-douverture"
   }
  ]
 }

@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.0002522,
+   "last": 0.0002524,
    "peak": 0.000264092,
    "cost": 41.086184761884454,
    "t": 1797263659.106085,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 19:08",
-   "equity": 847.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 19:12",
-   "equity": 847.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 19:14",
-   "equity": 847.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 19:17",
-   "equity": 847.9,
-   "positions": 0
-  },
   {
    "day": "2026-12-13 19:19",
    "equity": 847.9,
@@ -2510,6 +2490,26 @@
   {
    "day": "2026-12-14 16:14",
    "equity": 819.87,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 16:16",
+   "equity": 819.87,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 16:19",
+   "equity": 819.87,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 16:21",
+   "equity": 819.87,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 16:24",
+   "equity": 819.9,
    "positions": 1
   }
  ],
@@ -5094,6 +5094,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": 1797263659.106085,
   "G1diKxUKY95SQBz1J4wbExrFYmiykg88ZEd5Cbyopump": 1797263659.106085,
   "28qsRZYyX72qtdh56gymeyuRuj78RvyR44PAFNYKpump": 1797264859.9588342,
-  "Hm2MP4gswSngfekvY8rs1WkBPsHq4GqjvWGeprEXpump": 1797264859.9588342
+  "Hm2MP4gswSngfekvY8rs1WkBPsHq4GqjvWGeprEXpump": 1797264859.9588342,
+  "CdVAzq6Q5Uuj1dkCnF8Zawpyyn6hAspSqhQ9zuQ2node": 1797265168.1406953
  }
 }

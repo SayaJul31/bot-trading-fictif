@@ -4,7 +4,7 @@
   "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump": {
    "sym": "WEIGHTS",
    "entry": 0.000300142,
-   "last": 0.0003608,
+   "last": 0.0003404,
    "peak": 0.0003716,
    "cost": 41.271688172171004,
    "t": 1797231249.1292558,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 10:41",
-   "equity": 847.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 10:44",
-   "equity": 847.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 10:46",
-   "equity": 847.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 10:49",
-   "equity": 847.9,
-   "positions": 0
-  },
   {
    "day": "2026-12-13 10:51",
    "equity": 847.9,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-14 07:50",
    "equity": 833.77,
    "positions": 1
+  },
+  {
+   "day": "2026-12-14 07:53",
+   "equity": 832.17,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 07:55",
+   "equity": 831.59,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 07:58",
+   "equity": 831.34,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 08:00",
+   "equity": 830.97,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2624,8 +2624,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185722.7331388,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
-  "EmJmaU53n2adGAWiA4CWsp4mxmsUG5BM8sbwp239pump": 1796630397.1394572,
-  "5JuywBkpfktevhT34ohd7FmHE6UX87FB2zUKrYempump": 1796630397.1394572,
   "FxvGyx9dNJE5xqseS9cSRsxd85gNyRScavN7yVCpump": 1796631005.6515937,
   "67UCpkUzLWWNCnGxiio5PYZ8VNstDVojBTtJrtTXjray": 1796631737.7344732,
   "C39jyGXQ2xxFhBDDALYKFGa4h6vDEeH4fKNeXhjXpump": 1796632526.669509,
@@ -5085,6 +5083,7 @@
   "B5tQHdmCPWnq97qjm8EGwJbFzoBAyzxsb8ciHP1zpump": 1797232046.345699,
   "C1E9urbFHakBpbLmEAqzkb9VWmF2snc3cWNFK4Bapump": 1797232969.3357403,
   "8q6anVjAfJZaoWm7tanEpP1DW6nfvZFQyBci2QeKpump": 1797233580.972931,
-  "4haqnsB5EcdwzzMSETN1pvpXJcTakn21sUcNXGbcpump": 1797233884.6342478
+  "4haqnsB5EcdwzzMSETN1pvpXJcTakn21sUcNXGbcpump": 1797233884.6342478,
+  "CUnhXmFQVgr24erjzQLRr4SN3JeMcJ7ZhuuLuwiWpump": 1797234931.1363978
  }
 }

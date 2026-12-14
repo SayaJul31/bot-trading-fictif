@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.0002446,
+   "last": 0.0002445,
    "peak": 0.000264092,
    "cost": 41.086184761884454,
    "t": 1797263660.4620626,
@@ -12,30 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 23:21",
-   "equity": 825.43,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 23:23",
-   "equity": 825.43,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 23:26",
-   "equity": 825.43,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 23:28",
-   "equity": 825.43,
-   "reserve": 0.0,
-   "positions": 0
-  },
   {
    "day": "2026-12-13 23:31",
    "equity": 825.43,
@@ -3011,6 +2987,30 @@
    "equity": 818.69,
    "reserve": 0.0,
    "positions": 1
+  },
+  {
+   "day": "2026-12-14 20:30",
+   "equity": 818.68,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 20:32",
+   "equity": 818.68,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 20:35",
+   "equity": 818.68,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 20:37",
+   "equity": 818.68,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3138,9 +3138,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.9560885,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185538.9520416,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.642172,
-  "2EqB8vZ3Vwadurg7DsS2QNuW8LeJdQfXkfomsEGqdcke": 1796675332.2374866,
-  "C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir": 1796675638.0312576,
-  "A9uG8tXPs8waB1zX9YWf2xA1LoX3wRQSy5THvPGKpump": 1796675817.7348309,
   "AtL521ixP8hdvpmFWY3z1mAuff9dELwrYARiquV6pump": 1796675939.0444763,
   "BpCaU4i85mZsMZehnU7m4rTA5VyhYuZqa4tAEH3rpump": 1796676424.2482402,
   "wrgJPd3eEWfLBXk36kPgpQ2EhAGfskVmBUiYyttpump": 1796677642.261965,
@@ -5598,7 +5595,8 @@
   "9v4NaDvdHBHxYeivfzXwGYGfZkheXmFfDp5B9PuN1war": 1797279626.6692007,
   "3SXs4BBi8aKeGn3RcSZBXMHsKH2SokYojwPAyfxBewar": 1797279626.6692007,
   "C9U5Z61ALmUvkgcgbyX3KKuqDG73TX58ba8oczfSrwar": 1797279626.6692007,
-  "Ao25XrpohovC59rN5mMsVXtxz6KzXgSPJvQjPDJujwar": 1797279626.6692007
+  "Ao25XrpohovC59rN5mMsVXtxz6KzXgSPJvQjPDJujwar": 1797279626.6692007,
+  "GX4mL8sVDJdCLtcvpTiaGGsCjxpQ9EY1foD1yMDACNXu": 1797280357.863486
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

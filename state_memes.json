@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.000251,
+   "last": 0.0002512,
    "peak": 0.000264092,
    "cost": 41.086184761884454,
    "t": 1797263659.106085,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 22:30",
-   "equity": 827.81,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 22:32",
-   "equity": 829.35,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 22:35",
-   "equity": 830.12,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 22:37",
-   "equity": 828.33,
-   "positions": 1
-  },
   {
    "day": "2026-12-13 22:40",
    "equity": 828.66,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-14 19:36",
    "equity": 819.69,
    "positions": 1
+  },
+  {
+   "day": "2026-12-14 19:39",
+   "equity": 819.69,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 19:41",
+   "equity": 819.69,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 19:44",
+   "equity": 819.72,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 19:46",
+   "equity": 819.72,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2638,8 +2638,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185722.7331388,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
-  "7tbuLDPa5RFZcZDPRrJG3PaaDw2g5LEpiawkHhPDtech": 1796672782.136228,
-  "8N7tywcjWmgt6wvPBinEdnQbNo2t9psgqNprkMNQpump": 1796672782.136228,
   "ESzEn8JHwdvj4jAhHWzS6HbfqX2ra4RZwwLwucHXpump": 1796673510.5351818,
   "6WbzvVZT1s67NLS8JqCcG97KEpV7gFZoGMzg1TCdpump": 1796673510.5351818,
   "DMFsLkG8JyefiMdFbP7DdJpMr8ez9o2G2ba8cLkLpump": 1796673695.7567277,
@@ -5095,6 +5093,7 @@
   "8ncTkWuHzUxkbSYEx41WT56oDB4Yx4SMsfgg9Wkepump": 1797276372.741669,
   "FwGCYQEYqSWANg39q3bhbHSWNKQ4u2p499HugPPBpump": 1797276688.3437755,
   "9PDVj6rGiFxQkHG1qLqZAXbfuzPCG8o9otNaL9Mfzo5P": 1797276859.138579,
-  "6arRvXvZzRDKYS8NC5Hchi35mdjR91inBgmz2ym2pump": 1797276980.764906
+  "6arRvXvZzRDKYS8NC5Hchi35mdjR91inBgmz2ym2pump": 1797276980.764906,
+  "28rMFMxErRrQ1qYbYB28R7btuuPQtmozGyAvVyPYpump": 1797277173.7249417
  }
 }

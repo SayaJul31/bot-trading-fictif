@@ -4,38 +4,14 @@
   "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump": {
    "sym": "WEIGHTS",
    "entry": 0.000300142,
-   "last": 0.0004677,
-   "peak": 0.0004677,
+   "last": 0.0004576,
+   "peak": 0.00048,
    "cost": 41.271688172171004,
    "t": 1797231250.1434615,
    "url": "https://dexscreener.com/solana/54nzyrgco2qrcmkxevmdenwprtpgftl1bn8xn532tcws"
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 11:32",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 11:35",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 11:37",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 11:40",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
   {
    "day": "2026-12-13 11:42",
    "equity": 847.9,
@@ -3011,6 +2987,30 @@
    "equity": 848.47,
    "reserve": 0.0,
    "positions": 1
+  },
+  {
+   "day": "2026-12-14 08:44",
+   "equity": 850.17,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 08:47",
+   "equity": 848.43,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 08:50",
+   "equity": 849.82,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 08:52",
+   "equity": 847.09,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -5589,7 +5589,8 @@
   "4F3GzggqKquHDUkVXCqv6L1Mp9RjpyrdK4tsmp9Ypump": 1797236479.6519938,
   "5A2QZYsZfDRXoEBpQsqpLjSMqvceD2DYejLZAmGrpump": 1797236793.6505938,
   "4bigUJVQmcg4YF5HX752UAdAN7JKsQTLb2kkWv62pump": 1797236976.9237883,
-  "3vWQUNi1pgS4Dgx6yhXhmdSNUGRNc63T6yguj5UMpump": 1797237098.5523572
+  "3vWQUNi1pgS4Dgx6yhXhmdSNUGRNc63T6yguj5UMpump": 1797237098.5523572,
+  "9u38nWmdmNcCx69P19yrTansgsuALjvXD4x9pRuXpump": 1797237899.2613819
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

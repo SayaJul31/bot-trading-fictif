@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.0002468,
+   "last": 0.000251,
    "peak": 0.000264092,
    "cost": 41.086184761884454,
    "t": 1797263659.106085,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 22:00",
-   "equity": 848.16,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 22:02",
-   "equity": 851.47,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 22:05",
-   "equity": 851.49,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-13 22:07",
-   "equity": 850.27,
-   "positions": 1
-  },
   {
    "day": "2026-12-13 22:10",
    "equity": 844.72,
@@ -2510,6 +2490,26 @@
   {
    "day": "2026-12-14 19:05",
    "equity": 819.03,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 19:08",
+   "equity": 819.03,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 19:10",
+   "equity": 819.03,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 19:13",
+   "equity": 819.03,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 19:15",
+   "equity": 819.69,
    "positions": 1
   }
  ],

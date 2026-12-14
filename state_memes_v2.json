@@ -4,7 +4,7 @@
   "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump": {
    "sym": "WEIGHTS",
    "entry": 0.000300142,
-   "last": 0.0003855,
+   "last": 0.0003837,
    "peak": 0.00048,
    "cost": 45.137220118603466,
    "t": 1797231249.557409,
@@ -12,30 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 12:33",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 12:36",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 12:38",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 12:41",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
   {
    "day": "2026-12-13 12:43",
    "equity": 902.99,
@@ -3011,6 +2987,30 @@
    "equity": 915.83,
    "reserve": 0.24,
    "positions": 1
+  },
+  {
+   "day": "2026-12-14 09:46",
+   "equity": 916.17,
+   "reserve": 0.24,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 09:48",
+   "equity": 919.63,
+   "reserve": 0.24,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 09:52",
+   "equity": 919.72,
+   "reserve": 0.24,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 09:54",
+   "equity": 915.55,
+   "reserve": 0.24,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3068,12 +3068,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.4706595,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185723.2606113,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.1735883,
-  "71kobFx85UFsvyHpMBAP8zz3DCTDYZs8Sr8Fkc9Vpump": 1796637241.0470643,
-  "EspbhNUHrEwMPiPz8nawBmcGEneLB4tvUGDUToFEpump": 1796637241.0470643,
-  "8ydeSLP177BLMSsr7EJQwRzdDrSNnF1XFjSWSWJBpump": 1796637241.0470643,
-  "J9DgqSa1nsb95rZTZfgvCmLg8bdeV9FyGUYaphQ1nDzg": 1796637241.0470643,
-  "BDkRfg3iVhVnDiV4fFNNZX4aRiwgmQtEhtiLUwYDzJMM": 1796637241.0470643,
-  "GxLowxsyrq2nYenMTjN7hMGq8DEG3nQrU88Ls2nVcikX": 1796637241.0470643,
   "Wd77xH2MGrDQCNTtMiG5vpT9v7XpWYRG6Nq6jPUpump": 1796637853.86428,
   "7KPAjCzgfEv26BWWU8x2dkcxdsF76DYk2TYSeEkZpump": 1796637853.86428,
   "H48wzQ1Lxxd4R7hqxcmurXwRyJSTxf8vf6ncVoQRpump": 1796638958.1673253,

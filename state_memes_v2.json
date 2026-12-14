@@ -4,38 +4,14 @@
   "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump": {
    "sym": "WEIGHTS",
    "entry": 0.000300142,
-   "last": 0.0003219,
-   "peak": 0.0003219,
+   "last": 0.0003341,
+   "peak": 0.0003716,
    "cost": 45.137220118603466,
    "t": 1797231249.557409,
    "url": "https://dexscreener.com/solana/54nzyrgco2qrcmkxevmdenwprtpgftl1bn8xn532tcws"
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 09:50",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 09:53",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 09:55",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 09:58",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
   {
    "day": "2026-12-13 10:00",
    "equity": 902.99,
@@ -3011,6 +2987,30 @@
    "equity": 906.26,
    "reserve": 0.24,
    "positions": 1
+  },
+  {
+   "day": "2026-12-14 07:02",
+   "equity": 912.91,
+   "reserve": 0.24,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 07:04",
+   "equity": 913.74,
+   "reserve": 0.24,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 07:07",
+   "equity": 905.96,
+   "reserve": 0.24,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 07:09",
+   "equity": 908.1,
+   "reserve": 0.24,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3068,8 +3068,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.4706595,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185723.2606113,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.1735883,
-  "AVJXrWoM3pZXB5kh9iJqTFLfcE1pwiEUuEGG6mnapump": 1796627162.9638727,
-  "CnwC84cZ8SVbaaDWZvCbDKDCWLx33R8yx6pUoYFqpump": 1796627162.9638727,
   "HgSmnef7nPS4ayhM3KHbLsHynkUxjUNx98FHCySApump": 1796627468.8273046,
   "2ZRumwPfWVmRzow8vmbirPYgY6jT5FQtAcEJHFuQUGjd": 1796628871.9454377,
   "EmJmaU53n2adGAWiA4CWsp4mxmsUG5BM8sbwp239pump": 1796630397.5797598,
@@ -5529,7 +5527,8 @@
   "DLNgRV6qRGNvBUghR4Z6pPic7tbp89ZdtygSVrEoDYiY": 1797231249.557409,
   "98GUYdoa1j9EC1UWN3WgCqey5zkcxrL3Z3a1KMMaQjeU": 1797231249.557409,
   "x68kcR4EuEzgMAc5jmqd9Yt5t6niMUuKfKpjeN1CWBf": 1797231249.557409,
-  "8n46EbY3CcjA79RUNsvMz4N7pXB6XvXpLPfvrbvZ48kz": 1797231249.557409
+  "8n46EbY3CcjA79RUNsvMz4N7pXB6XvXpLPfvrbvZ48kz": 1797231249.557409,
+  "B5tQHdmCPWnq97qjm8EGwJbFzoBAyzxsb8ciHP1zpump": 1797232047.6386464
  },
  "reserve": 0.24440237206935578
 }

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-13T21:45:00+01:00",
+ "updated": "2026-12-14T21:45:00+01:00",
  "actions": [
   {
    "id": "radar-dell",
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier DELL",
-   "detail": "Zone 297–317 $ (clôture 11/12 : 300,80 $, dans la zone mais après un rapport WSJ négatif sur Nvidia). Déclencheur : deux clôtures au-dessus de 297 $ et réponse de Dell/Nvidia ; invalidation sous 278 $.",
+   "detail": "Zone 297–317 $, cours dans la zone (300,80 $ au 11/12). Déclenchement : deux clôtures au-dessus de 297 $ et réponse de Dell/Nvidia sur le passage à la location des systèmes IA ; invalidation sous 278 $ en clôture.",
    "due": null
   },
   {
@@ -14,7 +14,15 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier TTWO",
-   "detail": "Zone 207–220 $ (clôture 10/12 : 225,80 $, juste au-dessus). Invalidation : deux clôtures sous 207 $ ou résultats T3 sans relèvement du guide FY27.",
+   "detail": "Zone 207–220 $, cours au-dessus (231,96 $ au 11/12). Déclenchement : repli dans la zone sans deux clôtures sous 207 $ ; invalidation si résultats T3 sans relèvement du guide FY27.",
+   "due": null
+  },
+  {
+   "id": "radar-avgo",
+   "type": "radar",
+   "prio": "normale",
+   "title": "Étudier le dossier AVGO",
+   "detail": "Zone 322–336 $, cours au-dessus (350,80 $ au 11/12). Déclenchement : repli dans la zone avec clôture au-dessus de 322 $ ; invalidation sous 300 $ en clôture ou mauvaise nouvelle sur les 50 Md$ de garanties de location.",
    "due": null
   }
  ]

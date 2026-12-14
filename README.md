@@ -1,10 +1,10 @@
 # Quantum Alpha - bot adaptatif (argent fictif)
 
-Mis a jour : 14/12/2026 07:23 UTC
+Mis a jour : 14/12/2026 07:53 UTC
 
 **Capital : 1000.00 EUR (+0.00 %)** | liquidites 1000.00 | plus haut 1000.00 | actif
 
-**Regime du marche : consolidation** {'vol_ratio': 0.87, 'tendance': 0.14, 'btc_15m': -0.36, 'btc_1h': -0.38, 'acheteurs_1h': 0.458, 'liquidations_x': 0.6}
+**Regime du marche : consolidation** {'vol_ratio': 1.16, 'tendance': -0.03, 'btc_15m': -0.35, 'btc_1h': -0.45, 'acheteurs_1h': 0.478, 'liquidations_x': 0.5}
 
 Donnees : comptant OK | derives OK (OKX, secours) | OKX OK | donnees aberrantes rejetees : 0
 
@@ -14,13 +14,13 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 
 | Strategie | Statut | Resultats | Esperance | Borne basse | Gagnants | Profit factor |
 |---|---|---|---|---|---|---|
-| desequilibre_flux | inactive (pas d'avantage) | 124 | -0.24 % | -0.38 % | 38 % | 0.62 |
-| retour_moyenne | inactive (pas d'avantage) | 466 | -0.33 % | -0.39 % | 42 % | 0.51 |
+| desequilibre_flux | inactive (pas d'avantage) | 125 | -0.25 % | -0.38 % | 38 % | 0.62 |
+| retour_moyenne | inactive (pas d'avantage) | 468 | -0.33 % | -0.39 % | 42 % | 0.52 |
 | momentum_adaptatif | observation | 17 | -1.36 % | -2.06 % | 29 % | 0.28 |
 | rebond_liquidations | inactive (pas d'avantage) | 51 | -0.24 % | -0.55 % | 45 % | 0.73 |
 | funding_carry | observation - fictif | 4 | -0.39 % | -0.40 % | 0 % | - |
 | arbitrage_plateformes | coupee (comportement change) - fictif | 133 | +0.24 % | +0.20 % | 100 % | - |
-| reference_hasard | reference (ne trade pas) | 500 | -0.22 % | -0.29 % | 32 % | 0.66 |
+| reference_hasard | reference (ne trade pas) | 500 | -0.23 % | -0.30 % | 32 % | 0.64 |
 | arbitrage_statistique | desactivee : necessite la vente a decouvert (interdite sans levier) : non activable honnetement | - | - | - | - | - |
 | market_making | desactivee : impossible a simuler de facon fiable sans position dans la file d'attente : non validable | - | - | - | - | - |
 
@@ -29,7 +29,7 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 | Strategie | Crypto | Entree | Prix | Latent | Pourquoi |
 |---|---|---|---|---|---|
 
-Signaux suivis en fantome en cours : 4 | Portages en cours : 0
+Signaux suivis en fantome en cours : 6 | Portages en cours : 0
 
 ## Risque
 

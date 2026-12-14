@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T21:45:00+01:00",
+ "updated": "2026-12-14T21:45:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -312,11 +312,11 @@
    "envelope": "CTO",
    "pocket": "coeur",
    "sector": "Semi-conducteurs / IA",
-   "signal": "suivre",
-   "entryZone": "Pas de dossier avant les résultats du 09/12 (même jour que la Fed).",
-   "entry_lo": null,
-   "entry_hi": null,
-   "invalidation": "Le plus bas 52 sem. est désormais 278,00 $ (l'ancien seuil de 289,77 $ a été cassé en intraséance puis repris). Clôture sous 278 $ = nouvelle jambe baissière.",
+   "signal": "etudier",
+   "entryZone": "322–336 $ : comblement partiel du gap post-résultats du 11/12 (clôture de la veille 322,66 $). Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités).",
+   "entry_lo": 322,
+   "entry_hi": 336,
+   "invalidation": "Clôture sous 300 $ (gap post-résultats entièrement effacé) ou information défavorable sur les 50 Md$ de garanties de location de calcul. Déclencheur : repli dans la zone avec clôture au-dessus de 322 $.",
    "catalysts": [],
    "yahoo": "AVGO"
   },
@@ -1336,7 +1336,7 @@
    "catalysts": [
     {
      "date": "2026-12-17",
-     "text": "Résultats T1 FY27"
+     "text": "Résultats T1 FY27 après la clôture"
     }
    ],
    "yahoo": "MU"
@@ -1458,7 +1458,7 @@
    "catalysts": [
     {
      "date": "2026-12-14",
-     "text": "Résultats T2 FY27 (date non confirmée)"
+     "text": "Résultats T2 FY27 après la clôture"
     }
    ],
    "yahoo": "ORCL"

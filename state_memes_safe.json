@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-13 07:27",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 07:30",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 07:32",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 07:36",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-13 07:38",
    "equity": 847.9,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 825.43,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-14 04:40",
+   "equity": 825.43,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-14 04:42",
+   "equity": 825.43,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-14 04:45",
+   "equity": 825.43,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-14 04:47",
+   "equity": 825.43,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3107,7 +3107,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.9560885,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185538.9520416,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.642172,
-  "6sqbUWRHPWTDcNoyd21iL3YQLUt8o2dNprhRx1Sdpump": 1796618544.3421092,
   "7jx6yAoM1EpShvFTeS6YsVAq9Myr3LWGapQERQgHpump": 1796619270.8332253,
   "4HGgKbSJbF2ZcBMcYZbwdy1KMgJ2NUk9G6g5BF5wpump": 1796619270.8332253,
   "wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump": 1796619576.2286556,
@@ -5535,7 +5534,8 @@
   "B8fpxuLUv5joXTwifhFKAie2PV2pmSzbjcMDNXscpump": 1797222293.6349592,
   "2Foie8W6imXYALU7Wvebd9Xv48geEUuqNK3cDFokmpe2": 1797222293.6349592,
   "SVXioPN5kJgqffKZNUGB88e2HuGH5iuW9qoscrkpump": 1797222719.7246737,
-  "8oFqaiL2zC987XsHjsAtP6h1pToZDz4utLNfJAKWmoth": 1797222719.7246737
+  "8oFqaiL2zC987XsHjsAtP6h1pToZDz4utLNfJAKWmoth": 1797222719.7246737,
+  "3uRTVTsM61ffE2wZchwYgrPFWVY11y136eFXV2rmETCH": 1797223505.8449018
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

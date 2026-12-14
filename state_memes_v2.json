@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.0002522,
+   "last": 0.0002484,
    "peak": 0.000264092,
    "cost": 45.15563942253337,
    "t": 1797263659.6883504,
@@ -12,30 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-13 20:10",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 20:13",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 20:15",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 20:18",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
   {
    "day": "2026-12-13 20:20",
    "equity": 902.99,
@@ -3011,6 +2987,30 @@
    "equity": 901.69,
    "reserve": 0.61,
    "positions": 1
+  },
+  {
+   "day": "2026-12-14 17:17",
+   "equity": 901.04,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 17:20",
+   "equity": 901.04,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 17:22",
+   "equity": 901.04,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-14 17:25",
+   "equity": 901.04,
+   "reserve": 0.61,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3082,7 +3082,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.4706595,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185723.2606113,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.1735883,
-  "CgxhdzSNMcdCBUbRFQoEAyYQHTQPByyYugRmeQ9xpump": 1796663939.2674055,
   "HHu53QorzSxbzQ31rvZxh9ZhvjkoGr4UAFuYw8jXpump": 1796664363.8707674,
   "8jaq5zdFmKRWa649M3HwJpM4h1QqH4SVYZjkU63Rpump": 1796664547.725856,
   "DUe5PuoeWVT52r1RR57YhrtJj2m431hb9PDy3eSfpump": 1796665157.162982,
@@ -5540,7 +5539,10 @@
   "A6DPr65WMagLkdv5D8hei7cZLoHQmJZTtM9FRaTFxt6v": 1797268223.8665278,
   "DM7SrW9ywygB6dThNmDhz5oThynjnpzGwGJps8pGpump": 1797268527.6534255,
   "51WXicZNA67A4jTwWmac99cPEC9tfYq5bY5F9Fgwpump": 1797268527.6534255,
-  "99s367Se4v72Y91C6WcbSswtkASMM8wpTu71wVZMpump": 1797268527.6534255
+  "99s367Se4v72Y91C6WcbSswtkASMM8wpTu71wVZMpump": 1797268527.6534255,
+  "HdHckU4MptBnCKcNrWoU8iMaXjg8h8RLWBeF2iDStide": 1797268653.5621026,
+  "FXnbVFe7VZHz2FaetZ61Fi4naCu6WmkEMMEihV38pump": 1797269137.968991,
+  "HsZJzHBYQy2Z1goLskXTk68F6YTMh84vbM3zzUNvpump": 1797269137.968991
  },
  "reserve": 0.6127884506672565
 }

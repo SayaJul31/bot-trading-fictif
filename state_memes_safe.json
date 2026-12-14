@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-13 09:09",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 09:12",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 09:14",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-13 09:18",
-   "equity": 847.9,
-   "reserve": 0.0,
-   "positions": 0
-  },
-  {
    "day": "2026-12-13 09:20",
    "equity": 847.9,
    "reserve": 0.0,
@@ -3001,6 +2977,30 @@
    "equity": 825.43,
    "reserve": 0.0,
    "positions": 0
+  },
+  {
+   "day": "2026-12-14 06:21",
+   "equity": 825.43,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-14 06:23",
+   "equity": 825.43,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-14 06:26",
+   "equity": 825.43,
+   "reserve": 0.0,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-14 06:28",
+   "equity": 825.43,
+   "reserve": 0.0,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3107,7 +3107,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.9560885,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797185538.9520416,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.642172,
-  "8E5y9e8yu2VKE83eBYctupvDTUKE9FPEyrNxoPespump": 1796624434.7594645,
   "2GqU5XmeXxkkAUWNFYGJSsj9vWup3bybVmRCNz13pump": 1796625526.4278011,
   "8fXxZWYUjGozVrfdwC1Rfk8KLhdDHi8891jA7qgppump": 1796626133.4539943,
   "AVJXrWoM3pZXB5kh9iJqTFLfcE1pwiEUuEGG6mnapump": 1796627163.4438863,
@@ -5545,7 +5544,8 @@
   "ARgk5MstBZndJvemeUw6ic428uu7PLmiRy7Ep6Trpump": 1797228091.6657486,
   "GSr1skeMzDN21KoAndU31uLtQBLaEoGkA3YDcMA8pump": 1797228213.043714,
   "J2NKLp3D8P5D1jVZMS4iachW2VouG3gdzB2EAKius9ma": 1797228392.342363,
-  "83MN9Y9Fkb8yjvbBuSssf7do6QS2FJquj5RRTQTkpump": 1797228698.6477733
+  "83MN9Y9Fkb8yjvbBuSssf7do6QS2FJquj5RRTQTkpump": 1797228698.6477733,
+  "DCwZ6UKRiCnRJtgqNRz3bcHzDB11onaQL1Znf1CBpump": 1797229608.057243
  },
  "reserve": 0.0,
  "peak_eq": 1017.3855349511216

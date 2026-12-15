@@ -132,13 +132,22 @@ def must_of(title, price):
 class P(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.tok, self.href, self.skip = [], None, 0
+        self.tok, self.href, self.skip, self.imgs = [], None, 0, []
 
     def handle_starttag(self, tag, a):
         if tag in ("style", "script"):
             self.skip += 1
         if tag == "a":
             self.href = dict(a).get("href")
+        if tag == "img" and self.href:
+            d = dict(a)
+            src = d.get("src") or ""
+            try:
+                w = int(re.sub(r"\D", "", str(d.get("width") or "")) or 99)
+            except ValueError:
+                w = 99
+            if src.startswith("https://") and w >= 40 and not re.search(r"(pixel|track|spacer|logo|icon|1x1|blank)", src, re.I):
+                self.imgs.append((self.href, src))
 
     def handle_endtag(self, tag):
         if tag in ("style", "script"):
@@ -188,6 +197,11 @@ def extract(html_body, sender, search):
     except Exception:
         return []
     toks, out, seen = p.tok, [], set()
+    pics = {}
+    for h, src in p.imgs:
+        u, _ = item_url(h)
+        if u and u not in pics:
+            pics[u] = src
     for i, (txt, href) in enumerate(toks):
         if any(s in norm(txt) for s in STOP):
             break
@@ -215,7 +229,7 @@ def extract(html_body, sender, search):
         if any(b in " " + norm(title) + " " for b in BAD):
             continue
         out.append({"title": title, "price": price, "ptxt": ptxt, "auction": auction or src in ("Catawiki", "Interencheres", "Drouot"),
-                    "seller": seller, "src": src or SENDERS.get(sender, sender), "search": search, "url": url})
+                    "seller": seller, "src": src or SENDERS.get(sender, sender), "search": search, "url": url, "img": pics.get(url, "")})
     return out
 
 
@@ -267,7 +281,7 @@ def run_once():
         typ, d = M.select("INBOX", readonly=True)
         uv = M.response("UIDVALIDITY")[1][0]
         uv = uv.decode() if isinstance(uv, bytes) else str(uv)
-        last = int(st.get("last", 0)) if st.get("uv") == uv else 0
+        last = int(st.get("last", 0)) if st.get("uv") == uv and st.get("v") == 2 else 0
         since = time.strftime("%d-%b-%Y", time.gmtime(time.time() - 2 * 86400))
         uids = set()
         for s in SENDERS:
@@ -292,6 +306,8 @@ def run_once():
             for it in extract(body_html(msg), sender, search):
                 k = it["url"]
                 if k in items:
+                    if it.get("img") and not items[k].get("img"):
+                        items[k]["img"] = it["img"]
                     continue
                 it["t"] = ts
                 it["tab"] = tab_of(it["title"], search)
@@ -299,7 +315,7 @@ def run_once():
                 items[k] = it
                 new += 1
             top = max(top, u)
-        st.update(uv=uv, last=top)
+        st.update(uv=uv, last=top, v=2)
     finally:
         try:
             M.logout()

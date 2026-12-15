@@ -13,30 +13,6 @@
  },
  "history": [
   {
-   "day": "2026-12-14 05:43",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-14 05:46",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-14 05:48",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-14 05:51",
-   "equity": 902.99,
-   "reserve": 0.24,
-   "positions": 0
-  },
-  {
    "day": "2026-12-14 05:53",
    "equity": 902.99,
    "reserve": 0.24,
@@ -3011,6 +2987,30 @@
    "equity": 899.45,
    "reserve": 0.61,
    "positions": 1
+  },
+  {
+   "day": "2026-12-15 02:57",
+   "equity": 899.45,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 02:59",
+   "equity": 899.45,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 03:02",
+   "equity": 899.45,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 03:04",
+   "equity": 899.45,
+   "reserve": 0.61,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3082,7 +3082,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.4706595,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293071.4419901,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.1735883,
-  "F5eymT86pT8TEV81WbNviTX9RgyNTJ4jausUgfnipump": 1796698657.5653164,
   "6qS3XajSgkdfXLebweKm6RP6KZKrjT4hFxDaDKb9pump": 1796699080.6659043,
   "G7h8mX9JPuMzRgSVKL2wetCv7U2uoTYJVHwrjeEjSw2S": 1796699568.769817,
   "14fyamHiTskDS7ppgaHCuTwmp1V36UcFHPUV2Evxpump": 1796699690.069715,
@@ -5542,7 +5541,8 @@
   "4Grbb8nHgJQytMp4HQGSHEFH3CUfYboenWC5jiX4STNK": 1797301741.148741,
   "E1xPujss771TsCU8Fntvi1Ca9RGSWuaZtoJTYMbQpump": 1797302837.9656339,
   "GvK7kdub963HEtZxJ8Xdm9p9QviBruiKQjd16UzTpump": 1797302837.9656339,
-  "E7dbr2RvZ6d3aqsTpiEGSQrAFj2zDNytzWUGNd8crFBs": 1797302837.9656339
+  "E7dbr2RvZ6d3aqsTpiEGSQrAFj2zDNytzWUGNd8crFBs": 1797302837.9656339,
+  "41Ct549FgNJreLTcuBhekDE1umDXCKXJueffiftzpump": 1797303568.254564
  },
  "reserve": 0.6127884506672565
 }

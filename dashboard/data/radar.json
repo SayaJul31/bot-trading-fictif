@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T21:45:00+01:00",
+ "updated": "2026-12-15T21:35:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -186,8 +186,16 @@
    "invalidation": "Clôture durable sous 83 $ (prix d'IPO) = signal de demande insuffisante.",
    "catalysts": [
     {
-     "date": "2026-12-15",
-     "text": "Déblocage de ≈303 M d'actions (lock-up)"
+     "date": "2026-12-21",
+     "text": "Entrée au Nasdaq-100"
+    },
+    {
+     "date": "2027-01-05",
+     "text": "Levée de blocage 303 M actions"
+    },
+    {
+     "date": "2027-01-19",
+     "text": "Levée de blocage 353 M actions"
     }
    ],
    "yahoo": "ANT"
@@ -316,8 +324,13 @@
    "entryZone": "322–336 $ : comblement partiel du gap post-résultats du 11/12 (clôture de la veille 322,66 $). Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités).",
    "entry_lo": 322,
    "entry_hi": 336,
-   "invalidation": "Clôture sous 300 $ (gap post-résultats entièrement effacé) ou information défavorable sur les 50 Md$ de garanties de location de calcul. Déclencheur : repli dans la zone avec clôture au-dessus de 322 $.",
-   "catalysts": [],
+   "invalidation": "Clôture sous 300 $ (gap post-résultats entièrement effacé) ou information défavorable sur les 50 Md$ de garanties de location de calcul. Déclencheur : repli dans la zone avec clôture au-dessus de 322 $. Favorable : retour vers 400 $ si la dynamique IA guidée (26 Md$ au T1) se confirme ; défavorable : retour vers le plus bas 52 sem. de 278 $.",
+   "catalysts": [
+    {
+     "date": "2026-12-17",
+     "text": "Résultats Micron (sentiment)"
+    }
+   ],
    "yahoo": "AVGO"
   },
   {
@@ -351,10 +364,6 @@
    "invalidation": "Clôture hebdo sous 45 k$ = poursuite vers 39,6 k$ (niveau technique cité par Decrypt).",
    "catalysts": [
     {
-     "date": "2026-12-15",
-     "text": "PPI US (novembre)"
-    },
-    {
      "date": "2026-12-17",
      "text": "BCE (+25 pb attendus)"
     },
@@ -363,8 +372,12 @@
      "text": "BoJ (+25 pb attendus)"
     },
     {
+     "date": "2026-12-20",
+     "text": "Clôture hebdo vs 45 k$"
+    },
+    {
      "date": "2026-12-23",
-     "text": "PCE US (novembre)"
+     "text": "PCE US novembre"
     }
    ],
    "yahoo": null
@@ -441,11 +454,11 @@
    "envelope": "CTO",
    "pocket": "coeur",
    "sector": "Cybersécurité",
-   "signal": "suivre",
-   "entryZone": "Aucune : P/S ≈44 trop tendu après le rebond de +26 % depuis le 25/11.",
+   "signal": "risque",
+   "entryZone": "Aucune : clôture sous l'appui 229-232 $ le 14/12 (invalidation technique).",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Clôture sous 229-232 $ (appui testé 3 fois, gap du 03/12) ; échec du rachat de Zscaler ou guide retiré.",
+   "invalidation": "Atteinte le 14/12 : clôture à 227,34 $ sous l'appui 229-232 $. Repasserait en « suivre » sur une clôture au-dessus de 245 $ ou un guide confirmé fin janvier.",
    "catalysts": [],
    "yahoo": "CRWD"
   },
@@ -475,15 +488,10 @@
    "sector": "Serveurs IA",
    "signal": "etudier",
    "entryZone": "297–317 $ (inchangée) : entre la clôture post-résultats du 25/11 (297,06 $) et la clôture du 27/11 (316,96 $). Prix dans la zone depuis le 11/12. Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités).",
-   "entry_lo": 297.0,
-   "entry_hi": 317.0,
+   "entry_lo": 297,
+   "entry_hi": 317,
    "invalidation": "Clôture sous 278 $, ou confirmation que Nvidia garde la propriété d'une part significative des systèmes IA (perte de ventes pour Dell). Déclencheur : deux clôtures au-dessus de 297 $ ET réponse de Dell/Nvidia au rapport du WSJ. Favorable : retour vers 350 $ si le rapport est démenti ou limité ; défavorable : rechute sous 278 $.",
-   "catalysts": [
-    {
-     "date": "2026-12-15",
-     "text": "PPI US (novembre)"
-    }
-   ],
+   "catalysts": [],
    "yahoo": "DELL"
   },
   {
@@ -533,20 +541,8 @@
    "invalidation": "Clôture hebdo sous ≈1 570 $ (plus bas annuel) = nouveau plus bas 2026.",
    "catalysts": [
     {
-     "date": "2026-12-15",
-     "text": "PPI US (novembre)"
-    },
-    {
-     "date": "2026-12-17",
-     "text": "BCE (+25 pb attendus)"
-    },
-    {
-     "date": "2026-12-18",
-     "text": "BoJ (+25 pb attendus)"
-    },
-    {
      "date": "2026-12-23",
-     "text": "PCE US (novembre)"
+     "text": "PCE US novembre"
     }
    ],
    "yahoo": null
@@ -1118,10 +1114,6 @@
    "invalidation": "n.d.",
    "catalysts": [
     {
-     "date": "2026-12-14",
-     "text": "Rotation post-quantique des portefeuilles LTC de Coinbase"
-    },
-    {
      "date": "2026-12-15",
      "text": "PPI US (novembre)"
     }
@@ -1312,11 +1304,11 @@
    "envelope": "CTO",
    "pocket": "coeur",
    "sector": "Cloud / IA",
-   "signal": "suivre",
-   "entryZone": "475-495 $ annulée (clôtures sous 475 $). Nouveau repère d'observation : appui 444-448 $ (plus bas du 04/12 à 446,13 $), PER fwd ≈21-22. Pas de dossier tant que le cours reste sous la MM200 (478,5 $).",
+   "signal": "risque",
+   "entryZone": "Aucune : invalidation technique atteinte. Fondamentaux intacts (Azure +48 %), c'est le prix qui casse.",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Deux clôtures sous 444 $ (rupture du plus bas de décembre) ou Azure < +35 %. Déclencheur : retour en clôture au-dessus de 478-482 $ (MM200 et ancien appui).",
+   "invalidation": "Atteinte le 14/12 : deux clôtures sous 444 $ (439,91 $ le 11/12, 428,19 $ le 14/12). Repasserait en « suivre » sur une clôture au-dessus de 478-482 $ (MM200) ou des résultats fin janvier avec Azure ≥ +35 %.",
    "catalysts": [],
    "yahoo": "MSFT"
   },
@@ -1450,17 +1442,12 @@
    "envelope": "CTO",
    "pocket": "coeur",
    "sector": "Cloud / bases de données",
-   "signal": "suivre",
+   "signal": "risque",
    "entryZone": "Aucune.",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Thèse fragilisée ; passerait en risque si nouvelle annulation de contrat majeur, dégradation de note ou FCF encore plus négatif le 14/12.",
-   "catalysts": [
-    {
-     "date": "2026-12-14",
-     "text": "Résultats T2 FY27 après la clôture"
-    }
-   ],
+   "invalidation": "Atteinte le 14/12 : FCF encore plus négatif (−24,4 Md$ au T2 contre −10 Md$ un an plus tôt). Repasserait en « suivre » si le FCF trimestriel se redresse nettement ou si le financement du capex est sécurisé sans nouvelle dilution.",
+   "catalysts": [],
    "yahoo": "ORCL"
   },
   {
@@ -1702,12 +1689,8 @@
    "invalidation": "Hausse des défauts sur prêts personnels.",
    "catalysts": [
     {
-     "date": "2026-12-15",
-     "text": "PPI américain (novembre)"
-    },
-    {
-     "date": "2026-12-16",
-     "text": "Ventes au détail US (novembre)"
+     "date": "2026-12-23",
+     "text": "PCE US novembre"
     }
    ],
    "yahoo": "SOFI"
@@ -1727,20 +1710,8 @@
    "invalidation": "n.d.",
    "catalysts": [
     {
-     "date": "2026-12-15",
-     "text": "PPI US (novembre)"
-    },
-    {
-     "date": "2026-12-17",
-     "text": "BCE (+25 pb attendus)"
-    },
-    {
-     "date": "2026-12-18",
-     "text": "BoJ (+25 pb attendus)"
-    },
-    {
      "date": "2026-12-23",
-     "text": "PCE US (novembre)"
+     "text": "PCE US novembre"
     }
    ],
    "yahoo": null
@@ -1849,19 +1820,10 @@
    "sector": "Jeux vidéo",
    "signal": "etudier",
    "entryZone": "207-220 $ : zone de support testée 6 fois en novembre (207-210 $) et ancienne résistance 217-220 $ franchie le 24/11 (CMC EOD 25/11). Entrée fractionnée en 2-3 fois, ≤ 10 % des liquidités (≤ 500 $).",
-   "entry_lo": 207.0,
-   "entry_hi": 220.0,
+   "entry_lo": 207,
+   "entry_hi": 220,
    "invalidation": "Deux clôtures sous 207 $, ou résultats T3 sans relèvement du guide FY27.",
-   "catalysts": [
-    {
-     "date": "2026-12-15",
-     "text": "PPI américain (novembre)"
-    },
-    {
-     "date": "2026-12-16",
-     "text": "Ventes au détail US (novembre)"
-    }
-   ],
+   "catalysts": [],
    "yahoo": "TTWO"
   },
   {

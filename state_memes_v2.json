@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.0002383,
+   "last": 0.0002454,
    "peak": 0.000264092,
    "cost": 45.15563942253337,
    "t": 1797263659.6883504,
@@ -12,30 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-14 12:22",
-   "equity": 903.73,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-14 12:25",
-   "equity": 903.73,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-14 12:27",
-   "equity": 903.73,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-14 12:30",
-   "equity": 903.73,
-   "reserve": 0.61,
-   "positions": 0
-  },
   {
    "day": "2026-12-14 12:32",
    "equity": 903.73,
@@ -3011,6 +2987,30 @@
    "equity": 899.32,
    "reserve": 0.61,
    "positions": 1
+  },
+  {
+   "day": "2026-12-15 09:34",
+   "equity": 900.53,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 09:36",
+   "equity": 900.53,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 09:39",
+   "equity": 900.53,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 09:41",
+   "equity": 900.53,
+   "reserve": 0.61,
+   "positions": 1
   }
  ],
  "trades": [
@@ -5566,7 +5566,8 @@
   "8BcP3Tyjdnxe3XT4gfStcdwYJoSYnrfmXn4BNrSZpump": 1797324220.4359848,
   "5mk3EgAUndC1K6MnKe97YqKTr5tuefYAnadipsadpump": 1797324647.2687054,
   "AoYByW1Xe2p1ybgnrCwDts44BBAWjR1Zk1eYQ8i6pump": 1797326060.8661847,
-  "56bma6qJursrKZ5ENyEqBLF8Jr7N7UQ5RZangdDBETCH": 1797326060.8661847
+  "56bma6qJursrKZ5ENyEqBLF8Jr7N7UQ5RZangdDBETCH": 1797326060.8661847,
+  "AyeHrMgTup734ppVUgh4nDowLeMjkzCdK7X6auSMpump": 1797327590.0448992
  },
  "reserve": 0.6127884506672565
 }

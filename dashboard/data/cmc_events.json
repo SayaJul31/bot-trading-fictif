@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-14T21:45:00+01:00",
+ "updated": "2026-12-15T21:35:00+01:00",
  "events": [
-  {
-   "sym": "BTC",
-   "date": "2026-12-15",
-   "kind": "autre",
-   "title": "PPI américain de novembre (consensus −0,2 % m/m)",
-   "source": "CoinMarketCap",
-   "url": "https://coinmarketcap.com/currencies/bitcoin/"
-  },
   {
    "sym": "BTC",
    "date": "2026-12-22",
@@ -21,14 +13,22 @@
    "sym": "BTC",
    "date": "2026-12-23",
    "kind": "autre",
-   "title": "Indices PCE de novembre (États-Unis)",
+   "title": "PCE de base de novembre (consensus 3,4 % sur un an)",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   }
  ],
  "trending": [
   {
-   "sym": "HYPE",
+   "sym": "BTC",
+   "narrative": "Layer 1"
+  },
+  {
+   "sym": "ETH",
+   "narrative": "Layer 1"
+  },
+  {
+   "sym": "SOL",
    "narrative": "Layer 1"
   },
   {
@@ -36,16 +36,12 @@
    "narrative": "Layer 1"
   },
   {
-   "sym": "TAO",
-   "narrative": "Layer 1"
-  },
-  {
    "sym": "XRP",
    "narrative": "SEC/CFTC Token Taxonomy"
   },
   {
-   "sym": "ADA",
-   "narrative": "US Strategic Crypto Reserve"
+   "sym": "XLM",
+   "narrative": "Layer 1"
   },
   {
    "sym": "BNB",

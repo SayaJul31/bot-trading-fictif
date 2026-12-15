@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.0002472,
+   "last": 0.0002466,
    "peak": 0.000264092,
    "cost": 41.086184761884454,
    "t": 1797263659.106085,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-14 04:01",
-   "equity": 825.43,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-14 04:04",
-   "equity": 825.43,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-14 04:06",
-   "equity": 825.43,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-14 04:09",
-   "equity": 825.43,
-   "positions": 0
-  },
   {
    "day": "2026-12-14 04:11",
    "equity": 825.43,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-15 01:12",
    "equity": 819.1,
    "positions": 1
+  },
+  {
+   "day": "2026-12-15 01:15",
+   "equity": 819.1,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 01:17",
+   "equity": 819.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 01:20",
+   "equity": 819.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 01:22",
+   "equity": 819.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2638,8 +2638,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293070.7383585,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
-  "2AMMu9YZX3bcjdwZwxoGTNUCZmaNv6JnBwQai8BPSTNK": 1796692571.660454,
-  "rmecnB3tVYMFMJk3SxieZhPa1XyzLeP5VyRTwDkETCH": 1796692873.3491788,
   "EZZFt2qsk4UrDpgXyG7JvhcyYx7iQqd9eca7n2Nipump": 1796693179.0688467,
   "8ZFUTTUDL5dKUH3SuBsirtitQjagyy92zTX8Qw2vpump": 1796693179.0688467,
   "HESVDeyg1ef6Ne4nNMHG16yrTtLcQzwU9gxackfopump": 1796693908.235154,
@@ -5100,6 +5098,7 @@
   "EC1JBUjqj8YwDC5NvU3QabSYYC8DekrgCmvaNzKDpump": 1797296117.9314141,
   "FCcEsB6JuQKyb5QRQu7auZV7B96Du7APehLeBbjzpump": 1797296117.9314141,
   "3NbKpTQhGQQfX4P3xXKxt4tkc55iBR8GKLimgvFnym2S": 1797296425.0333095,
-  "BPna4hXHewEjt9X67FZZs3tx6cqSbjCBRoneWqMxpump": 1797297034.6325657
+  "BPna4hXHewEjt9X67FZZs3tx6cqSbjCBRoneWqMxpump": 1797297034.6325657,
+  "HLSZxBtsx4hhLv2xACtS2wySNMzVHr5r2Yf3ZwPPMihQ": 1797297463.1291203
  }
 }

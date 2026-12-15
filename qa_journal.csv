@@ -387,3 +387,4 @@ date_utc,action,strategie,crypto,valeur,detail
 2026-12-15 15:27:25,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.16, ""tendance"": -0.68, ""btc_15m"": 0.52, ""btc_1h"": -0.61, ""acheteurs_1h"": 0.547, ""liquidations_x"": 24.0}"
 2026-12-15 15:35:12,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.13, ""tendance"": -0.73, ""btc_15m"": 0.14, ""btc_1h"": -0.42, ""acheteurs_1h"": 0.554, ""liquidations_x"": 24.0}"
 2026-12-15 15:41:06,REGIME,,,indecis,"{""vol_ratio"": 1.1, ""tendance"": -0.68, ""btc_15m"": -0.18, ""btc_1h"": 0.16, ""acheteurs_1h"": 0.572, ""liquidations_x"": 24.0}"
+2026-12-15 17:21:19,OPPORTUNITE,arbitrage_plateformes,STRKUSDT,0.072 %,ecart Binance/OKX net des couts (fictif)

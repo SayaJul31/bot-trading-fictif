@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.0002379,
+   "last": 0.000241,
    "peak": 0.000264092,
    "cost": 41.086184761884454,
    "t": 1797263659.106085,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-14 23:13",
-   "equity": 817.48,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-14 23:15",
-   "equity": 817.48,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-14 23:18",
-   "equity": 817.48,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-14 23:20",
-   "equity": 818.58,
-   "positions": 1
-  },
   {
    "day": "2026-12-14 23:23",
    "equity": 818.58,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-15 20:29",
    "equity": 817.65,
    "positions": 1
+  },
+  {
+   "day": "2026-12-15 20:32",
+   "equity": 817.65,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 20:34",
+   "equity": 817.65,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 20:37",
+   "equity": 818.13,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 20:39",
+   "equity": 818.13,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2639,9 +2639,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293070.7383585,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797206027.1340954,
-  "6iMWzS4Ps16J6VikY4bFUn1dYJuShUR4N4k9758vgQBu": 1796761921.1394665,
-  "5N5FqbHubQojvAK61ajYoUF6HSriVMGgPKjPwZvGxuoj": 1796761921.1394665,
-  "AMp8jfBW5pMyYSe3ya5TbkcjeBtkcKS1rzK889Mupump": 1796762222.544423,
   "BKKzDNjF69Lju3jfgCmyamPXC69Pu91LEwtXNhgrpump": 1796763451.1329758,
   "bLamehFr4YQzAJWDj13F8cppMtAMDT8piSJhHGvcy6W": 1796763451.1329758,
   "3D7HKm8ZyEjS2QLNb6Nppi41dJSEJZL2shdmery6pump": 1796763451.1329758,
@@ -5138,6 +5135,8 @@
   "8NAUXwUYqyk47gAeNjLrCDyofRSyWcHBryMUiVpypump": 1797365224.235425,
   "4mTUKwATpPosogVMo8FU1o2C2CE77n4ShRxDjFUfrpow": 1797365345.9420886,
   "AHeqsFYqdm7eKa1hgdjbZ68AgNEq3Kr8c7E72eo9pump": 1797365958.5353196,
-  "5uRfsqpkFAvvxnrjMEYCNBJFsHhm37wNLXUDTZRRpump": 1797366265.3332481
+  "5uRfsqpkFAvvxnrjMEYCNBJFsHhm37wNLXUDTZRRpump": 1797366265.3332481,
+  "GDTo46nFeJg1vRPRLVBbsMThQeWygPihQrN7Avfapump": 1797366874.3376245,
+  "6vZcKkp4wBA5fTdp9AwBcWCwNy5nyEhcmkKreJefpump": 1797366874.3376245
  }
 }

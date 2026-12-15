@@ -55,6 +55,43 @@ def _og_fetch(urls):
         _og_busy[0] = False
 
 
+STOPW = {"montre", "vintage", "neuf", "enchere", "rarete", "must", "stylo", "briquet", "accessoire", "bagagerie", "occasion",
+         "automatic", "automatique", "cadran", "tres", "bon", "etat", "coffret", "avec", "pour", "the", "and", "full", "set", "ref"}
+
+
+def _tok(s):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    s = s.split(" : ", 1)[-1] if " : " in s else s
+    return {w for w in re.findall(r"[a-z0-9]+", s) if (len(w) >= 3 or w.isdigit()) and w not in STOPW}
+
+
+def _mail_match(h):
+    """Offre du soir sans photo ni lien exact : reprend la photo et le lien d'une annonce reçue par mail sur le même modèle."""
+    try:
+        items = list(json.load(open(MAIL, encoding="utf-8")).get("items", {}).values())
+    except Exception:
+        return
+    pool = [(it, _tok(it.get("title"))) for it in items if it.get("img")]
+    for x in h.values():
+        if x.get("img"):
+            continue
+        tx = _tok(x.get("title"))
+        refs = {w for w in tx if w.isdigit() and len(w) >= 4}
+        best, score = None, 0
+        for it, ti in pool:
+            common = tx & ti
+            if refs and not (refs & ti):
+                continue
+            sc = len(common) + (3 if refs & ti else 0)
+            if sc > score and len(common) >= (2 if refs & ti else max(2, min(3, len(tx)))):
+                best, score = it, sc
+        if best:
+            x["img"] = best["img"]
+            if any(n in str(x.get("url", "")) for n in NOPIC) and best.get("url"):
+                x["url"] = best["url"]
+
+
 def _og_pics(h):
     c = _og_load()
     todo = [x["url"] for x in h.values() if str(x.get("url", "")).startswith("http") and not x.get("img")
@@ -241,6 +278,7 @@ def page():
     import qg
     h = refresh()
     now = time.time()
+    _mail_match(h)
     pics = _og_pics(h)
     for x in h.values():
         if not x.get("img") and pics.get(x.get("url")):

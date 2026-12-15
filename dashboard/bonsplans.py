@@ -1,7 +1,7 @@
 """🎁 Bons plans : toutes les offres trouvées par les tâches du soir (mode, sneakers, montres, Pokémon, vols, forfaits)
 et par la veille du serveur, rangées par rubrique et gardées 7 jours. Aucun crédit en plus : on affiche ce qui est déjà trouvé.
 📬 En plus : les annonces lues dans les mails d'alerte (eBay, Catawiki, Chrono24…) par mailwatch.py, toutes les 10 minutes."""
-import os, json, time, html
+import os, json, time, html, re, threading
 import __main__ as D
 
 esc = lambda s: html.escape(str(s or ""))
@@ -11,6 +11,58 @@ MAIL = os.path.join(DATA, "mail_items.json")
 MSTAT = os.path.join(DATA, "mailwatch_status.json")
 KEEP = 7 * 86400
 MAIL_KEEP = 2 * 86400
+OG = os.path.join(DATA, "og_cache.json")
+_og_busy = [False]
+NOPIC = ("/search", "/sch/", "search_text", "?q=", "query=", "catalog?", "mail.google", "dealabs.com/groupe")
+
+
+def _og_load():
+    try:
+        return json.load(open(OG, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _og_fetch(urls):
+    """Va chercher la photo d'aperçu (og:image) des annonces du soir, en tâche de fond, sans crédit."""
+    import urllib.request
+    try:
+        c = _og_load()
+        for u in urls[:20]:
+            img = ""
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+                                                         "Accept-Language": "fr-FR,fr;q=0.9"})
+                h = urllib.request.urlopen(req, timeout=8).read(500000).decode("utf-8", "ignore")
+                m = (re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)(?::src)?["\'][^>]*content=["\']([^"\']+)', h, re.I)
+                     or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)', h, re.I))
+                if m:
+                    img = html.unescape(m.group(1)).strip()
+                    if img.startswith("//"):
+                        img = "https:" + img
+                    if not img.startswith("https://") or re.search(r"(logo|favicon|default|placeholder)", img, re.I):
+                        img = ""
+            except Exception:
+                pass
+            c[u] = {"img": img, "t": time.time()}
+        now = time.time()
+        c = {k: v for k, v in c.items() if now - v.get("t", 0) < 14 * 86400}
+        os.makedirs(DATA, exist_ok=True)
+        json.dump(c, open(OG, "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
+    finally:
+        _og_busy[0] = False
+
+
+def _og_pics(h):
+    c = _og_load()
+    todo = [x["url"] for x in h.values() if str(x.get("url", "")).startswith("http") and not x.get("img")
+            and x["url"] not in c and not any(n in x["url"] for n in NOPIC)]
+    if todo and not _og_busy[0]:
+        _og_busy[0] = True
+        threading.Thread(target=_og_fetch, args=(todo,), daemon=True).start()
+    return {k: v.get("img", "") for k, v in c.items()}
 from urllib.parse import quote
 
 NV = [("neuf", "Neuf"), ("vintage", "Vintage"), ("enchere", "⏳ Enchères")]
@@ -189,6 +241,10 @@ def page():
     import qg
     h = refresh()
     now = time.time()
+    pics = _og_pics(h)
+    for x in h.values():
+        if not x.get("img") and pics.get(x.get("url")):
+            x["img"] = pics[x["url"]]
     by = {}
     for x in sorted(h.values(), key=lambda x: (not x.get("best"), -x.get("first", 0))):
         k, s = _rub(x)

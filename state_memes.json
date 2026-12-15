@@ -13,26 +13,6 @@
  },
  "history": [
   {
-   "day": "2026-12-14 17:25",
-   "equity": 819.28,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-14 17:27",
-   "equity": 819.28,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-14 17:30",
-   "equity": 820.12,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-14 17:32",
-   "equity": 820.12,
-   "positions": 1
-  },
-  {
    "day": "2026-12-14 17:35",
    "equity": 820.12,
    "positions": 1
@@ -2511,6 +2491,26 @@
    "day": "2026-12-15 14:39",
    "equity": 818.43,
    "positions": 1
+  },
+  {
+   "day": "2026-12-15 14:42",
+   "equity": 818.43,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 14:44",
+   "equity": 818.43,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 14:48",
+   "equity": 818.43,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-15 14:50",
+   "equity": 818.43,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2639,7 +2639,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293070.7383585,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797206027.1340954,
-  "4Gmhhs5QM4VZ1V2WrRjFJEAHiYdKDCVbn6uSoDPVpump": 1796740922.7318807,
   "8bD2U5qiPVLNccvB1CqED8kYtmssRbRpGiGT1kCxC2pD": 1796742257.2360048,
   "22jW74YvF17cLm1KmAVMHsQUNXSmmq3S5ssMNnAnpump": 1796742440.946466,
   "Cov9gqJS1HZijHTSoDFtpQZ2FMocBmAuC8xVFq3gMiCG": 1796743167.4324892,
@@ -5118,6 +5117,10 @@
   "KnJQ51d3Bw8tUrt3fvLXJH11mcBvs4ckccb9SSBpump": 1797343140.737633,
   "3oSMWPG252Vv5PN942khzaFTLqDPA982bQsuFprdpump": 1797343326.6694274,
   "7xh2su9VC4znwnLSk6KzAocUs9uedVZRU8gJwusJpump": 1797343632.4562838,
-  "HxxVp5ym79MY2H9mnHtD47seybXoUw6VfvBimp4LpDR6": 1797343632.4562838
+  "HxxVp5ym79MY2H9mnHtD47seybXoUw6VfvBimp4LpDR6": 1797343632.4562838,
+  "EUypfCsHHLSLgAseAfBZuP3bV1aiR4CQFvnpivQEGvAu": 1797345777.1436403,
+  "3zR3LEHuWJiGvxHRmqKN838gDks9x7AdYNQeYAzqpump": 1797345898.8332515,
+  "CLyZRT3oDmGJq13BJuKcdTjvoDLPGXy9UzMatKCxpump": 1797345898.8332515,
+  "HvngjtgpvhtLvPUonErbYsMgfLPcr4ivMmx2AgQcpump": 1797346094.6387956
  }
 }

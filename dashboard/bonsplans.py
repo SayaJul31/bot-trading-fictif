@@ -1,12 +1,16 @@
 """🎁 Bons plans : toutes les offres trouvées par les tâches du soir (mode, sneakers, montres, Pokémon, vols, forfaits)
-et par la veille du serveur, rangées par rubrique et gardées 7 jours. Aucun crédit en plus : on affiche ce qui est déjà trouvé."""
+et par la veille du serveur, rangées par rubrique et gardées 7 jours. Aucun crédit en plus : on affiche ce qui est déjà trouvé.
+📬 En plus : les annonces lues dans les mails d'alerte (eBay, Catawiki, Chrono24…) par mailwatch.py, toutes les 10 minutes."""
 import os, json, time, html
 import __main__ as D
 
 esc = lambda s: html.escape(str(s or ""))
 DATA = os.path.expanduser("~/nexus-data")
 FILE = os.path.join(DATA, "bp_hist.json")
+MAIL = os.path.join(DATA, "mail_items.json")
+MSTAT = os.path.join(DATA, "mailwatch_status.json")
 KEEP = 7 * 86400
+MAIL_KEEP = 2 * 86400
 from urllib.parse import quote
 
 NV = [("neuf", "Neuf"), ("vintage", "Vintage"), ("enchere", "⏳ Enchères")]
@@ -90,14 +94,59 @@ def refresh():
     return h
 
 
+def _eur(v):
+    return (f"{v:,.2f}".replace(",", " ").replace(".", ",").replace(",00", "") + " €") if isinstance(v, (int, float)) else ""
+
+
+def _mail():
+    """Annonces lues dans les mails d'alerte (48 dernières heures), converties au format des lignes du site."""
+    try:
+        items = json.load(open(MAIL, encoding="utf-8")).get("items", {})
+    except Exception:
+        return []
+    now, out = time.time(), []
+    for it in items.values():
+        if now - it.get("t", 0) > MAIL_KEEP:
+            continue
+        m = it.get("must")
+        good = bool(m and m.get("good"))
+        price = _eur(it.get("price"))
+        if it.get("auction"):
+            price = (price + " · enchère en cours") if price else "enchère en cours"
+        det = f'{it.get("src", "")} · ta recherche « {it.get("search", "")} »'
+        if it.get("seller"):
+            det += " · " + it["seller"]
+        if m:
+            det += f' · fourchette catalogue {m["lo"]}–{m["hi"]} €'
+        k = it.get("tab") or "acc"
+        s = "offres" if k == "pokemon" else ("enchere" if it.get("auction") else "vintage")
+        out.append({"title": ("🎯 Must · " if good else "📬 ") + it.get("title", ""), "price": price, "detail": det,
+                    "url": it.get("url"), "best": bool(good and isinstance(it.get("price"), (int, float)) and it["price"] < m["lo"]),
+                    "first": it.get("t", now), "_k": k, "_s": s, "_must": good})
+    return sorted(out, key=lambda x: -x["first"])
+
+
+def _mstat(n):
+    try:
+        st = json.load(open(MSTAT, encoding="utf-8"))
+    except Exception:
+        return ""
+    h = time.strftime("%Hh%M", time.localtime(st.get("t", 0)))
+    if st.get("ok"):
+        return f'<div class=sub style="margin:0 4px 10px">📬 Mails d' + chr(39) + f'alerte lus à {h} · {n} annonces sur 48 h · 🎯 = pièce de ton catalogue à bon prix</div>'
+    return f'<div class=sub style="margin:0 4px 10px;color:#ffb3b3">📬 Lecture des mails en pause ({esc(st.get("msg"))}) · dernier essai à {h}</div>'
+
+
 def _age(t):
     d = (time.time() - t) / 86400
+    if d < 1 and t:
+        return "reçu à " + time.strftime("%Hh%M", time.localtime(t)) if d < 0.5 else "aujourd" + chr(39) + "hui"
     return "aujourd" + chr(39) + "hui" if d < 1 else "hier" if d < 2 else f"il y a {int(d)} j"
 
 
 def _row(x, now):
     badge = ('<span style="background:#5a1f26;color:#ffb3b3;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800">🔥 exceptionnel</span> ' if x.get("best") else "")
-    badge += ('<span style="background:#1d3b2c;color:#8ff0bf;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800">nouveau</span> ' if now - x.get("first", 0) < 86400 else "")
+    badge += ('<span style="background:#1d3b2c;color:#8ff0bf;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800">nouveau</span> ' if now - x.get("first", 0) < 86400 and not x.get("_k") else "")
     price = f'<div style="margin-top:2px"><b class=up>{esc(x["price"])}</b></div>' if x.get("price") else ""
     u = esc(x.get("url"))
     title = f'<a href="{u}" target=_blank style="color:#eaf0f6"><b>{esc(x.get("title"))}</b></a> <a href="{u}" target=_blank style="font-size:12px">Voir ↗</a>' if x.get("url") else f'<b>{esc(x.get("title"))}</b>'
@@ -116,6 +165,15 @@ def _links(k):
     return f'<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">🔗 Liens directs pour chercher toi-même</summary>{rows}</details>'
 
 
+def _inbox(L, now):
+    """Bloc repliable des annonces reçues par mail pour un onglet (25 dernières)."""
+    if not L:
+        return ""
+    rows = "".join(_row(x, now) for x in L[:25])
+    more = f'<div class=sub style="padding:6px 0">+ {len(L) - 25} autres dans tes mails</div>' if len(L) > 25 else ""
+    return f'<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">📬 Reçu dans tes mails ({len(L)}, 48 h)</summary>{rows}{more}</details>'
+
+
 BTN = "flex:0 0 auto;padding:7px 11px;border-radius:12px;border:0;background:rgba(255,255,255,.07);color:#eaf0f6;font-size:13px;font-weight:700;cursor:pointer"
 EMPTY = '<div class=sub style="padding:6px 0">Rien pour l' + chr(39) + 'instant : seulement les vraies affaires vérifiées.</div>'
 
@@ -128,6 +186,13 @@ def page():
     for x in sorted(h.values(), key=lambda x: (not x.get("best"), -x.get("first", 0))):
         k, s = _rub(x)
         by.setdefault(k, {}).setdefault(s, []).append(x)
+    mail = _mail()
+    box = {}
+    for x in mail:
+        if x["_must"]:
+            by.setdefault(x["_k"], {}).setdefault(x["_s"], []).insert(0, x)
+        else:
+            box.setdefault(x["_k"], []).append(x)
     nav = '<div style="display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px">' + "".join(
         f'<button class=bpt data-t="{k}" style="{BTN}">{n} <span class=sub>{sum(len(v) for v in by.get(k, {}).values())}</span></button>' for k, n, _ in TABS) + "</div>"
     body = ""
@@ -139,7 +204,7 @@ def page():
                 + "".join(f'<div class=bpsub data-p="{k}" data-s="{s}">' + ("".join(_row(x, now) for x in d.get(s, [])) or EMPTY) + "</div>" for s, _ in subs))
         else:
             inner = "".join(_row(x, now) for L in d.values() for x in L) or EMPTY
-        body += f'<div class=bptab data-t="{k}">' + qg.card(n, inner + _links(k)) + "</div>"
+        body += f'<div class=bptab data-t="{k}">' + qg.card(n, inner + _inbox(box.get(k, []), now) + _links(k)) + "</div>"
     js = """<script>(function(){var T=document.querySelectorAll('.bpt'),P=document.querySelectorAll('.bptab'),A='#4b6cff',N='rgba(255,255,255,.07)';
 function sub(p,s){document.querySelectorAll('.bpsub[data-p="'+p+'"]').forEach(function(e){e.style.display=e.dataset.s==s?'':'none'});
 document.querySelectorAll('.bps[data-p="'+p+'"]').forEach(function(b){b.style.background=b.dataset.s==s?A:N})}
@@ -147,5 +212,5 @@ function show(t){P.forEach(function(e){e.style.display=e.dataset.t==t?'':'none'}
 T.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
 var seen={};document.querySelectorAll('.bps').forEach(function(b){b.onclick=function(){sub(b.dataset.p,b.dataset.s)};if(!seen[b.dataset.p]){seen[b.dataset.p]=1;sub(b.dataset.p,b.dataset.s)}});
 var t='pokemon';try{t=localStorage.bpt||t}catch(e){}if(!document.querySelector('.bptab[data-t="'+t+'"]'))t='pokemon';show(t)})()</script>"""
-    info = '<div class=sub style="margin:0 4px 10px">Offres trouvées chaque soir par tes tâches, gardées 7 jours. Prix et stocks à vérifier sur le site du vendeur.</div>'
-    return D.shell('<h1>🎁 Bons plans</h1>' + qg.tabs("bp") + info + nav + body + js, refresh=900)
+    info = '<div class=sub style="margin:0 4px 6px">Offres trouvées chaque soir par tes tâches, gardées 7 jours. Prix et stocks à vérifier sur le site du vendeur.</div>'
+    return D.shell('<h1>🎁 Bons plans</h1>' + qg.tabs("bp") + info + _mstat(len(mail)) + nav + body + js, refresh=900)

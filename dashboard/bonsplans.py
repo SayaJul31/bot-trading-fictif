@@ -67,14 +67,14 @@ def _tok(s):
 
 
 def _mail_match(h):
-    """Offre du soir sans photo ni lien exact : reprend la photo et le lien d'une annonce reçue par mail sur le même modèle."""
+    """Offre du soir vintage ou enchère (jamais le neuf) sans photo ni lien exact : reprend la photo et le lien d'une annonce reçue par mail sur le même modèle."""
     try:
         items = list(json.load(open(MAIL, encoding="utf-8")).get("items", {}).values())
     except Exception:
         return
     pool = [(it, _tok(it.get("title"))) for it in items if it.get("img")]
     for x in h.values():
-        if x.get("img"):
+        if x.get("img") or _rub(x)[1] not in ("vintage", "enchere"):
             continue
         tx = _tok(x.get("title"))
         refs = {w for w in tx if w.isdigit() and len(w) >= 4}

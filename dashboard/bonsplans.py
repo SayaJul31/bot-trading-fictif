@@ -121,7 +121,7 @@ def _mail():
         k = it.get("tab") or "acc"
         s = "offres" if k == "pokemon" else ("enchere" if it.get("auction") else "vintage")
         out.append({"title": ("🎯 Must · " if good else "📬 ") + it.get("title", ""), "price": price, "detail": det,
-                    "url": it.get("url"), "best": bool(good and isinstance(it.get("price"), (int, float)) and it["price"] < m["lo"]),
+                    "url": it.get("url"), "img": it.get("img") or "", "best": bool(good and isinstance(it.get("price"), (int, float)) and it["price"] < m["lo"]),
                     "first": it.get("t", now), "_k": k, "_s": s, "_must": good})
     return sorted(out, key=lambda x: -x["first"])
 
@@ -150,8 +150,15 @@ def _row(x, now):
     price = f'<div style="margin-top:2px"><b class=up>{esc(x["price"])}</b></div>' if x.get("price") else ""
     u = esc(x.get("url"))
     title = f'<a href="{u}" target=_blank style="color:#eaf0f6"><b>{esc(x.get("title"))}</b></a> <a href="{u}" target=_blank style="font-size:12px">Voir ↗</a>' if x.get("url") else f'<b>{esc(x.get("title"))}</b>'
-    return (f'<div style="padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.07)">{badge}{title}{price}'
-            f'<div class=sub>{esc(x.get("detail") or "")}</div><div class=sub style="font-size:11px;margin-top:2px">{_age(x.get("first", now))}</div></div>')
+    txt = (f'{badge}{title}{price}<div class=sub>{esc(x.get("detail") or "")}</div>'
+           f'<div class=sub style="font-size:11px;margin-top:2px">{_age(x.get("first", now))}</div>')
+    im = str(x.get("img") or "")
+    if im.startswith("https://"):
+        pic = (f'<a href="{u or esc(im)}" target=_blank style="flex:0 0 72px"><img src="{esc(im)}" loading=lazy referrerpolicy=no-referrer '
+               f'style="width:72px;height:72px;object-fit:cover;border-radius:10px;background:#1b2633;display:block" onerror="this.parentNode.remove()"></a>')
+        return f'<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.07)">{pic}<div style="min-width:0;flex:1">{txt}</div></div>'
+    return f'<div style="padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.07)">{txt}</div>'
+
 
 
 def _links(k):

@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-15 22:14",
-   "equity": 818.13,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 22:16",
-   "equity": 818.13,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 22:19",
-   "equity": 818.13,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 22:21",
-   "equity": 818.13,
-   "positions": 1
-  },
-  {
    "day": "2026-12-15 22:24",
    "equity": 818.13,
    "positions": 1
@@ -2501,6 +2481,26 @@
    "day": "2026-12-16 19:29",
    "equity": 776.9,
    "positions": 0
+  },
+  {
+   "day": "2026-12-16 19:32",
+   "equity": 776.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-16 19:34",
+   "equity": 776.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-16 19:37",
+   "equity": 776.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-16 19:39",
+   "equity": 776.9,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2650,10 +2650,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293070.7383585,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368889.85336,
-  "H1iuYpK5KfRPVkN3tGHhncyV8w8fKPNRxyQk4KNCpump": 1796844645.955002,
-  "BCY7pwqYV3fqBRw7coiAUuWKWz81nFzsGAtKaDoPpump": 1796844767.5337236,
-  "28eFjDeKaojH6WiZTqXEP2egbJhduLEjHtR5uRq4pump": 1796844947.7343392,
-  "38csQhbiRZo2D2jWaz3utcSzj8QxoHe61f5f2kpcRgqG": 1796845074.0589192,
   "DjX2YyVube5P5mRWj6pn22AHMxV3KExyJGGA9fgWpump": 1796845254.456816,
   "8v6QPLVosppiwts7DEhfqz4EdTXyGnSBny1yS5HCpump": 1796845254.456816,
   "5nvDXtrA7TYtPawX6dtqMhjHUE13GSZ7ttnRiGcFpump": 1796845375.9495447,
@@ -5118,6 +5114,11 @@
   "A5uMwz778DYFkJedsNvGeYddiaEYgvs4HtF9LW3Cpump": 1797448638.6526403,
   "F8nC3hP7MCfw7yRdDJMv9BuGGpnmD7mxBRmpBTZzMray": 1797448760.432661,
   "nti5rQLTGsoxTLGzQq4eyvBFZ8bGxX12yFYQbuMpump": 1797449066.735626,
-  "3bPGJoV7deu27yS7wJ78szze3PYcoKs9E7qg2rHspump": 1797449248.1326616
+  "3bPGJoV7deu27yS7wJ78szze3PYcoKs9E7qg2rHspump": 1797449248.1326616,
+  "5ncjxroYnJJ9DaXQA3gCNRCVDx6XgdioHb1BCXxrcMYt": 1797449554.7498035,
+  "Ea2fKcPFQMB2iQocARQEWqKTiaKTSzxnK4QSsyp8pump": 1797449856.8384485,
+  "5Xym2TPX4VoLJmcaY9mjumf8qpYhdh2HwF5V9AMjzNN8": 1797449978.736342,
+  "C4Wa65ntw3KaSAHkbuJeyRR1iDatXQDfTNaQ7u8Wpump": 1797449978.736342,
+  "2PyUXZgvZRUgvxGuiWvQRjdqgJRdS12HbgMpQ6gNpump": 1797449978.736342
  }
 }

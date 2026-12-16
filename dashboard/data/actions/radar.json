@@ -1,29 +1,26 @@
-{
- "updated": "2026-12-15T21:35:00+01:00",
- "actions": [
-  {
-   "id": "radar-avgo",
-   "type": "radar",
-   "prio": "normale",
-   "title": "Étudier le dossier AVGO",
-   "detail": "Zone 322-336 $ (348,12 $ le 14/12), déclenchement sur repli dans la zone avec clôture au-dessus de 322 $. Invalidation : clôture sous 300 $.",
-   "due": null
-  },
-  {
-   "id": "radar-dell",
-   "type": "radar",
-   "prio": "normale",
-   "title": "Étudier le dossier DELL",
-   "detail": "Zone 297-317 $ (298,61 $ le 14/12), déclenchement sur deux clôtures au-dessus de 297 $ ET réponse de Dell/Nvidia au rapport du WSJ. Invalidation : clôture sous 278 $.",
-   "due": null
-  },
-  {
-   "id": "radar-ttwo",
-   "type": "radar",
-   "prio": "normale",
-   "title": "Étudier le dossier TTWO",
-   "detail": "Zone 207-220 $ (210,15 $ le 14/12 après −9,4 %), attendre la tenue de 207 $ et un démenti ou une confirmation de Take-Two sur GTA Online. Invalidation : deux clôtures sous 207 $ ou guide FY27 non relevé début février.",
-   "due": null
-  }
- ]
-}
+[
+ {
+  "id": "radar-avgo",
+  "type": "radar",
+  "prio": "normale",
+  "title": "Étudier le dossier AVGO",
+  "detail": "À envisager : zone 322–336 $. Invalidation et déclenchement : Clôture sous 300 $ (gap post-résultats entièrement effacé) ou information défavorable sur les 50 Md$ de garanties de location de calcul. Déclencheur : repli dans la zone avec clôture au-dessus de 322 $. Favorable : retour vers 400 $ si la dynamique IA guidée (26 Md$ au T1) se confirme ; défavorable : retour vers le plus bas 52 sem. de 278 $.",
+  "due": null
+ },
+ {
+  "id": "radar-dell",
+  "type": "radar",
+  "prio": "normale",
+  "title": "Étudier le dossier DELL",
+  "detail": "À envisager : zone 297–317 $ (inchangée). Invalidation et déclenchement : Clôture sous 278 $, ou confirmation que Nvidia garde la propriété d'une part significative des systèmes IA (perte de ventes pour Dell). Déclencheur : deux clôtures au-dessus de 297 $ ET réponse de Dell/Nvidia au rapport du WSJ. Favorable : retour vers 350 $ si le rapport est démenti ou limité ; défavorable : rechute sous 278 $.",
+  "due": null
+ },
+ {
+  "id": "radar-ttwo",
+  "type": "radar",
+  "prio": "normale",
+  "title": "Étudier le dossier TTWO",
+  "detail": "À envisager : zone 207-220 $. Invalidation et déclenchement : Deux clôtures sous 207 $, ou résultats T3 sans relèvement du guide FY27.",
+  "due": null
+ }
+]

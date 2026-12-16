@@ -13,7 +13,7 @@
   "DhtquuK4LEWH2J21DFr2sso5EEyiwZdfR1CJrNGspump": {
    "sym": "Albert",
    "entry": 0.000220008,
-   "last": 0.000185,
+   "last": 0.0001884,
    "peak": 0.000220008,
    "cost": 40.90655755270707,
    "t": 1797378198.9311829,
@@ -21,26 +21,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-15 02:47",
-   "equity": 817.88,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 02:49",
-   "equity": 817.88,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 02:52",
-   "equity": 817.84,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 02:54",
-   "equity": 817.84,
-   "positions": 1
-  },
   {
    "day": "2026-12-15 02:57",
    "equity": 817.84,
@@ -2520,6 +2500,26 @@
    "day": "2026-12-16 00:03",
    "equity": 811.62,
    "positions": 2
+  },
+  {
+   "day": "2026-12-16 00:06",
+   "equity": 812.59,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 00:08",
+   "equity": 809.02,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 00:11",
+   "equity": 811.99,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 00:13",
+   "equity": 812.25,
+   "positions": 2
   }
  ],
  "trades": [
@@ -2655,10 +2655,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293070.7383585,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368889.85336,
-  "7xLJKG4af4PhXat2KRok1DP4xvvFL2vn5VrnLouEcTbV": 1796774695.8321323,
-  "DsKYXzGrt38R3wS5N17qZJLdBZgn99TSi8FdMLJapump": 1796774996.7385008,
-  "GkUiDPJKU7pdBR7CDCqWiv868Ed7AxdnCXpG8ahhpump": 1796774996.7385008,
-  "k74T3B5nPzvBhsAeoXpEdUSP1ecMxcsYBeihMzWdUn9": 1796775118.1332152,
   "6pc1CkeBZh5SrSGpen4vZoTACRd44hmhAggWJmuHpump": 1796775303.94135,
   "FcE74BhsrixNsSBszAbsDJoogSgmBxf3zYR8ctSJpump": 1796775605.6368825,
   "Ht4pgij1phv6uzNPTCdvncd7DC9oZQhmBLgPS7Lpump": 1796776213.5436792,
@@ -5184,6 +5180,8 @@
   "5T9YnDW64hib7tHBagDSZzW1EALswEX2qpG2d9GHpump": 1797379420.2359352,
   "GUBEregBj5VpqCqHNrKXVzRTm1yXnzudwwBbioiZpump": 1797379420.2359352,
   "GnAGCEnZs5bgZJeRYPdjf93VemP2Ls6JDhKebkDupump": 1797379420.2359352,
-  "GkPhVbeoTDGvxRAPmpWEkjP5JdK8VWS4ouUcMScyMja4": 1797379420.2359352
+  "GkPhVbeoTDGvxRAPmpWEkjP5JdK8VWS4ouUcMScyMja4": 1797379420.2359352,
+  "FfyvE49zLkAHTu6ENVBzKDykBr8tQija34JeKvjapump": 1797380029.6561954,
+  "2aN9h8RnpXG7vHe7Kz3PkUagP9RLMkHjJvbBHocNpump": 1797380029.6561954
  }
 }

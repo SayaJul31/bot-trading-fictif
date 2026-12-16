@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-16 00:27",
-   "equity": 818.48,
-   "positions": 2
-  },
-  {
-   "day": "2026-12-16 00:29",
-   "equity": 816.77,
-   "positions": 2
-  },
-  {
-   "day": "2026-12-16 00:32",
-   "equity": 816.4,
-   "positions": 2
-  },
-  {
-   "day": "2026-12-16 00:34",
-   "equity": 812.63,
-   "positions": 2
-  },
-  {
    "day": "2026-12-16 00:37",
    "equity": 811.31,
    "positions": 2
@@ -2501,6 +2481,26 @@
    "day": "2026-12-16 21:41",
    "equity": 776.9,
    "positions": 0
+  },
+  {
+   "day": "2026-12-16 21:44",
+   "equity": 776.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-16 21:46",
+   "equity": 776.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-16 21:49",
+   "equity": 776.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-16 21:51",
+   "equity": 776.9,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2650,9 +2650,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293070.7383585,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368889.85336,
-  "HScgBMFKFLQnN3LkU4mBmDTfrSiwzRzGT3ZM5a3apump": 1796852621.557496,
-  "BZN1Kf7Gp6R979zFb3SEqoVqEVxAjLy56DC3UTSHpump": 1796852922.4420676,
-  "3a3EctgDaPRKtto7f8J2FpxbJou6hj87UkqAR2NKpump": 1796852922.4420676,
   "3LiHUVv9pf1HTiC3XD4szSBFFxhhXWaHrjfQp53ipump": 1796853229.130641,
   "3Trt4RXgMsEgYUApfXBnTAcuGfcScAWcBkhXHYoipump": 1796853530.1290345,
   "5NF6JqdDFrPmVCS7zSFKhex4zjJ8oaprW6GDKXVxCC6e": 1796853530.1290345,
@@ -5111,6 +5108,8 @@
   "GVoDBQs6PgGC8CULYggz2whVWcJzhDq22bGUH2HLXKAx": 1797456567.636547,
   "7nMmCqmtjFqSZYroFUsAzUdkyvVCNyKqeCpUmASWpump": 1797457175.2309468,
   "tobbUPT1c7o5QrSi63sieMZXHDRurKSzqgJwtfy4y3R": 1797457175.2309468,
-  "3jypBxmD3NwS5Xhus8FTX4pJhunmFJYaNfank6tSpump": 1797457175.2309468
+  "3jypBxmD3NwS5Xhus8FTX4pJhunmFJYaNfank6tSpump": 1797457175.2309468,
+  "2D32YSkEQnHvtvQudoinDbaievZfHKzPDhyBFr7tpump": 1797457481.9544084,
+  "FipaxjcrHW4JAXmVua6coN8F9qfNsTCBDoGNRTCepump": 1797457905.6251574
  }
 }

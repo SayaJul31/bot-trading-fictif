@@ -13,7 +13,7 @@
   "DhtquuK4LEWH2J21DFr2sso5EEyiwZdfR1CJrNGspump": {
    "sym": "Albert",
    "entry": 0.000220008,
-   "last": 0.0002524,
+   "last": 0.0002572,
    "peak": 0.0002673,
    "cost": 40.90655755270707,
    "t": 1797378198.9311829,
@@ -21,26 +21,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-15 07:33",
-   "equity": 818.46,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 07:36",
-   "equity": 817.71,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 07:38",
-   "equity": 817.71,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 07:41",
-   "equity": 817.71,
-   "positions": 1
-  },
   {
    "day": "2026-12-15 07:44",
    "equity": 817.71,
@@ -2519,6 +2499,26 @@
   {
    "day": "2026-12-16 04:51",
    "equity": 824.15,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 04:54",
+   "equity": 824.08,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 04:57",
+   "equity": 823.63,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 04:59",
+   "equity": 825.98,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 05:02",
+   "equity": 825.05,
    "positions": 2
   }
  ],
@@ -5186,6 +5186,8 @@
   "G962TvbQfcLvh2nq46SmzTgrsdh94eauT4GQwQ5PJ9L9": 1797394281.6488783,
   "CacK7Whp7tomTrmFpkeuUfx2BZ1kjhH2atnfnbq9pump": 1797395929.335311,
   "4MK5fnyijNkPhWPgPzjz1qYnuUtcuN1TgdfLePT1pump": 1797396109.7325263,
-  "FDyjYFZbxHnLsxqfF18y8GAi1NXYVnCm64uSThHFpump": 1797396416.532356
+  "FDyjYFZbxHnLsxqfF18y8GAi1NXYVnCm64uSThHFpump": 1797396416.532356,
+  "8c8XRT9TUyLZyhRPs7gC5vo7zaHPUQfPBhvxpAYypump": 1797397328.149132,
+  "jE95BeKU4gbn2jsBvwWfT8dmGZhAuFUrfg5CzH5pump": 1797397328.149132
  }
 }

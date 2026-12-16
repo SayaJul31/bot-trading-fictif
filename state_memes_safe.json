@@ -13,7 +13,7 @@
   "DhtquuK4LEWH2J21DFr2sso5EEyiwZdfR1CJrNGspump": {
    "sym": "Albert",
    "entry": 0.000220008,
-   "last": 0.0002154,
+   "last": 0.0001824,
    "peak": 0.0002219,
    "cost": 40.90655755270707,
    "t": 1797378199.9665887,
@@ -21,30 +21,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-15 04:08",
-   "equity": 817.84,
-   "reserve": 0.0,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 04:10",
-   "equity": 817.84,
-   "reserve": 0.0,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 04:13",
-   "equity": 817.84,
-   "reserve": 0.0,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 04:15",
-   "equity": 817.84,
-   "reserve": 0.0,
-   "positions": 1
-  },
   {
    "day": "2026-12-15 04:18",
    "equity": 817.84,
@@ -3018,6 +2994,30 @@
   {
    "day": "2026-12-16 01:25",
    "equity": 817.27,
+   "reserve": 0.0,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 01:28",
+   "equity": 815.58,
+   "reserve": 0.0,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 01:30",
+   "equity": 813.95,
+   "reserve": 0.0,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 01:33",
+   "equity": 809.76,
+   "reserve": 0.0,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 01:35",
+   "equity": 811.14,
    "reserve": 0.0,
    "positions": 2
   }

@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.000241,
+   "last": 0.0002369,
    "peak": 0.000264092,
    "cost": 41.086184761884454,
    "t": 1797263659.106085,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-15 09:24",
-   "equity": 817.71,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 09:26",
-   "equity": 817.71,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 09:29",
-   "equity": 817.71,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 09:31",
-   "equity": 817.71,
-   "positions": 1
-  },
   {
    "day": "2026-12-15 09:34",
    "equity": 818.82,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-16 06:41",
    "equity": 778.56,
    "positions": 1
+  },
+  {
+   "day": "2026-12-16 06:44",
+   "equity": 778.56,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-16 06:46",
+   "equity": 778.56,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-16 06:49",
+   "equity": 777.92,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-16 06:51",
+   "equity": 777.92,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2653,15 +2653,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293070.7383585,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368889.85336,
-  "6qj45vucSazLTwRcKT5H6XmHQHxdVQ7gJmNakUSsh39m": 1796798821.7484317,
-  "39VPZCeT5ndtK83k9b8a3tFk9JfLN5htCV79NUBDpump": 1796798821.7484317,
-  "FWRWn9mT7qYQykEgvKijCatkqvxNS3FWhSTTGPPcpump": 1796798821.7484317,
-  "DhdXJK6F7tdtnj8YZhVTVr4dMezE2aKFseFHwtY1pump": 1796798821.7484317,
-  "BPCmUpxueuBepaDSKJkVXmNJqzYuPvouWXYf5pcpjiQ": 1796798821.7484317,
-  "5Q9dH8Q9WEdXXNDtNK9nKbjtKNR5D2pr4wnp4cLHqCvD": 1796798821.7484317,
-  "EG1yrUUZBYLZ9hRfjtDE9mjm4oRdmSJ53cyzd5wwJDpL": 1796798821.7484317,
-  "BHAf1Zhn4TKivYkwkhrBHF2AGbDBwu8fng6PicWXmZie": 1796798821.7484317,
-  "9tHvaQ2kE384RmjVZ2GUEHntv4NKp2bZKY6WLykqpump": 1796799002.0344346,
   "4GaEuJzeQLk9QMeXLq1VqxmmoYinGeE4XvCufq7vpump": 1796799305.544117,
   "6aKeGtE1WrXPtqPGBPS9AUjUiDPKHdgVALq46XLEpump": 1796799430.5564141,
   "5i9hbVLKKVqrebxMTzHVrYEQDZ9MAj5xZrCuN8PQpump": 1796799610.1300137,

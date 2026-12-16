@@ -4,7 +4,7 @@
   "GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump": {
    "sym": "Chiikawa",
    "entry": 0.000264092,
-   "last": 0.000241,
+   "last": 0.0002369,
    "peak": 0.000264092,
    "cost": 41.086184761884454,
    "t": 1797263660.4620626,
@@ -12,30 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-15 09:24",
-   "equity": 817.71,
-   "reserve": 0.0,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 09:26",
-   "equity": 817.71,
-   "reserve": 0.0,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 09:29",
-   "equity": 817.71,
-   "reserve": 0.0,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 09:31",
-   "equity": 817.71,
-   "reserve": 0.0,
-   "positions": 1
-  },
   {
    "day": "2026-12-15 09:34",
    "equity": 818.82,
@@ -3011,6 +2987,30 @@
    "equity": 778.56,
    "reserve": 0.0,
    "positions": 1
+  },
+  {
+   "day": "2026-12-16 06:44",
+   "equity": 778.56,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-16 06:46",
+   "equity": 778.56,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-16 06:49",
+   "equity": 777.92,
+   "reserve": 0.0,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-16 06:51",
+   "equity": 777.92,
+   "reserve": 0.0,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3153,15 +3153,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293071.9500127,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.642172,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368890.9509168,
-  "6qj45vucSazLTwRcKT5H6XmHQHxdVQ7gJmNakUSsh39m": 1796798822.6655734,
-  "39VPZCeT5ndtK83k9b8a3tFk9JfLN5htCV79NUBDpump": 1796798822.6655734,
-  "FWRWn9mT7qYQykEgvKijCatkqvxNS3FWhSTTGPPcpump": 1796798822.6655734,
-  "DhdXJK6F7tdtnj8YZhVTVr4dMezE2aKFseFHwtY1pump": 1796798822.6655734,
-  "BPCmUpxueuBepaDSKJkVXmNJqzYuPvouWXYf5pcpjiQ": 1796798822.6655734,
-  "5Q9dH8Q9WEdXXNDtNK9nKbjtKNR5D2pr4wnp4cLHqCvD": 1796798822.6655734,
-  "EG1yrUUZBYLZ9hRfjtDE9mjm4oRdmSJ53cyzd5wwJDpL": 1796798822.6655734,
-  "BHAf1Zhn4TKivYkwkhrBHF2AGbDBwu8fng6PicWXmZie": 1796798822.6655734,
-  "9tHvaQ2kE384RmjVZ2GUEHntv4NKp2bZKY6WLykqpump": 1796799002.9750016,
   "4GaEuJzeQLk9QMeXLq1VqxmmoYinGeE4XvCufq7vpump": 1796799306.5531597,
   "6aKeGtE1WrXPtqPGBPS9AUjUiDPKHdgVALq46XLEpump": 1796799431.5586414,
   "5i9hbVLKKVqrebxMTzHVrYEQDZ9MAj5xZrCuN8PQpump": 1796799611.049837,

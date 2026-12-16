@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T21:35:00+01:00",
+ "updated": "2026-12-16T21:40:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -49,7 +49,7 @@
    "catalysts": [
     {
      "date": "2027-01-13",
-     "text": "procès ITC"
+     "text": "procès ITC 13/01/2027."
     }
    ],
    "yahoo": "ACHR"
@@ -86,7 +86,7 @@
    "catalysts": [
     {
      "date": "2027-02-18",
-     "text": "résultats annuels"
+     "text": "résultats annuels 18/02/2027."
     }
    ],
    "yahoo": "AIR.PA"
@@ -187,18 +187,14 @@
    "catalysts": [
     {
      "date": "2026-12-21",
-     "text": "Entrée au Nasdaq-100"
-    },
-    {
-     "date": "2027-01-05",
-     "text": "Levée de blocage 303 M actions"
+     "text": "Entrée au Nasdaq-100 avant l'ouverture du lun. 21/12 (≈12,7 Md$ d'achats des fonds indicie"
     },
     {
      "date": "2027-01-19",
-     "text": "Levée de blocage 353 M actions"
+     "text": "nouvelles levées de blocage 05/01 (303 M) et 19/01/2027 (353 M) (FinanceFeeds 15/12)."
     }
    ],
-   "yahoo": "ANT"
+   "yahoo": null
   },
   {
    "id": "app",
@@ -322,13 +318,13 @@
    "sector": "Semi-conducteurs / IA",
    "signal": "etudier",
    "entryZone": "322–336 $ : comblement partiel du gap post-résultats du 11/12 (clôture de la veille 322,66 $). Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités).",
-   "entry_lo": 322,
-   "entry_hi": 336,
+   "entry_lo": 322.0,
+   "entry_hi": 336.0,
    "invalidation": "Clôture sous 300 $ (gap post-résultats entièrement effacé) ou information défavorable sur les 50 Md$ de garanties de location de calcul. Déclencheur : repli dans la zone avec clôture au-dessus de 322 $. Favorable : retour vers 400 $ si la dynamique IA guidée (26 Md$ au T1) se confirme ; défavorable : retour vers le plus bas 52 sem. de 278 $.",
    "catalysts": [
     {
      "date": "2026-12-17",
-     "text": "Résultats Micron (sentiment)"
+     "text": "Micron 17/12 et BCE 17/12 pour le sentiment sectoriel."
     }
    ],
    "yahoo": "AVGO"
@@ -365,19 +361,15 @@
    "catalysts": [
     {
      "date": "2026-12-17",
-     "text": "BCE (+25 pb attendus)"
+     "text": "BCE 17/12 (+25 pb attendus)"
     },
     {
      "date": "2026-12-18",
-     "text": "BoJ (+25 pb attendus)"
-    },
-    {
-     "date": "2026-12-20",
-     "text": "Clôture hebdo vs 45 k$"
+     "text": "BoJ 18/12 (+25 pb attendus, risque de dénouement du carry trade yen)"
     },
     {
      "date": "2026-12-23",
-     "text": "PCE US novembre"
+     "text": "PCE US 23/12 14h30 Paris."
     }
    ],
    "yahoo": null
@@ -488,8 +480,8 @@
    "sector": "Serveurs IA",
    "signal": "etudier",
    "entryZone": "297–317 $ (inchangée) : entre la clôture post-résultats du 25/11 (297,06 $) et la clôture du 27/11 (316,96 $). Prix dans la zone depuis le 11/12. Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités).",
-   "entry_lo": 297,
-   "entry_hi": 317,
+   "entry_lo": 297.0,
+   "entry_hi": 317.0,
    "invalidation": "Clôture sous 278 $, ou confirmation que Nvidia garde la propriété d'une part significative des systèmes IA (perte de ventes pour Dell). Déclencheur : deux clôtures au-dessus de 297 $ ET réponse de Dell/Nvidia au rapport du WSJ. Favorable : retour vers 350 $ si le rapport est démenti ou limité ; défavorable : rechute sous 278 $.",
    "catalysts": [],
    "yahoo": "DELL"
@@ -541,8 +533,16 @@
    "invalidation": "Clôture hebdo sous ≈1 570 $ (plus bas annuel) = nouveau plus bas 2026.",
    "catalysts": [
     {
+     "date": "2026-12-17",
+     "text": "BCE 17/12 (+25 pb attendus)"
+    },
+    {
+     "date": "2026-12-18",
+     "text": "BoJ 18/12 (+25 pb attendus, risque de dénouement du carry trade yen)"
+    },
+    {
      "date": "2026-12-23",
-     "text": "PCE US novembre"
+     "text": "PCE US 23/12 14h30 Paris."
     }
    ],
    "yahoo": null
@@ -592,7 +592,16 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Annulations de commandes de turbines ou baisse du carnet.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-12",
+     "text": "Dividende trimestriel doublé à 1,00 $ (annoncé 15/12, date d'enregistrement 12/01/2027)"
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Micron 17/12 pour le sentiment IA."
+    }
+   ],
    "yahoo": "GEV"
   },
   {
@@ -688,16 +697,7 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.d.",
-   "catalysts": [
-    {
-     "date": "2026-12-15",
-     "text": "PPI américain (novembre)"
-    },
-    {
-     "date": "2026-12-23",
-     "text": "PCE américain (novembre)"
-    }
-   ],
+   "catalysts": [],
    "yahoo": null
   },
   {
@@ -730,7 +730,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "WDEF.L"
   },
   {
    "id": "ie000ceuz052",
@@ -748,10 +748,10 @@
    "catalysts": [
     {
      "date": "2026-12-18",
-     "text": "6 mois d'existence"
+     "text": "6 mois d'existence le 18/12/2026."
     }
    ],
-   "yahoo": "DRAM.PA"
+   "yahoo": null
   },
   {
    "id": "ie000i8krll9",
@@ -833,7 +833,7 @@
    "catalysts": [
     {
      "date": "2027-01-08",
-     "text": "Atteinte des 6 mois d'existence"
+     "text": "Atteinte des 6 mois d'existence (08/01/2027) et de 50 M€ d'encours."
     }
    ],
    "yahoo": null
@@ -948,7 +948,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "RBOT.L"
   },
   {
    "id": "iren",
@@ -1030,7 +1030,7 @@
    "catalysts": [
     {
      "date": "2027-03-03",
-     "text": "Plan industriel 2027-31 le"
+     "text": "Plan industriel 2027-31 le 03/03/2027"
     }
    ],
    "yahoo": "LDO.MI"
@@ -1112,12 +1112,7 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.d.",
-   "catalysts": [
-    {
-     "date": "2026-12-15",
-     "text": "PPI US (novembre)"
-    }
-   ],
+   "catalysts": [],
    "yahoo": null
   },
   {
@@ -1328,7 +1323,7 @@
    "catalysts": [
     {
      "date": "2026-12-17",
-     "text": "Résultats T1 FY27 après la clôture"
+     "text": "Résultats T1 FY27 jeu. 17/12/2026 après la clôture (confirmé)."
     }
    ],
    "yahoo": "MU"
@@ -1413,7 +1408,7 @@
    "catalysts": [
     {
      "date": "2027-03-17",
-     "text": "résultats annuels ≈"
+     "text": "résultats annuels ≈17/03/2027."
     }
    ],
    "yahoo": "OKLO"
@@ -1690,7 +1685,7 @@
    "catalysts": [
     {
      "date": "2026-12-23",
-     "text": "PCE US novembre"
+     "text": "PCE 23/12"
     }
    ],
    "yahoo": "SOFI"
@@ -1710,8 +1705,16 @@
    "invalidation": "n.d.",
    "catalysts": [
     {
+     "date": "2026-12-17",
+     "text": "BCE 17/12 (+25 pb attendus)"
+    },
+    {
+     "date": "2026-12-18",
+     "text": "BoJ 18/12 (+25 pb attendus, risque de dénouement du carry trade yen)"
+    },
+    {
      "date": "2026-12-23",
-     "text": "PCE US novembre"
+     "text": "PCE US 23/12 14h30 Paris."
     }
    ],
    "yahoo": null
@@ -1748,11 +1751,11 @@
    "catalysts": [
     {
      "date": "2027-02-08",
-     "text": "Clôture de l'offre sur Shelly Group"
+     "text": "OPA sur Shelly Group (70 €/action, ≈1,2 Md€ en numéraire) ouverte du 08/12/2026 au 08/02/2"
     },
     {
      "date": "2027-02-18",
-     "text": "Résultats annuels 2026"
+     "text": "résultats annuels jeu. 18/02/2027."
     }
    ],
    "yahoo": "SU.PA"
@@ -1805,7 +1808,7 @@
    "catalysts": [
     {
      "date": "2027-01-14",
-     "text": "Résultats T4 (date estimée)"
+     "text": "résultats T4 estimés le 14/01/2027."
     }
    ],
    "yahoo": "TSM"
@@ -1820,8 +1823,8 @@
    "sector": "Jeux vidéo",
    "signal": "etudier",
    "entryZone": "207-220 $ : zone de support testée 6 fois en novembre (207-210 $) et ancienne résistance 217-220 $ franchie le 24/11 (CMC EOD 25/11). Entrée fractionnée en 2-3 fois, ≤ 10 % des liquidités (≤ 500 $).",
-   "entry_lo": 207,
-   "entry_hi": 220,
+   "entry_lo": 207.0,
+   "entry_hi": 220.0,
    "invalidation": "Deux clôtures sous 207 $, ou résultats T3 sans relèvement du guide FY27.",
    "catalysts": [],
    "yahoo": "TTWO"

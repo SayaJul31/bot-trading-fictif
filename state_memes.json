@@ -13,34 +13,14 @@
   "DhtquuK4LEWH2J21DFr2sso5EEyiwZdfR1CJrNGspump": {
    "sym": "Albert",
    "entry": 0.000220008,
-   "last": 0.0002174,
-   "peak": 0.0002313,
+   "last": 0.0002602,
+   "peak": 0.0002602,
    "cost": 40.90655755270707,
    "t": 1797378198.9311829,
    "url": "https://dexscreener.com/solana/crki849xm1fogxhhtcex3785iidrcsuridea7td1vdav"
   }
  },
  "history": [
-  {
-   "day": "2026-12-15 04:49",
-   "equity": 817.84,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 04:51",
-   "equity": 817.84,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 04:54",
-   "equity": 817.84,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 04:56",
-   "equity": 817.84,
-   "positions": 1
-  },
   {
    "day": "2026-12-15 04:59",
    "equity": 817.84,
@@ -2520,6 +2500,26 @@
    "day": "2026-12-16 02:05",
    "equity": 817.65,
    "positions": 2
+  },
+  {
+   "day": "2026-12-16 02:08",
+   "equity": 821.07,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 02:10",
+   "equity": 821.7,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 02:13",
+   "equity": 825.18,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 02:15",
+   "equity": 825.6,
+   "positions": 2
   }
  ],
  "trades": [
@@ -2655,8 +2655,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293070.7383585,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368889.85336,
-  "FfUwB9z2kvEWfLXf4bpJYR1WnePuin2Mh8mgi4YVCALL": 1796782002.037062,
-  "4tfqjNo8R2g9iVzfKh7VMtV1mTgWv9sZLhCZpdBufioy": 1796782307.1377594,
   "57EggHuYv8YLAmsvJCQXefCUk2KJnMJAAnzRQwefyMYK": 1796783520.0369146,
   "AynzTiFZFAwszWMmrmoBj6SSRw9U3eaQ15hq8cbWpump": 1796784736.5470786,
   "C1PShMY2yRkG99qbzerKnUnSDz9GQuKyH7kS5tkYpump": 1796784736.5470786,
@@ -5193,6 +5191,9 @@
   "94eU6nMa5ubmKEhZAVWAMMxGk71RMtAYTwwAiUJCX7fB": 1797386744.0411985,
   "4kRCMN4UwWMoCnYYQdY98SE7kLSTkJHdsGffSS8Ppump": 1797386744.0411985,
   "9ZHjLc4CgSLFFdjpLwWLJY135Gi2vjuBDVH8vr2kHWJg": 1797386744.0411985,
-  "G4aghYBdo6iWGZ8zMSUq2cyXVJZ1rMuPL8pPExFcpump": 1797386744.0411985
+  "G4aghYBdo6iWGZ8zMSUq2cyXVJZ1rMuPL8pPExFcpump": 1797386744.0411985,
+  "HT3AsG95kZWbAF9hycXJVN7qF8MBhQ8xhFWPZne6pump": 1797386928.6554146,
+  "52QJXsfHT8jjdZMjX3Sgz4BV5ZnBztSb7VYVqgSJpump": 1797386928.6554146,
+  "B5BKm1Cu3MiVmtDRnFuLgBMg1hiDB7EdmcGZ9N5kETCH": 1797387050.5370264
  }
 }

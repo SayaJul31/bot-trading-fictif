@@ -13,30 +13,6 @@
  },
  "history": [
   {
-   "day": "2026-12-15 13:41",
-   "equity": 900.1,
-   "reserve": 0.61,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 13:43",
-   "equity": 900.1,
-   "reserve": 0.61,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 13:46",
-   "equity": 900.1,
-   "reserve": 0.61,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 13:48",
-   "equity": 900.1,
-   "reserve": 0.61,
-   "positions": 1
-  },
-  {
    "day": "2026-12-15 13:51",
    "equity": 900.1,
    "reserve": 0.61,
@@ -3011,6 +2987,30 @@
    "equity": 899.21,
    "reserve": 0.61,
    "positions": 1
+  },
+  {
+   "day": "2026-12-16 11:01",
+   "equity": 899.21,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-16 11:03",
+   "equity": 899.21,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-16 11:06",
+   "equity": 899.21,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-16 11:08",
+   "equity": 899.21,
+   "reserve": 0.61,
+   "positions": 1
   }
  ],
  "trades": [
@@ -3083,7 +3083,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293071.4419901,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877805.1735883,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368890.4437704,
-  "BZmegZf4jmhx2YM3epmUagbAe8mFwrvKAjBQnjq8yhKx": 1796813887.8639638,
   "EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM": 1796815417.266944,
   "7fprwPYb86s2yPhoEwkY6dPmV5NnycdrxFpKKZ8Rpump": 1796817670.0738564,
   "BPoGkRkffMWioG33h74XxZ4e1gU5CQkoCVadNDotEBjy": 1796819189.1517587,
@@ -5574,7 +5573,8 @@
   "5qRsH48qjDSp4G9Q7tsQpMdCXRtLMDuCgZKdVLGMpump": 1797414534.9711435,
   "4NSMiRhE314iDC3oZ621AP5Rf1UoqzRtLKJg1ANXpump": 1797415155.5707412,
   "6wa6iCANb5qni9siD6m1mcBnvqavYM2nbRP8nTJsQyay": 1797416091.7386134,
-  "FU8uQGWnfvoBny11ttED3WBFiKuNTi3udDV1JAXtpump": 1797417019.753109
+  "FU8uQGWnfvoBny11ttED3WBFiKuNTi3udDV1JAXtpump": 1797417019.753109,
+  "7iPC3r6vN5f7VDvYYziD7oQcuW6PJpaTEWSq5ruzETCH": 1797419283.68061
  },
  "reserve": 0.6127884506672565
 }

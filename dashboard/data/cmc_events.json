@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-15T21:35:00+01:00",
+ "updated": "2026-12-16T21:40:00+01:00",
  "events": [
   {
    "sym": "BTC",
    "date": "2026-12-22",
    "kind": "autre",
-   "title": "Emploi ADP de décembre (États-Unis)",
+   "title": "Emploi ADP de décembre (US), 13h15 UTC",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
@@ -13,7 +13,15 @@
    "sym": "BTC",
    "date": "2026-12-23",
    "kind": "autre",
-   "title": "PCE de base de novembre (consensus 3,4 % sur un an)",
+   "title": "Inflation PCE de novembre (US), 13h30 UTC, consensus sous-jacent 3,4 %",
+   "source": "CoinMarketCap",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2026-12-30",
+   "kind": "autre",
+   "title": "Compte rendu de la Fed (FOMC), 19h00 UTC",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   }
@@ -28,25 +36,40 @@
    "narrative": "Layer 1"
   },
   {
-   "sym": "SOL",
-   "narrative": "Layer 1"
-  },
-  {
-   "sym": "ZEC",
-   "narrative": "Layer 1"
+   "sym": "BNB",
+   "narrative": "Layer 1 / Binance Ecosystem"
   },
   {
    "sym": "XRP",
-   "narrative": "SEC/CFTC Token Taxonomy"
+   "narrative": "US Strategic Crypto Reserve"
   },
   {
-   "sym": "XLM",
-   "narrative": "Layer 1"
+   "sym": "SOL",
+   "narrative": "US Strategic Crypto Reserve"
   },
   {
-   "sym": "BNB",
-   "narrative": "Binance Ecosystem"
+   "sym": "ADA",
+   "narrative": "SEC/CFTC Digital Commodities"
+  },
+  {
+   "sym": "LINK",
+   "narrative": "Bitcoin Ecosystem"
+  },
+  {
+   "sym": "SKY",
+   "narrative": "Bitcoin Ecosystem"
   }
  ],
- "raises": []
+ "raises": [
+  {
+   "name": "Coinflow",
+   "sym": null,
+   "amount_musd": 42,
+   "round": "tour de croissance (non précisé)",
+   "lead": "HSG (ex-Sequoia China)",
+   "narrative": "paiements stablecoins",
+   "date": "2026-12-16",
+   "url": "https://cryptobriefing.com/coinflow-raises-42-million-stablecoin-payments/"
+  }
+ ]
 }

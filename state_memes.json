@@ -13,34 +13,14 @@
   "DhtquuK4LEWH2J21DFr2sso5EEyiwZdfR1CJrNGspump": {
    "sym": "Albert",
    "entry": 0.000220008,
-   "last": 0.0002232,
-   "peak": 0.0002232,
+   "last": 0.0002239,
+   "peak": 0.0002273,
    "cost": 40.90655755270707,
    "t": 1797378198.9311829,
    "url": "https://dexscreener.com/solana/crki849xm1fogxhhtcex3785iidrcsuridea7td1vdav"
   }
  },
  "history": [
-  {
-   "day": "2026-12-15 04:28",
-   "equity": 817.84,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 04:30",
-   "equity": 817.84,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 04:33",
-   "equity": 817.84,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-15 04:35",
-   "equity": 817.84,
-   "positions": 1
-  },
   {
    "day": "2026-12-15 04:38",
    "equity": 817.84,
@@ -2520,6 +2500,26 @@
    "day": "2026-12-16 01:45",
    "equity": 818.72,
    "positions": 2
+  },
+  {
+   "day": "2026-12-16 01:48",
+   "equity": 818.98,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 01:50",
+   "equity": 819.49,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 01:53",
+   "equity": 817.33,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-16 01:55",
+   "equity": 818.85,
+   "positions": 2
   }
  ],
  "trades": [
@@ -2655,7 +2655,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797293070.7383585,
   "4YqwB6Ra4ocA5t4cxChUvUEP3w6aLzMjz6tp9j6KcREV": 1796877804.7397888,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368889.85336,
-  "3YSqdWnoLpTs1Sgc51AE1jQheCtgCXN8ikArzVvypump": 1796781094.138137,
   "FfUwB9z2kvEWfLXf4bpJYR1WnePuin2Mh8mgi4YVCALL": 1796782002.037062,
   "4tfqjNo8R2g9iVzfKh7VMtV1mTgWv9sZLhCZpdBufioy": 1796782307.1377594,
   "57EggHuYv8YLAmsvJCQXefCUk2KJnMJAAnzRQwefyMYK": 1796783520.0369146,
@@ -5180,6 +5179,7 @@
   "HrK7sN23EQRRp7DKhHBuW6iXGS4kf9UYWRNaqWzbpump": 1797383391.928325,
   "3crPQXSa8QbyWFQwpT9Hvwwzy4RDaswUqtaffTj9pump": 1797384185.2322223,
   "Avnm8VUdnTct1vZF3GyWpDXv3CtjsVEuzL2TwiX3pump": 1797385101.9266849,
-  "BxhRFAin3NykXQ8PmWsktSnLqBYo4TUKosg7byLspump": 1797385404.632538
+  "BxhRFAin3NykXQ8PmWsktSnLqBYo4TUKosg7byLspump": 1797385404.632538,
+  "83cwYRpfFyDoodsdraN9ea2s61WYe9DERoJ1cjUbETCH": 1797385710.8777106
  }
 }

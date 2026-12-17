@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-16 15:32",
-   "equity": 778.05,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-16 15:34",
-   "equity": 778.05,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-16 15:37",
-   "equity": 778.05,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-16 15:39",
-   "equity": 778.05,
-   "positions": 1
-  },
-  {
    "day": "2026-12-16 15:42",
    "equity": 778.05,
    "positions": 1
@@ -2501,6 +2481,26 @@
    "day": "2026-12-17 12:44",
    "equity": 776.9,
    "positions": 0
+  },
+  {
+   "day": "2026-12-17 12:47",
+   "equity": 776.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-17 12:49",
+   "equity": 776.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-17 12:52",
+   "equity": 776.9,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-17 12:54",
+   "equity": 776.9,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2649,10 +2649,6 @@
   "E8YhnZMpLWLsfAzia1wKJpNs8KqXsAYwEqKacPzdpump": 1796935299.0385044,
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797465719.8363419,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368889.85336,
-  "6wXyBKNPNCEFygKEFkL1yS726s8DaGTipfHmXG85m1BJ": 1796906796.1349947,
-  "ASQAXq3M6N7WKJHdKNFUJMPfRcBCfpjR6qXFRnNjHPAY": 1796906796.1349947,
-  "2q35wTgndCx8gBXv6hKcQKU6d4Lj6gmmxpG9FBPUpump": 1796907101.5343528,
-  "9XmZiwGFZsZrXSuCHJzrwDSXAMZRYHZerxbo5y8gESP1": 1796907101.5343528,
   "5ZAxpxEYbUgVjrWJRs2a1deyezbKEHaxncqp4UyCpump": 1796907281.243753,
   "AuNxFMEmEFme5BKT157urJbQmyKNpyZMZWirKLaipump": 1796907585.2347686,
   "J4tXTusMTRYpfSphJtJcXez4BCRxMEMXv3ryCVUTpump": 1796908190.9378436,
@@ -5113,6 +5109,8 @@
   "9uWLjYJusNsJTKiGquiYq115LKYvin9UuruqJ9E4f24f": 1797510711.9414034,
   "GP5YGb1sXyXWyAsEaGMM2j7Y3uKcD8fuHTdNU3BHxmas": 1797511145.8433566,
   "5iG4mhAprNnG4UgjaMXpDBd8oit4ewJEaPCpV7k7xsfm": 1797511334.1381178,
-  "43Bv9LrTd3DHbuTHicbhaid72K8R5CdLb2btC2XAETCH": 1797511334.1381178
+  "43Bv9LrTd3DHbuTHicbhaid72K8R5CdLb2btC2XAETCH": 1797511334.1381178,
+  "3GpMLv5hQv71QB4MvKq3tG67tvLKAGY49mNZDvtspump": 1797511764.1706545,
+  "ASQAXq3M6N7WKJHdKNFUJMPfRcBCfpjR6qXFRnNjHPAY": 1797511764.1706545
  }
 }

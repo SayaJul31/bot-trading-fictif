@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:40:00+01:00",
+ "updated": "2026-12-17T21:40:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -86,7 +86,7 @@
    "catalysts": [
     {
      "date": "2027-02-18",
-     "text": "résultats annuels 18/02/2027."
+     "text": "Résultats annuels 2026"
     }
    ],
    "yahoo": "AIR.PA"
@@ -321,12 +321,7 @@
    "entry_lo": 322.0,
    "entry_hi": 336.0,
    "invalidation": "Clôture sous 300 $ (gap post-résultats entièrement effacé) ou information défavorable sur les 50 Md$ de garanties de location de calcul. Déclencheur : repli dans la zone avec clôture au-dessus de 322 $. Favorable : retour vers 400 $ si la dynamique IA guidée (26 Md$ au T1) se confirme ; défavorable : retour vers le plus bas 52 sem. de 278 $.",
-   "catalysts": [
-    {
-     "date": "2026-12-17",
-     "text": "Micron 17/12 et BCE 17/12 pour le sentiment sectoriel."
-    }
-   ],
+   "catalysts": [],
    "yahoo": "AVGO"
   },
   {
@@ -359,10 +354,6 @@
    "entry_hi": null,
    "invalidation": "Clôture hebdo sous 45 k$ = poursuite vers 39,6 k$ (niveau technique cité par Decrypt).",
    "catalysts": [
-    {
-     "date": "2026-12-17",
-     "text": "BCE 17/12 (+25 pb attendus)"
-    },
     {
      "date": "2026-12-18",
      "text": "BoJ 18/12 (+25 pb attendus, risque de dénouement du carry trade yen)"
@@ -533,10 +524,6 @@
    "invalidation": "Clôture hebdo sous ≈1 570 $ (plus bas annuel) = nouveau plus bas 2026.",
    "catalysts": [
     {
-     "date": "2026-12-17",
-     "text": "BCE 17/12 (+25 pb attendus)"
-    },
-    {
      "date": "2026-12-18",
      "text": "BoJ 18/12 (+25 pb attendus, risque de dénouement du carry trade yen)"
     },
@@ -596,10 +583,6 @@
     {
      "date": "2027-01-12",
      "text": "Dividende trimestriel doublé à 1,00 $ (annoncé 15/12, date d'enregistrement 12/01/2027)"
-    },
-    {
-     "date": "2026-12-17",
-     "text": "Micron 17/12 pour le sentiment IA."
     }
    ],
    "yahoo": "GEV"
@@ -852,7 +835,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "JEDI.L"
   },
   {
    "id": "ie00b3wjkg14",
@@ -1023,7 +1006,7 @@
    "pocket": "coeur",
    "sector": "Défense / aéronautique",
    "signal": "suivre",
-   "entryZone": "Pas de zone tant que le plus haut 2026 n'est pas vérifié ; repère : creux de la mi-novembre ≈48,5 €.",
+   "entryZone": "Pas de zone ; repère : creux de la mi-novembre ≈48,5 €.",
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Ralentissement des commandes.",
@@ -1177,7 +1160,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "DEFS.PA"
   },
   {
    "id": "lu3047998896",
@@ -1193,7 +1176,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "GUARD.PA"
   },
   {
    "id": "meta",
@@ -1272,7 +1255,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Remise en cause du prix plancher du DoD.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-10",
+     "text": "Fin de la pause chinoise des contrôles à l'export de terres rares"
+    }
+   ],
    "yahoo": "MP"
   },
   {
@@ -1320,12 +1308,7 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [
-    {
-     "date": "2026-12-17",
-     "text": "Résultats T1 FY27 jeu. 17/12/2026 après la clôture (confirmé)."
-    }
-   ],
+   "catalysts": [],
    "yahoo": "MU"
   },
   {
@@ -1614,10 +1597,10 @@
    "pocket": "coeur",
    "sector": "Aéronautique / défense (moteurs, équipements)",
    "signal": "suivre",
-   "entryZone": null,
+   "entryZone": "Pas de zone : PER ≈26 ; repère à surveiller : 300 € (plus bas de séance de début décembre, à confirmer).",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": null,
+   "invalidation": "Guide 2026 abaissé (CA, ROC ou FCF) ou problème de cadence/qualité sur le LEAP.",
    "catalysts": [],
    "yahoo": "SAF.PA"
   },
@@ -1704,10 +1687,6 @@
    "entry_hi": null,
    "invalidation": "n.d.",
    "catalysts": [
-    {
-     "date": "2026-12-17",
-     "text": "BCE 17/12 (+25 pb attendus)"
-    },
     {
      "date": "2026-12-18",
      "text": "BoJ 18/12 (+25 pb attendus, risque de dénouement du carry trade yen)"

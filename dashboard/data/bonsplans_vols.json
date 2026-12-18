@@ -1,4 +1,21 @@
 {
-  "updated": "2026-12-17T20:41:00+01:00",
-  "items": []
+  "updated": "2026-12-18T20:44:00+01:00",
+  "items": [
+    {
+      "cat": "vol",
+      "title": "Toulouse → Marrakech (Ryanair)",
+      "price": "110 € A/R pour 2",
+      "detail": "7 → 21 janv. 2027, direct, petit sac seulement (bagage cabine en plus). Environ -68 % vs moyenne 171 €/pers. (Kayak)",
+      "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Toulouse → Lisbonne (Ryanair)",
+      "price": "118 € A/R pour 2",
+      "detail": "23 → 30 janv. 2027, direct, petit sac seulement. Habituel 134-273 €/pers. (Momondo)",
+      "url": "https://www.aeroports-voyages.fr/fr/vols/toulouse-lisbonne/TLS-LIS?promo=8110141",
+      "best": false
+    }
+  ]
 }

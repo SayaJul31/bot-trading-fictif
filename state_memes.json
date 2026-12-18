@@ -4,8 +4,8 @@
   "HvLwpXgHhy4xJLX7B8wi8KDHr2nrVpqqftzWzMhfpump": {
    "sym": "EARTH",
    "entry": 0.000233398,
-   "last": 0.0005455,
-   "peak": 0.0005455,
+   "last": 0.0004921,
+   "peak": 0.0005821,
    "cost": 19.422527885902422,
    "t": 1797594732.2381248,
    "url": "https://dexscreener.com/solana/3ypy2lnzeo4cyhftel8vvxyu8cot2favt3rsdzmghnpa",
@@ -13,26 +13,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-17 15:21",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 15:23",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 15:26",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 15:28",
-   "equity": 776.9,
-   "positions": 0
-  },
   {
    "day": "2026-12-17 15:31",
    "equity": 776.9,
@@ -2512,6 +2492,26 @@
    "day": "2026-12-18 12:35",
    "equity": 824.96,
    "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:38",
+   "equity": 822.94,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:40",
+   "equity": 828.01,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:43",
+   "equity": 822.22,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:45",
+   "equity": 820.52,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2674,8 +2674,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797465719.8363419,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368889.85336,
   "66LPmREAYBqPeyidL7LMW7RaJjKbfADbuUMsqatkpump": 1797151012.5345588,
-  "DT9AHVwCFQmyoH7dzhfS3n6EGNgdva5X5ezhpWFqpump": 1796992856.2422442,
-  "EsSzJa8xsyehSvVsNUy6t1KxMXgZYYaJKBAqyJxT3bid": 1796992856.2422442,
   "Hp4sbpG5pA7imBupexb31PgkdyfgQqkaTzFmQafUpump": 1796993360.1327834,
   "9QnZH3pPmUU5gegqFoYmCcnsjBbRaVXepcaukupTpump": 1796993360.1327834,
   "5v2w3UFaLtbGqo2okcRUMwU3pUp82EeTQ32L45NBpump": 1796994890.9308753,
@@ -5111,6 +5109,8 @@
   "7eWkaEgc73wnBCdZY8KGeYTgHJD8xJP4jU2hoJNUpump": 1797595039.8344097,
   "D5DoRyEp3kBWJFwyKHnycCQxDg4TGwTCcs1XjBcMcd37": 1797596393.635663,
   "AB5KKjmEsLmCAJzLa2RqJgaodsoR31b7M63dVyHopump": 1797596579.4340465,
-  "HWDiTDLXDZHSG5qns2zsVPZGb9jrGSomUAsh9cbzpump": 1797596889.4347517
+  "HWDiTDLXDZHSG5qns2zsVPZGb9jrGSomUAsh9cbzpump": 1797596889.4347517,
+  "3mpLFcLx7dbr7KtffUsjTeqSZnjiQp176jyNr3MDpump": 1797597626.3306136,
+  "EsSzJa8xsyehSvVsNUy6t1KxMXgZYYaJKBAqyJxT3bid": 1797597932.7393274
  }
 }

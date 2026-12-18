@@ -4,34 +4,14 @@
   "HvLwpXgHhy4xJLX7B8wi8KDHr2nrVpqqftzWzMhfpump": {
    "sym": "EARTH",
    "entry": 0.000233398,
-   "last": 0.0002732,
-   "peak": 0.0002732,
+   "last": 0.0004151,
+   "peak": 0.0004151,
    "cost": 38.845055771804844,
    "t": 1797594732.2381248,
    "url": "https://dexscreener.com/solana/3ypy2lnzeo4cyhftel8vvxyu8cot2favt3rsdzmghnpa"
   }
  },
  "history": [
-  {
-   "day": "2026-12-17 14:40",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 14:42",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 14:45",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 14:47",
-   "equity": 776.9,
-   "positions": 0
-  },
   {
    "day": "2026-12-17 14:50",
    "equity": 776.9,
@@ -2510,6 +2490,26 @@
   {
    "day": "2026-12-18 11:54",
    "equity": 783.53,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 11:57",
+   "equity": 779.66,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 11:59",
+   "equity": 784.86,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:02",
+   "equity": 795.51,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:04",
+   "equity": 807.14,
    "positions": 1
   }
  ],
@@ -5101,6 +5101,7 @@
   "8fbqcZoD7kwkbePVjVmHhhZiqDJKERJZtmUCPr36E4Z7": 1797594732.2381248,
   "J4uzueEYBWYwujupb2MonTvc8wBhEoUyBi76oP6XiyrD": 1797594732.2381248,
   "3rB84dzEEFyAAD3PDrR3BA7RMvcUsLZ7CwHcGFh7pump": 1797594732.2381248,
-  "H5W5AEtv5eZ66FPYhCN9yKCCW24uJZHm5XfjjdZkLqAw": 1797594732.2381248
+  "H5W5AEtv5eZ66FPYhCN9yKCCW24uJZHm5XfjjdZkLqAw": 1797594732.2381248,
+  "7eWkaEgc73wnBCdZY8KGeYTgHJD8xJP4jU2hoJNUpump": 1797595039.8344097
  }
 }

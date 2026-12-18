@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-17T21:40:00+01:00",
+ "updated": "2026-12-18T21:30:00+01:00",
  "actions": [
   {
    "id": "radar-avgo",
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier AVGO",
-   "detail": "Zone 322–336 $ (comblement du gap post-résultats), déclenchement sur clôture au-dessus de 322 $ après un repli dans la zone ; le titre est à ≈386 $, loin au-dessus. Invalidation : clôture sous 300 $ ou mauvaise nouvelle sur les 50 Md$ de garanties de location de calcul.",
+   "detail": "Zone 322-336 $ (comblement du gap post-résultats), déclenchement si repli dans la zone avec clôture au-dessus de 322 $. Invalidation : clôture sous 300 $ ou mauvaise nouvelle sur les garanties de location de calcul.",
    "due": null
   },
   {
@@ -14,15 +14,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier DELL",
-   "detail": "Zone 297–317 $, déclenchement : deux clôtures au-dessus de 297 $ ET réponse de Dell/Nvidia au rapport du WSJ ; le titre est sorti par le haut (≈350 $). Invalidation : clôture sous 278 $ ou confirmation que Nvidia garde la propriété des systèmes IA.",
-   "due": null
-  },
-  {
-   "id": "radar-ttwo",
-   "type": "radar",
-   "prio": "normale",
-   "title": "Étudier le dossier TTWO",
-   "detail": "Zone 207–220 $, pas de déclenchement ; 1re clôture sous 207 $ le 16/12. Invalidation : deux clôtures sous 207 $ (atteinte si la clôture du 17/12 reste sous 207 $) ou résultats T3 sans relèvement du guide FY27.",
+   "detail": "Zone 297-317 $, déclenchement si deux clôtures au-dessus de 297 $ et réponse de Dell/Nvidia au rapport du WSJ. Invalidation : clôture sous 278 $ ou confirmation que Nvidia garde la propriété d'une part significative des systèmes IA.",
    "due": null
   }
  ]

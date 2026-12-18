@@ -1,37 +1,18 @@
 {
- "cash": 738.056059664292,
+ "cash": 779.5677997719066,
  "pos": {
   "HvLwpXgHhy4xJLX7B8wi8KDHr2nrVpqqftzWzMhfpump": {
    "sym": "EARTH",
    "entry": 0.000233398,
-   "last": 0.0004492,
-   "peak": 0.0004504,
-   "cost": 38.845055771804844,
+   "last": 0.0005148,
+   "peak": 0.0005148,
+   "cost": 19.422527885902422,
    "t": 1797594732.2381248,
-   "url": "https://dexscreener.com/solana/3ypy2lnzeo4cyhftel8vvxyu8cot2favt3rsdzmghnpa"
+   "url": "https://dexscreener.com/solana/3ypy2lnzeo4cyhftel8vvxyu8cot2favt3rsdzmghnpa",
+   "half": true
   }
  },
  "history": [
-  {
-   "day": "2026-12-17 15:01",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 15:03",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 15:06",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 15:08",
-   "equity": 776.9,
-   "positions": 0
-  },
   {
    "day": "2026-12-17 15:11",
    "equity": 776.9,
@@ -2511,6 +2492,26 @@
    "day": "2026-12-18 12:14",
    "equity": 812.82,
    "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:17",
+   "equity": 806.39,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:19",
+   "equity": 807.04,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:22",
+   "equity": 800.72,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:25",
+   "equity": 822.41,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2660,6 +2661,13 @@
    "sym": "EARTH",
    "price": 0.000233398,
    "amount": 38.85
+  },
+  {
+   "day": "2026-12-18 12:25",
+   "side": "VENTE",
+   "sym": "EARTH",
+   "pnl": 1.1373,
+   "why": "moitie vendue a x2"
   }
  ],
  "seen": {
@@ -5102,6 +5110,8 @@
   "J4uzueEYBWYwujupb2MonTvc8wBhEoUyBi76oP6XiyrD": 1797594732.2381248,
   "3rB84dzEEFyAAD3PDrR3BA7RMvcUsLZ7CwHcGFh7pump": 1797594732.2381248,
   "H5W5AEtv5eZ66FPYhCN9yKCCW24uJZHm5XfjjdZkLqAw": 1797594732.2381248,
-  "7eWkaEgc73wnBCdZY8KGeYTgHJD8xJP4jU2hoJNUpump": 1797595039.8344097
+  "7eWkaEgc73wnBCdZY8KGeYTgHJD8xJP4jU2hoJNUpump": 1797595039.8344097,
+  "D5DoRyEp3kBWJFwyKHnycCQxDg4TGwTCcs1XjBcMcd37": 1797596393.635663,
+  "AB5KKjmEsLmCAJzLa2RqJgaodsoR31b7M63dVyHopump": 1797596579.4340465
  }
 }

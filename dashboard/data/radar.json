@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T21:40:00+01:00",
+ "updated": "2026-12-18T21:30:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -187,11 +187,11 @@
    "catalysts": [
     {
      "date": "2026-12-21",
-     "text": "Entrée au Nasdaq-100 avant l'ouverture du lun. 21/12 (≈12,7 Md$ d'achats des fonds indicie"
+     "text": "Entrée au Nasdaq-100 avant l'ouverture du lun. 21/12"
     },
     {
      "date": "2027-01-19",
-     "text": "nouvelles levées de blocage 05/01 (303 M) et 19/01/2027 (353 M) (FinanceFeeds 15/12)."
+     "text": "Nouvelle levée de blocage (353 M d'actions)"
     }
    ],
    "yahoo": null
@@ -355,12 +355,20 @@
    "invalidation": "Clôture hebdo sous 45 k$ = poursuite vers 39,6 k$ (niveau technique cité par Decrypt).",
    "catalysts": [
     {
-     "date": "2026-12-18",
-     "text": "BoJ 18/12 (+25 pb attendus, risque de dénouement du carry trade yen)"
+     "date": "2026-12-20",
+     "text": "Clôture hebdomadaire (seuil d'invalidation)"
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Emploi ADP (US) 14h15 Paris"
     },
     {
      "date": "2026-12-23",
-     "text": "PCE US 23/12 14h30 Paris."
+     "text": "Inflation PCE (US) 14h30 Paris"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Compte rendu FOMC 20h Paris"
     }
    ],
    "yahoo": null
@@ -524,12 +532,20 @@
    "invalidation": "Clôture hebdo sous ≈1 570 $ (plus bas annuel) = nouveau plus bas 2026.",
    "catalysts": [
     {
-     "date": "2026-12-18",
-     "text": "BoJ 18/12 (+25 pb attendus, risque de dénouement du carry trade yen)"
+     "date": "2026-12-20",
+     "text": "Clôture hebdomadaire (seuil d'invalidation)"
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Emploi ADP (US) 14h15 Paris"
     },
     {
      "date": "2026-12-23",
-     "text": "PCE US 23/12 14h30 Paris."
+     "text": "Inflation PCE (US) 14h30 Paris"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Compte rendu FOMC 20h Paris"
     }
    ],
    "yahoo": null
@@ -582,7 +598,7 @@
    "catalysts": [
     {
      "date": "2027-01-12",
-     "text": "Dividende trimestriel doublé à 1,00 $ (annoncé 15/12, date d'enregistrement 12/01/2027)"
+     "text": "Dividende trimestriel doublé à 1,00 $ (date d'enregistrement)"
     }
    ],
    "yahoo": "GEV"
@@ -728,12 +744,7 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [
-    {
-     "date": "2026-12-18",
-     "text": "6 mois d'existence le 18/12/2026."
-    }
-   ],
+   "catalysts": [],
    "yahoo": null
   },
   {
@@ -816,7 +827,7 @@
    "catalysts": [
     {
      "date": "2027-01-08",
-     "text": "Atteinte des 6 mois d'existence (08/01/2027) et de 50 M€ d'encours."
+     "text": "6 mois d'existence du fonds"
     }
    ],
    "yahoo": null
@@ -851,7 +862,7 @@
    "entry_hi": null,
    "invalidation": "n.a.",
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "IUIT.L"
   },
   {
    "id": "ie00b53szb19",
@@ -867,7 +878,7 @@
    "entry_hi": null,
    "invalidation": "n.a.",
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "CNDX.L"
   },
   {
    "id": "ie00bd1f4n50",
@@ -883,7 +894,7 @@
    "entry_hi": null,
    "invalidation": "n.a.",
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "IUMO.L"
   },
   {
    "id": "ie00bm67hk77",
@@ -899,7 +910,7 @@
    "entry_hi": null,
    "invalidation": "n.a.",
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "XDWH.DE"
   },
   {
    "id": "ie00bwbxm948",
@@ -916,6 +927,22 @@
    "invalidation": "n.a.",
    "catalysts": [],
    "yahoo": null
+  },
+  {
+   "id": "ie00byxg2h39",
+   "ticker": "BTEK",
+   "name": "iShares Nasdaq US Biotechnology UCITS ETF (Acc) (IE00BYXG2H39)",
+   "type": "etf",
+   "envelope": "CTO",
+   "pocket": "coeur",
+   "sector": "ETF biotechnologie US",
+   "signal": "suivre",
+   "entryZone": "DCA possible (poche coeur) ; pas de stop pour un ETF en DCA long terme.",
+   "entry_lo": null,
+   "entry_hi": null,
+   "invalidation": "n.a.",
+   "catalysts": [],
+   "yahoo": "BTEK.L"
   },
   {
    "id": "ie00byzk4552",
@@ -1013,7 +1040,7 @@
    "catalysts": [
     {
      "date": "2027-03-03",
-     "text": "Plan industriel 2027-31 le 03/03/2027"
+     "text": "Plan industriel 2027-31"
     }
    ],
    "yahoo": "LDO.MI"
@@ -1059,7 +1086,7 @@
    "pocket": "coeur",
    "sector": "Pharma / obésité",
    "signal": "suivre",
-   "entryZone": "Pas de zone : recul de −7 % seulement. À revoir vers 1 254-1 264 $ (support repéré par CMC, ancienne résistance) ou si PER fwd ≤ 25.",
+   "entryZone": "Pas de zone : recul −10,8 % seulement. À revoir vers 1 254-1 264 $ (support repéré par CMC) ou si PER fwd ≤ 25.",
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a. (suivre)",
@@ -1144,7 +1171,7 @@
    "entry_hi": null,
    "invalidation": null,
    "catalysts": [],
-   "yahoo": null
+   "yahoo": "UNIC.PA"
   },
   {
    "id": "lu3038520774",
@@ -1391,7 +1418,7 @@
    "catalysts": [
     {
      "date": "2027-03-17",
-     "text": "résultats annuels ≈17/03/2027."
+     "text": "Résultats annuels (≈17/03/2027)"
     }
    ],
    "yahoo": "OKLO"
@@ -1668,7 +1695,7 @@
    "catalysts": [
     {
      "date": "2026-12-23",
-     "text": "PCE 23/12"
+     "text": "PCE US"
     }
    ],
    "yahoo": "SOFI"
@@ -1688,12 +1715,16 @@
    "invalidation": "n.d.",
    "catalysts": [
     {
-     "date": "2026-12-18",
-     "text": "BoJ 18/12 (+25 pb attendus, risque de dénouement du carry trade yen)"
+     "date": "2026-12-22",
+     "text": "Emploi ADP (US) 14h15 Paris"
     },
     {
      "date": "2026-12-23",
-     "text": "PCE US 23/12 14h30 Paris."
+     "text": "Inflation PCE (US) 14h30 Paris"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Compte rendu FOMC 20h Paris"
     }
    ],
    "yahoo": null
@@ -1730,11 +1761,11 @@
    "catalysts": [
     {
      "date": "2027-02-08",
-     "text": "OPA sur Shelly Group (70 €/action, ≈1,2 Md€ en numéraire) ouverte du 08/12/2026 au 08/02/2"
+     "text": "Fin de l'OPA sur Shelly Group (70 €/action)"
     },
     {
      "date": "2027-02-18",
-     "text": "résultats annuels jeu. 18/02/2027."
+     "text": "Résultats annuels"
     }
    ],
    "yahoo": "SU.PA"
@@ -1781,13 +1812,13 @@
    "sector": "Fonderie semi-conducteurs",
    "signal": "suivre",
    "entryZone": "350–380 $ : appui de la clôture du 05/11 (353,10 $). Entrée en 2–3 fois, ligne ≤ 500 $.",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 350.0,
+   "entry_hi": 380.0,
    "invalidation": "Clôture sous 350 $ ou CA mensuel nettement sous le rythme du guide T4 (~17,4 Md$/mois). Déclencheur : CA d'octobre ≥ rythme du guide et tenue de 353 $.",
    "catalysts": [
     {
      "date": "2027-01-14",
-     "text": "résultats T4 estimés le 14/01/2027."
+     "text": "Résultats T4 (estimés)"
     }
    ],
    "yahoo": "TSM"
@@ -1800,11 +1831,11 @@
    "envelope": "CTO",
    "pocket": "coeur",
    "sector": "Jeux vidéo",
-   "signal": "etudier",
-   "entryZone": "207-220 $ : zone de support testée 6 fois en novembre (207-210 $) et ancienne résistance 217-220 $ franchie le 24/11 (CMC EOD 25/11). Entrée fractionnée en 2-3 fois, ≤ 10 % des liquidités (≤ 500 $).",
-   "entry_lo": 207.0,
-   "entry_hi": 220.0,
-   "invalidation": "Deux clôtures sous 207 $, ou résultats T3 sans relèvement du guide FY27.",
+   "signal": "risque",
+   "entryZone": "n.a. (dossier invalidé). À reconsidérer seulement après les résultats T3 FY27 si le guide FY27 est relevé.",
+   "entry_lo": null,
+   "entry_hi": null,
+   "invalidation": "Atteinte le 17/12 : deux clôtures consécutives sous 207 $ (201,58 $ le 16/12, 205,49 $ le 17/12).",
    "catalysts": [],
    "yahoo": "TTWO"
   },
@@ -1834,8 +1865,8 @@
    "sector": "Production électrique / nucléaire",
    "signal": "suivre",
    "entryZone": "125-135 $ : zone de PER fwd ≈14-15 et de rendement FCF 2027 guidé ≈10 % (repère de valorisation). Entrée en 2-3 fois, ligne ≤ 500 $ (poche cœur).",
-   "entry_lo": null,
-   "entry_hi": null,
+   "entry_lo": 125.0,
+   "entry_hi": 135.0,
    "invalidation": "Clôture sous 120 $, moratoire texan sur les raccordements de data centers ou guide EBITDA 2027 abaissé. Déclencheur : deux clôtures au-dessus de 137 $ (résistance 133-137 $ testée 6 fois et MM50) ou nouveau contrat data center signé.",
    "catalysts": [],
    "yahoo": "VST"

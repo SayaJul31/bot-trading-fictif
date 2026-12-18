@@ -1,6 +1,6 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 18/12/2026 05:11 UTC
+Mis a jour : 18/12/2026 07:10 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Mis a jour : 18/12/2026 05:11 UTC
 | 9 | EQUIPE 3 (Zero Lag + Cassure + Volume) | 930.46 EUR | -7.0 % | 0 | 0/0 | capital partage entre 3 bots |
 | 10 | Volume whales (4h) | 909.66 EUR | -9.0 % | 56 | 4/26 | LTC, ENA, PEPE, ETH |
 | 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 897.95 EUR | -10.2 % | 10 | 2/5 | aucune |
-| 12 | Volume 4h (achat des chutes) | 861.09 EUR | -13.9 % | 148 | 39/72 | NEAR, PNUT, BTC, PROM |
+| 12 | Volume 4h (achat des chutes) | 863.07 EUR | -13.7 % | 148 | 39/72 | NEAR, PNUT, BTC, PROM |
 | 13 | Narratifs (4h) | 815.24 EUR | -18.5 % | 359 | 94/189 | HYPE, ENA, DOGE, PEPE, TRUMP, LINK |
 | 14 | Momentum (4h) | 777.66 EUR | -22.2 % | 148 | 37/78 | TRX, UNI, ENA, PEPE, ETH |
 | 15 | Memecoins Solana (Pump Fun) | 776.90 EUR | -22.3 % | 20 | 0/10 | aucune |

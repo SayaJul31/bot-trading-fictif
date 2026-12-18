@@ -1,38 +1,7 @@
 {
- "cash": 779.5677997719066,
- "pos": {
-  "HvLwpXgHhy4xJLX7B8wi8KDHr2nrVpqqftzWzMhfpump": {
-   "sym": "EARTH",
-   "entry": 0.000233398,
-   "last": 0.0003794,
-   "peak": 0.0005821,
-   "cost": 19.422527885902422,
-   "t": 1797594732.2381248,
-   "url": "https://dexscreener.com/solana/3ypy2lnzeo4cyhftel8vvxyu8cot2favt3rsdzmghnpa",
-   "half": true
-  }
- },
+ "cash": 806.887491979482,
+ "pos": {},
  "history": [
-  {
-   "day": "2026-12-17 15:41",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 15:43",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 15:47",
-   "equity": 776.9,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-17 15:49",
-   "equity": 776.9,
-   "positions": 0
-  },
   {
    "day": "2026-12-17 15:52",
    "equity": 776.9,
@@ -2512,6 +2481,26 @@
    "day": "2026-12-18 12:55",
    "equity": 811.14,
    "positions": 1
+  },
+  {
+   "day": "2026-12-18 12:58",
+   "equity": 811.51,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-18 13:00",
+   "equity": 806.89,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-18 13:04",
+   "equity": 806.89,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-18 13:06",
+   "equity": 806.89,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2668,6 +2657,13 @@
    "sym": "EARTH",
    "pnl": 1.1373,
    "why": "moitie vendue a x2"
+  },
+  {
+   "day": "2026-12-18 13:00",
+   "side": "VENTE",
+   "sym": "EARTH",
+   "pnl": 0.4066,
+   "why": "stop suiveur (-40 % du pic, pic x2.5)"
   }
  ],
  "seen": {
@@ -5109,6 +5105,8 @@
   "AB5KKjmEsLmCAJzLa2RqJgaodsoR31b7M63dVyHopump": 1797596579.4340465,
   "HWDiTDLXDZHSG5qns2zsVPZGb9jrGSomUAsh9cbzpump": 1797596889.4347517,
   "3mpLFcLx7dbr7KtffUsjTeqSZnjiQp176jyNr3MDpump": 1797597626.3306136,
-  "EsSzJa8xsyehSvVsNUy6t1KxMXgZYYaJKBAqyJxT3bid": 1797597932.7393274
+  "EsSzJa8xsyehSvVsNUy6t1KxMXgZYYaJKBAqyJxT3bid": 1797597932.7393274,
+  "CzjfqbWQ8bv3ZdhehavuLPPdkmS9SGKFdSSuesgX1Tea": 1797598734.1505442,
+  "HPitGrdotHxv5jqqtDirEGhXJKiM1Tyw8zWNa8Apump": 1797598855.9327464
  }
 }

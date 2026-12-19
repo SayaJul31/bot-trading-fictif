@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-19 01:21",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-19 01:23",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-19 01:26",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-19 01:28",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
    "day": "2026-12-19 01:31",
    "equity": 897.95,
    "reserve": 0.61,
@@ -3001,6 +2977,30 @@
    "equity": 897.95,
    "reserve": 0.61,
    "positions": 0
+  },
+  {
+   "day": "2026-12-19 22:28",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-19 22:30",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-19 22:33",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-19 22:35",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3079,9 +3079,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797613286.4640524,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797685888.1824048,
   "66LPmREAYBqPeyidL7LMW7RaJjKbfADbuUMsqatkpump": 1797151013.0582137,
-  "5swEmq89p65FCWoma59GCzuUpvQJWa6jDn8ap6y2pump": 1797114344.3533995,
-  "FqwiCYEN3eimwFz3SJDLtrXN6aVU5iKjFpufMJG1pump": 1797114766.3655045,
-  "4QDpc627Fuc6VkhQQEcNyt1HePysfT4uWvk3BXtithES": 1797114766.3655045,
   "DJ2ZDywEwjxC6TjzpCtjpNnpd11Hq4MkkvHy4dUjpump": 1797115372.3289945,
   "F4Qagev31EhPa3oGwYQnBgnZM69z3XQtL5smoWDMpump": 1797115558.7636395,
   "5VdMXWpqSb8LmvNYBPP8NgvpNhw5MvJiMu9WX77Mpump": 1797115680.0758662,
@@ -5514,7 +5511,12 @@
   "7tpNz9TBaTHffu5oKcWMD3tV5J7cTvsrJccBKgZKpump": 1797718696.0637858,
   "FCRsHjro7ti2dUYacu1k2rvqVh3AdQ8FurMqiYMKpump": 1797718696.0637858,
   "9EEQSvZfdrEqyya2MQHZsBSR1LPPLxdgEwo2SuHopump": 1797718696.0637858,
-  "HsQifVrJe9Ce67yPUGr7veBYLoi8mxRSt28LoveAnime": 1797719119.160264
+  "HsQifVrJe9Ce67yPUGr7veBYLoi8mxRSt28LoveAnime": 1797719119.160264,
+  "AspeYeNtymGNq2WAL4rCM3Q1L6H7pEZJf82pQzKfpump": 1797719604.0260928,
+  "4dG6nXqcKymN2RmJkB8ZgmZGuFEAWyei4ugPetqspump": 1797719604.0260928,
+  "CiZkrUvSawsVj1oE4r7AM8J9Ni2z2YeWJKvuhCy1pump": 1797719604.0260928,
+  "5zNxnFW6MyQ3DuEatRpBWiiyK2tE16UTj25gcrzvpump": 1797719604.0260928,
+  "As3pZGRuqy9fKWksA821ika95m3zWG56aHvmydBepump": 1797719725.7618985
  },
  "reserve": 0.6127884506672565
 }

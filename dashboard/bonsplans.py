@@ -137,8 +137,21 @@ LINKS = {
 }
 
 
+MAROQ = ("sac", "sacoche", "pochette", "portefeuille", "porte-cartes", "porte cartes", "porte-carte", "porte-monnaie", "porte monnaie",
+         "trousse", "clutch", "wallet", "keepall", "speedy", "neverfull", "saint-louis", "saint louis", "besace", "cabas", "maroquinerie")
+
+
 def _rub(x):
-    """Renvoie (onglet, sous-onglet)."""
+    """Renvoie (onglet, sous-onglet). La petite maroquinerie (portefeuilles, pochettes, sacoches…) va dans Bagagerie."""
+    k, s = _rub0(x)
+    if k == "acc":
+        ti = (x.get("title") or "").lower()
+        if any(w in ti for w in MAROQ) and "💎" not in ti:
+            return "bag", s
+    return k, s
+
+
+def _rub0(x):
     ti = (x.get("title") or "").lower().strip()
     t = ti + " " + (x.get("detail") or "").lower()
     c = x.get("cat") or "promo"
@@ -208,6 +221,8 @@ def _mail():
         if m:
             det += f' · fourchette catalogue {m["lo"]}–{m["hi"]} €'
         k = it.get("tab") or "acc"
+        if k == "acc" and any(w in (it.get("title") or "").lower() for w in MAROQ):
+            k = "bag"
         s = "offres" if k == "pokemon" else ("enchere" if it.get("auction") else "vintage")
         out.append({"title": ("🎯 Must · " if good else "📬 ") + it.get("title", ""), "price": price, "detail": det,
                     "url": it.get("url"), "img": it.get("img") or "", "best": bool(good and isinstance(it.get("price"), (int, float)) and it["price"] < m["lo"]),

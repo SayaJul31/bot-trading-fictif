@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-18 12:48",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-18 12:50",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-18 12:53",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-18 12:55",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
    "day": "2026-12-18 12:58",
    "equity": 897.95,
    "reserve": 0.61,
@@ -3001,6 +2977,30 @@
    "equity": 897.95,
    "reserve": 0.61,
    "positions": 0
+  },
+  {
+   "day": "2026-12-19 09:58",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-19 10:00",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-19 10:03",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-19 10:05",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3079,7 +3079,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797613286.4640524,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368890.4437704,
   "66LPmREAYBqPeyidL7LMW7RaJjKbfADbuUMsqatkpump": 1797151013.0582137,
-  "GRGiP1j93EPLsNbhZjogp9Dyqbd95VxSW31YjmssmTLa": 1797069615.8475604,
   "28jR6yJiWtDfXLEqnqygznCCyHroUCacVqxaT5ghpump": 1797072686.6328592,
   "85cQsFgbi8mBZxiPppbpPXuV7j1hA8tBwhjF4gKW6mHg": 1797073290.4704986,
   "5rSP1W2Jkir4Qy1M6rEYXFFi5HgbhrkVTajimrVgpump": 1797073290.4704986,
@@ -5512,7 +5511,8 @@
   "5aAjoNGFMsVUVSeTSyF7zLwrUnC6R1Mw5RgDf8qbvfBF": 1797672002.0708485,
   "EHZFCtKU8JmzSqjwu7JXxtjpjQYbhRr9WhwShAvzpump": 1797672181.0553606,
   "ASyszfydKMHcH5mrcRCwQftZWxGCGc1innwbBLJ4pump": 1797672302.6692474,
-  "FY1LKL4wkpLdCKKytRCq6BPXqRjT1NUHkNHqqZs9pump": 1797672486.8646379
+  "FY1LKL4wkpLdCKKytRCq6BPXqRjT1NUHkNHqqZs9pump": 1797672486.8646379,
+  "Amd3b3bDFkHh29PUFd39HoymZUpyiRhALWkNu5mgpump": 1797674309.8541343
  },
  "reserve": 0.6127884506672565
 }

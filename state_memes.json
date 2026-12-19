@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-18 11:57",
-   "equity": 779.66,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-18 11:59",
-   "equity": 784.86,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-18 12:02",
-   "equity": 795.51,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-18 12:04",
-   "equity": 807.14,
-   "positions": 1
-  },
-  {
    "day": "2026-12-18 12:07",
    "equity": 813.02,
    "positions": 1
@@ -2501,6 +2481,26 @@
    "day": "2026-12-19 09:04",
    "equity": 806.89,
    "positions": 0
+  },
+  {
+   "day": "2026-12-19 09:07",
+   "equity": 806.89,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-19 09:09",
+   "equity": 806.89,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-19 09:12",
+   "equity": 806.89,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-19 09:14",
+   "equity": 806.89,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2670,10 +2670,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797613285.838847,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797368889.85336,
   "66LPmREAYBqPeyidL7LMW7RaJjKbfADbuUMsqatkpump": 1797151012.5345588,
-  "4vKgS6jQyaQuFnLUgGpsf8Nq1uW1beEda15D4Nqcpump": 1797066397.5342484,
-  "E4eJWTYE3Mthp2zNJfCB9QrCtzBTnwW7uYsbprzsETCH": 1797066583.2320051,
-  "DetSo9jjfS9Agv7tZtXeazFNDQX79EEYN14egeX6pump": 1797066583.2320051,
-  "BnUwWvX4mpmGteP5wc8uLMiH9yNfmRJfKZbanVE9nA7Z": 1797066583.2320051,
   "FVuNqGm8f7xh21h7FKKeS2R6BqYLHiSmL5oAq7G6pump": 1797067005.4343963,
   "Gu3fRwuWAPRvoE6w95x9J94kjtEbT3yU1LXMUeEipump": 1797067188.931733,
   "HJW5PNVpCfxe5EfmnEkBPsi44Gahrrweb3yxupf6pump": 1797067795.0786939,
@@ -5114,6 +5110,7 @@
   "nYgUuP552jqWnM3TS6UQfUReEuKpjZJkoCZVyvMpump": 1797670666.540957,
   "C6nP1uQSLRdHXhXvGkeKtCejbTr8N68Cmqsep2z6pump": 1797670788.7270687,
   "7rBgRwajyC9ZCKLu9Nr1jenY2Kz46dSmmaJAvuV2pump": 1797671090.1322205,
-  "Ejz4AtwALFid94MNgepj5oMtiE1igKZqFQgPUQ65pump": 1797671090.1322205
+  "Ejz4AtwALFid94MNgepj5oMtiE1igKZqFQgPUQ65pump": 1797671090.1322205,
+  "GX7guB3Hhmvh5YCD4DwijPh1aP1Wwwy1bwP77DuNpump": 1797671696.934169
  }
 }

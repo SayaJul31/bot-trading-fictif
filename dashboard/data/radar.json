@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:30:00+01:00",
+ "updated": "2026-12-19T21:35:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -30,7 +30,20 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.d.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2026-12-22",
+     "text": "Emploi ADP (US)"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "Inflation PCE novembre (US)"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Compte rendu FOMC"
+    }
+   ],
    "yahoo": null
   },
   {
@@ -356,19 +369,19 @@
    "catalysts": [
     {
      "date": "2026-12-20",
-     "text": "Clôture hebdomadaire (seuil d'invalidation)"
+     "text": "Clôture hebdo (seuil 45 k$)"
     },
     {
      "date": "2026-12-22",
-     "text": "Emploi ADP (US) 14h15 Paris"
+     "text": "Emploi ADP (US)"
     },
     {
      "date": "2026-12-23",
-     "text": "Inflation PCE (US) 14h30 Paris"
+     "text": "Inflation PCE novembre (US)"
     },
     {
      "date": "2026-12-30",
-     "text": "Compte rendu FOMC 20h Paris"
+     "text": "Compte rendu FOMC"
     }
    ],
    "yahoo": null
@@ -533,19 +546,19 @@
    "catalysts": [
     {
      "date": "2026-12-20",
-     "text": "Clôture hebdomadaire (seuil d'invalidation)"
+     "text": "Clôture hebdo (seuil 1 570-1 600 $)"
     },
     {
      "date": "2026-12-22",
-     "text": "Emploi ADP (US) 14h15 Paris"
+     "text": "Emploi ADP (US)"
     },
     {
      "date": "2026-12-23",
-     "text": "Inflation PCE (US) 14h30 Paris"
+     "text": "Inflation PCE novembre (US)"
     },
     {
      "date": "2026-12-30",
-     "text": "Compte rendu FOMC 20h Paris"
+     "text": "Compte rendu FOMC"
     }
    ],
    "yahoo": null
@@ -691,12 +704,25 @@
    "envelope": "Crypto",
    "pocket": "speculatif",
    "sector": "Échange décentralisé / dérivés",
-   "signal": "suivre",
-   "entryZone": "n.d. (pas de dossier)",
-   "entry_lo": null,
-   "entry_hi": null,
-   "invalidation": "n.d.",
-   "catalysts": [],
+   "signal": "etudier",
+   "entryZone": "58–62 $ : moitié basse du range 55–71 $ tenu depuis le 20/11. Entrée en 2-3 fois, ligne ≤ 150 USDT.",
+   "entry_lo": 58,
+   "entry_hi": 62,
+   "invalidation": "Clôture quotidienne sous 54,9 $ (plus bas du 05/12) ou revenus 30 j sous 70 M$.",
+   "catalysts": [
+    {
+     "date": "2026-12-22",
+     "text": "Emploi ADP (US)"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "Inflation PCE novembre (US)"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Compte rendu FOMC"
+    }
+   ],
    "yahoo": null
   },
   {
@@ -1266,7 +1292,20 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": null,
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2026-12-22",
+     "text": "Emploi ADP (US)"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "Inflation PCE novembre (US)"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Compte rendu FOMC"
+    }
+   ],
    "yahoo": null
   },
   {
@@ -1479,11 +1518,11 @@
    "envelope": "Crypto",
    "pocket": "speculatif",
    "sector": "DeFi (rendement)",
-   "signal": "suivre",
+   "signal": "risque",
    "entryZone": null,
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": null,
+   "invalidation": "Thèse dégradée : revenus annualisés divisés par plus de 2 ; réexamen si revenus 30 j > 1 M$.",
    "catalysts": [],
    "yahoo": null
   },
@@ -1648,6 +1687,22 @@
    "yahoo": "000660.KS"
   },
   {
+   "id": "sky",
+   "ticker": "SKY",
+   "name": "Sky (ex-Maker)",
+   "type": "crypto",
+   "envelope": "Crypto",
+   "pocket": "speculatif",
+   "sector": "DeFi (stablecoin / prêt)",
+   "signal": "suivre",
+   "entryZone": "n.d.",
+   "entry_lo": null,
+   "entry_hi": null,
+   "invalidation": "n.d.",
+   "catalysts": [],
+   "yahoo": null
+  },
+  {
    "id": "smh",
    "ticker": "SMH",
    "name": "VanEck Semiconductor UCITS ETF (IE00BMC38736)",
@@ -1716,15 +1771,15 @@
    "catalysts": [
     {
      "date": "2026-12-22",
-     "text": "Emploi ADP (US) 14h15 Paris"
+     "text": "Emploi ADP (US)"
     },
     {
      "date": "2026-12-23",
-     "text": "Inflation PCE (US) 14h30 Paris"
+     "text": "Inflation PCE novembre (US)"
     },
     {
      "date": "2026-12-30",
-     "text": "Compte rendu FOMC 20h Paris"
+     "text": "Compte rendu FOMC"
     }
    ],
    "yahoo": null

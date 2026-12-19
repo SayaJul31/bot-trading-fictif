@@ -29,7 +29,7 @@ ITEM_RE = [
     (re.compile(r"(https?://(?:www\.)?interencheres\.com/[^\s\"'<>?#]*/(?:lot|vente)[^\s\"'<>?#]*)"), "Interencheres", lambda m: m.group(1)),
     (re.compile(r"(https?://(?:www\.)?drouot\.com/[^\s\"'<>?#]*/lot[^\s\"'<>?#]*)"), "Drouot", lambda m: m.group(1)),
 ]
-PRICE_RE = re.compile(r"(\d{1,3}(?:[   .]\d{3})*(?:,\d{1,2})?)\s*(?:EUR|€)|€\s*(\d{1,3}(?:[   .,]\d{3})*(?:[.,]\d{1,2})?)")
+PRICE_RE = re.compile(r"(?<![\d.,])((?:\d{1,3}(?:[ \u00a0\u202f.]\d{3})+|\d+)(?:,\d{1,2})?)\s*(?:EUR|€)|€\s*((?:\d{1,3}(?:[ \u00a0\u202f.,]\d{3})+|\d+)(?:[.,]\d{1,2})?)")
 STOP = ("vous aimerez peut-etre aussi", "vous aimerez peut etre aussi", "recommande pour vous", "recommandations")
 BAD = ("replica", "replique", "imitation", "factice", "boite vide", "boite seule", "coffret vide", "box only", "empty box",
        "pour pieces", "for parts", "hs ", "ne fonctionne pas", "not working", "style cartier", "type cartier", "facon",
@@ -109,7 +109,7 @@ def tab_of(title, search):
         return "stylo"
     if re.search(r" (briquet|lighter|feuerzeug|accendino) ", t):
         return "briquet"
-    if re.search(r" (sac|keepall|valise|bagage|voyage|porte document|sacoche|cabas|trolley|malle|duffle|weekender) ", t):
+    if re.search(r" (sac|sacs|keepall|valise|bagage|voyage|porte document|sacoche|cabas|trolley|malle|duffle|weekender|speedy|neverfull|alma|noe|artois|saint louis|anjou|lady dior|saddle|birkin|kelly|evelyne|garden party|picotin|baguette|peekaboo|puzzle|arco|jodie|cassette|boy|timeless|jackie|dionysus|marmont|cleo|galleria|besace|tote|shopper|bandouliere|handbag|bag|portefeuille|porte cartes|porte carte|porte monnaie|pochette|clutch|wallet|cardholder|trousse|maroquinerie|minaudiere|vide poche cuir) ", t):
         return "bag"
     if re.search(r" (montre|watch|chrono|chronographe|automatique|automatic|quartz|remontage|seamaster|constellation|datejust|submariner|reverso|tank|speedmaster) ", t):
         return "montre"
@@ -190,12 +190,41 @@ def parse_price(s):
         return None
 
 
+def extract_vc(p, search):
+    """Mails Vestiaire Collective : liens de suivi opaques ; on lit marque, type, prix avant chaque « Achetez maintenant »."""
+    toks, out = p.tok, []
+    pics = [src for _, src in p.imgs if "vestiairecollective.com" in src and "/produit/" in src]
+    n, sec = 0, search
+    for i, (txt, href) in enumerate(toks):
+        if i + 1 < len(toks) and re.match(r"^\d+ nouveau", norm(toks[i + 1][0])):
+            sec = txt
+        if not href or norm(txt) != "achetez maintenant" or i < 3:
+            continue
+        price = parse_price(toks[i - 1][0])
+        if price is None:
+            continue
+        brand = toks[i - 3][0].replace("...", "").strip(" .")
+        kind = toks[i - 2][0].replace("...", "").strip(" .")
+        img = pics[n] if n < len(pics) else ""
+        n += 1
+        title = f"{brand} · {kind}".strip(" ·")
+        if any(b in " " + norm(title) + " " for b in BAD):
+            continue
+        pid = re.search(r"/produit/(\d+)", img)
+        out.append({"title": title, "price": price, "ptxt": toks[i - 1][0], "auction": False, "seller": "",
+                    "src": "Vestiaire", "search": sec, "url": href, "img": img,
+                    "key": ("vc" + pid.group(1)) if pid else href})
+    return out
+
+
 def extract(html_body, sender, search):
     p = P()
     try:
         p.feed(html_body)
     except Exception:
         return []
+    if sender == "vestiairecollective":
+        return extract_vc(p, search)
     toks, out, seen = p.tok, [], set()
     pics = {}
     for h, src in p.imgs:
@@ -281,7 +310,7 @@ def run_once():
         typ, d = M.select("INBOX", readonly=True)
         uv = M.response("UIDVALIDITY")[1][0]
         uv = uv.decode() if isinstance(uv, bytes) else str(uv)
-        last = int(st.get("last", 0)) if st.get("uv") == uv and st.get("v") == 2 else 0
+        last = int(st.get("last", 0)) if st.get("uv") == uv and st.get("v") == 3 else 0
         since = time.strftime("%d-%b-%Y", time.gmtime(time.time() - 2 * 86400))
         uids = set()
         for s in SENDERS:
@@ -304,7 +333,7 @@ def run_once():
             except Exception:
                 ts = time.time()
             for it in extract(body_html(msg), sender, search):
-                k = it["url"]
+                k = it.get("key") or it["url"]
                 if k in items:
                     if it.get("img") and not items[k].get("img"):
                         items[k]["img"] = it["img"]
@@ -315,7 +344,7 @@ def run_once():
                 items[k] = it
                 new += 1
             top = max(top, u)
-        st.update(uv=uv, last=top, v=2)
+        st.update(uv=uv, last=top, v=3)
     finally:
         try:
             M.logout()

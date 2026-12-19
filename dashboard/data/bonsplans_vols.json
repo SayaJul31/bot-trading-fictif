@@ -1,20 +1,36 @@
 {
-  "updated": "2026-12-18T20:44:00+01:00",
+  "updated": "2026-12-19T20:43:00+01:00",
   "items": [
     {
       "cat": "vol",
-      "title": "Toulouse → Marrakech (Ryanair)",
-      "price": "110 € A/R pour 2",
-      "detail": "7 → 21 janv. 2027, direct, petit sac seulement (bagage cabine en plus). Environ -68 % vs moyenne 171 €/pers. (Kayak)",
-      "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
+      "title": "Toulouse → Marrakech",
+      "price": "136 € A/R pour 2",
+      "detail": "23→27 janv. 2027, compagnie et bagage non précisés (relevé Voyage Pirate du 12/12, à revérifier)",
+      "url": "https://www.skyscanner.fr/transport/vols/TLS/RAK/20270123/20270127/?adultsv2=2&sortby=cheapest",
       "best": false
     },
     {
       "cat": "vol",
-      "title": "Toulouse → Lisbonne (Ryanair)",
-      "price": "118 € A/R pour 2",
-      "detail": "23 → 30 janv. 2027, direct, petit sac seulement. Habituel 134-273 €/pers. (Momondo)",
-      "url": "https://www.aeroports-voyages.fr/fr/vols/toulouse-lisbonne/TLS-LIS?promo=8110141",
+      "title": "Toulouse → Naples (Ryanair)",
+      "price": "70 € A/R pour 2",
+      "detail": "11→16 janv. 2027, sans bagage cabine a priori (relevé Voyage Pirate du 12/12, à revérifier)",
+      "url": "https://www.skyscanner.fr/transport/vols/TLS/NAP/20270111/20270116/?adultsv2=2&sortby=cheapest",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Barcelone → New York (Avianca)",
+      "price": "488 € A/R pour 2",
+      "detail": "fin janv.→avril 2027, 1 cabine + 1 soute ; + ≈130 € FlixBus A/R pour 2 depuis Toulouse = ≈620 € total",
+      "url": "https://www.fly4free.com/flight-deals/europe/flights-from-spain-to-new-york-e244-4/",
+      "best": true
+    },
+    {
+      "cat": "vol",
+      "title": "Madrid → Lima / Panama / Costa Rica (Avianca)",
+      "price": "780 € A/R pour 2",
+      "detail": "fév.→mai 2027, cabine seulement ; + vol Toulouse–Madrid ≈140–320 € pour 2 = ≈920–1100 € total",
+      "url": "https://www.fly4free.com/flight-deals/europe/flights-from-madrid-to-central-south-america-e390/",
       "best": false
     }
   ]

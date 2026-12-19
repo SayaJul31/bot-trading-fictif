@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:30:00+01:00",
+ "updated": "2026-12-19T21:35:00+01:00",
  "events": [
   {
    "sym": "BTC",
@@ -28,10 +28,6 @@
  ],
  "trending": [
   {
-   "sym": "BTC",
-   "narrative": "Layer 1"
-  },
-  {
    "sym": "ETH",
    "narrative": "Layer 1"
   },
@@ -41,15 +37,19 @@
   },
   {
    "sym": "XRP",
-   "narrative": "SEC/CFTC Digital Commodities"
+   "narrative": "US Strategic Crypto Reserve"
   },
   {
-   "sym": "DEXE",
-   "narrative": "Asset Management"
+   "sym": "LINK",
+   "narrative": "Bitcoin Ecosystem"
   },
   {
-   "sym": "NMR",
-   "narrative": "Asset Management"
+   "sym": "SKY",
+   "narrative": "Bitcoin Ecosystem"
+  },
+  {
+   "sym": "XRP",
+   "narrative": "SEC/CFTC Token Taxonomy"
   }
  ],
  "raises": [

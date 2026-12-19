@@ -170,6 +170,10 @@ def buy(form):
 def card():
     p = plan()
     by = p["by"]
+    try:
+        record(p)
+    except Exception:
+        pass
     body = f'<div class=line style="font-size:17px"><b>{p["title"]}</b></div><div class=line>{esc(p["txt"])}</div>'
     if p["why"]:
         body += f'<div class=sub>Pourquoi : {esc(" · ".join(p["why"]))}</div>'
@@ -194,7 +198,101 @@ def card():
     body += (f'<div class=sub style="margin-top:8px">Budget du mois : <b>{p["spent"]:.0f} $</b> dépensés sur {MONTH} $ · reste <b>{p["left"]:.0f} $</b></div>'
              f'<div class=bar style="margin-top:4px"><i style="width:{pct:.0f}%;background:#2fd08a"></i></div>'
              '<div class=sub style="margin-top:6px">Achats en tranches de 50 $ (Bitcoin 50 %, Ethereum 30 %, Solana 20 %). Ajoute tes achats dans Portefeuille pour que le budget se mette à jour. Information, pas un conseil.</div>')
+    try:
+        body += hist_html(by)
+    except Exception:
+        pass
     return body, p["lv"]
+
+
+# ---------- historique des propositions ----------
+HIST = os.path.join(DATA, "plan_hist.json")
+CG = {"BTC": "bitcoin", "ETH": "ethereum", "SOL": "solana"}
+# propositions passées retrouvées dans les e-mails d'alerte (prix complétés automatiquement)
+SEED = {"2026-12-12": (3, [("BTC", 110), ("ETH", 70), ("SOL", 45)]),
+        **{f"2026-12-{d}": (3, [("BTC", 125), ("ETH", 75), ("SOL", 50)]) for d in range(13, 19)},
+        "2026-12-19": (3, [("BTC", 125), ("ETH", 75), ("SOL", 50)])}
+
+
+def hist_load():
+    try:
+        return json.load(open(HIST))
+    except Exception:
+        return {}
+
+
+def hist_save(h):
+    try:
+        os.makedirs(DATA, exist_ok=True)
+        keep = dict(sorted(h.items())[-120:])
+        json.dump(keep, open(HIST, "w"))
+    except Exception:
+        pass
+
+
+def record(p):
+    """Note la proposition du jour (montants et prix du moment) et l'opportunité affichée."""
+    h = hist_load()
+    for d, (lv, its) in SEED.items():
+        h.setdefault(d, {"lv": lv, "items": [[s, a, None] for s, a in its], "opp": []})
+    day = datetime.date.today().isoformat()
+    by = p["by"]
+    px = lambda s: (by.get(s) or {}).get("p")
+    e = h.setdefault(day, {"lv": 0, "items": [], "opp": []})
+    if p["split"] and (not e.get("items") or p["lv"] > e.get("lv", 0)):
+        e["lv"], e["items"] = p["lv"], [[s, a, px(s)] for s, a in p["split"]]
+    if p.get("opp"):
+        s = p["opp"][0]
+        if s not in [o[0] for o in e.get("opp", [])]:
+            e.setdefault("opp", []).append([s, p["opp"][1], px(s)])
+    if not e.get("items") and not e.get("opp"):
+        h.pop(day, None)
+    hist_save(h)
+
+
+def fill_prices(maxn=6):
+    """Complète le prix d'époque des propositions retrouvées (cours de clôture CoinGecko du jour)."""
+    import urllib.request
+    h, n = hist_load(), 0
+    for d, e in h.items():
+        for it in e.get("items", []) + e.get("opp", []):
+            if it[2] is None and it[0] in CG and n < maxn:
+                n += 1
+                try:
+                    dd = datetime.date.fromisoformat(d).strftime("%d-%m-%Y")
+                    u = f"https://api.coingecko.com/api/v3/coins/{CG[it[0]]}/history?date={dd}&localization=false"
+                    r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=15)
+                    it[2] = json.loads(r.read().decode())["market_data"]["current_price"]["usd"]
+                    time.sleep(3)
+                except Exception:
+                    pass
+    if n:
+        hist_save(h)
+
+
+def hist_html(by):
+    h = hist_load()
+    if not h:
+        return ""
+    def row(s, a, p0):
+        now = (by.get(s) or {}).get("p")
+        ch = ""
+        if p0 and now:
+            v = (now / p0 - 1) * 100
+            ch = f' <b style="color:{"#2fd08a" if v >= 0 else "#ff6b6b"}">{v:+.1f} %</b>'.replace(".", ",")
+        then = movers._px(p0) if p0 else "prix en cours de calcul"
+        return (f'<div class=kv><span><b>{esc(s)}</b> {a}\u00a0$ <span class=sub>à {then}'
+                + (f' → {movers._px(now)}' if now else "") + f'</span>{ch}</span></div>')
+    out = ""
+    for d in sorted(h, reverse=True)[:30]:
+        e = h[d]
+        tot = sum(a for _, a, _ in e.get("items", []))
+        lab = {1: "🟡", 2: "🟢", 3: "🔥"}.get(e.get("lv"), "⚪")
+        out += f'<div class=sub style="margin-top:8px"><b>{datetime.date.fromisoformat(d).strftime("%d/%m")}</b> {lab} ' + (f"{tot} $ proposés" if tot else "") + "</div>"
+        out += "".join(row(*it) for it in e.get("items", []))
+        out += "".join(row(o[0], o[1], o[2]).replace("<b>", "<b>🎯 ", 1) for o in e.get("opp", []))
+    return ('<details style="margin-top:10px"><summary class=sub style="cursor:pointer">📜 Historique des propositions (prix proposé → prix actuel)</summary>'
+            + out + '<div class=sub style="margin-top:6px">Avant le 19/12, les opportunités 🎯 n' + chr(39) + 'étaient pas enregistrées. Information, pas un conseil.</div></details>')
 
 
 # ---------- alertes ----------
@@ -238,6 +336,11 @@ def check_once():
     day = datetime.date.today().isoformat()
     p = plan()
     by = p["by"]
+    try:
+        record(p)
+        fill_prices()
+    except Exception:
+        pass
     if p["lv"] >= 2:
         lines = [p["txt"]] + [f"🛒 {s} : {a} $" for s, a in p["split"]] + [f'Budget restant du mois : {p["left"]:.0f} $']
         _alert(f"{day}:lv{p['lv']}", "🟢 DCA : moment de renforcer" if p["lv"] == 2 else "🔥 DCA : chute rare", lines, sent)

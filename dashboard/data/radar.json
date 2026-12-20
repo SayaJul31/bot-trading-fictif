@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:35:00+01:00",
+ "updated": "2026-12-20T21:40:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -368,16 +368,12 @@
    "invalidation": "Clôture hebdo sous 45 k$ = poursuite vers 39,6 k$ (niveau technique cité par Decrypt).",
    "catalysts": [
     {
-     "date": "2026-12-20",
-     "text": "Clôture hebdo (seuil 45 k$)"
-    },
-    {
      "date": "2026-12-22",
      "text": "Emploi ADP (US)"
     },
     {
      "date": "2026-12-23",
-     "text": "Inflation PCE novembre (US)"
+     "text": "Inflation PCE + PIB T3 (US)"
     },
     {
      "date": "2026-12-30",
@@ -545,16 +541,12 @@
    "invalidation": "Clôture hebdo sous ≈1 570 $ (plus bas annuel) = nouveau plus bas 2026.",
    "catalysts": [
     {
-     "date": "2026-12-20",
-     "text": "Clôture hebdo (seuil 1 570-1 600 $)"
-    },
-    {
      "date": "2026-12-22",
      "text": "Emploi ADP (US)"
     },
     {
      "date": "2026-12-23",
-     "text": "Inflation PCE novembre (US)"
+     "text": "Inflation PCE + PIB T3 (US)"
     },
     {
      "date": "2026-12-30",
@@ -716,7 +708,7 @@
     },
     {
      "date": "2026-12-23",
-     "text": "Inflation PCE novembre (US)"
+     "text": "Inflation PCE + PIB T3 (US)"
     },
     {
      "date": "2026-12-30",
@@ -1775,7 +1767,7 @@
     },
     {
      "date": "2026-12-23",
-     "text": "Inflation PCE novembre (US)"
+     "text": "Inflation PCE + PIB T3 (US)"
     },
     {
      "date": "2026-12-30",
@@ -1971,7 +1963,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Seuil 0,86 $ cassé le 04-05/12 ; prochain repère : retour au-dessus de 0,86 $ en clôture hebdo.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "RLUSD reconnu par la DFSA de Dubaï"
+    }
+   ],
    "yahoo": null
   },
   {
@@ -1987,7 +1984,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.d.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-03-31",
+     "text": "Hard fork Zero, puis vote fee switch"
+    }
+   ],
    "yahoo": null
   }
  ]

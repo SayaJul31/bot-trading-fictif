@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:35:00+01:00",
+ "updated": "2026-12-20T21:40:00+01:00",
  "events": [
   {
    "sym": "BTC",
@@ -29,27 +29,27 @@
  "trending": [
   {
    "sym": "ETH",
-   "narrative": "Layer 1"
-  },
-  {
-   "sym": "BNB",
-   "narrative": "Layer 1"
-  },
-  {
-   "sym": "XRP",
-   "narrative": "US Strategic Crypto Reserve"
+   "narrative": "Ethereum Ecosystem"
   },
   {
    "sym": "LINK",
-   "narrative": "Bitcoin Ecosystem"
+   "narrative": "Ethereum Ecosystem"
   },
   {
-   "sym": "SKY",
-   "narrative": "Bitcoin Ecosystem"
+   "sym": "BNB",
+   "narrative": "BNB Chain Ecosystem"
   },
   {
    "sym": "XRP",
    "narrative": "SEC/CFTC Token Taxonomy"
+  },
+  {
+   "sym": "SOL",
+   "narrative": "SEC/CFTC Token Taxonomy"
+  },
+  {
+   "sym": "SKY",
+   "narrative": "Bitcoin Ecosystem"
   }
  ],
  "raises": [

@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-20 01:30",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-20 01:32",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-20 01:35",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-20 01:37",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
    "day": "2026-12-20 01:41",
    "equity": 897.95,
    "reserve": 0.61,
@@ -3001,6 +2977,30 @@
    "equity": 897.95,
    "reserve": 0.61,
    "positions": 0
+  },
+  {
+   "day": "2026-12-20 22:37",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-20 22:39",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-20 22:42",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-20 22:44",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3078,7 +3078,6 @@
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797613286.4640524,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797685888.1824048,
-  "7ZyYXGe5UNdzbGoTb6w1o4YDwYeQEEq7fgswpqG9Rc39": 1797201335.5610788,
   "4UaMimRxbL3fRemehteyBNYDyCbHsA5aUR8U4UxWFhYx": 1797202244.8439152,
   "2uwmVmbwKVqS92avfESFKprfLGqekDX5jazWxvd2VGFx": 1797202244.8439152,
   "2nG3JgtwhbF5mQXVXHxbuXjauDC8ygqroN4SHUnF9Mby": 1797202244.8439152,
@@ -5475,7 +5474,22 @@
   "r2Z2VGeERXqCkx8XfSVsyZs6mYPWKujUNLa3STgXink": 1797805342.062705,
   "sky6p8FdqkAP1MxMaUfdXxoNwKUXUtBQXeP7JtZLD8U": 1797805646.9351406,
   "HyUDT572LFthvcDogkwsi22oKn4drToRcxEcb6LQpump": 1797805949.2467315,
-  "3VzLxCsjAaq6Vr2fgR4uWdzd29th28vaNWRXxJu3pump": 1797805949.2467315
+  "3VzLxCsjAaq6Vr2fgR4uWdzd29th28vaNWRXxJu3pump": 1797805949.2467315,
+  "Fm83TBahN7AxUftNQDKegf7kHG7v42TWPJXsuBo6pump": 1797806254.7553482,
+  "BkhLv5xLuNAnFC6rgMwhPycYaLN6Bo37u4DCDRz4pump": 1797806254.7553482,
+  "3wR2iVL2YSYVVJekZpGLGigRxXcrQrTaUqAV8JDDpump": 1797806254.7553482,
+  "4x9By6sH8hAAeYoZnfLxWwYL1F1n8h6tJP92pCVBpump": 1797806254.7553482,
+  "FBCz4gPDJQ6kcjCoytAf1qCyrnBSbuQrC4MuF8M6pump": 1797806254.7553482,
+  "9w6Uba5bZ7KPagEQ2sARbTh7Ws3L9ep63sxR6ztSpump": 1797806254.7553482,
+  "J2ku4SvfMvfKQBWYKyncz8jdfefi7ZjHzsUJCCstpump": 1797806254.7553482,
+  "HyABjEw2HjCP2hBusdKLfyUZmzHFpRfNob8gQQwRpump": 1797806254.7553482,
+  "Hmzupiqar3xhiKoSE2p3TXBaNt71TWwALFx8i7Tppump": 1797806254.7553482,
+  "CHkqZfqeiYpHJrvzam2JwFmNdbnV2HZq48CQXzdrpump": 1797806254.7553482,
+  "ChnNTfU9YtnT9mrke64Wp2SsuPNFsThgNykB6uYkpump": 1797806254.7553482,
+  "7uqZgxeetDbgP3Q4W7yRFiFzCYczEnDjezG5Vkm7pump": 1797806254.7553482,
+  "2vvVD7FDFRuGANmQgKGocKJJKVvMB98Y8mxGY8Xqpump": 1797806254.7553482,
+  "A5pKsgdzuUbg1N23wETQg5ABVUF1ZyNjQv1rgQqxpump": 1797806254.7553482,
+  "7sgfQkAsHLsedZfxmASGGntzUUEhuAQaqUSz33e2czEu": 1797806254.7553482
  },
  "reserve": 0.6127884506672565
 }

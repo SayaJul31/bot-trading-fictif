@@ -1,37 +1,61 @@
 {
-  "updated": "2026-12-19T20:43:00+01:00",
-  "items": [
-    {
-      "cat": "vol",
-      "title": "Toulouse → Marrakech",
-      "price": "136 € A/R pour 2",
-      "detail": "23→27 janv. 2027, compagnie et bagage non précisés (relevé Voyage Pirate du 12/12, à revérifier)",
-      "url": "https://www.skyscanner.fr/transport/vols/TLS/RAK/20270123/20270127/?adultsv2=2&sortby=cheapest",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Toulouse → Naples (Ryanair)",
-      "price": "70 € A/R pour 2",
-      "detail": "11→16 janv. 2027, sans bagage cabine a priori (relevé Voyage Pirate du 12/12, à revérifier)",
-      "url": "https://www.skyscanner.fr/transport/vols/TLS/NAP/20270111/20270116/?adultsv2=2&sortby=cheapest",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Barcelone → New York (Avianca)",
-      "price": "488 € A/R pour 2",
-      "detail": "fin janv.→avril 2027, 1 cabine + 1 soute ; + ≈130 € FlixBus A/R pour 2 depuis Toulouse = ≈620 € total",
-      "url": "https://www.fly4free.com/flight-deals/europe/flights-from-spain-to-new-york-e244-4/",
-      "best": true
-    },
-    {
-      "cat": "vol",
-      "title": "Madrid → Lima / Panama / Costa Rica (Avianca)",
-      "price": "780 € A/R pour 2",
-      "detail": "fév.→mai 2027, cabine seulement ; + vol Toulouse–Madrid ≈140–320 € pour 2 = ≈920–1100 € total",
-      "url": "https://www.fly4free.com/flight-deals/europe/flights-from-madrid-to-central-south-america-e390/",
-      "best": false
-    }
-  ]
+ "updated": "2026-12-20T20:43:00+01:00",
+ "items": [
+  {
+   "cat": "vol",
+   "title": "Toulouse → Marrakech (Ryanair)",
+   "price": "118 € A/R pour 2",
+   "detail": "6–13 janv. 2027, direct, petit sac seul. Moyenne 171 €/pers (−65 %)",
+   "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
+   "best": true
+  },
+  {
+   "cat": "vol",
+   "title": "Toulouse → Fès (Ryanair)",
+   "price": "122 € A/R pour 2",
+   "detail": "25–31 janv. 2027, direct, petit sac seul. Moyenne 167 €/pers",
+   "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
+   "best": false
+  },
+  {
+   "cat": "vol",
+   "title": "Toulouse → Rabat (Ryanair)",
+   "price": "128 € A/R pour 2",
+   "detail": "25–31 janv. 2027, direct, petit sac seul. Moyenne 169 €/pers",
+   "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
+   "best": false
+  },
+  {
+   "cat": "vol",
+   "title": "Toulouse → Luxembourg (Volotea)",
+   "price": "116 € A/R pour 2",
+   "detail": "28 mars–4 avr. 2027, direct, petit sac seul (valise cabine en plus). Habituel 155 €/pers",
+   "url": "https://www.vollarie.com/fr/bons-plans/4c605943ea67",
+   "best": false
+  },
+  {
+   "cat": "vol",
+   "title": "Paris → Toronto (Aer Lingus)",
+   "price": "644 € A/R pour 2",
+   "detail": "Départs 14–22 févr. 2027, bagage non précisé. Ouigo TLS–Paris dès 76 € A/R pour 2 (≈5 h) → total ≈720 €. Moyenne 658 €/pers",
+   "url": "https://www.vollarie.com/fr/bons-plans/8551567ff6c5",
+   "best": true
+  },
+  {
+   "cat": "vol",
+   "title": "Paris → New York (JetBlue)",
+   "price": "866 € A/R pour 2",
+   "detail": "29 janv.–15 févr. 2027, bagage non précisé. Ouigo dès 76 € pour 2 → total ≈942 €",
+   "url": "https://www.vollarie.com/fr/bons-plans/515dba51d69b",
+   "best": false
+  },
+  {
+   "cat": "vol",
+   "title": "Paris → Bombay",
+   "price": "890 € A/R pour 2",
+   "detail": "15–22 mars 2027, compagnie et bagage non précisés. Ouigo dès 76 € pour 2 → total ≈966 €. Moyenne Asie 634 €/pers",
+   "url": "https://www.vollarie.com/fr/bons-plans/3df1fa72259f",
+   "best": false
+  }
+ ]
 }

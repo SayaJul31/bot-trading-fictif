@@ -453,3 +453,4 @@ date_utc,action,strategie,crypto,valeur,detail
 2026-12-20 03:12:15,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.44, ""tendance"": -0.48, ""btc_15m"": -0.77, ""btc_1h"": -1.2, ""acheteurs_1h"": 0.403, ""liquidations_x"": 10.7}"
 2026-12-20 08:02:18,REGIME,,,consolidation,"{""vol_ratio"": 0.78, ""tendance"": 0.06, ""btc_15m"": -0.1, ""btc_1h"": 0.17, ""acheteurs_1h"": 0.477, ""liquidations_x"": 0.4}"
 2026-12-20 10:51:08,REGIME,,,indecis,"{""vol_ratio"": 0.98, ""tendance"": -0.16, ""btc_15m"": 0.11, ""btc_1h"": -0.24, ""acheteurs_1h"": 0.61, ""liquidations_x"": 0.4}"
+2026-12-20 11:17:01,REGIME,,,accumulation_potentielle,"{""vol_ratio"": 1.08, ""tendance"": -0.12, ""btc_15m"": 0.15, ""btc_1h"": 0.09, ""acheteurs_1h"": 0.559, ""liquidations_x"": 0}"

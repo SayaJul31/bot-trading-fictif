@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-20 01:51",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-20 01:53",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-20 01:56",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-20 01:58",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
    "day": "2026-12-20 02:01",
    "equity": 897.95,
    "reserve": 0.61,
@@ -3001,6 +2977,30 @@
    "equity": 897.95,
    "reserve": 0.61,
    "positions": 0
+  },
+  {
+   "day": "2026-12-20 22:57",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-20 22:59",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-20 23:02",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-20 23:04",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3078,7 +3078,6 @@
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797613286.4640524,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797685888.1824048,
-  "Fd2UyMoRrP4McB2f5SUHuhC1oHrMFrjoLi8iSE3Fpump": 1797202550.1570842,
   "QVjUFxgy8tNAiKyfEGZmFy2PPiMUpJWmCpjobMGpump": 1797203157.866099,
   "9zL51U7f4QuE5NpQVdSVMfkLfvyKtHvUTFGFKbnEpump": 1797203279.1602528,
   "318ceNhpGnZfjLMu1GvhmL1SjTYdLGHQvBj6jRMppump": 1797203764.7269056,
@@ -5482,7 +5481,9 @@
   "2vibLrRv7aaxScqunbLyxeAycQ9fQ6SKSvSiCkWkpump": 1797806861.967253,
   "AsAV4k8WwAYw41FqKEEMR5xrv1cVJ3bURy4Aoz4zTxWA": 1797806861.967253,
   "8ysmkti5zQbEQrFxgXHYXeVNXP83uG7Azbg4BLGtpump": 1797807165.4697049,
-  "GKa5rhYpCPY94M65pF6fEbZizKUMS1xDmczSJBMYztrd": 1797807287.1525211
+  "GKa5rhYpCPY94M65pF6fEbZizKUMS1xDmczSJBMYztrd": 1797807287.1525211,
+  "7jxFeDLDTZT2eeeDmPQEFYk6dSMYVjfKJXgVWX7epump": 1797807470.1589212,
+  "6nQYgYb1c47FXzD96VEE2As2rTuHGS83U1vb37z2BkdZ": 1797807470.1589212
  },
  "reserve": 0.6127884506672565
 }

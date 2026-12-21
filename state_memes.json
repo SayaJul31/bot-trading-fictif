@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-20 04:02",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-20 04:04",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-20 04:07",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-20 04:09",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
    "day": "2026-12-20 04:13",
    "equity": 806.89,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2026-12-21 01:06",
    "equity": 806.89,
    "positions": 0
+  },
+  {
+   "day": "2026-12-21 01:09",
+   "equity": 806.89,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-21 01:11",
+   "equity": 806.89,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-21 01:14",
+   "equity": 806.89,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-21 01:16",
+   "equity": 806.89,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2669,7 +2669,6 @@
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797613285.838847,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797685887.5542715,
-  "379AiqNfWhbzR62rFAZd88At1Q6A48moPoBmBkYHpump": 1797210917.436415,
   "4xJnGpHaPq16QBLDRFPtyncB1W463roemDGMWyW3pump": 1797211193.0307744,
   "FgQTDm1BcDRcbF2CCRyoKeuXbFas9qnkhTFmCEFjpump": 1797211372.7322078,
   "52ArHnmeDemeMe1W2Kfy379xAGvMAZ2EHaLbCG9XJPGN": 1797212284.0714521,
@@ -5072,6 +5071,14 @@
   "DHNZ7NKQbrW1gxpiaxBYWovJA1uZjp6pyFWeAaSEpump": 1797813225.933162,
   "9H8iVVQycrmhMRQTFie6ZrdUgid8iye7Z78pJrn8pump": 1797813831.831793,
   "5TS8b4q7WrTJMUPLZFSGXz4MnAVY5PxHYWFYDsu8pump": 1797813953.5339098,
-  "HjdYCN1NYDuBUEox9XkBqQYLc9kMdiyYM9uqfyeHpump": 1797814438.0331328
+  "HjdYCN1NYDuBUEox9XkBqQYLc9kMdiyYM9uqfyeHpump": 1797814438.0331328,
+  "9aSX8tBNHQguGzKkDCdhKrG87bdZuUTqARELFFRkpump": 1797815349.5349402,
+  "DmtRfrHEAqBym12wwJHTNeDdUXrACzKfGMcNTEdZpump": 1797815471.0362835,
+  "3LJLguPBFNzjwEQ93cp186LRDZpuaejFPWqBBaF4fvzX": 1797815471.0362835,
+  "5zPCKiiSVtQ2MPUvVUt85V5bc5Qgj81zrGJdmDgshsZF": 1797815471.0362835,
+  "4KmpbWHsQuMwj5T3XQeiNgpackMp8FjHaMYtYDUcvQTK": 1797815471.0362835,
+  "BHHefpk8TGyUYbtSrPNw3SrvqjmrLiYwXDb9H1D4EERu": 1797815471.0362835,
+  "295BT92Rigercw9FLGFfxGyun6srx3p66x9M5oEBpump": 1797815650.4346776,
+  "Er9NvZiLxsS2AHp15esdGd6s7Mbf2Tut9sBWm4AEpump": 1797815650.4346776
  }
 }

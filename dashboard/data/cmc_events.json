@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:40:00+01:00",
+ "updated": "2026-12-21T21:30:00+01:00",
  "events": [
   {
    "sym": "BTC",
@@ -13,7 +13,7 @@
    "sym": "BTC",
    "date": "2026-12-23",
    "kind": "autre",
-   "title": "Inflation PCE de novembre (US), 13h30 UTC, consensus sous-jacent 0,2 % m/m",
+   "title": "Inflation PCE sous-jacente de novembre (US), 13h30 UTC, consensus 0,2 % m/m",
    "source": "CoinMarketCap",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
@@ -28,28 +28,28 @@
  ],
  "trending": [
   {
-   "sym": "ETH",
-   "narrative": "Ethereum Ecosystem"
+   "sym": "BTC",
+   "narrative": "Layer 1"
   },
   {
-   "sym": "LINK",
-   "narrative": "Ethereum Ecosystem"
+   "sym": "ETH",
+   "narrative": "Layer 1"
   },
   {
    "sym": "BNB",
-   "narrative": "BNB Chain Ecosystem"
+   "narrative": "Binance Ecosystem"
   },
   {
    "sym": "XRP",
-   "narrative": "SEC/CFTC Token Taxonomy"
+   "narrative": "US Strategic Crypto Reserve"
   },
   {
    "sym": "SOL",
    "narrative": "SEC/CFTC Token Taxonomy"
   },
   {
-   "sym": "SKY",
-   "narrative": "Bitcoin Ecosystem"
+   "sym": "HYPE",
+   "narrative": "Layer 1"
   }
  ],
  "raises": [

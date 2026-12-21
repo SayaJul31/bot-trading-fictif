@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:40:00+01:00",
+ "updated": "2026-12-21T21:30:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -199,10 +199,6 @@
    "invalidation": "Clôture durable sous 83 $ (prix d'IPO) = signal de demande insuffisante.",
    "catalysts": [
     {
-     "date": "2026-12-21",
-     "text": "Entrée au Nasdaq-100 avant l'ouverture du lun. 21/12"
-    },
-    {
      "date": "2027-01-19",
      "text": "Nouvelle levée de blocage (353 M d'actions)"
     }
@@ -329,11 +325,11 @@
    "envelope": "CTO",
    "pocket": "coeur",
    "sector": "Semi-conducteurs / IA",
-   "signal": "etudier",
-   "entryZone": "322–336 $ : comblement partiel du gap post-résultats du 11/12 (clôture de la veille 322,66 $). Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités).",
-   "entry_lo": 322.0,
-   "entry_hi": 336.0,
-   "invalidation": "Clôture sous 300 $ (gap post-résultats entièrement effacé) ou information défavorable sur les 50 Md$ de garanties de location de calcul. Déclencheur : repli dans la zone avec clôture au-dessus de 322 $. Favorable : retour vers 400 $ si la dynamique IA guidée (26 Md$ au T1) se confirme ; défavorable : retour vers le plus bas 52 sem. de 278 $.",
+   "signal": "suivre",
+   "entryZone": "Pas de zone active (signal « suivre »). Ancienne zone 322–336 $ caduque.",
+   "entry_lo": null,
+   "entry_hi": null,
+   "invalidation": "Retour en « étudier » seulement si Broadcom chiffre son engagement OpenAI et que le total des garanties reste maîtrisé.",
    "catalysts": [],
    "yahoo": "AVGO"
   },
@@ -1857,11 +1853,11 @@
    "envelope": "CTO",
    "pocket": "coeur",
    "sector": "Fonderie semi-conducteurs",
-   "signal": "suivre",
-   "entryZone": "350–380 $ : appui de la clôture du 05/11 (353,10 $). Entrée en 2–3 fois, ligne ≤ 500 $.",
+   "signal": "etudier",
+   "entryZone": "350–370 $ : appui de la clôture du 05/11 (353,10 $) jusqu'au-dessus de la clôture du 18/12 (355,06 $). Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités, poche coeur, CTO).",
    "entry_lo": 350.0,
-   "entry_hi": 380.0,
-   "invalidation": "Clôture sous 350 $ ou CA mensuel nettement sous le rythme du guide T4 (~17,4 Md$/mois). Déclencheur : CA d'octobre ≥ rythme du guide et tenue de 353 $.",
+   "entry_hi": 370.0,
+   "invalidation": "Clôture sous 330 $ (clôture du 11/12) ou CA de décembre (≈10/01) nettement sous le rythme du guide T4 (≈17,4 Md$/mois), ou mesure de la loi export visant directement TSMC.",
    "catalysts": [
     {
      "date": "2027-01-14",

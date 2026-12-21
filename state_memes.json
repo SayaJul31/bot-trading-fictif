@@ -4,7 +4,7 @@
   "9MX6LvQ3QSc7e7k1jNGg7xVzmhjoqTWTVVVndUNjpump": {
    "sym": "YOKAI",
    "entry": 0.000355762,
-   "last": 0.000292,
+   "last": 0.0002477,
    "peak": 0.0004182,
    "cost": 40.3443745989741,
    "t": 1797890444.8403814,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-21 02:09",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 02:11",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 02:14",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 02:16",
-   "equity": 806.89,
-   "positions": 0
-  },
   {
    "day": "2026-12-21 02:19",
    "equity": 806.89,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-21 23:22",
    "equity": 799.66,
    "positions": 1
+  },
+  {
+   "day": "2026-12-21 23:26",
+   "equity": 799.06,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-21 23:28",
+   "equity": 798.69,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-21 23:31",
+   "equity": 799.83,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-21 23:33",
+   "equity": 794.63,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2687,11 +2687,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797872516.8370872,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797872516.8370872,
   "H44QVLABu1xJjfXMUvzTR5xCKwTwxERGjk1165Jfpump": 1797335009.5339196,
-  "wK197tdEUyZAvpiogkpNRDP5VSrqKpHnLqrYbn2pump": 1797290630.1294577,
-  "3uQYkZWe74R7EpB1xqALksmuZ8YMcv8xEXnibhdqpump": 1797290630.1294577,
-  "oQZM44fUc32JX2Mxv9wQKc22ndu1Ak2AhZ8zF1ipump": 1797290932.155184,
-  "6wJBzDYoe7Pxw2DaupFou4XFMUmnHAaRAzVXiy93pump": 1797291053.733025,
-  "9oCkeMpqiHdaJDuqeoNGvcDy4H9P1YNJEARyL2ybaiVE": 1797291053.733025,
   "HWAZ8ny55YTUpwWCKWUZd4V8QbemXQPWS4vPFT3Upump": 1797291360.0340676,
   "8Rx4Pi7fj3rgpXWkzAUWWAWAU5L76o7eN2VJ3pMYpump": 1797291360.0340676,
   "85nUHki2qHfWfj1NHcyDoxDEu8odrYnJXDBMacN9XxS6": 1797291846.3352506,
@@ -5048,6 +5043,8 @@
   "8VmwMsaeeb7Dm3vrSQCvXW15DKzDPN1ESDUf3NjPpump": 1797894751.1393754,
   "AfterL9UDAJLxsZf343zSQnQsL9B4Ld9reMdqwHDHwvR": 1797895248.8314402,
   "2sE8B58QydNwwNYPKf5xRepgBZhZMtFiWJndFsL7yjJT": 1797895248.8314402,
-  "ETqr8344WGCjYUXn4Zcu9GwsLJCPgjj4tRywuqU3mfun": 1797895370.634183
+  "ETqr8344WGCjYUXn4Zcu9GwsLJCPgjj4tRywuqU3mfun": 1797895370.634183,
+  "8th2zQafLRm6nF3GDBVN8xpJnL1q69uj4hhLyf9Lpump": 1797895690.3685942,
+  "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": 1797895868.6356158
  }
 }

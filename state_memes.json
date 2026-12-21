@@ -1,37 +1,7 @@
 {
- "cash": 766.5431173805079,
- "pos": {
-  "9MX6LvQ3QSc7e7k1jNGg7xVzmhjoqTWTVVVndUNjpump": {
-   "sym": "YOKAI",
-   "entry": 0.000355762,
-   "last": 0.0002477,
-   "peak": 0.0004182,
-   "cost": 40.3443745989741,
-   "t": 1797890444.8403814,
-   "url": "https://dexscreener.com/solana/bwt31eqtpzkswjwtyegdgbayjyodvj6ynasu5vewqwvs"
-  }
- },
+ "cash": 785.861291558217,
+ "pos": {},
  "history": [
-  {
-   "day": "2026-12-21 02:19",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 02:21",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 02:24",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 02:26",
-   "equity": 806.89,
-   "positions": 0
-  },
   {
    "day": "2026-12-21 02:30",
    "equity": 806.89,
@@ -2511,6 +2481,26 @@
    "day": "2026-12-21 23:33",
    "equity": 794.63,
    "positions": 1
+  },
+  {
+   "day": "2026-12-21 23:36",
+   "equity": 790.77,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-21 23:38",
+   "equity": 791.42,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-21 23:41",
+   "equity": 785.86,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-21 23:43",
+   "equity": 785.86,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2681,14 +2671,19 @@
    "sym": "YOKAI",
    "price": 0.000355762,
    "amount": 40.34
+  },
+  {
+   "day": "2026-12-21 23:41",
+   "side": "VENTE",
+   "sym": "YOKAI",
+   "pnl": -0.5212,
+   "why": "stop -50 %"
   }
  ],
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797872516.8370872,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797872516.8370872,
   "H44QVLABu1xJjfXMUvzTR5xCKwTwxERGjk1165Jfpump": 1797335009.5339196,
-  "HWAZ8ny55YTUpwWCKWUZd4V8QbemXQPWS4vPFT3Upump": 1797291360.0340676,
-  "8Rx4Pi7fj3rgpXWkzAUWWAWAU5L76o7eN2VJ3pMYpump": 1797291360.0340676,
   "85nUHki2qHfWfj1NHcyDoxDEu8odrYnJXDBMacN9XxS6": 1797291846.3352506,
   "DTpb42Q9HCnYwWMm1eoEE2CV3BgMD5DpkkSjhWw6pump": 1797292147.8293507,
   "7MvjjJRL5GyLMJorYhEvyjXxbXcRzEXtpn9QL7gspump": 1797292147.8293507,
@@ -5045,6 +5040,11 @@
   "2sE8B58QydNwwNYPKf5xRepgBZhZMtFiWJndFsL7yjJT": 1797895248.8314402,
   "ETqr8344WGCjYUXn4Zcu9GwsLJCPgjj4tRywuqU3mfun": 1797895370.634183,
   "8th2zQafLRm6nF3GDBVN8xpJnL1q69uj4hhLyf9Lpump": 1797895690.3685942,
-  "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": 1797895868.6356158
+  "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": 1797895868.6356158,
+  "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797896172.6377602,
+  "AKVZgv2ydt4Bv2rZC99chooU5ANXdsJuQSVkFTSMWTaG": 1797896172.6377602,
+  "JDkWkWcV4okLg7ehyawDgA8js9hatz1EoW5EkKrUpump": 1797896172.6377602,
+  "GTtQsw94MzAX8s7Ta95CRQ5odhYfEhKJA3P9iMf7Nhpw": 1797896172.6377602,
+  "FzBbH3vHPJrMJgKNQK9T5dDUBjoex8GHgGsWMFijpump": 1797896596.0356765
  }
 }

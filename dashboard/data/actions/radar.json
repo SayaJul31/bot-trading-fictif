@@ -1,20 +1,12 @@
 {
- "updated": "2026-12-20T21:40:00+01:00",
+ "updated": "2026-12-21T21:30:00+01:00",
  "actions": [
-  {
-   "id": "radar-avgo",
-   "type": "radar",
-   "prio": "normale",
-   "title": "Étudier le dossier AVGO",
-   "detail": "Zone 322–336 $ (comblement partiel du gap du 11/12), à envisager seulement sur repli dans la zone avec clôture au-dessus de 322 $. Invalidation : clôture sous 300 $.",
-   "due": null
-  },
   {
    "id": "radar-dell",
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier DELL",
-   "detail": "Zone 297–317 $, à envisager après deux clôtures au-dessus de 297 $ et une réponse de Dell/Nvidia au rapport du WSJ. Invalidation : clôture sous 278 $.",
+   "detail": "Zone d'entrée 297–317 $ (à envisager en 2-3 fois, ligne ≤ 500 $), déclenchement : deux clôtures au-dessus de 297 $ dans la zone. Invalidation : clôture sous 278 $ ou confirmation que Nvidia garde la propriété des systèmes IA.",
    "due": null
   },
   {
@@ -22,7 +14,15 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier HYPE",
-   "detail": "Zone 58–62 $ (prix 67,69 $ le 20/12, au-dessus), à envisager sur retour dans la zone puis clôture au-dessus de 62 $ avec clôture hebdo BTC ≥ 45 k$ (ligne ≤ 150 USDT). Invalidation : clôture quotidienne sous 54,9 $ ou revenus 30 j sous 70 M$.",
+   "detail": "Zone 58–62 $ (à envisager, ligne ≤ 150 USDT), déclenchement : retour dans la zone puis clôture au-dessus de 62 $ avec clôture hebdo BTC ≥ 45 k$. Invalidation : clôture sous 54,9 $ ou revenus 30 j sous 70 M$.",
+   "due": null
+  },
+  {
+   "id": "radar-tsm",
+   "type": "radar",
+   "prio": "normale",
+   "title": "Étudier le dossier TSM",
+   "detail": "Zone 350–370 $ (à envisager en 2-3 fois, ligne ≤ 500 $, CTO), déclenchement : clôtures au-dessus de 353 $ dans la zone, atteint le 18/12. Invalidation : clôture sous 330 $, CA de décembre sous le rythme du guide ou mesure export visant TSMC.",
    "due": null
   }
  ]

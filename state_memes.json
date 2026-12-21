@@ -4,7 +4,7 @@
   "9MX6LvQ3QSc7e7k1jNGg7xVzmhjoqTWTVVVndUNjpump": {
    "sym": "YOKAI",
    "entry": 0.000355762,
-   "last": 0.0003217,
+   "last": 0.0003234,
    "peak": 0.0004182,
    "cost": 40.3443745989741,
    "t": 1797890444.8403814,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-21 01:29",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 01:31",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 01:34",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 01:36",
-   "equity": 806.89,
-   "positions": 0
-  },
   {
    "day": "2026-12-21 01:39",
    "equity": 806.89,
@@ -2510,6 +2490,26 @@
   {
    "day": "2026-12-21 22:41",
    "equity": 803.02,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-21 22:45",
+   "equity": 797.3,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-21 22:47",
+   "equity": 799.53,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-21 22:50",
+   "equity": 799.31,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-21 22:52",
+   "equity": 803.22,
    "positions": 1
   }
  ],
@@ -5050,6 +5050,7 @@
   "Ez94mo15mZ9GAN7H2u1JnG1Xe2PP4SqdTeipYgLjJFh4": 1797892611.8311267,
   "4sTr5xUbBdWrqYhgiNPVQdYDEVqZXJAqpqDf3WSQpump": 1797892611.8311267,
   "9DykMnBHfZ8LwXqdESVv9knVHV2vGzpmqWHcgUU6pump": 1797892789.5435336,
-  "4gPWqezqdqyoQpUJ51iPoxw34dSXKDN46ZEcaohKpump": 1797892911.2346067
+  "4gPWqezqdqyoQpUJ51iPoxw34dSXKDN46ZEcaohKpump": 1797892911.2346067,
+  "GC6dS7jM55cD4sPoYJ6y5p6mWWaoKJ8nZfWm3ohykGN": 1797893107.8326418
  }
 }

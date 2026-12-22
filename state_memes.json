@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-21 02:50",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 02:52",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 02:55",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-21 02:57",
-   "equity": 806.89,
-   "positions": 0
-  },
-  {
    "day": "2026-12-21 03:00",
    "equity": 806.89,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2026-12-22 00:03",
    "equity": 785.86,
    "positions": 0
+  },
+  {
+   "day": "2026-12-22 00:07",
+   "equity": 785.86,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-22 00:09",
+   "equity": 785.86,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-22 00:12",
+   "equity": 785.86,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-22 00:14",
+   "equity": 785.86,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2681,11 +2681,9 @@
   }
  ],
  "seen": {
-  "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797872516.8370872,
+  "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797898150.5395546,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797872516.8370872,
   "H44QVLABu1xJjfXMUvzTR5xCKwTwxERGjk1165Jfpump": 1797335009.5339196,
-  "5tsjsU6fbH6yEQmB2vjxpUTfXuxCamazgqwzq7Gxpump": 1797293070.7383585,
-  "61ZExsqwkQdbSBDjkPYya4UFHGvCtDCTAzz34iYuf4A4": 1797293070.7383585,
   "AeM8MpAV7GZS46dNdZVmbyYkkxMSNuWALmF7CV5Apump": 1797293803.344598,
   "ZEZr9GMaP65S7a4mYMmVgxJaQGtkdpxEW4hp3UQpump": 1797294291.2542017,
   "CjajtogUXmrDLzwrrSaxSAX2HFVR9cAGngYxDPg3pump": 1797294291.2542017,
@@ -5058,6 +5056,8 @@
   "HDLYWKCic942brfmY8jqPokCkftyAeCvPrAVAgAPRyty": 1797897533.3331938,
   "5cnyxAuwFdtkJzmMwukoxmBMYasAe8W8Ub8namkupump": 1797897710.3390715,
   "VEfqar7jw1AbNgEuAwPn23RCSUwGmQtDYFicw16bLow": 1797897710.3390715,
-  "FmFYLhpKERhSHUtajNVgSyPHjCG9gjitkR1jTd26pump": 1797897832.0738492
+  "FmFYLhpKERhSHUtajNVgSyPHjCG9gjitkR1jTd26pump": 1797897832.0738492,
+  "7Bjd39uST68Kb7Wxquh9qxzoEHdVNzNPSHRxQcbej1fU": 1797898150.5395546,
+  "61ZExsqwkQdbSBDjkPYya4UFHGvCtDCTAzz34iYuf4A4": 1797898150.5395546
  }
 }

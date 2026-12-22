@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-22 02:30",
-   "equity": 785.86,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-22 02:32",
-   "equity": 785.86,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-22 02:35",
-   "equity": 785.86,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-22 02:37",
-   "equity": 785.86,
-   "positions": 0
-  },
-  {
    "day": "2026-12-22 02:40",
    "equity": 785.86,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2026-12-22 23:44",
    "equity": 763.85,
    "positions": 0
+  },
+  {
+   "day": "2026-12-22 23:47",
+   "equity": 763.85,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-22 23:49",
+   "equity": 763.85,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-22 23:52",
+   "equity": 763.85,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-22 23:54",
+   "equity": 763.85,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2698,9 +2698,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797945749.234129,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797872516.8370872,
   "4qXyK58HtBYq4z7w7BrZjWky5Ge7KUWukF585nMWbnUC": 1797855005.5476897,
-  "sFvGUQBHP3bMYNLohQWZ96Y976sT9et4k6pbAv8pump": 1797378384.8389542,
-  "9ACJivErcKxqSLkdntHpT5WLYbuWGsKqXenpCJ9Gpump": 1797378688.2327094,
-  "D8E6urp9idPBAM7qrbTvGL8RzNJp2XQZZPvnJbzspump": 1797378688.2327094,
   "5T9YnDW64hib7tHBagDSZzW1EALswEX2qpG2d9GHpump": 1797379420.2359352,
   "GUBEregBj5VpqCqHNrKXVzRTm1yXnzudwwBbioiZpump": 1797379420.2359352,
   "GnAGCEnZs5bgZJeRYPdjf93VemP2Ls6JDhKebkDupump": 1797379420.2359352,
@@ -5098,6 +5095,8 @@
   "2319mMeRVm124PvYN8QXcGWDYr2XnJiyDKcGxYRcpump": 1797982303.0410037,
   "5zwvT7rX36oPBqoXocZ2UgM3mXqdjXReQEDfjFN7pump": 1797982622.2623513,
   "2gAjYWfmi3FnN6fLfRturuRzfSzkroR62sTdE2Kqpump": 1797982743.8343108,
-  "GxtCiXhVE7avLC6CA5c1Y5oSCNNuWjALcP8vmofgpump": 1797982922.0302844
+  "GxtCiXhVE7avLC6CA5c1Y5oSCNNuWjALcP8vmofgpump": 1797982922.0302844,
+  "wK2cKsPdcZPsWeTpY1U4pjJMPrKCQ7EJPu8P5gmpump": 1797983241.8354259,
+  "FmjGxDHWKnT9oc4TgT2EvZZHSCgWao75vEDDoYYkpump": 1797983663.8623326
  }
 }

@@ -1,6 +1,6 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 22/12/2026 00:31 UTC
+Mis a jour : 22/12/2026 02:24 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Mis a jour : 22/12/2026 00:31 UTC
 | 9 | Zero Lag 4h (top 60) | 926.85 EUR | -7.3 % | 106 | 21/53 | UNI, ETH, DOGE, ENA, STRK |
 | 10 | Volume whales (4h) | 912.21 EUR | -8.8 % | 63 | 8/31 | STRK |
 | 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 897.95 EUR | -10.2 % | 10 | 2/5 | aucune |
-| 12 | Volume 4h (achat des chutes) | 833.37 EUR | -16.7 % | 161 | 41/78 | WOO, PNUT, DODO, ONDO, BCH |
+| 12 | Volume 4h (achat des chutes) | 841.56 EUR | -15.8 % | 161 | 41/78 | WOO, PNUT, DODO, ONDO, BCH |
 | 13 | Momentum (4h) | 802.93 EUR | -19.7 % | 163 | 46/87 | ENA, ETH, PEPE, STRK, UNI |
 | 14 | Memecoins Solana (Pump Fun) | 785.86 EUR | -21.4 % | 25 | 2/13 | aucune |
 | 15 | Narratifs (4h) | 785.18 EUR | -21.5 % | 399 | 105/211 | STRK, ARB, HYPE, ONDO, ENA, KAT |

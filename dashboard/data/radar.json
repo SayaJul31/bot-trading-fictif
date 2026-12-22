@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:30:00+01:00",
+ "updated": "2026-12-22T21:50:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -201,6 +201,10 @@
     {
      "date": "2027-01-19",
      "text": "Nouvelle levée de blocage (353 M d'actions)"
+    },
+    {
+     "date": "2027-01-05",
+     "text": "Levée de blocage 303 M d'actions"
     }
    ],
    "yahoo": null
@@ -450,11 +454,11 @@
    "envelope": "CTO",
    "pocket": "coeur",
    "sector": "Cybersécurité",
-   "signal": "risque",
-   "entryZone": "Aucune : clôture sous l'appui 229-232 $ le 14/12 (invalidation technique).",
+   "signal": "suivre",
+   "entryZone": "Aucune : valorisation trop tendue ; repère de repli 229-245 $ (ancien appui puis seuil de retour).",
    "entry_lo": null,
    "entry_hi": null,
-   "invalidation": "Atteinte le 14/12 : clôture à 227,34 $ sous l'appui 229-232 $. Repasserait en « suivre » sur une clôture au-dessus de 245 $ ou un guide confirmé fin janvier.",
+   "invalidation": "Repasserait en « risque » sur une clôture sous 229 $ (ancien appui) ou un guide abaissé fin janvier 2027.",
    "catalysts": [],
    "yahoo": "CRWD"
   },
@@ -698,10 +702,6 @@
    "entry_hi": 62,
    "invalidation": "Clôture quotidienne sous 54,9 $ (plus bas du 05/12) ou revenus 30 j sous 70 M$.",
    "catalysts": [
-    {
-     "date": "2026-12-22",
-     "text": "Emploi ADP (US)"
-    },
     {
      "date": "2026-12-23",
      "text": "Inflation PCE + PIB T3 (US)"
@@ -1738,7 +1738,11 @@
    "catalysts": [
     {
      "date": "2026-12-23",
-     "text": "PCE US"
+     "text": "Inflation PCE + PIB T3 (US)"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Compte rendu FOMC"
     }
    ],
    "yahoo": "SOFI"

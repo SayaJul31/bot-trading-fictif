@@ -1,6 +1,6 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 22/12/2026 07:38 UTC
+Mis a jour : 22/12/2026 09:31 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
@@ -15,10 +15,10 @@ Mis a jour : 22/12/2026 07:38 UTC
 | 9 | Zero Lag 4h (top 60) | 917.17 EUR | -8.3 % | 111 | 21/55 | UNI, DOGE, STRK, ETH, ENA, RWUSD |
 | 10 | Volume whales (4h) | 912.51 EUR | -8.7 % | 63 | 8/31 | STRK |
 | 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 897.95 EUR | -10.2 % | 10 | 2/5 | aucune |
-| 12 | Volume 4h (achat des chutes) | 837.65 EUR | -16.2 % | 161 | 41/78 | WOO, PNUT, DODO, ONDO, BCH |
+| 12 | Volume 4h (achat des chutes) | 838.25 EUR | -16.2 % | 161 | 41/78 | WOO, PNUT, DODO, ONDO, BCH |
 | 13 | Momentum (4h) | 788.52 EUR | -21.1 % | 165 | 46/88 | ETH, PEPE, STRK, UNI, ENA |
-| 14 | Memecoins Solana (Pump Fun) | 785.86 EUR | -21.4 % | 25 | 2/13 | aucune |
-| 15 | Memecoins securise (reserve 50 %, frein -20 %) | 776.90 EUR | -22.3 % | 20 | 0/10 | aucune |
+| 14 | Memecoins securise (reserve 50 %, frein -20 %) | 776.90 EUR | -22.3 % | 20 | 0/10 | aucune |
+| 15 | Memecoins Solana (Pump Fun) | 767.47 EUR | -23.3 % | 26 | 2/13 | C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCV |
 | 16 | Narratifs (4h) | 758.10 EUR | -24.2 % | 407 | 105/215 | STRK, KAT, NEAR, TAO, FET, ARB |
 | 17 | Copy trading Hyperliquid (4h) | 742.87 EUR | -25.7 % | 189 | 29/93 | SOL, ZEC, WLD |
 

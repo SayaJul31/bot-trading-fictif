@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:50:00+01:00",
+ "updated": "2026-12-23T21:45:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -31,14 +31,6 @@
    "entry_hi": null,
    "invalidation": "n.d.",
    "catalysts": [
-    {
-     "date": "2026-12-22",
-     "text": "Emploi ADP (US)"
-    },
-    {
-     "date": "2026-12-23",
-     "text": "Inflation PCE novembre (US)"
-    },
     {
      "date": "2026-12-30",
      "text": "Compte rendu FOMC"
@@ -350,7 +342,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Annulation d'une partie du contrat Oracle ou FCF négatif persistant.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-05-17",
+     "text": "Mise en service visée du gazoduc du projet Oracle Jupiter"
+    }
+   ],
    "yahoo": "BE"
   },
   {
@@ -367,14 +364,6 @@
    "entry_hi": null,
    "invalidation": "Clôture hebdo sous 45 k$ = poursuite vers 39,6 k$ (niveau technique cité par Decrypt).",
    "catalysts": [
-    {
-     "date": "2026-12-22",
-     "text": "Emploi ADP (US)"
-    },
-    {
-     "date": "2026-12-23",
-     "text": "Inflation PCE + PIB T3 (US)"
-    },
     {
      "date": "2026-12-30",
      "text": "Compte rendu FOMC"
@@ -541,14 +530,6 @@
    "invalidation": "Clôture hebdo sous ≈1 570 $ (plus bas annuel) = nouveau plus bas 2026.",
    "catalysts": [
     {
-     "date": "2026-12-22",
-     "text": "Emploi ADP (US)"
-    },
-    {
-     "date": "2026-12-23",
-     "text": "Inflation PCE + PIB T3 (US)"
-    },
-    {
      "date": "2026-12-30",
      "text": "Compte rendu FOMC"
     }
@@ -702,10 +683,6 @@
    "entry_hi": 62,
    "invalidation": "Clôture quotidienne sous 54,9 $ (plus bas du 05/12) ou revenus 30 j sous 70 M$.",
    "catalysts": [
-    {
-     "date": "2026-12-23",
-     "text": "Inflation PCE + PIB T3 (US)"
-    },
     {
      "date": "2026-12-30",
      "text": "Compte rendu FOMC"
@@ -1282,14 +1259,6 @@
    "invalidation": null,
    "catalysts": [
     {
-     "date": "2026-12-22",
-     "text": "Emploi ADP (US)"
-    },
-    {
-     "date": "2026-12-23",
-     "text": "Inflation PCE novembre (US)"
-    },
-    {
      "date": "2026-12-30",
      "text": "Compte rendu FOMC"
     }
@@ -1737,10 +1706,6 @@
    "invalidation": "Hausse des défauts sur prêts personnels.",
    "catalysts": [
     {
-     "date": "2026-12-23",
-     "text": "Inflation PCE + PIB T3 (US)"
-    },
-    {
      "date": "2026-12-30",
      "text": "Compte rendu FOMC"
     }
@@ -1761,14 +1726,6 @@
    "entry_hi": null,
    "invalidation": "n.d.",
    "catalysts": [
-    {
-     "date": "2026-12-22",
-     "text": "Emploi ADP (US)"
-    },
-    {
-     "date": "2026-12-23",
-     "text": "Inflation PCE + PIB T3 (US)"
-    },
     {
      "date": "2026-12-30",
      "text": "Compte rendu FOMC"
@@ -1800,11 +1757,11 @@
    "envelope": "PEA",
    "pocket": "coeur",
    "sector": "Électrification / gestion de l'énergie",
-   "signal": "suivre",
-   "entryZone": "n.d. (signal suivre)",
-   "entry_lo": null,
-   "entry_hi": null,
-   "invalidation": "Révision en baisse des objectifs 2026, ou détérioration de la notation (S&P A, Moody's A2).",
+   "signal": "etudier",
+   "entryZone": "227–235 € : ancienne résistance de 227 € redevenue support jusqu'à la MM50 (≈234,5 €). Entrée en 2-3 fois, ligne ≤ 500 € (10 % des liquidités, poche coeur, PEA).",
+   "entry_lo": 227.0,
+   "entry_hi": 235.0,
+   "invalidation": "Clôture sous 215,50 € (plus bas 52 semaines, 25/11) ou objectifs 2026 révisés en baisse. Déclencheur : deux clôtures au-dessus de la MM50 (≈235 €). Favorable : retour vers 244,80 € (résistance) puis la MM200 ≈265 € ; défavorable : rechute vers 216 €.",
    "catalysts": [
     {
      "date": "2027-02-08",
@@ -1910,12 +1867,17 @@
    "envelope": "CTO",
    "pocket": "coeur",
    "sector": "Production électrique / nucléaire",
-   "signal": "suivre",
-   "entryZone": "125-135 $ : zone de PER fwd ≈14-15 et de rendement FCF 2027 guidé ≈10 % (repère de valorisation). Entrée en 2-3 fois, ligne ≤ 500 $ (poche cœur).",
-   "entry_lo": 125.0,
-   "entry_hi": 135.0,
-   "invalidation": "Clôture sous 120 $, moratoire texan sur les raccordements de data centers ou guide EBITDA 2027 abaissé. Déclencheur : deux clôtures au-dessus de 137 $ (résistance 133-137 $ testée 6 fois et MM50) ou nouveau contrat data center signé.",
-   "catalysts": [],
+   "signal": "etudier",
+   "entryZone": "137–142 $ : comblement partiel du gap du 21/12 (clôture pré-annonce ≈139 $) et ancienne résistance 133–137 $ devenue support. Entrée en 2-3 fois, ligne ≤ 500 $ (10 % des liquidités, poche coeur, CTO).",
+   "entry_lo": 137.0,
+   "entry_hi": 142.0,
+   "invalidation": "Clôture sous 130 $ (retour sous la MM50 ≈135 $ et fermeture complète du gap), moratoire texan sur les raccordements ou guide EBITDA 2027 abaissé. Déclencheur : retour dans 137–142 $ avec clôture ≥ 137 $, puis clôture au-dessus de 150 $ (plus haut 20 séances). Favorable : retour vers 168–182 $ (plus haut annuel) ; défavorable : rechute vers 115–120 $.",
+   "catalysts": [
+    {
+     "date": "2026-12-30",
+     "text": "Compte rendu FOMC"
+    }
+   ],
    "yahoo": "VST"
   },
   {

@@ -1,36 +1,44 @@
 {
-  "updated": "2026-12-22T20:45:00+01:00",
+  "updated": "2026-12-23T20:43:00+01:00",
   "items": [
     {
       "cat": "vol",
-      "title": "Toulouse → Madrid (Volotea)",
-      "price": "110 € A/R pour 2",
-      "detail": "25 févr.–11 mars 2027 (aussi 57–65 €/pers 18 févr.–7 mars), direct, bagage cabine non précisé ; habituel ~108 €/pers",
-      "url": "https://flycheapclub.com/fr/from-toulouse/deal/TLS-MAD-roundtrip-2027-02-25-2027-03-11/",
-      "best": true
-    },
-    {
-      "cat": "vol",
-      "title": "Toulouse → Dublin (Aer Lingus)",
-      "price": "182 € A/R pour 2",
-      "detail": "9–14 avr. 2027, direct, bagage non précisé ; habituel 150–169 €/pers",
-      "url": "https://flycheapclub.com/fr/from-toulouse/deal/TLS-DUB-roundtrip-2027-04-09-2027-04-14/",
+      "title": "Toulouse → Marrakech (Ryanair)",
+      "price": "132 € A/R pour 2",
+      "detail": "17-21 janv. 2027, direct, Ryanair, petit sac sous le siège seulement, prix pour 1 adulte à vérifier pour 2",
+      "url": "https://www.aeroports-voyages.fr/fr/vols/toulouse-marrakech/TLS-RAK",
       "best": false
     },
     {
       "cat": "vol",
-      "title": "Barcelone → Calgary (WestJet)",
-      "price": "592 € A/R pour 2",
-      "detail": "mai–juin 2027, direct, cabine seulement ; + train Toulouse–Barcelone ~200 € pour 2 A/R, total ≈ 790 € ; billet séparé, dormir sur place la veille",
-      "url": "https://www.fly4free.com/flight-deals/europe/direct-flights-from-barcelona-to-calgary-e296/",
-      "best": true
+      "title": "Toulouse → Tanger (Ryanair)",
+      "price": "116 € A/R pour 2",
+      "detail": "22-29 janv. 2027, direct, Ryanair, petit sac sous le siège seulement, prix pour 1 adulte à vérifier pour 2",
+      "url": "https://www.aeroports-voyages.fr/fr/vols/toulouse-tanger/TLS-TNG",
+      "best": false
     },
     {
       "cat": "vol",
-      "title": "Paris → Los Cabos (Condor)",
-      "price": "dès 888 € A/R pour 2",
-      "detail": "janv.–début avr. 2027, escale, petit sac cabine ; + vol Toulouse–Paris 154–218 € pour 2 A/R, total ≈ 1 040–1 110 € ; billet séparé",
-      "url": "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-baja-california-e444/",
+      "title": "Toulouse → Fès (Ryanair)",
+      "price": "134 € A/R pour 2",
+      "detail": "1-7 févr. 2027, Ryanair, petit sac sous le siège seulement, prix pour 1 adulte à vérifier pour 2",
+      "url": "https://www.aeroports-voyages.fr/fr/vols/toulouse-fes/TLS-FEZ",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Toulouse → Lisbonne (Ryanair)",
+      "price": "118 € A/R pour 2",
+      "detail": "23-30 janv. 2027, direct, Ryanair, petit sac sous le siège seulement, prix pour 1 adulte à vérifier pour 2",
+      "url": "https://www.aeroports-voyages.fr/fr/vols/toulouse-lisbonne/TLS-LIS",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Toulouse → Porto (Ryanair)",
+      "price": "114 € A/R pour 2",
+      "detail": "9-14 janv. 2027, direct, Ryanair, petit sac sous le siège seulement, prix pour 1 adulte à vérifier pour 2",
+      "url": "https://www.aeroports-voyages.fr/fr/vols/toulouse-porto/TLS-OPO",
       "best": false
     }
   ]

@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-22T21:50:00+01:00",
+ "updated": "2026-12-23T21:45:00+01:00",
  "events": [
-  {
-   "sym": "BTC",
-   "date": "2026-12-23",
-   "kind": "autre",
-   "title": "Inflation PCE sous-jacente de novembre (US), 13h30 UTC, consensus 0,2 % m/m",
-   "source": "CoinMarketCap",
-   "url": "https://coinmarketcap.com/currencies/bitcoin/"
-  },
   {
    "sym": "BTC",
    "date": "2026-12-30",
@@ -20,40 +12,33 @@
  ],
  "trending": [
   {
+   "sym": "BTC",
+   "narrative": "SEC/CFTC Token"
+  },
+  {
+   "sym": "ETH",
+   "narrative": "SEC/CFTC Token"
+  },
+  {
    "sym": "XRP",
-   "narrative": "SEC/CFTC Token Taxonomy"
+   "narrative": "SEC/CFTC Token"
   },
   {
    "sym": "BNB",
    "narrative": "Layer 1"
   },
   {
-   "sym": "ZEC",
+   "sym": "HYPE",
    "narrative": "Layer 1"
   },
   {
-   "sym": "NEAR",
-   "narrative": "Layer 1"
+   "sym": "INJ",
+   "narrative": "Injective Ecosystem"
   },
   {
-   "sym": "ADA",
-   "narrative": "US Strategic Crypto Reserve"
-  },
-  {
-   "sym": "LTC",
-   "narrative": "SEC/CFTC Digital Commodities"
+   "sym": "LINK",
+   "narrative": "Injective Ecosystem"
   }
  ],
- "raises": [
-  {
-   "name": "Coinflow",
-   "sym": null,
-   "amount_musd": 42,
-   "round": "tour de croissance (non précisé)",
-   "lead": "HSG (ex-Sequoia China)",
-   "narrative": "paiements stablecoins",
-   "date": "2026-12-16",
-   "url": "https://cryptobriefing.com/coinflow-raises-42-million-stablecoin-payments/"
-  }
- ]
+ "raises": []
 }

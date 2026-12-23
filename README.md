@@ -1,10 +1,10 @@
 # Quantum Alpha - bot adaptatif (argent fictif)
 
-Mis a jour : 23/12/2026 00:55 UTC
+Mis a jour : 23/12/2026 01:25 UTC
 
 **Capital : 1000.00 EUR (+0.00 %)** | liquidites 1000.00 | plus haut 1000.00 | actif
 
-**Regime du marche : indecis** {'vol_ratio': 0.68, 'tendance': -0.32, 'btc_15m': 0.27, 'btc_1h': -1.26, 'acheteurs_1h': 0.526, 'liquidations_x': 0.5}
+**Regime du marche : tendance_baissiere** {'vol_ratio': 0.65, 'tendance': -0.62, 'btc_15m': 0.24, 'btc_1h': -0.31, 'acheteurs_1h': 0.514, 'liquidations_x': 1.5}
 
 Donnees : comptant OK | derives OK (OKX, secours) | OKX OK | donnees aberrantes rejetees : 0
 
@@ -16,11 +16,11 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 |---|---|---|---|---|---|---|
 | desequilibre_flux | inactive (pas d'avantage) | 173 | -0.34 % | -0.46 % | 35 % | 0.52 |
 | retour_moyenne | inactive (pas d'avantage) | 500 | -0.22 % | -0.29 % | 48 % | 0.65 |
-| momentum_adaptatif | observation | 20 | -1.39 % | -2.15 % | 30 % | 0.35 |
+| momentum_adaptatif | observation | 21 | -1.39 % | -2.11 % | 29 % | 0.34 |
 | rebond_liquidations | inactive (pas d'avantage) | 77 | -0.21 % | -0.41 % | 45 % | 0.72 |
 | funding_carry | observation - fictif | 11 | -0.37 % | -0.39 % | 0 % | - |
 | arbitrage_plateformes | coupee (comportement change) - fictif | 141 | +0.23 % | +0.20 % | 100 % | - |
-| reference_hasard | reference (ne trade pas) | 500 | -0.21 % | -0.27 % | 31 % | 0.65 |
+| reference_hasard | reference (ne trade pas) | 500 | -0.21 % | -0.28 % | 31 % | 0.64 |
 | arbitrage_statistique | desactivee : necessite la vente a decouvert (interdite sans levier) : non activable honnetement | - | - | - | - | - |
 | market_making | desactivee : impossible a simuler de facon fiable sans position dans la file d'attente : non validable | - | - | - | - | - |
 
@@ -29,7 +29,7 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 | Strategie | Crypto | Entree | Prix | Latent | Pourquoi |
 |---|---|---|---|---|---|
 
-Signaux suivis en fantome en cours : 13 | Portages en cours : 0
+Signaux suivis en fantome en cours : 12 | Portages en cours : 1
 
 ## Risque
 

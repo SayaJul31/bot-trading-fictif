@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-23 02:10",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-23 02:12",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-23 02:15",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-23 02:17",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
    "day": "2026-12-23 02:20",
    "equity": 763.85,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2026-12-23 23:21",
    "equity": 763.85,
    "positions": 0
+  },
+  {
+   "day": "2026-12-23 23:24",
+   "equity": 763.85,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-23 23:26",
+   "equity": 763.85,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-23 23:29",
+   "equity": 763.85,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-23 23:31",
+   "equity": 763.85,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2698,8 +2698,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1797945749.234129,
   "8JPzfwto4Pu1WwiHKSVHHNe57dh5RHqLYLQra9vpaKsW": 1797872516.8370872,
   "4qXyK58HtBYq4z7w7BrZjWky5Ge7KUWukF585nMWbnUC": 1797855005.5476897,
-  "pyreSUEUVX7nnkGz36w8ZXtUarJqQvhhdcL8ovfUPN7": 1797463404.7312386,
-  "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump": 1797463590.6696777,
   "2i7tabhEUvfNXCb9Nz2Pgruxq2orYoXiVv1D699jpump": 1797464015.1456258,
   "5FBBr3fLbMJ8hYBhuBMVLyUJRcDEBvekxpkbMBZkKWJi": 1797464200.431586,
   "7HTwXEv4o6iNzFgkhVGnR14QwtWaL2dwSdVLmdN1pump": 1797464502.839703,
@@ -5282,6 +5280,9 @@
   "6AoNtiCx5AfaifcYSfLubCrNBeA6FBt2kQbM7hkVpump": 1798067982.639125,
   "6EPwAh9r9KqfThzurjHwgeZS5QmFKb3XhuqrzVbvpump": 1798067982.639125,
   "3kjWhPXo57hWx1wA3QfhyZEWpEPuNdU9X4APAsEvETCH": 1798067982.639125,
-  "5kxNGwybJRJzE5C588d7b5YjvgqLbjeJbzJ8VYaHpump": 1798068104.8312407
+  "5kxNGwybJRJzE5C588d7b5YjvgqLbjeJbzJ8VYaHpump": 1798068104.8312407,
+  "4D4Ra7Dijb9vU7xN5xprD4ZNKswPa9rWcGabDHFzpump": 1798068410.7682126,
+  "DN4mWRswgypfbLaZaypvn9q8D15emjaqAvZCn2KKpump": 1798068588.9367852,
+  "G95tVtDYpuaNJtxT7PqT2Lcp36jHFzS68twGUJjnpump": 1798068710.5487955
  }
 }

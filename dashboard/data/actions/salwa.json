@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-16T19:49:00+01:00",
- "actions": [
-  {
-   "id": "salwa-2026-S51",
-   "type": "business",
-   "prio": "haute",
-   "title": "Relancer Nerissa : suivi + créneau avant Nouvel An chinois",
-   "detail": "Lire ses messages non lus puis envoyer : \"Hi Nerissa, thanks for sending the samples! Could you share the tracking number? And if I approve them in early January, how many days would you need for the 200 pcs, and what is your last production day before Chinese New Year?\"",
-   "due": "2026-12-20"
-  },
-  {
-   "id": "salwa-2026-S51-1",
-   "type": "business",
-   "prio": "normale",
-   "title": "Préparer la fiche de relevé pour valider les échantillons",
-   "detail": "Marges 45 ± 3 mm sur les 4 côtés et couleur SALWA sur la planche TST-016, pour valider dès réception.",
-   "due": null
-  },
-  {
-   "id": "salwa-2026-S51-2",
-   "type": "business",
-   "prio": "normale",
-   "title": "Activer les paiements Shopify et monter la fiche produit",
-   "detail": "Boutique prête à vendre avant le ramadan (prévu le 8 février 2027).",
-   "due": null
-  }
- ]
+  "updated": "2026-12-23T19:50:00+01:00",
+  "actions": [
+    {
+      "id": "salwa-2026-S52",
+      "type": "business",
+      "prio": "haute",
+      "title": "Contrôler les échantillons Runtu et répondre à Nerissa",
+      "detail": "Dès réception (attendus d'ici le 26/12) : mesurer les 4 marges (45 ± 3 mm), choisir la couleur SALWA sur TST-016, puis écrire à Nerissa : \"Hi Nerissa, the samples just arrived, thanks! If I confirm the order this week, how many days would you need for the 200 pcs, and what is your last shipping day before Chinese New Year?\"",
+      "due": "2026-12-27"
+    },
+    {
+      "id": "salwa-2026-S52-1",
+      "type": "business",
+      "prio": "normale",
+      "title": "Préparer la commande Trade Assurance (spec cadre + couleur)",
+      "detail": "Mentions à inscrire : frame 45 ± 3 mm from finished edge, all 4 sides ; same as approved sample, except SALWA colour ; expédition aérienne.",
+      "due": null
+    },
+    {
+      "id": "salwa-2026-S52-2",
+      "type": "business",
+      "prio": "normale",
+      "title": "Activer les paiements Shopify et monter la fiche produit",
+      "detail": "Boutique prête pour une mise en ligne fin janvier, avant le ramadan (8 février).",
+      "due": null
+    }
+  ]
 }

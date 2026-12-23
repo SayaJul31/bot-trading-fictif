@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-22T21:50:00+01:00",
+ "updated": "2026-12-23T21:45:00+01:00",
  "actions": [
   {
    "id": "radar-dell",
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier DELL",
-   "detail": "Zone d'entrée 297–317 $ (à envisager en 2-3 fois, ligne ≤ 500 $), déclenchement : deux clôtures au-dessus de 297 $ dans la zone. Invalidation : clôture sous 278 $ ou confirmation que Nvidia garde la propriété des systèmes IA.",
+   "detail": "Zone 297–317 $ (cours 348,55 $ au 22/12, au-dessus) ; déclencheur : deux clôtures au-dessus de 297 $ et réponse de Dell/Nvidia au rapport du WSJ. Invalidation : clôture sous 278 $.",
    "due": null
   },
   {
@@ -14,15 +14,31 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier HYPE",
-   "detail": "Zone 58–62 $ (à envisager, ligne ≤ 150 USDT), déclenchement : retour dans la zone puis clôture au-dessus de 62 $ avec clôture hebdo BTC ≥ 45 k$. Invalidation : clôture sous 54,9 $ ou revenus 30 j sous 70 M$.",
+   "detail": "Zone 58–62 $ (cours 68,50 $ au 23/12, au-dessus) ; déclencheur : retour dans la zone puis clôture au-dessus de 62 $ avec clôture hebdo BTC ≥ 45 k$. Invalidation : clôture sous 54,9 $ ou revenus 30 j sous 70 M$.",
+   "due": null
+  },
+  {
+   "id": "radar-su",
+   "type": "radar",
+   "prio": "normale",
+   "title": "Étudier le dossier Schneider Electric (SU)",
+   "detail": "Zone 227–235 € (PEA, cours 235,35 € le 23/12 à 13h07) ; déclencheur : deux clôtures au-dessus de la MM50 (≈235 €). Invalidation : clôture sous 215,50 € ou objectifs 2026 revus en baisse.",
    "due": null
   },
   {
    "id": "radar-tsm",
    "type": "radar",
    "prio": "normale",
-   "title": "Étudier le dossier TSM",
-   "detail": "Zone 350–370 $ (à envisager en 2-3 fois, ligne ≤ 500 $, CTO), déclenchement : clôtures au-dessus de 353 $ dans la zone, atteint le 18/12. Invalidation : clôture sous 330 $, CA de décembre sous le rythme du guide ou mesure export visant TSMC.",
+   "title": "Étudier le dossier TSMC (TSM)",
+   "detail": "Zone 350–370 $ (cours 347,19 $ au 22/12, entrée de zone) ; déclencheur : clôtures au-dessus de 353 $ dans la zone. Invalidation : clôture sous 330 $ ou CA de décembre (≈10/01) sous le rythme du guide.",
+   "due": null
+  },
+  {
+   "id": "radar-vst",
+   "type": "radar",
+   "prio": "normale",
+   "title": "Étudier le dossier Vistra (VST)",
+   "detail": "Zone 137–142 $ (cours 148,22 $ au 22/12, au-dessus) ; déclencheur : repli dans la zone avec clôture ≥ 137 $, puis clôture au-dessus de 150 $. Invalidation : clôture sous 130 $ ou moratoire texan sur les raccordements.",
    "due": null
   }
  ]

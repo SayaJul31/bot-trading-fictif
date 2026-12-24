@@ -1,18 +1,18 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 24/12/2026 17:18 UTC
+Mis a jour : 24/12/2026 19:15 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
 | 1 | 3 indicateurs (4h) | 1082.60 EUR | +8.3 % | 77 | 18/37 | ETH, STRK, NEAR |
 | 2 | Zero Lag 4h (top 100) | 1010.96 EUR | +1.1 % | 108 | 16/51 | STRK, ETH, WLD, HYPE, NEAR, BTC |
-| 3 | Zero Lag 1h | 1003.27 EUR | +0.3 % | 407 | 79/212 | XRP, SOL, PEPE |
+| 3 | Zero Lag 1h | 999.12 EUR | -0.1 % | 409 | 79/214 | XRP |
 | 4 | EQUIPE 2 (Zero Lag + Cassure) | 993.28 EUR | -0.7 % | 0 | 0/0 | capital partage entre 2 bots |
 | 5 | Flux acheteurs strict (z>2.5, 1h) | 983.95 EUR | -1.6 % | 6 | 0/3 | aucune |
 | 6 | EQUIPE 3 (Zero Lag + Cassure + Volume) | 980.78 EUR | -1.9 % | 0 | 0/0 | capital partage entre 3 bots |
 | 7 | Cassure de zone (4h) | 975.60 EUR | -2.4 % | 44 | 6/20 | WLD, HYPE, ETH, STRK |
-| 8 | Flux acheteurs (z>2, 1h) | 963.04 EUR | -3.7 % | 17 | 0/8 | BTC |
-| 9 | Zero Lag 4h (top 60) | 963.02 EUR | -3.7 % | 121 | 24/61 | UNI, STRK, ETH, NEAR, HYPE, BTC |
+| 8 | Zero Lag 4h (top 60) | 963.02 EUR | -3.7 % | 121 | 24/61 | UNI, STRK, ETH, NEAR, HYPE, BTC |
+| 9 | Flux acheteurs (z>2, 1h) | 960.78 EUR | -3.9 % | 17 | 0/8 | BTC |
 | 10 | Volume whales (4h) | 955.77 EUR | -4.4 % | 80 | 9/36 | ZEC, BTC, BNB, HYPE, DOGE, STRK, ENA, XRP |
 | 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 897.95 EUR | -10.2 % | 10 | 2/5 | aucune |
 | 12 | Momentum (4h) | 855.17 EUR | -14.5 % | 175 | 48/94 | STRK, ENA, DOGE, UNI, ETH |

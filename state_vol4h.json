@@ -1043,6 +1043,11 @@
    "day": "2026-12-24 03:40",
    "equity": 846.92,
    "positions": 1
+  },
+  {
+   "day": "2026-12-24 10:05",
+   "equity": 846.92,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2299,5 +2304,5 @@
    "why": "objectif +6% atteint"
   }
  ],
- "last_bar": 1798070400000
+ "last_bar": 1798099200000
 }

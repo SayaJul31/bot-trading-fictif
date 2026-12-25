@@ -1,1 +1,60 @@
-{"updated":"2026-12-24T21:35:00+01:00","events":[{"sym":"HYPE","date":"2026-12-25","kind":"unlock","title":"Déblocage HYPE contributeurs : 3,03 M HYPE en 14 tranches (25/12-07/01)","source":"CoinMarketCap","url":"https://coinmarketcap.com/currencies/hyperliquid/"},{"sym":"BTC","date":"2026-12-30","kind":"autre","title":"Compte rendu de la Fed (FOMC), 19h00 UTC","source":"CoinMarketCap","url":"https://coinmarketcap.com/currencies/bitcoin/"},{"sym":"BTC","date":"2027-01-06","kind":"autre","title":"Emploi privé ADP de décembre, 13h15 UTC (consensus 60 k)","source":"CoinMarketCap","url":"https://coinmarketcap.com/currencies/bitcoin/"}],"trending":[{"sym":"BTC","narrative":"SEC/CFTC Token"},{"sym":"ETH","narrative":"SEC/CFTC Token"},{"sym":"XRP","narrative":"SEC/CFTC Token"},{"sym":"SOL","narrative":"Layer 1"},{"sym":"BNB","narrative":"Layer 1"},{"sym":"ZEC","narrative":"Layer 1"},{"sym":"HYPE","narrative":"Layer 1"}],"raises":[]}
+{
+  "updated": "2026-12-25T21:35:00+01:00",
+  "events": [
+    {
+      "sym": "HYPE",
+      "date": "2026-12-26",
+      "kind": "unlock",
+      "title": "Déblocage HYPE contributeurs : 3,03 M HYPE en 14 tranches (26/12-08/01)",
+      "source": "CoinMarketCap",
+      "url": "https://coinmarketcap.com/currencies/hyperliquid/"
+    },
+    {
+      "sym": "BTC",
+      "date": "2026-12-30",
+      "kind": "autre",
+      "title": "Compte rendu de la Fed (FOMC), 19h00 UTC",
+      "source": "CoinMarketCap",
+      "url": "https://coinmarketcap.com/currencies/bitcoin/"
+    },
+    {
+      "sym": "BTC",
+      "date": "2027-01-06",
+      "kind": "autre",
+      "title": "Emploi privé ADP de décembre, 13h15 UTC (consensus 60 k)",
+      "source": "CoinMarketCap",
+      "url": "https://coinmarketcap.com/currencies/bitcoin/"
+    },
+    {
+      "sym": "BTC",
+      "date": "2027-01-08",
+      "kind": "autre",
+      "title": "Emplois non agricoles et chômage US de décembre, 13h30 UTC",
+      "source": "CoinMarketCap",
+      "url": "https://coinmarketcap.com/currencies/bitcoin/"
+    }
+  ],
+  "trending": [
+    {
+      "sym": "BTC",
+      "narrative": "Layer 1"
+    },
+    {
+      "sym": "ETH",
+      "narrative": "Layer 1"
+    },
+    {
+      "sym": "BNB",
+      "narrative": "Layer 1"
+    },
+    {
+      "sym": "XRP",
+      "narrative": "SEC/CFTC Digital Commodities"
+    },
+    {
+      "sym": "XRP",
+      "narrative": "US Strategic Crypto Reserve"
+    }
+  ],
+  "raises": []
+}

@@ -1,45 +1,21 @@
 {
-  "updated": "2026-12-24T20:43:00+01:00",
+  "updated": "2026-12-25T20:42:00+01:00",
   "items": [
     {
       "cat": "vol",
-      "title": "Toulouse → Fès (Ryanair)",
-      "price": "90 € A/R pour 2",
-      "detail": "ex. 23→25 janv. 2027, direct ; petit sac sous le siège seulement ; moyenne 183 €/pers (−75 %)",
-      "url": "https://www.kayak.fr/vols/Toulouse-Blagnac-TLS/Fes-Sais-FEZ",
+      "title": "Toulouse → Alicante (Ryanair)",
+      "price": "60 € A/R pour 2",
+      "detail": "24 → 31 janv. 2027, vol direct ; petit sac seulement (valise cabine en supplément) ; prix habituel 74–165 €",
+      "url": "https://www.vollarie.com/fr/bons-plans/99d7ebcaa382",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Paris → Los Cabos, Mexique (Condor)",
+      "price": "≈ 500 € A/R pour 2",
+      "detail": "Départs à partir du 25/01 ou 01/02/2027, via Francfort ; Economy Light sans soute ; + Ouigo Toulouse–Paris ≈ 76 € pour 2 (5 h) → total ≈ 576 € ; prix habituel 817–1 439 €",
+      "url": "https://www.condor.com/fr/vols/mexique/los-cabos-cabo-san-lucas/de-paris-charles-de-gaulle",
       "best": true
-    },
-    {
-      "cat": "vol",
-      "title": "Toulouse → Porto (Ryanair)",
-      "price": "104 € A/R pour 2",
-      "detail": "16→18 janv., 30 janv.→6 fév., 19→21 fév. 2027, direct ; petit sac sous le siège seulement ; moyenne 148 €/pers (−65 %)",
-      "url": "https://www.kayak.fr/vols/Toulouse-Blagnac-TLS/Porto-OPO",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Toulouse → Tanger (Ryanair)",
-      "price": "108 € A/R pour 2",
-      "detail": "10→22 janv. 2027, direct ; petit sac sous le siège seulement ; habituel 84–220 €/pers",
-      "url": "https://www.momondo.fr/vols/toulouse/tanger",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Toulouse → Marrakech (Ryanair)",
-      "price": "114 € A/R pour 2",
-      "detail": "mi-janv. 2027, direct ; petit sac sous le siège seulement ; habituel 88–220 €/pers",
-      "url": "https://www.momondo.fr/vols/toulouse/marrakech",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Paris → New York (compagnie non précisée)",
-      "price": "796 € A/R pour 2",
-      "detail": "janv.→juin 2027 (ex. 4→10 mars), direct, cabine 12 kg incluse ; Ouigo Toulouse-Paris ~76 € pour 2 A/R + RER, total ≈ 872 € ; billets séparés : monter la veille",
-      "url": "https://www.voyagespirates.fr/vols/vols-a-r-directs-new-york",
-      "best": false
     }
   ]
 }

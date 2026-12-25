@@ -1,1 +1,42 @@
-[{"id":"radar-dell","type":"radar","prio":"normale","title":"Étudier le dossier DELL","detail":"Zone 297–317 $ (cours 360,77 $ au 23/12, au-dessus). Déclencheur : deux clôtures au-dessus de 297 $ dans la zone et réponse de Dell/Nvidia au rapport du WSJ ; invalidation sous 278 $.","due":null},{"id":"radar-hype","type":"radar","prio":"normale","title":"Étudier le dossier HYPE","detail":"Zone 58–62 $ (cours 68,3 $, au-dessus) ; déclencheur : retour dans la zone puis clôture au-dessus de 62 $ avec BTC hebdo ≥ 45 k$. Invalidation : clôture sous 54,9 $ ou revenus 30 j sous 70 M$.","due":null},{"id":"radar-su","type":"radar","prio":"normale","title":"Étudier le dossier Schneider Electric","detail":"Zone 227–235 € (PEA) ; déclencheur : deux clôtures au-dessus de la MM50 ≈235 € (une seule confirmée, le 23/12). Invalidation : clôture sous 215,50 € ou objectifs 2026 abaissés.","due":null},{"id":"radar-tsm","type":"radar","prio":"normale","title":"Étudier le dossier TSMC","detail":"Zone 350–370 $ (cours 349,85 $ au 23/12, au seuil) ; déclencheur : clôtures au-dessus de 353 $ dans la zone. Invalidation : clôture sous 330 $, CA de décembre faible ou mesure export visant TSMC.","due":null},{"id":"radar-vst","type":"radar","prio":"normale","title":"Étudier le dossier Vistra","detail":"Zone 137–142 $ (cours 147,92 $, au-dessus) ; déclencheur : retour dans la zone avec clôture ≥ 137 $, puis clôture au-dessus de 150 $. Invalidation : clôture sous 130 $ ou guide EBITDA 2027 abaissé.","due":null}]
+[
+  {
+    "id": "radar-dell",
+    "type": "radar",
+    "prio": "normale",
+    "title": "Étudier le dossier DELL",
+    "detail": "Zone 297–317 $ (cours 369,71 $ au 24/12, au-dessus) ; déclencheur : deux clôtures au-dessus de 297 $ dans la zone et réponse de Dell/Nvidia au rapport du WSJ. Invalidation : clôture sous 278 $.",
+    "due": null
+  },
+  {
+    "id": "radar-hype",
+    "type": "radar",
+    "prio": "normale",
+    "title": "Étudier le dossier HYPE",
+    "detail": "Zone 58–62 $ (cours 69,05 $, au-dessus) ; déclencheur : retour dans la zone puis clôture au-dessus de 62 $ avec BTC hebdo ≥ 45 k$. Invalidation : clôture sous 54,9 $ ou revenus 30 j sous 70 M$.",
+    "due": null
+  },
+  {
+    "id": "radar-su",
+    "type": "radar",
+    "prio": "normale",
+    "title": "Étudier le dossier Schneider Electric",
+    "detail": "Zone 227–235 € (PEA) ; déclencheur atteint de justesse le 24/12 (2 clôtures à 235,85 € au-dessus de la MM50), à confirmer par une clôture ≥ 237,60 € le 28/12. Invalidation : clôture sous 215,50 € ou objectifs 2026 abaissés.",
+    "due": null
+  },
+  {
+    "id": "radar-tsm",
+    "type": "radar",
+    "prio": "normale",
+    "title": "Étudier le dossier TSMC",
+    "detail": "Zone 350–370 $ (cours 348,11 $ au 24/12, juste sous la zone) ; déclencheur : clôtures au-dessus de 353 $ dans la zone. Invalidation : clôture sous 330 $, CA de décembre faible ou mesure export visant TSMC.",
+    "due": null
+  },
+  {
+    "id": "radar-vst",
+    "type": "radar",
+    "prio": "normale",
+    "title": "Étudier le dossier Vistra",
+    "detail": "Zone 137–142 $ (cours 148,74 $, au-dessus) ; déclencheur : retour dans la zone avec clôture ≥ 137 $, puis clôture au-dessus de 150 $. Invalidation : clôture sous 130 $, moratoire texan ou guide EBITDA 2027 abaissé.",
+    "due": null
+  }
+]

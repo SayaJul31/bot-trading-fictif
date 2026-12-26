@@ -1,10 +1,10 @@
 # Quantum Alpha - bot adaptatif (argent fictif)
 
-Mis a jour : 26/12/2026 02:08 UTC
+Mis a jour : 26/12/2026 02:38 UTC
 
 **Capital : 1000.00 EUR (+0.00 %)** | liquidites 1000.00 | plus haut 1000.00 | actif
 
-**Regime du marche : consolidation** {'vol_ratio': 0.61, 'tendance': 0.04, 'btc_15m': -0.04, 'btc_1h': 0.33, 'acheteurs_1h': 0.431, 'liquidations_x': 0.1}
+**Regime du marche : consolidation** {'vol_ratio': 0.73, 'tendance': 0.14, 'btc_15m': 0.03, 'btc_1h': -0.03, 'acheteurs_1h': 0.478, 'liquidations_x': 0.6}
 
 Donnees : comptant OK | derives OK (OKX, secours) | OKX OK | donnees aberrantes rejetees : 0
 
@@ -29,7 +29,7 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 | Strategie | Crypto | Entree | Prix | Latent | Pourquoi |
 |---|---|---|---|---|---|
 
-Signaux suivis en fantome en cours : 8 | Portages en cours : 1
+Signaux suivis en fantome en cours : 10 | Portages en cours : 1
 
 ## Risque
 

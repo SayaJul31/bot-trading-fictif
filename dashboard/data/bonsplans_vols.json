@@ -1,21 +1,37 @@
 {
-  "updated": "2026-12-25T20:42:00+01:00",
+  "updated": "2026-12-26T20:43:00+01:00",
   "items": [
     {
       "cat": "vol",
-      "title": "Toulouse → Alicante (Ryanair)",
-      "price": "60 € A/R pour 2",
-      "detail": "24 → 31 janv. 2027, vol direct ; petit sac seulement (valise cabine en supplément) ; prix habituel 74–165 €",
-      "url": "https://www.vollarie.com/fr/bons-plans/99d7ebcaa382",
+      "title": "Toulouse → Fès (Ryanair)",
+      "price": "90 € A/R pour 2",
+      "detail": "45 €/pers, 23→25 janv. 2027 (aussi 30 janv.→1er fév.), petit sac seulement ; moyenne Kayak 183 €/pers",
+      "url": "https://www.kayak.fr/vols/Toulouse-Blagnac-TLS/Fes-Saiss-FEZ",
+      "best": true
+    },
+    {
+      "cat": "vol",
+      "title": "Toulouse → Marrakech (Ryanair/easyJet)",
+      "price": "~124 € A/R pour 2",
+      "detail": "62 €/pers, mi/fin janv. 2027 (16→18, 27→29 janv.), petit sac seulement ; moyenne Kayak 178 €/pers",
+      "url": "https://www.kayak.fr/vols/Toulouse-Blagnac-TLS/Marrakech-Menara-RAK",
       "best": false
     },
     {
       "cat": "vol",
-      "title": "Paris → Los Cabos, Mexique (Condor)",
-      "price": "≈ 500 € A/R pour 2",
-      "detail": "Départs à partir du 25/01 ou 01/02/2027, via Francfort ; Economy Light sans soute ; + Ouigo Toulouse–Paris ≈ 76 € pour 2 (5 h) → total ≈ 576 € ; prix habituel 817–1 439 €",
-      "url": "https://www.condor.com/fr/vols/mexique/los-cabos-cabo-san-lucas/de-paris-charles-de-gaulle",
+      "title": "Toulouse → Alicante (Ryanair)",
+      "price": "60 € A/R pour 2",
+      "detail": "30 €/pers, 24→31 janv. 2027, petit sac seulement ; moyenne Kayak 115 €/pers",
+      "url": "https://www.vollarie.com/fr/bons-plans/99d7ebcaa382",
       "best": true
+    },
+    {
+      "cat": "vol",
+      "title": "Toulouse → Séville (Ryanair)",
+      "price": "~118 € A/R pour 2",
+      "detail": "59 €/pers direct, 25→30 janv. 2027, petit sac seulement ; moyenne Kayak 161 €/pers",
+      "url": "https://www.kayak.fr/vols/Toulouse-Blagnac-TLS/Seville-San-Pablo-SVQ",
+      "best": false
     }
   ]
 }

@@ -4,7 +4,7 @@ Interencheres et Drouot toutes les 10 minutes, en extrait les annonces (titre, p
 ~/nexus-data/mail_items.json pour l'onglet Bons plans de Mon QG. Aucun crédit Claude, aucune IA.
 Identifiants : ~/nexus-data/gmail_imap.txt (ligne 1 : adresse, ligne 2 : mot de passe d'application), chmod 600.
 Ne marque rien comme lu (EXAMINE + BODY.PEEK), ne supprime rien, n'envoie rien."""
-import os, re, json, time, imaplib, email, unicodedata, traceback
+import os, re, json, time, base64, imaplib, email, unicodedata, traceback
 from email.header import decode_header
 from html.parser import HTMLParser
 from urllib.parse import unquote
@@ -105,13 +105,13 @@ def tab_of(title, search):
     t = " " + norm(title) + " "
     if "pokemon" in t:
         return "pokemon"
-    if re.search(r" (stylo|plume|bille|roller|fountain|pen|meisterstuck|porte mine|encrier) ", t):
+    if re.search(r" (stylo|plume|bille|roller|fountain|pen|meisterstuck|porte mine|encrier|penna|penne|stilografica|waterman|parker) ", t):
         return "stylo"
-    if re.search(r" (briquet|lighter|feuerzeug|accendino) ", t):
+    if re.search(r" (briquet|lighter|feuerzeug|accendino|accendini|mechero) ", t):
         return "briquet"
-    if re.search(r" (sac|sacs|keepall|valise|bagage|voyage|porte document|sacoche|cabas|trolley|malle|duffle|weekender|speedy|neverfull|alma|noe|artois|saint louis|anjou|lady dior|saddle|birkin|kelly|evelyne|garden party|picotin|baguette|peekaboo|puzzle|arco|jodie|cassette|boy|timeless|jackie|dionysus|marmont|cleo|galleria|besace|tote|shopper|bandouliere|handbag|bag|portefeuille|porte cartes|porte carte|porte monnaie|pochette|clutch|wallet|cardholder|trousse|maroquinerie|minaudiere|vide poche cuir) ", t):
+    if re.search(r" (sac|sacs|keepall|valise|bagage|voyage|porte document|sacoche|cabas|trolley|malle|duffle|weekender|speedy|neverfull|alma|noe|artois|saint louis|anjou|lady dior|saddle|birkin|kelly|evelyne|garden party|picotin|baguette|peekaboo|puzzle|arco|jodie|cassette|boy|timeless|jackie|dionysus|marmont|cleo|galleria|besace|tote|shopper|bandouliere|handbag|bag|portefeuille|porte cartes|porte carte|porte monnaie|pochette|clutch|wallet|cardholder|trousse|maroquinerie|minaudiere|vide poche cuir|borsa|borsello|portafoglio|portafogli|porta documenti|cartella|pochette|bolso|cartera) ", t):
         return "bag"
-    if re.search(r" (montre|watch|chrono|chronographe|automatique|automatic|quartz|remontage|seamaster|constellation|datejust|submariner|reverso|tank|speedmaster) ", t):
+    if re.search(r" (montre|watch|orologio|orologi|reloj|chrono|chronographe|automatique|automatic|quartz|remontage|seamaster|constellation|datejust|submariner|reverso|tank|speedmaster) ", t):
         return "montre"
     s = " " + norm(search) + " "
     if any(b in t or b in s for b in WATCH_BRANDS) and not re.search(r" (bracelet|bague|collier|boucle|porte|ceinture|cravate|foulard) ", t):
@@ -166,6 +166,12 @@ class P(HTMLParser):
 def item_url(href):
     if not href:
         return None, None
+    m = re.search(r"links\.vinted\.com/(?:e/)?t/([A-Za-z0-9_-]+)", href)
+    if m:  # lien de suivi Vinted : l'adresse de l'annonce est encodée dedans
+        b = m.group(1)
+        t = base64.urlsafe_b64decode(b + "=" * (-len(b) % 4) if len(b) % 4 != 1 else b[:-1]).decode("utf-8", "ignore")
+        m = re.match(r"https://www\.vinted\.[a-z.]+/(?:e/item\?id=|items/)(\d+)", t)
+        return (f"https://www.vinted.fr/items/{m.group(1)}", "Vinted") if m else (None, None)
     h = unquote(unquote(href))
     for rx, src, mk in ITEM_RE:
         m = rx.search(h)
@@ -217,6 +223,44 @@ def extract_vc(p, search):
     return out
 
 
+VCAT = (("montre", "montre"), ("stylo", "stylo"), ("papeterie", "stylo"), ("briquet", "briquet"), ("sac", "bag"), ("bagage", "bag"),
+        ("portefeuille", "bag"), ("maroquinerie", "bag"), ("accessoire", "acc"), ("bijou", "acc"), ("ceinture", "acc"))
+
+
+def extract_vinted(p):
+    """Mails Vinted : nouvel article d'un vendeur suivi, baisse de prix d'un favori, offre d'un vendeur. Les reçus et messages sont ignorés."""
+    head = " ".join(t for t, _ in p.tok[:8])
+    n = norm(head)
+    off = re.search(r"te propose d.acheter (.+?) à un prix plus bas", head)
+    kind = ("offre du vendeur" if off else "prix baissé sur un favori" if "baisse" in n and "prix" in n
+            else "nouvelle annonce" if "nouvel article" in n or "nouveaux articles" in n or "nouveautes" in n else "")
+    if not kind:
+        return []
+    m = re.search(r"Nouveautés dans (.+?) pour", head)
+    cat = norm(m.group(1)) if m else ""
+    tab = next((v for k, v in VCAT if k in cat), None)
+    pics, by, order = {}, {}, []
+    for h, src in p.imgs:
+        u, _ = item_url(h)
+        if u:
+            pics.setdefault(u, src)
+    for t, h in p.tok:
+        u, _ = item_url(h)
+        if u:
+            if u not in by:
+                by[u] = []
+                order.append(u)
+            by[u].append(t)
+    out = []
+    for u in order:
+        price = next((parse_price(t) for t in by[u] if parse_price(t) is not None), None)
+        title = off.group(1) if off else next((t for t in by[u] if parse_price(t) is None and norm(t) not in ("acheter", "voir les annonces")), "")
+        if title:
+            out.append({"title": title, "price": price, "ptxt": "", "auction": False, "seller": "", "src": "Vinted",
+                        "search": cat, "kind": kind, "cat_tab": tab, "url": u, "img": pics.get(u, "")})
+    return out
+
+
 def extract(html_body, sender, search):
     p = P()
     try:
@@ -225,6 +269,8 @@ def extract(html_body, sender, search):
         return []
     if sender == "vestiairecollective":
         return extract_vc(p, search)
+    if sender == "vinted":
+        return extract_vinted(p)
     toks, out, seen = p.tok, [], set()
     pics = {}
     for h, src in p.imgs:
@@ -310,7 +356,7 @@ def run_once():
         typ, d = M.select("INBOX", readonly=True)
         uv = M.response("UIDVALIDITY")[1][0]
         uv = uv.decode() if isinstance(uv, bytes) else str(uv)
-        last = int(st.get("last", 0)) if st.get("uv") == uv and st.get("v") == 3 else 0
+        last = int(st.get("last", 0)) if st.get("uv") == uv and st.get("v") == 4 else 0
         since = time.strftime("%d-%b-%Y", time.gmtime(time.time() - 2 * 86400))
         uids = set()
         for s in SENDERS:
@@ -334,17 +380,19 @@ def run_once():
                 ts = time.time()
             for it in extract(body_html(msg), sender, search):
                 k = it.get("key") or it["url"]
+                if k in items and it.get("kind") and ts > items[k].get("t", 0):
+                    items.pop(k)  # Vinted : le dernier prix reçu remplace l'ancien
                 if k in items:
                     if it.get("img") and not items[k].get("img"):
                         items[k]["img"] = it["img"]
                     continue
                 it["t"] = ts
-                it["tab"] = tab_of(it["title"], search)
+                it["tab"] = it.pop("cat_tab", None) or tab_of(it["title"], search)
                 it["must"] = must_of(it["title"], it["price"])
                 items[k] = it
                 new += 1
             top = max(top, u)
-        st.update(uv=uv, last=top, v=3)
+        st.update(uv=uv, last=top, v=4)
     finally:
         try:
             M.logout()

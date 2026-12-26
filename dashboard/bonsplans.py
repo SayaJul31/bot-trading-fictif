@@ -103,7 +103,8 @@ def _og_pics(h):
 from urllib.parse import quote
 
 NV = [("neuf", "Neuf"), ("vintage", "Vintage"), ("enchere", "⏳ Enchères")]
-TABS = [("pokemon", "🃏 Pokémon", [("offres", "Offres"), ("ext", "Extensions")]),
+VSUB = [("montre", "⌚ Montres"), ("stylo", "🖋️ Stylos"), ("bag", "🧳 Bagagerie"), ("acc", "👜 Accessoires"), ("briquet", "🔥 Briquets")]
+TABS = [("vinted", "🟢 Vinted", VSUB), ("pokemon", "🃏 Pokémon", [("offres", "Offres"), ("ext", "Extensions")]),
         ("montre", "⌚ Montres", NV), ("stylo", "🖋️ Stylos", NV), ("briquet", "🔥 Briquets", NV),
         ("acc", "👜 Accessoires", NV), ("bag", "🧳 Bagagerie", NV),
         ("mode", "👕 Mode", [("promo", "Promos"), ("sortie", "Sorties")]), ("vol", "✈️ Vols", []), ("forfait", "📱 Forfaits", [])]
@@ -135,6 +136,46 @@ LINKS = {
     "bag": [(m, [(s, _s(s, m)) for s in V4]) for m in
             ("Louis Vuitton Keepall", "Goyard sac", "Hermès sac de voyage", "Gucci vintage sac", "Dior vintage sac", "Celine vintage sac", "Fendi vintage", "Prada sac de voyage")],
 }
+
+
+# 🟢 Vinted : recherches rapides (nom, mots cherchés, prix maximum ou None), ouvertes sur les dernières annonces
+VLINKS = {
+    "montre": [("Michel Herbelin", "montre michel herbelin", 60), ("Lip", "montre lip vintage", None), ("Seiko", "montre seiko vintage", None),
+               ("Omega", "montre omega vintage", None), ("Longines", "montre longines vintage", None), ("Tissot", "montre tissot vintage", None),
+               ("Zenith", "montre zenith vintage", None), ("Cartier", "montre cartier", None)],
+    "stylo": [("Waterman plume or", "waterman plume or", 50), ("Waterman Philéas", "waterman phileas", 40), ("Waterman Concorde", "waterman concorde", 50),
+              ("Écrin Waterman", "ecrin waterman", 15), ("S.T. Dupont", "stylo st dupont", None), ("Montblanc", "stylo montblanc", None),
+              ("Cartier", "stylo cartier", None), ("Dior / YSL", "stylo dior ysl", None)],
+    "bag": [("Louis Vuitton", "sac louis vuitton vintage", None), ("Goyard", "goyard", None), ("Gucci", "pochette gucci vintage", None),
+            ("Cartier", "portefeuille cartier", None), ("Hermès", "sac hermes vintage", None), ("Prada", "prada vintage sac", None),
+            ("Celine", "celine vintage sac", None), ("Bottega Veneta", "bottega veneta intrecciato", None)],
+    "acc": [("Hermès", "hermes accessoire homme", None), ("Cartier", "must de cartier", None), ("Boutons de manchette", "boutons de manchette cartier dupont", None),
+            ("Ceintures luxe", "ceinture hermes gucci", None), ("Vide-poches", "vide poche hermes cartier", None), ("Bulgari", "bulgari vintage", None)],
+    "briquet": [("S.T. Dupont", "briquet st dupont", None), ("Cartier", "briquet cartier", None), ("Dior", "briquet dior", None), ("YSL", "briquet yves saint laurent", None)],
+}
+
+
+def _vlinks(k):
+    b = ""
+    for n, q, mx in VLINKS.get(k, []):
+        u = f"https://www.vinted.fr/catalog?search_text={quote(q)}&order=newest_first" + (f"&price_to={mx}&currency=EUR" if mx else "")
+        b += (f'<a href="{esc(u)}" target=_blank style="display:block;padding:9px 10px;border-radius:12px;background:#12443f;color:#eaf0f6;text-decoration:none">'
+              f'<b style="font-size:13px">{esc(n)} ↗</b><div class=sub style="font-size:11px">{"max " + str(mx) + " €" if mx else "dernières annonces"}</div></a>')
+    return ('<div style="font-weight:700;margin:14px 0 6px">🔎 Les plus récentes sur Vinted</div>'
+            f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">{b}</div>')
+
+
+def _is_v(x):
+    return "vinted." in str(x.get("url") or "")
+
+
+def _vput(d, k, x, now):
+    """Range une annonce Vinted par type d'objet, sans distinguer neuf et vintage."""
+    x = dict(x, title=re.sub(r"^(Montre|Stylo|Briquet|Accessoire|Bagagerie) (vintage|neuf|enchère) : ", "", x.get("title") or ""))
+    L = d.setdefault(k, [])
+    if not any(y.get("url") == x.get("url") for y in L):
+        L.append(x)
+        L.sort(key=lambda y: -y.get("first", now))
 
 
 MAROQ = ("sac", "sacoche", "pochette", "portefeuille", "porte-cartes", "porte cartes", "porte-carte", "porte-monnaie", "porte monnaie",
@@ -215,7 +256,7 @@ def _mail():
         price = _eur(it.get("price"))
         if it.get("auction"):
             price = (price + " · enchère en cours") if price else "enchère en cours"
-        det = f'{it.get("src", "")} · ta recherche « {it.get("search", "")} »'
+        det = f'Vinted · {it["kind"]}' if it.get("kind") else f'{it.get("src", "")} · ta recherche « {it.get("search", "")} »'
         if it.get("seller"):
             det += " · " + it["seller"]
         if m:
@@ -301,11 +342,16 @@ def page():
     by = {}
     for x in sorted(h.values(), key=lambda x: (not x.get("best"), -x.get("first", 0))):
         k, s = _rub(x)
+        if _is_v(x) and k in VLINKS:
+            _vput(by.setdefault("vinted", {}), k, x, now)
+            continue
         by.setdefault(k, {}).setdefault(s, []).append(x)
     mail = _mail()
     box = {}
     for x in mail:
-        if x["_must"]:
+        if _is_v(x) and x["_k"] in VLINKS:
+            _vput(by.setdefault("vinted", {}), x["_k"], x, now)
+        elif x["_must"]:
             by.setdefault(x["_k"], {}).setdefault(x["_s"], []).insert(0, x)
         else:
             box.setdefault(x["_k"], []).append(x)
@@ -315,18 +361,18 @@ def page():
     for k, n, subs in TABS:
         d = by.get(k, {})
         if subs:
-            inner = ('<div style="display:flex;gap:6px;margin-bottom:8px">' + "".join(
+            inner = ('<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">' + "".join(
                 f'<button class=bps data-p="{k}" data-s="{s}" style="{BTN};font-size:12px">{sl} <span class=sub>{len(d.get(s, []))}</span></button>' for s, sl in subs) + "</div>"
-                + "".join(f'<div class=bpsub data-p="{k}" data-s="{s}">' + ("".join(_row(x, now) for x in d.get(s, [])) or EMPTY) + "</div>" for s, _ in subs))
+                + "".join(f'<div class=bpsub data-p="{k}" data-s="{s}">' + ("".join(_row(x, now) for x in d.get(s, [])) or EMPTY) + (_vlinks(s) if k == "vinted" else "") + "</div>" for s, _ in subs))
         else:
             inner = "".join(_row(x, now) for L in d.values() for x in L) or EMPTY
         body += f'<div class=bptab data-t="{k}">' + qg.card(n, inner + _inbox(box.get(k, []), now) + _links(k)) + "</div>"
     js = """<script>(function(){var T=document.querySelectorAll('.bpt'),P=document.querySelectorAll('.bptab'),A='#4b6cff',N='rgba(255,255,255,.07)';
 function sub(p,s){document.querySelectorAll('.bpsub[data-p="'+p+'"]').forEach(function(e){e.style.display=e.dataset.s==s?'':'none'});
 document.querySelectorAll('.bps[data-p="'+p+'"]').forEach(function(b){b.style.background=b.dataset.s==s?A:N})}
-function show(t){P.forEach(function(e){e.style.display=e.dataset.t==t?'':'none'});T.forEach(function(b){b.style.background=b.dataset.t==t?A:N});try{localStorage.bpt=t}catch(e){}}
+function show(t){P.forEach(function(e){e.style.display=e.dataset.t==t?'':'none'});T.forEach(function(b){b.style.background=b.dataset.t==t?A:N});try{localStorage.bpt2=t}catch(e){}}
 T.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
 var seen={};document.querySelectorAll('.bps').forEach(function(b){b.onclick=function(){sub(b.dataset.p,b.dataset.s)};if(!seen[b.dataset.p]){seen[b.dataset.p]=1;sub(b.dataset.p,b.dataset.s)}});
-var t='pokemon';try{t=localStorage.bpt||t}catch(e){}if(!document.querySelector('.bptab[data-t="'+t+'"]'))t='pokemon';show(t)})()</script>"""
+var t='vinted';try{t=localStorage.bpt2||t}catch(e){}if(!document.querySelector('.bptab[data-t="'+t+'"]'))t='vinted';show(t)})()</script>"""
     info = '<div class=sub style="margin:0 4px 6px">Offres trouvées chaque soir par tes tâches, gardées 7 jours. Prix et stocks à vérifier sur le site du vendeur.</div>'
     return D.shell('<h1>🎁 Bons plans</h1>' + qg.tabs("bp") + info + _mstat(len(mail)) + nav + body + js, refresh=900)

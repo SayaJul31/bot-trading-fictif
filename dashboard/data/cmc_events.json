@@ -1,60 +1,72 @@
 {
-  "updated": "2026-12-25T21:35:00+01:00",
-  "events": [
-    {
-      "sym": "HYPE",
-      "date": "2026-12-26",
-      "kind": "unlock",
-      "title": "Déblocage HYPE contributeurs : 3,03 M HYPE en 14 tranches (26/12-08/01)",
-      "source": "CoinMarketCap",
-      "url": "https://coinmarketcap.com/currencies/hyperliquid/"
-    },
-    {
-      "sym": "BTC",
-      "date": "2026-12-30",
-      "kind": "autre",
-      "title": "Compte rendu de la Fed (FOMC), 19h00 UTC",
-      "source": "CoinMarketCap",
-      "url": "https://coinmarketcap.com/currencies/bitcoin/"
-    },
-    {
-      "sym": "BTC",
-      "date": "2027-01-06",
-      "kind": "autre",
-      "title": "Emploi privé ADP de décembre, 13h15 UTC (consensus 60 k)",
-      "source": "CoinMarketCap",
-      "url": "https://coinmarketcap.com/currencies/bitcoin/"
-    },
-    {
-      "sym": "BTC",
-      "date": "2027-01-08",
-      "kind": "autre",
-      "title": "Emplois non agricoles et chômage US de décembre, 13h30 UTC",
-      "source": "CoinMarketCap",
-      "url": "https://coinmarketcap.com/currencies/bitcoin/"
-    }
-  ],
-  "trending": [
-    {
-      "sym": "BTC",
-      "narrative": "Layer 1"
-    },
-    {
-      "sym": "ETH",
-      "narrative": "Layer 1"
-    },
-    {
-      "sym": "BNB",
-      "narrative": "Layer 1"
-    },
-    {
-      "sym": "XRP",
-      "narrative": "SEC/CFTC Digital Commodities"
-    },
-    {
-      "sym": "XRP",
-      "narrative": "US Strategic Crypto Reserve"
-    }
-  ],
-  "raises": []
+ "updated": "2026-12-26T21:35:00+01:00",
+ "events": [
+  {
+   "sym": "HYPE",
+   "date": "2026-12-27",
+   "kind": "unlock",
+   "title": "Début du déblocage contributeurs : 14 × 216 580 HYPE jusqu'au 09/01 (1,2 %)",
+   "source": "CoinMarketCap (calendrier d'événements)",
+   "url": "https://coinmarketcap.com/currencies/hyperliquid/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2026-12-30",
+   "kind": "autre",
+   "title": "Compte rendu du FOMC (Fed), 19h00 UTC",
+   "source": "CoinMarketCap (calendrier d'événements)",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2027-01-06",
+   "kind": "autre",
+   "title": "Emploi privé ADP de décembre, 13h15 UTC (consensus 60 K)",
+   "source": "CoinMarketCap (calendrier d'événements)",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2027-01-08",
+   "kind": "autre",
+   "title": "Emploi US (NFP) et chômage de décembre, 13h30 UTC",
+   "source": "CoinMarketCap (calendrier d'événements)",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  },
+  {
+   "sym": "HYPE",
+   "date": "2027-01-09",
+   "kind": "unlock",
+   "title": "Fin du déblocage contributeurs HYPE (3,03 M HYPE au total)",
+   "source": "CoinMarketCap (calendrier d'événements)",
+   "url": "https://coinmarketcap.com/currencies/hyperliquid/"
+  }
+ ],
+ "trending": [
+  {
+   "sym": "BTC",
+   "narrative": "SEC/CFTC Digital Commodities"
+  },
+  {
+   "sym": "ETH",
+   "narrative": "SEC/CFTC Digital Commodities"
+  },
+  {
+   "sym": "XRP",
+   "narrative": "SEC/CFTC Token Taxonomy"
+  },
+  {
+   "sym": "HYPE",
+   "narrative": "Hyperliquid Ecosystem"
+  },
+  {
+   "sym": "LINK",
+   "narrative": "Hyperliquid Ecosystem"
+  },
+  {
+   "sym": "TAO",
+   "narrative": "Bittensor Ecosystem"
+  }
+ ],
+ "raises": []
 }

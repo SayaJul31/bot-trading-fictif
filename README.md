@@ -1,12 +1,12 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 27/12/2026 19:12 UTC
+Mis a jour : 27/12/2026 19:36 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
 | 1 | 3 indicateurs (4h) | 1067.46 EUR | +6.7 % | 80 | 21/40 | aucune |
 | 2 | Zero Lag 4h (top 100) | 997.99 EUR | -0.2 % | 116 | 21/58 | aucune |
-| 3 | Zero Lag 1h | 995.80 EUR | -0.4 % | 440 | 82/230 | aucune |
+| 3 | Zero Lag 1h | 995.43 EUR | -0.5 % | 449 | 82/233 | ETH, SOL, NEAR |
 | 4 | Flux acheteurs strict (z>2.5, 1h) | 983.95 EUR | -1.6 % | 6 | 0/3 | aucune |
 | 5 | EQUIPE 2 (Zero Lag + Cassure) | 981.74 EUR | -1.8 % | 0 | 0/0 | capital partage entre 2 bots |
 | 6 | EQUIPE 3 (Zero Lag + Cassure + Volume) | 970.82 EUR | -2.9 % | 0 | 0/0 | capital partage entre 3 bots |

@@ -1,10 +1,10 @@
 # Quantum Alpha - bot adaptatif (argent fictif)
 
-Mis a jour : 27/12/2026 10:12 UTC
+Mis a jour : 27/12/2026 10:42 UTC
 
 **Capital : 1000.00 EUR (+0.00 %)** | liquidites 1000.00 | plus haut 1000.00 | actif
 
-**Regime du marche : tendance_haussiere** {'vol_ratio': 1.01, 'tendance': 0.22, 'btc_15m': -0.11, 'btc_1h': -0.19, 'acheteurs_1h': 0.431, 'liquidations_x': 11.5}
+**Regime du marche : indecis** {'vol_ratio': 0.95, 'tendance': 0.2, 'btc_15m': -0.08, 'btc_1h': -0.04, 'acheteurs_1h': 0.499, 'liquidations_x': 0.2}
 
 Donnees : comptant OK | derives OK (OKX, secours) | OKX OK | donnees aberrantes rejetees : 0
 

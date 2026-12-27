@@ -4,7 +4,7 @@
   "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
    "sym": "MEOWZILLA",
    "entry": 0.00048780800000000006,
-   "last": 0.0009793,
+   "last": 0.0009315,
    "peak": 0.001062,
    "cost": 19.096227011160064,
    "t": 1798411091.5684662,
@@ -13,26 +13,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 02:30",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 02:32",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 02:35",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 02:37",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 02:41",
    "equity": 763.85,
@@ -2512,6 +2492,26 @@
    "day": "2026-12-27 23:41",
    "equity": 802.5,
    "positions": 1
+  },
+  {
+   "day": "2026-12-27 23:44",
+   "equity": 802.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-27 23:46",
+   "equity": 802.82,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-27 23:49",
+   "equity": 801.81,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-27 23:51",
+   "equity": 800.62,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2726,8 +2726,6 @@
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "Doggoyb1uHFJGFdHhJf8FKEBUMv58qo98CisWgeD7Ftk": 1797872516.8370872,
   "3gLn1Z5GqzFkYp2zKhmGcMsrpnpJc92R7pmcDzBcBtPp": 1797872516.8370872,
-  "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump": 1797810196.630365,
-  "4FjSfawhiU7sxPPXMPW7usu5dKVubS1u9XfMLat6pump": 1797810501.8271086,
   "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797810802.6330395,
   "GLcWAav7RkCSppapEqaAe2r9WReYb4k2ZuuWsS7Xpump": 1797811229.1413193,
   "PeAJJR6uBUZCgKbY3yT9ri9MMEMFe39ggGEvscepump": 1797811408.0358715,
@@ -5524,6 +5522,10 @@
   "GuVRiNCjVGodq94dnxREcbgYwYxY4fFgM91Cqz2V11WT": 1798413850.256729,
   "GRrPZojVKAgi9WPKdLNgfdj6PfAoKVCkRPyNF973pump": 1798414574.7340455,
   "E2row6MFotZzX5AxMCQ7sJfmdod1rmoLSLB1rJnPdgUq": 1798414574.7340455,
-  "HdZ3ugz6kd7buR1ntvfrWGtxjC78zY7kDaChm65TuGU7": 1798414574.7340455
+  "HdZ3ugz6kd7buR1ntvfrWGtxjC78zY7kDaChm65TuGU7": 1798414574.7340455,
+  "6e46uYp1HdCXnkRfxKXDzyQX4BWHYuvhrC5Ka4T3pump": 1798415360.7333436,
+  "FaK4Kb5BoU8Zubaf4TqavPJXU5YgRzkuVAijukGar3LK": 1798415360.7333436,
+  "9ZpMkufcDSD7fsCXUygmPuTZiwZ5QtvufVL7P8JtuB4t": 1798415360.7333436,
+  "F8uJhG9pb1fuJvj3DMR9T7s75S52XfnpaR685LFKsZcU": 1798415360.7333436
  }
 }

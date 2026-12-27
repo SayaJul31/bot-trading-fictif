@@ -1,36 +1,52 @@
 {
-  "updated": "2026-12-26T20:43:00+01:00",
+  "updated": "2026-12-27T20:43:00+01:00",
   "items": [
     {
       "cat": "vol",
-      "title": "Toulouse → Fès (Ryanair)",
-      "price": "90 € A/R pour 2",
-      "detail": "45 €/pers, 23→25 janv. 2027 (aussi 30 janv.→1er fév.), petit sac seulement ; moyenne Kayak 183 €/pers",
-      "url": "https://www.kayak.fr/vols/Toulouse-Blagnac-TLS/Fes-Saiss-FEZ",
+      "title": "Toulouse → Rome",
+      "price": "64 € A/R pour 2",
+      "detail": "janv. à avr. 2027, compagnie non précisée (Ryanair seul en direct), bagage non précisé, moyenne Kayak ≈165 €/pers",
+      "url": "https://www.voyagespirates.fr/vols/vol-a-r-pour-rome-a-prix-mini",
       "best": true
     },
     {
       "cat": "vol",
-      "title": "Toulouse → Marrakech (Ryanair/easyJet)",
-      "price": "~124 € A/R pour 2",
-      "detail": "62 €/pers, mi/fin janv. 2027 (16→18, 27→29 janv.), petit sac seulement ; moyenne Kayak 178 €/pers",
-      "url": "https://www.kayak.fr/vols/Toulouse-Blagnac-TLS/Marrakech-Menara-RAK",
+      "title": "Toulouse → Marrakech",
+      "price": "116 € A/R pour 2",
+      "detail": "ex. 18-22 janv., créneaux jusqu'en mars 2027, Ryanair/easyJet/RAM, bagage non précisé, moyenne Kayak 178 €/pers",
+      "url": "https://www.voyagespirates.fr/vols/vols-vers-marrakech",
       "best": false
     },
     {
       "cat": "vol",
-      "title": "Toulouse → Alicante (Ryanair)",
-      "price": "60 € A/R pour 2",
-      "detail": "30 €/pers, 24→31 janv. 2027, petit sac seulement ; moyenne Kayak 115 €/pers",
-      "url": "https://www.vollarie.com/fr/bons-plans/99d7ebcaa382",
+      "title": "Toulouse → Venise",
+      "price": "66 € A/R pour 2",
+      "detail": "17-22 janv. 2027, bagage non précisé, relevé le 12/12 à revérifier, moyenne Kayak 176 €/pers",
+      "url": "https://www.voyagespirates.fr/vols/les-vols-aller-retour-de-derniere-minute-les-moins-chers",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Toulouse → Naples",
+      "price": "70 € A/R pour 2",
+      "detail": "11-16 janv. 2027, Ryanair probable, bagage non précisé, relevé le 12/12 à revérifier, moyenne Kayak 187 €/pers",
+      "url": "https://www.voyagespirates.fr/vols/les-vols-aller-retour-de-derniere-minute-les-moins-chers",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Paris → Calgary (WestJet, direct)",
+      "price": "702 € A/R pour 2",
+      "detail": "janv. 2027, bagage non précisé, + TLS-CDG Air France ≈152 € pour 2, total ≈854 €, moyenne directe ≈811 €/pers",
+      "url": "https://www.secretflying.com/posts/paris-france-to-calgary-canada-for-only-e350-roundtrip/",
       "best": true
     },
     {
       "cat": "vol",
-      "title": "Toulouse → Séville (Ryanair)",
-      "price": "~118 € A/R pour 2",
-      "detail": "59 €/pers direct, 25→30 janv. 2027, petit sac seulement ; moyenne Kayak 161 €/pers",
-      "url": "https://www.kayak.fr/vols/Toulouse-Blagnac-TLS/Seville-San-Pablo-SVQ",
+      "title": "Paris → Montréal (French Bee, direct)",
+      "price": "696 € A/R pour 2",
+      "detail": "janv. à mars 2027, bagage non précisé, depuis ORY, + TLS-ORY ≈154 € pour 2, total ≈850 €, moyenne ≈550 €/pers",
+      "url": "https://www.secretflying.com/posts/paris-france-montreal-canada-e375-roundtrip/",
       "best": false
     }
   ]

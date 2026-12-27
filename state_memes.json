@@ -1,37 +1,18 @@
 {
- "cash": 725.6566264240823,
+ "cash": 764.159085656857,
  "pos": {
   "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
    "sym": "MEOWZILLA",
    "entry": 0.00048780800000000006,
-   "last": 0.000886,
-   "peak": 0.000886,
-   "cost": 38.19245402232013,
+   "last": 0.0008125,
+   "peak": 0.001062,
+   "cost": 19.096227011160064,
    "t": 1798411091.5684662,
-   "url": "https://dexscreener.com/solana/cx6rbzrxjmy7wuenxzyuq9stqdnafebr4ruampdrrlyf"
+   "url": "https://dexscreener.com/solana/cx6rbzrxjmy7wuenxzyuq9stqdnafebr4ruampdrrlyf",
+   "half": true
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 01:39",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 01:41",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 01:44",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 01:46",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 01:49",
    "equity": 763.85,
@@ -2511,6 +2492,26 @@
    "day": "2026-12-27 22:50",
    "equity": 795.03,
    "positions": 1
+  },
+  {
+   "day": "2026-12-27 22:53",
+   "equity": 787.23,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-27 22:55",
+   "equity": 803.89,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-27 22:58",
+   "equity": 805.73,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-27 23:00",
+   "equity": 795.97,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2709,6 +2710,13 @@
    "sym": "MEOWZILLA",
    "price": 0.00048780800000000006,
    "amount": 38.19
+  },
+  {
+   "day": "2026-12-27 22:55",
+   "side": "VENTE",
+   "sym": "MEOWZILLA",
+   "pnl": 1.0162,
+   "why": "moitie vendue a x2"
   }
  ],
  "seen": {
@@ -2718,10 +2726,6 @@
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "Doggoyb1uHFJGFdHhJf8FKEBUMv58qo98CisWgeD7Ftk": 1797872516.8370872,
   "3gLn1Z5GqzFkYp2zKhmGcMsrpnpJc92R7pmcDzBcBtPp": 1797872516.8370872,
-  "8ysmkti5zQbEQrFxgXHYXeVNXP83uG7Azbg4BLGtpump": 1797807164.9333665,
-  "GKa5rhYpCPY94M65pF6fEbZizKUMS1xDmczSJBMYztrd": 1797807286.6389818,
-  "7jxFeDLDTZT2eeeDmPQEFYk6dSMYVjfKJXgVWX7epump": 1797807469.7342632,
-  "6nQYgYb1c47FXzD96VEE2As2rTuHGS83U1vb37z2BkdZ": 1797807469.7342632,
   "EZw3SQjyjeSTbeSQUoPf5cYSrMyBhffbU5ih9sfppump": 1797808498.1474369,
   "EaPNvXVSjokpHQf5htLvutzDJAjU1zhakRU7kcwSpump": 1797808982.2297626,
   "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797808982.2297626,
@@ -5507,6 +5511,18 @@
   "HHESx7JTjve9aoExkQJjWcfBHAneL7isy9TCd9UBBR7": 1798411091.5684662,
   "CyHxnhYxwm1r6yFGNjmPpQVNjsqVeiM2cWQh5v47pump": 1798411707.0398839,
   "7uQSRiq5uqLAbbLEj2KHQphHuxhd4Cyuoh2vAuuP8gmo": 1798411707.0398839,
-  "eTPNvmSdh6DqxQu6ab9hj8ANM6bvbKzgWMNqD893cEt": 1798411707.0398839
+  "eTPNvmSdh6DqxQu6ab9hj8ANM6bvbKzgWMNqD893cEt": 1798411707.0398839,
+  "2Qt3vddhyPAU32dB55EEWQbxojsKTUk7K4Wyeuncpump": 1798412024.2356074,
+  "GXicE5e8YAJWDSunvA71mXXroQLNvv3N6DeFWCKzy6gi": 1798412024.2356074,
+  "6pNhYZwuqUAxqqgw9Xg23HYTm748C3iYuML17KnWK5ux": 1798412024.2356074,
+  "7KSqhXCbPdJVu6zUvYDcZJSXmc2NSPFf3PwqAiBktSaT": 1798412024.2356074,
+  "CRidBgLt7fZ1x7wycoGcwopQwjQMWyx1RvDsC9NMpump": 1798412145.8314295,
+  "6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh": 1798412447.0335646,
+  "2wKn9CdxUBSrC1hRoUnbHdQiLVg6YmMteDU2uKEoSKH7": 1798412447.0335646,
+  "7aJecsPQmusHGz9J25wy4BT6dPYF392vRVYH8GoSpump": 1798412447.0335646,
+  "7UgVNu9M9L2MSFW89kdsLhRbBeQFTmKEaCUxRkW6yXxf": 1798412447.0335646,
+  "3BmTqLc2Agde86zFc8MHcxs1VLhd9WkNecnovS317gR4": 1798412447.0335646,
+  "GxraL8NXuqdXiKhSGm9JQJk5qi1uUMjV66kJLC1bgMeF": 1798412447.0335646,
+  "24VMRj5bJo3vfhWe97CFBTuoNhNN7Em8qwydZXbeqhsr": 1798412447.0335646
  }
 }

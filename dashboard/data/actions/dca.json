@@ -1,4 +1,13 @@
 {
- "updated": "2026-12-26T21:45:00+01:00",
- "actions": []
+ "updated": "2026-12-27T21:40:00+01:00",
+ "actions": [
+  {
+   "id": "dca-2026-12-27-btc",
+   "type": "achat",
+   "prio": "haute",
+   "title": "Tranche DCA BTC à envisager (≈ 50 $)",
+   "detail": "Crypto, poche coeur : seulement si la clôture hebdo (lun. 01h Paris) est ≥ 50 000 $. BTC −48 % du plus haut 2026, peur extrême 13. Invalidation : clôture hebdo < 45 000 $.",
+   "due": "2026-12-30"
+  }
+ ]
 }

@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-26 09:23",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-26 09:25",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-26 09:28",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-26 09:30",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
    "day": "2026-12-26 09:33",
    "equity": 897.95,
    "reserve": 0.61,
@@ -3001,6 +2977,30 @@
    "equity": 897.95,
    "reserve": 0.61,
    "positions": 0
+  },
+  {
+   "day": "2026-12-27 06:46",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-27 06:48",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-27 06:51",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-27 06:53",
+   "equity": 897.95,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3082,8 +3082,6 @@
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232273.3798692,
   "Doggoyb1uHFJGFdHhJf8FKEBUMv58qo98CisWgeD7Ftk": 1797872517.456644,
   "6VUqHfZfeFt1aTf1neNcstCFktr1XrJG2Scv2AdJpump": 1797754252.6457736,
-  "4AAZxBDv1cs5Eo6srhu73ZhW4kiYU5B98KLeagm4pump": 1797749513.4531994,
-  "3VuvNb9pKoFRQgCwSrfmAgDAa99EySTAJEPGfHKGETCH": 1797749513.4531994,
   "GsuhvbhfQc9G5kdVLbYGrTatWkdwY4AziZxvVciSpump": 1797749996.756416,
   "3W2DagDUmETnsujNTtw1nXRCFkJEoSznZspMXt5Cpump": 1797751333.2426372,
   "BnENaLw9GNQJHr1MMUYR4DhVsAxMLMnEc8HnfiYGpump": 1797751817.87243,
@@ -5878,7 +5876,8 @@
   "MggmLJmueDWUErX45qNYUhVgo7hi4h3T2afE6Rem8Yf": 1798352462.6630225,
   "6xxnTChjiEhsqLeZBbX7W1Ag5VsfKQb26acH9dvpump": 1798352462.6630225,
   "QgXKvwy3gkvdRFDyK6ivHeW1iQnA9e2rGrUeKQk8M67": 1798352462.6630225,
-  "FntxLNFEhCooJuowE2NDWWJreHBtpkAN56aKEaahpump": 1798352584.0812247
+  "FntxLNFEhCooJuowE2NDWWJreHBtpkAN56aKEaahpump": 1798352584.0812247,
+  "MPfRCfwSjnd7LsRncdezJMFWAFBbdCioPERF1TaxMBP": 1798354010.467343
  },
  "reserve": 0.6127884506672565
 }

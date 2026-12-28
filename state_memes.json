@@ -4,8 +4,8 @@
   "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
    "sym": "MEOWZILLA",
    "entry": 0.00048780800000000006,
-   "last": 0.001168,
-   "peak": 0.001316,
+   "last": 0.001111,
+   "peak": 0.00132,
    "cost": 19.096227011160064,
    "t": 1798411091.5684662,
    "url": "https://dexscreener.com/solana/cx6rbzrxjmy7wuenxzyuq9stqdnafebr4ruampdrrlyf",
@@ -13,26 +13,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 03:32",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 03:34",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 03:37",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 03:39",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 03:42",
    "equity": 763.85,
@@ -2512,6 +2492,26 @@
    "day": "2026-12-28 00:42",
    "equity": 809.88,
    "positions": 1
+  },
+  {
+   "day": "2026-12-28 00:45",
+   "equity": 808.94,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 00:47",
+   "equity": 809.33,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 00:50",
+   "equity": 815.83,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 00:52",
+   "equity": 807.65,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2726,8 +2726,6 @@
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "Doggoyb1uHFJGFdHhJf8FKEBUMv58qo98CisWgeD7Ftk": 1797872516.8370872,
   "3gLn1Z5GqzFkYp2zKhmGcMsrpnpJc92R7pmcDzBcBtPp": 1797872516.8370872,
-  "9H8iVVQycrmhMRQTFie6ZrdUgid8iye7Z78pJrn8pump": 1797813831.831793,
-  "5TS8b4q7WrTJMUPLZFSGXz4MnAVY5PxHYWFYDsu8pump": 1797813953.5339098,
   "HjdYCN1NYDuBUEox9XkBqQYLc9kMdiyYM9uqfyeHpump": 1797814438.0331328,
   "9aSX8tBNHQguGzKkDCdhKrG87bdZuUTqARELFFRkpump": 1797815349.5349402,
   "DmtRfrHEAqBym12wwJHTNeDdUXrACzKfGMcNTEdZpump": 1797815471.0362835,
@@ -5533,6 +5531,7 @@
   "CashUeRcRgxqNHK9Mu1pA8DfrEs492BzL7gUuBf5LtSP": 1798417005.8422725,
   "HpCEM74Tn4LNTfwLDAJK5TnC8umqj28UXPbZuQ2CHsM8": 1798417305.5338068,
   "5rsVHUB2asWWUnDeVcbwnk3Pk8SayrYn9QCn2wB7pump": 1798417501.9303641,
-  "6XFGMVGtmr2iTW1kgtcjp4VRVt9UF5SHfm4zF4AyRUSH": 1798417801.0316923
+  "6XFGMVGtmr2iTW1kgtcjp4VRVt9UF5SHfm4zF4AyRUSH": 1798417801.0316923,
+  "AijQzrxz3z86hgxd43kdcvuCT3eoEBYrVL8R4hMAcoin": 1798419039.6613457
  }
 }

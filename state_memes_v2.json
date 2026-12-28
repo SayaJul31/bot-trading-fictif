@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-28 00:25",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-28 00:27",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-28 00:30",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-28 00:32",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
    "day": "2026-12-28 00:35",
    "equity": 897.95,
    "reserve": 0.61,
@@ -3001,6 +2977,30 @@
    "equity": 885.36,
    "reserve": 0.61,
    "positions": 0
+  },
+  {
+   "day": "2026-12-28 21:36",
+   "equity": 885.36,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-28 21:38",
+   "equity": 885.36,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-28 21:41",
+   "equity": 885.36,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-28 21:43",
+   "equity": 885.36,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3094,7 +3094,6 @@
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232273.3798692,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403784.3564746,
   "B5oAjYPNThvwAt1igYfpRt2ojTGBgUvfKEX777fQpump": 1797890445.3560464,
-  "ENLsstgecri4uu4WqfFnbQ8UPSiCMVabj5QWdP8Xpump": 1797889408.9592943,
   "7qkDnrEDuKy5pY3Q2AynwLnAsvWjTfEErqz1CNS8pump": 1797889707.46204,
   "4Pu2eN9Tqx93rs9sMrnKU9nWSkFBuF7aZuG4sYsypump": 1797889707.46204,
   "9MUcJhm2FoiFXXC9KdagwSk8GKTTcSn8bdwLj7b8pump": 1797890025.151358,
@@ -6154,7 +6153,9 @@
   "3EeYPkrau3Zc2uYP77HpX5KuhtGY2RbsLYRrsTSZ2oFX": 1798493182.9547555,
   "3xft8WXSewA1iHZfrrzxBtd9jGrYLmRNB9kP6QCjziY3": 1798493182.9547555,
   "CLDd81LRSpaM19vgE78b6XC49FJNAWuHdaLSLeh1zuqq": 1798493182.9547555,
-  "GooRq9ph97DUEBoiubVeFg68Q1BJSoAS9N6qNGYzr1HR": 1798493182.9547555
+  "GooRq9ph97DUEBoiubVeFg68Q1BJSoAS9N6qNGYzr1HR": 1798493182.9547555,
+  "3Fo8rmhfHeqhd1DydEpb7rFzFzPmvezJyNNHJ95ypump": 1798494089.1459968,
+  "2tREmTQrPYc3qWryUWQa7adGkj1QGzcKVjxees4hZYAb": 1798494089.1459968
  },
  "reserve": 0.6127884506672565
 }

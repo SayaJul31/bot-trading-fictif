@@ -1,6 +1,6 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 28/12/2026 03:24 UTC
+Mis a jour : 28/12/2026 05:58 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
@@ -14,11 +14,11 @@ Mis a jour : 28/12/2026 03:24 UTC
 | 8 | Cassure de zone (4h) | 956.48 EUR | -4.4 % | 51 | 10/24 | ENA, XRP, SOL |
 | 9 | Zero Lag 4h (top 60) | 952.93 EUR | -4.7 % | 130 | 27/68 | UNI |
 | 10 | Volume whales (4h) | 933.68 EUR | -6.6 % | 86 | 14/42 | ZEC, BTC |
-| 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 897.95 EUR | -10.2 % | 10 | 2/5 | aucune |
-| 12 | Volume 4h (achat des chutes) | 846.15 EUR | -15.4 % | 170 | 44/84 | PNUT, FF |
-| 13 | Memecoins Solana (Pump Fun) | 820.14 EUR | -18.0 % | 29 | 3/15 | 7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymS |
-| 14 | Momentum (4h) | 808.62 EUR | -19.1 % | 193 | 54/103 | ZEC, BTC, BNB, STRK, UNI |
-| 15 | Narratifs (4h) | 802.07 EUR | -19.8 % | 450 | 120/239 | HYPE, UNI, ENA, NEAR, TAO, SAHARA |
+| 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 885.36 EUR | -11.5 % | 12 | 2/6 | aucune |
+| 12 | Volume 4h (achat des chutes) | 843.24 EUR | -15.7 % | 171 | 44/84 | PNUT, FF, ZRO |
+| 13 | Momentum (4h) | 808.62 EUR | -19.1 % | 193 | 54/103 | ZEC, BTC, BNB, STRK, UNI |
+| 14 | Narratifs (4h) | 802.07 EUR | -19.8 % | 450 | 120/239 | HYPE, UNI, ENA, NEAR, TAO, SAHARA |
+| 15 | Memecoins Solana (Pump Fun) | 790.93 EUR | -20.9 % | 31 | 4/16 | 5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcT |
 | 16 | Memecoins securise (reserve 50 %, frein -20 %) | 776.90 EUR | -22.3 % | 20 | 0/10 | aucune |
 | 17 | Copy trading Hyperliquid (4h) | 774.62 EUR | -22.5 % | 241 | 44/118 | ENA, PUMP, BNB, HYPE, AAVE |
 

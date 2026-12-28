@@ -4,7 +4,7 @@
   "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
    "sym": "MEOWZILLA",
    "entry": 0.00048780800000000006,
-   "last": 0.001241,
+   "last": 0.001422,
    "peak": 0.001443,
    "cost": 19.096227011160064,
    "t": 1798411091.5684662,
@@ -13,26 +13,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 04:13",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 04:15",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 04:18",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 04:20",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 04:23",
    "equity": 763.85,
@@ -2511,6 +2491,26 @@
   {
    "day": "2026-12-28 01:23",
    "equity": 812.74,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 01:26",
+   "equity": 816.77,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 01:28",
+   "equity": 817.05,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 01:31",
+   "equity": 820.34,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 01:33",
+   "equity": 819.83,
    "positions": 1
   }
  ],
@@ -5535,6 +5535,15 @@
   "78B2Q6sb5JMC915YjU9HZLAsuF4KHUSviBzXEzE9qUgU": 1798420077.93744,
   "3A4NUtYmXmzDMsDdhkVcYEwnEvng7cvHpiaWc5CW9v22": 1798420077.93744,
   "GMLnivo63aYhVkZUryQxGFkHAn2aN47pq4tKCuiKpeNF": 1798420077.93744,
-  "C78n13MPVhySgakerG4Wh7MNyLcSKv1SDdU66zTyvmDn": 1798420259.8381042
+  "C78n13MPVhySgakerG4Wh7MNyLcSKv1SDdU66zTyvmDn": 1798420259.8381042,
+  "CPgNjbH6tEYMUVBBKYWm8KJgfJct8A4baGWVLWZvpump": 1798421172.3613439,
+  "4Y2LYX5ydpiMLbRKHsRXKh1UMcy1Mkd7DxgUvUV2pump": 1798421172.3613439,
+  "Fm2hRn8WfT83sDuwkrunHQEAHyT2tMkynF6wqur8sAxo": 1798421172.3613439,
+  "4F9rq5esv4tsoV9qihayQbne8q6PLdF5ignyKG94SaB2": 1798421172.3613439,
+  "GjHD6LWEwocWkFmatD2DggZ8VqZtd5Ma3wWDcAE9uMjY": 1798421172.3613439,
+  "H96Pspqez1yvHVuHymAJsqyoayQEpuonc8N31wzQpump": 1798421294.03094,
+  "hc77e2RJqTFDDYHAq62Ca4ZFnFABisDAaHCdAS41RXg": 1798421294.03094,
+  "HJLw5TNzKxWLKHPSEPfgYWmB8F5RQ7bb8M4fZxNwiZew": 1798421294.03094,
+  "B7hftAMKw9Zu5zJBFSs8FKBFftPvFXu6x9rg9JXHiyfM": 1798421294.03094
  }
 }

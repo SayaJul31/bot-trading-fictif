@@ -4,7 +4,7 @@
   "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": {
    "sym": "PCT",
    "entry": 0.000220626,
-   "last": 0.0001278,
+   "last": 0.0001319,
    "peak": 0.0003122,
    "cost": 41.036326104453636,
    "t": 1798431499.2364001,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 09:20",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 09:22",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 09:25",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 09:27",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 09:30",
    "equity": 763.85,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-28 06:26",
    "equity": 783.71,
    "positions": 1
+  },
+  {
+   "day": "2026-12-28 06:30",
+   "equity": 782.13,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 06:32",
+   "equity": 787.04,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 06:35",
+   "equity": 784.18,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 06:37",
+   "equity": 784.47,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2739,9 +2739,6 @@
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "Doggoyb1uHFJGFdHhJf8FKEBUMv58qo98CisWgeD7Ftk": 1797872516.8370872,
   "3gLn1Z5GqzFkYp2zKhmGcMsrpnpJc92R7pmcDzBcBtPp": 1797872516.8370872,
-  "C5XduBG4dansdzKC6Hg31obuGdvooDZNa4wD8tntoooo": 1797834528.4321275,
-  "6RLLf386kpDSMNdNhDVwktqjjAVknh4m7xQ7hhBGpump": 1797834832.82908,
-  "6K9p1A1TVPCaE2GFPq7wWzcTrrm3Z8gPsiu8zQLUpump": 1797834954.4355614,
   "8Wyw35YpDXAPBJAENhgjxMAa2SuZKBdeqfuJoWAYpump": 1797835438.2652137,
   "BzK8x5y33E9JpUL5wU7MrpiejFLBwYgbaouMLoobpump": 1797836343.5242345,
   "CfwZ74iqvv86FboLqkKS56Cx6T7UAQP166uvvWMzpump": 1797836343.5242345,
@@ -5555,6 +5552,10 @@
   "4qN9BynFbEb2LF9cyKdXFYsC2LANxHB2EEWgaHghpump": 1798438792.046583,
   "DfjXPZWHhYem1Rd7FZgPxKkrU9YDjEpsyXDMHC8buEEE": 1798438792.046583,
   "HVYzE7MzfwQ3EPAkgmsN4X1gHDq6JbCGMj4UGADYhSSK": 1798438792.046583,
-  "A2NX4bfvDvY6QW7WxZHWmjNWr3CBUXGXg75Ynqfnu6nu": 1798438792.046583
+  "A2NX4bfvDvY6QW7WxZHWmjNWr3CBUXGXg75Ynqfnu6nu": 1798438792.046583,
+  "4CnWwRXGMKP2oEe8umnjAS5SUGY3m5v8ryc2Qwgbpump": 1798439830.2541716,
+  "A8Lcg7rnB2mw4HFWmJmqsaPTnJTuuZnQbjjDcCYHHmys": 1798439830.2541716,
+  "8y7LCvwoJVmZ9sgcAJLf6zr5ChKKqKgdRbCdCR2UEFaQ": 1798439830.2541716,
+  "FB7szKd9ExsWZ8LReZRRGwg1ugYWvTw8grjLAJQNZmYz": 1798439830.2541716
  }
 }

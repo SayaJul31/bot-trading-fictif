@@ -1,20 +1,10 @@
 {
- "cash": 723.1227595524033,
+ "cash": 759.9409732778525,
  "pos": {
-  "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
-   "sym": "MEOWZILLA",
-   "entry": 0.00048780800000000006,
-   "last": 0.001338,
-   "peak": 0.001883,
-   "cost": 19.096227011160064,
-   "t": 1798411091.5684662,
-   "url": "https://dexscreener.com/solana/cx6rbzrxjmy7wuenxzyuq9stqdnafebr4ruampdrrlyf",
-   "half": true
-  },
   "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": {
    "sym": "PCT",
    "entry": 0.000220626,
-   "last": 0.0002011,
+   "last": 0.0002321,
    "peak": 0.0003122,
    "cost": 41.036326104453636,
    "t": 1798431499.2364001,
@@ -22,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 08:08",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 08:10",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 08:13",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 08:15",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 08:18",
    "equity": 763.85,
@@ -2521,6 +2491,26 @@
    "day": "2026-12-28 05:15",
    "equity": 812.91,
    "positions": 2
+  },
+  {
+   "day": "2026-12-28 05:19",
+   "equity": 799.24,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 05:21",
+   "equity": 798.2,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 05:24",
+   "equity": 804.39,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 05:26",
+   "equity": 803.11,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2733,6 +2723,13 @@
    "sym": "PCT",
    "price": 0.000220626,
    "amount": 41.04
+  },
+  {
+   "day": "2026-12-28 05:19",
+   "side": "VENTE",
+   "sym": "MEOWZILLA",
+   "pnl": 0.928,
+   "why": "stop suiveur (-40 % du pic, pic x3.9)"
   }
  ],
  "seen": {

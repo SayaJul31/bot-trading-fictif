@@ -4,7 +4,7 @@
   "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
    "sym": "MEOWZILLA",
    "entry": 0.00048780800000000006,
-   "last": 0.001301,
+   "last": 0.001201,
    "peak": 0.001883,
    "cost": 19.096227011160064,
    "t": 1798411091.5684662,
@@ -14,7 +14,7 @@
   "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": {
    "sym": "PCT",
    "entry": 0.000220626,
-   "last": 0.0002159,
+   "last": 0.0002257,
    "peak": 0.0003122,
    "cost": 41.036326104453636,
    "t": 1798431499.2364001,
@@ -22,26 +22,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 07:48",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 07:50",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 07:53",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 07:55",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 07:58",
    "equity": 763.85,
@@ -2520,6 +2500,26 @@
   {
    "day": "2026-12-28 04:55",
    "equity": 814.21,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-28 04:58",
+   "equity": 814.79,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-28 05:00",
+   "equity": 814.87,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-28 05:03",
+   "equity": 814.12,
+   "positions": 2
+  },
+  {
+   "day": "2026-12-28 05:05",
+   "equity": 812.12,
    "positions": 2
   }
  ],

@@ -4,7 +4,7 @@
   "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": {
    "sym": "PCT",
    "entry": 0.000220626,
-   "last": 0.0001319,
+   "last": 0.0001601,
    "peak": 0.0003122,
    "cost": 41.036326104453636,
    "t": 1798431499.2364001,
@@ -12,26 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 09:30",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 09:32",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 09:35",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 09:37",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 09:40",
    "equity": 763.85,
@@ -2511,6 +2491,26 @@
    "day": "2026-12-28 06:37",
    "equity": 784.47,
    "positions": 1
+  },
+  {
+   "day": "2026-12-28 06:40",
+   "equity": 786.58,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 06:42",
+   "equity": 786.04,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 06:45",
+   "equity": 786.17,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 06:47",
+   "equity": 789.72,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2739,7 +2739,6 @@
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "Doggoyb1uHFJGFdHhJf8FKEBUMv58qo98CisWgeD7Ftk": 1797872516.8370872,
   "3gLn1Z5GqzFkYp2zKhmGcMsrpnpJc92R7pmcDzBcBtPp": 1797872516.8370872,
-  "8Wyw35YpDXAPBJAENhgjxMAa2SuZKBdeqfuJoWAYpump": 1797835438.2652137,
   "BzK8x5y33E9JpUL5wU7MrpiejFLBwYgbaouMLoobpump": 1797836343.5242345,
   "CfwZ74iqvv86FboLqkKS56Cx6T7UAQP166uvvWMzpump": 1797836343.5242345,
   "DnMPkKRCoKx79xB4eCVejzFcJYFfrBVKaJWCG4QUpump": 1797836343.5242345,

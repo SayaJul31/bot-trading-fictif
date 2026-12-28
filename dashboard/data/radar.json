@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T21:30:00+01:00",
+ "updated": "2026-12-28T21:50:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -125,7 +125,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a. (en « suivre »).",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "AMAT"
   },
   {
@@ -141,7 +146,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "AMD"
   },
   {
@@ -258,7 +268,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "ASML.AS"
   },
   {
@@ -361,10 +376,6 @@
    "invalidation": "Clôture hebdo sous 45 k$ = poursuite vers 39,6 k$ (niveau technique cité par Decrypt).",
    "catalysts": [
     {
-     "date": "2026-12-27",
-     "text": "Clôture hebdo dim. 27/12"
-    },
-    {
      "date": "2026-12-30",
      "text": "compte rendu FOMC 30/12 20h Paris"
     },
@@ -392,7 +403,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "CBRS"
   },
   {
@@ -493,7 +509,16 @@
    "entry_lo": 297.0,
    "entry_hi": 317.0,
    "invalidation": "Clôture sous 278 $, ou confirmation que Nvidia garde la propriété d'une part significative des systèmes IA (perte de ventes pour Dell). Déclencheur : deux clôtures au-dessus de 297 $ ET réponse de Dell/Nvidia au rapport du WSJ.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    },
+    {
+     "date": "2027-02-25",
+     "text": "résultats T4 FY27 (probable)"
+    }
+   ],
    "yahoo": "DELL"
   },
   {
@@ -542,10 +567,6 @@
    "entry_hi": null,
    "invalidation": "Clôture hebdo sous ≈1 570 $ (plus bas annuel) = nouveau plus bas 2026.",
    "catalysts": [
-    {
-     "date": "2026-12-27",
-     "text": "Clôture hebdo dim. 27/12 (seuil 1 570-1 600 $)"
-    },
     {
      "date": "2026-12-30",
      "text": "compte rendu FOMC 30/12 20h Paris"
@@ -713,10 +734,6 @@
    "entry_hi": 62.0,
    "invalidation": "Clôture quotidienne sous 54,9 $ (plus bas du 05/12) ou baisse des revenus 30 j sous 70 M$. Déclencheur : retour dans la zone puis clôture au-dessus de 62 $, avec clôture hebdo BTC ≥ 45 k$.",
    "catalysts": [
-    {
-     "date": "2026-12-27",
-     "text": "début du déblocage HYPE contributeurs (3,03 M jusqu'au 09/01)"
-    },
     {
      "date": "2026-12-30",
      "text": "compte rendu FOMC 30/12 20h Paris"
@@ -1143,7 +1160,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "LRCX"
   },
   {
@@ -1191,7 +1213,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": null,
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "CHIP.PA"
   },
   {
@@ -1207,7 +1234,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": null,
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "UNIC.PA"
   },
   {
@@ -1367,7 +1399,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "MU"
   },
   {
@@ -1415,7 +1452,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Clôture sous 124,50 $ (plus bas 52 sem.) = nouvelle jambe baissière.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "NVDA"
   },
   {
@@ -1703,7 +1745,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "SMH.PA"
   },
   {
@@ -1719,7 +1766,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    }
+   ],
    "yahoo": "SNDK"
   },
   {
@@ -1803,10 +1855,6 @@
    "invalidation": "Clôture sous 215,50 € (plus bas 52 semaines, 25/11) ou objectifs 2026 révisés en baisse. Déclencheur : deux clôtures au-dessus de la MM50 (≈235 €).",
    "catalysts": [
     {
-     "date": "2026-12-28",
-     "text": "confirmation du déclencheur (clôture ≥ 237,60 €)"
-    },
-    {
      "date": "2027-02-18",
      "text": "résultats annuels jeu. 18/02/2027"
     }
@@ -1858,7 +1906,16 @@
    "entry_lo": 350.0,
    "entry_hi": 370.0,
    "invalidation": "Clôture sous 330 $ (clôture du 11/12) ou CA de décembre nettement sous le rythme du guide T4, ou mesure de la loi export visant directement TSMC. Déclencheur : clôtures au-dessus de 353 $ dans la zone.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "entrée en vigueur de la loi export US sur les puces"
+    },
+    {
+     "date": "2027-01-14",
+     "text": "résultats T4 (date estimée)"
+    }
+   ],
    "yahoo": "TSM"
   },
   {

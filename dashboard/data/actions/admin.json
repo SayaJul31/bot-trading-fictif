@@ -1,32 +1,32 @@
 {
- "updated": "2026-12-21T08:14:00+01:00",
+ "updated": "2026-12-28T08:14:00+01:00",
  "actions": [
   {
-   "id": "admin-urssaf-ca-2026-12-31",
+   "id": "admin-urssaf-novembre-2026-12-31",
    "type": "admin",
-   "title": "Déclarer le CA de novembre à l'URSSAF (0 €)",
-   "detail": "Sur autoentrepreneur.urssaf.fr. Oubli : pénalité forfaitaire d'environ 60 € par déclaration manquante, même à 0 €.",
+   "title": "URSSAF : déclarer le CA de novembre (0 € si rien)",
+   "detail": "Sur autoentrepreneur.urssaf.fr. Si tu oublies : pénalité d'environ 60 € par déclaration manquante, plus une majoration des cotisations.",
    "due": "2026-12-31",
-   "prio": "normale",
-   "link": "https://www.autoentrepreneur.urssaf.fr"
+   "prio": "haute",
+   "link": "https://autoentrepreneur.urssaf.fr"
   },
   {
    "id": "admin-cfe-1447c-2026-12-31",
    "type": "admin",
-   "title": "Envoyer la déclaration CFE 1447-C au SIE",
-   "detail": "Par courrier ou messagerie de l'espace pro impots.gouv. Oubli : amende possible pour défaut de déclaration ; pas de CFE 2026 à payer.",
+   "title": "CFE : poster le formulaire 1447-C au SIE",
+   "detail": "Par courrier, cachet de la poste au plus tard le 31/12. Pas de CFE à payer en 2026. Pénalité non vérifiée (impots.gouv en maintenance).",
    "due": "2026-12-31",
-   "prio": "normale",
+   "prio": "haute",
    "link": "https://www.impots.gouv.fr/professionnel/questions/en-matiere-de-cfe-quelle-date-dois-je-deposer-par-voie-postale-ma"
   },
   {
    "id": "admin-pea-versement-2026-12-31",
    "type": "admin",
-   "title": "Premier versement sur le PEA Bourse Direct",
-   "detail": "Depuis l'espace Bourse Direct. C'est le premier versement qui lance le délai de 5 ans ; sinon il démarre en 2027 (pas de pénalité).",
+   "title": "PEA : 1er versement avant le 31/12 si rien versé",
+   "detail": "Les 5 ans du PEA démarrent au premier versement. Si tu oublies : rien de grave, ils démarreront simplement en 2027.",
    "due": "2026-12-31",
-   "prio": "normale",
-   "link": "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/pea-et-pea-pme-limportance-du-premier-versement-pour-valider-la-date-douverture"
+   "prio": "haute",
+   "link": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385"
   }
  ]
 }

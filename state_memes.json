@@ -4,7 +4,7 @@
   "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
    "sym": "MEOWZILLA",
    "entry": 0.00048780800000000006,
-   "last": 0.001636,
+   "last": 0.001626,
    "peak": 0.001779,
    "cost": 19.096227011160064,
    "t": 1798411091.5684662,
@@ -13,26 +13,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 06:26",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 06:28",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 06:31",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 06:33",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 06:36",
    "equity": 763.85,
@@ -2512,6 +2492,26 @@
    "day": "2026-12-28 03:34",
    "equity": 828.2,
    "positions": 1
+  },
+  {
+   "day": "2026-12-28 03:37",
+   "equity": 830.12,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 03:39",
+   "equity": 823.74,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 03:42",
+   "equity": 825.85,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 03:44",
+   "equity": 827.81,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2726,8 +2726,6 @@
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "Doggoyb1uHFJGFdHhJf8FKEBUMv58qo98CisWgeD7Ftk": 1797872516.8370872,
   "3gLn1Z5GqzFkYp2zKhmGcMsrpnpJc92R7pmcDzBcBtPp": 1797872516.8370872,
-  "G7gpms6GvC7t9XUGYaidd7fnfKUnDZyYLn6RtYsUETCH": 1797824166.1416998,
-  "8A9MwaqSXjDxgntsSn6hQz3r3s33Hxu5oLuVNLjJpump": 1797824470.937808,
   "EwUVBpdM5vw1CJHRMSLywzVjyQSJZpy6qboxEPBKpump": 1797824894.6554198,
   "295MQCjcBqjF9PjBa7tb8JQxRFWz5h2eiarKRjnKpump": 1797825502.8362935,
   "5za2Q8f1zgRYJsSyvhUCshPMysrLgW4f7mCWnbFvFeKL": 1797825812.8357856,
@@ -5517,6 +5515,7 @@
   "3qAuYSijRZ3HrnAnp1M83yrVi4iAGREbTC7X4kDodiZF": 1798427349.2395911,
   "24aMy53nxLhqFMXo9i6muXADSehGDtvvi3Uw2s8wpump": 1798427844.7351465,
   "22PoEXFmSpGLDrZCTC3FiruKsmujU6AxcvLzDiiepump": 1798427844.7351465,
-  "3kVus756VCrmwBV3grikConRnuuD8zUicbCgiV7dZVCH": 1798428764.235266
+  "3kVus756VCrmwBV3grikConRnuuD8zUicbCgiV7dZVCH": 1798428764.235266,
+  "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": 1798429188.357432
  }
 }

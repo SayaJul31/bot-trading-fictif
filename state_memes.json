@@ -4,7 +4,7 @@
   "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
    "sym": "MEOWZILLA",
    "entry": 0.00048780800000000006,
-   "last": 0.001484,
+   "last": 0.00172,
    "peak": 0.001779,
    "cost": 19.096227011160064,
    "t": 1798411091.5684662,
@@ -13,26 +13,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 06:05",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 06:08",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 06:11",
-   "equity": 763.85,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 06:13",
-   "equity": 763.85,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 06:16",
    "equity": 763.85,
@@ -2511,6 +2491,26 @@
   {
    "day": "2026-12-28 03:14",
    "equity": 822.25,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 03:17",
+   "equity": 826.17,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 03:19",
+   "equity": 827.62,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 03:22",
+   "equity": 828.2,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 03:24",
+   "equity": 831.49,
    "positions": 1
   }
  ],
@@ -5523,6 +5523,8 @@
   "kwD1EmJwCxw7McLoQ3ayQh4zjBHZzXBqULGQGtJpump": 1798427349.2395911,
   "9cY5PTW2H5d3KRxRDWwvtEw9CMESDYFDZjqr9sA6Hrm7": 1798427349.2395911,
   "3gEgGKSV2JN7k5vpuCFURRHE2JcSMsgWByxWS59xuLb7": 1798427349.2395911,
-  "3qAuYSijRZ3HrnAnp1M83yrVi4iAGREbTC7X4kDodiZF": 1798427349.2395911
+  "3qAuYSijRZ3HrnAnp1M83yrVi4iAGREbTC7X4kDodiZF": 1798427349.2395911,
+  "24aMy53nxLhqFMXo9i6muXADSehGDtvvi3Uw2s8wpump": 1798427844.7351465,
+  "22PoEXFmSpGLDrZCTC3FiruKsmujU6AxcvLzDiiepump": 1798427844.7351465
  }
 }

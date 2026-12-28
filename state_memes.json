@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-27 22:53",
-   "equity": 787.23,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-27 22:55",
-   "equity": 803.89,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-27 22:58",
-   "equity": 805.73,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-27 23:00",
-   "equity": 795.97,
-   "positions": 1
-  },
-  {
    "day": "2026-12-27 23:03",
    "equity": 797.99,
    "positions": 1
@@ -2501,6 +2481,26 @@
    "day": "2026-12-28 20:01",
    "equity": 778.09,
    "positions": 0
+  },
+  {
+   "day": "2026-12-28 20:04",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-28 20:06",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-28 20:09",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-28 20:11",
+   "equity": 778.09,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2733,8 +2733,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798203071.7641075,
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403783.8333516,
-  "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump": 1797883692.0452168,
-  "s24NkrzaWRSLv1QS3er7PSvK6VpshgTpmUbTbAUpump": 1797883692.0452168,
   "2W5pHcvWbF14aXi4EwkoWAtjxH3fYFDjV6wq8C2Spump": 1797883999.6389418,
   "2xXp148tj9VdeoosuT2GyvuoXtkoZBwsPQMqqnJMpump": 1797883999.6389418,
   "Ciy5Y1DWDg5Xh8wEUkzzd6fzKih37Eye5LHvLGAepump": 1797884482.7333755,
@@ -5764,6 +5762,9 @@
   "BV8jo7wbAc3LN5StRyN87tp3x6rRgUz66dCzZJ4EbLie": 1798487967.8536065,
   "21WUqsJ2bHJXQHc9tda5sRZeVwuuksxYf5YgXwwSLxo6": 1798487967.8536065,
   "3msr6bLmjbFSs1PJVYGJMaBxbvnhh7hSoD8w3Z3dcdWS": 1798487967.8536065,
-  "FybbGhnRD1ZqKnTg3CXXehbQhiEgrKZ1kcWW1ryg5w6K": 1798487967.8536065
+  "FybbGhnRD1ZqKnTg3CXXehbQhiEgrKZ1kcWW1ryg5w6K": 1798487967.8536065,
+  "AHTEnoCNGQ31EKSt8ZaGx41g4bnr4ve4qYJkSweSpump": 1798488287.04504,
+  "H4CMxBQnkW7ibKD6DPmLaeMtPGTQTYEJ3t6HtTsDP4oB": 1798488287.04504,
+  "5XmTBMgpVMgTW2ceAVc5d2N16Xcy5Dw89ALsJzR9pump": 1798488709.8417602
  }
 }

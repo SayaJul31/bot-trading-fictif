@@ -4,7 +4,7 @@
   "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": {
    "sym": "PCT",
    "entry": 0.000220626,
-   "last": 0.0002321,
+   "last": 0.0001775,
    "peak": 0.0003122,
    "cost": 44.867011596652176,
    "t": 1798431499.9627514,
@@ -12,30 +12,6 @@
   }
  },
  "history": [
-  {
-   "day": "2026-12-27 08:18",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 08:20",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 08:23",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-27 08:25",
-   "equity": 897.95,
-   "reserve": 0.61,
-   "positions": 0
-  },
   {
    "day": "2026-12-27 08:29",
    "equity": 897.95,
@@ -3009,6 +2985,30 @@
   {
    "day": "2026-12-28 05:26",
    "equity": 900.29,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 05:29",
+   "equity": 900.49,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 05:31",
+   "equity": 894.08,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 05:34",
+   "equity": 893.33,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-28 05:36",
+   "equity": 889.18,
    "reserve": 0.61,
    "positions": 1
   }

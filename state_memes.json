@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-27 23:34",
-   "equity": 799.47,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-27 23:36",
-   "equity": 799.07,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-27 23:39",
-   "equity": 799.77,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-27 23:41",
-   "equity": 802.5,
-   "positions": 1
-  },
-  {
    "day": "2026-12-27 23:44",
    "equity": 802.61,
    "positions": 1
@@ -2501,6 +2481,26 @@
    "day": "2026-12-28 20:42",
    "equity": 778.09,
    "positions": 0
+  },
+  {
+   "day": "2026-12-28 20:45",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-28 20:47",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-28 20:50",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-28 20:52",
+   "equity": 778.09,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2733,9 +2733,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798203071.7641075,
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403783.8333516,
-  "HEcxX8qg8bYmjD1W9ViRxuo1U39mtffGXL4xygCdpump": 1797885826.8449895,
-  "8Lv2MPUETLrGXAj2ngHzDKQkmcUar3up45GjXL6Upump": 1797886004.4330254,
-  "FZL3AouZkYyf8NpaiCSx8YzxXvVEzCv6KD8zkUXPpump": 1797886323.1277568,
   "DBDSsNJLxP6eUY1fVnRVrGwhtMiroyXEQh2FaW8bhide": 1797886622.6435912,
   "BFns8ai1wxohWY37UpaAeogu5XM1uMw7CYJkMJJ7MLH": 1797887063.541528,
   "2z4xS54SusXQ6rC1uQoXeWMFEivKG93DC6oBUH9fpump": 1797887681.2385273,
@@ -5775,6 +5772,8 @@
   "5o2UEyVQZ3MZ8R7xBpWSVaCX1RAiX5S1HmHhAGwDpump": 1798490134.2593515,
   "3mSmiDMrZy6R21Ks2nZ7UR4VMFMNb56Drs5AHwtrpump": 1798490134.2593515,
   "F1TcFTirwfNB3GGBEtA9ugnvUmCs5A2TgM3goMCGpump": 1798490134.2593515,
-  "BvcUMgoTY3xAw8ypNHUJayf8XZvACwbs11yvE3djpump": 1798490134.2593515
+  "BvcUMgoTY3xAw8ypNHUJayf8XZvACwbs11yvE3djpump": 1798490134.2593515,
+  "7fmahnkzJNG9b9pxAmwWMBX9QzkzAAixt1f6KRpXzqZp": 1798490743.3482335,
+  "GMkt4PbGVtLvnJZjZvFxwh3xW7aZ2H4u9TCreTnMpump": 1798491166.53586
  }
 }

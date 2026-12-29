@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:50:00+01:00",
+ "updated": "2026-12-29T21:35:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -201,8 +201,16 @@
    "invalidation": "Clôture durable sous 83 $ (prix d'IPO) = signal de demande insuffisante.",
    "catalysts": [
     {
+     "date": "2027-01-05",
+     "text": "déblocage de 303 M d'actions"
+    },
+    {
      "date": "2027-01-19",
-     "text": "nouvelles levées de blocage 05/01 (303 M) et 19/01/2027 (353 M) (FinanceFeeds…"
+     "text": "déblocage de 353 M d'actions"
+    },
+    {
+     "date": "2027-02-02",
+     "text": "déblocage de 353 M d'actions"
     }
    ],
    "yahoo": "ANT"

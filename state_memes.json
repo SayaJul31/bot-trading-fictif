@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-28 03:47",
-   "equity": 828.87,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-28 03:49",
-   "equity": 829.42,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-28 03:52",
-   "equity": 834.66,
-   "positions": 1
-  },
-  {
-   "day": "2026-12-28 03:54",
-   "equity": 831.77,
-   "positions": 1
-  },
-  {
    "day": "2026-12-28 03:57",
    "equity": 837.87,
    "positions": 1
@@ -2501,6 +2481,26 @@
    "day": "2026-12-29 00:56",
    "equity": 778.09,
    "positions": 0
+  },
+  {
+   "day": "2026-12-29 01:00",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-29 01:02",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-29 01:05",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-29 01:07",
+   "equity": 778.09,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2733,8 +2733,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798503242.6330552,
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403783.8333516,
-  "HuqYFEManPUPQYXRmYrdg4pmnBQhXp4KQJCDd6Nkpump": 1797901120.5592654,
-  "GU9EvorPXLJ1qRpKQ5NH94oDepvF78YCwTe3QU5Xpump": 1797901420.1432142,
   "CGwFCNxZ8Kzmm7FnZf9k3dFsYCDGRK7sP6NkKWWrpump": 1797901738.6361578,
   "2WVthqDUqTfmKniBvXz2guGwCAJSNTHKGnebUeBvpump": 1797901860.4442742,
   "5xxfPMd83UbX38sREDvKE4yzUm2mqwggsDTtYf5zpump": 1797901860.4442742,
@@ -5856,6 +5854,9 @@
   "GRjgngzHncVw9kH8hYPvgSRbRSNKefKLRcwwUJ61pump": 1798505697.4515295,
   "3C8UW8bKui6pvow7k62e1BDVeSmTPpq39nue5okvpump": 1798505819.239867,
   "6jQc5gPrhEQwQFztyvhNMTdJABNmdzYVWu95cKaVpump": 1798505819.239867,
-  "Dk9ujsxp7XRajUaT2CAWv1N9Ne6FKs9Rr2ZrzDUnAKH": 1798505819.239867
+  "Dk9ujsxp7XRajUaT2CAWv1N9Ne6FKs9Rr2ZrzDUnAKH": 1798505819.239867,
+  "EvJvZwQ7kMtmeVR6qyTNLfU9Zji1d69Yt4veMgaYpump": 1798506015.8293295,
+  "CN7oLbk8j6ANdbZ2yoTC9w2BPU74r11jhkZimka6DtUQ": 1798506314.5506494,
+  "B8JAJWuRMwjuFRiVY4EL517ZgiDwH2kXaiGoagFPpump": 1798506314.5506494
  }
 }

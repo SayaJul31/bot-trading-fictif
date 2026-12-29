@@ -1,41 +1,7 @@
 {
- "cash": 840.5137659345846,
- "pos": {
-  "4DQuaTikwvKPQVm6rnsAz6WuccXS6tLgdhsyNguupump": {
-   "sym": "FIDEL",
-   "entry": 0.000313841,
-   "last": 0.000313841,
-   "peak": 0.000313841,
-   "cost": 44.23756662813604,
-   "t": 1798525951.3554344,
-   "url": "https://dexscreener.com/solana/yrbx4c9hthd3balkdlwofu8udg12jjkgqx79e5fkp79"
-  }
- },
+ "cash": 870.7675051110467,
+ "pos": {},
  "history": [
-  {
-   "day": "2026-12-28 09:23",
-   "equity": 885.36,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-28 09:25",
-   "equity": 885.36,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-28 09:28",
-   "equity": 885.36,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-28 09:30",
-   "equity": 885.36,
-   "reserve": 0.61,
-   "positions": 0
-  },
   {
    "day": "2026-12-28 09:33",
    "equity": 885.36,
@@ -3011,6 +2977,30 @@
    "equity": 885.36,
    "reserve": 0.61,
    "positions": 1
+  },
+  {
+   "day": "2026-12-29 06:35",
+   "equity": 878.04,
+   "reserve": 0.61,
+   "positions": 1
+  },
+  {
+   "day": "2026-12-29 06:37",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-29 06:40",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-29 06:42",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3104,13 +3094,19 @@
    "sym": "FIDEL",
    "price": 0.000313841,
    "amount": 44.24
+  },
+  {
+   "day": "2026-12-29 06:37",
+   "side": "VENTE",
+   "sym": "FIDEL",
+   "pnl": -0.3161,
+   "why": "stop -25 %"
   }
  ],
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798503243.4432015,
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232273.3798692,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403784.3564746,
-  "9sZJYfqbSqdEMNNuDqifZK3JCdLwAGjLtqfttqmpump": 1797921422.2260344,
   "2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump": 1797921843.0404162,
   "AWst7vEqQHiF3cZMznkXENnVBsvAZwPfa3xBSQSEpump": 1797921843.0404162,
   "FnzZqs4QXuEtF3WJeo7rnjZKk68qY5ayee9GYGHtNBfQ": 1797922944.1689532,

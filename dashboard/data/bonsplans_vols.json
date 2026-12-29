@@ -1,36 +1,36 @@
 {
-  "updated": "2026-12-28T20:42:00+01:00",
+  "updated": "2026-12-29T20:43:00+01:00",
   "items": [
     {
       "cat": "vol",
-      "title": "Toulouse → Alicante (Ryanair)",
-      "price": "62 € A/R pour 2",
-      "detail": "24→31 janv. 2027, direct, petit sac sous le siège seulement (habituel 74-165 €/pers)",
-      "url": "https://www.momondo.fr/vols/toulouse/alicante",
+      "title": "Toulouse → Fès (Ryanair)",
+      "price": "126 € A/R pour 2",
+      "detail": "Ex. 23→30 janv. 2027, petit sac seul ; habituel 107–208 €/pers.",
+      "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Toulouse → Rome Fiumicino (Ryanair)",
+      "price": "124 € A/R pour 2",
+      "detail": "22→24 ou 24→29 janv. 2027, petit sac seul ; habituel 127–261 €/pers.",
+      "url": "https://www.kayak.fr/vols/Toulouse-Blagnac-TLS/Europe-EU0",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Paris → New York JFK (Condor)",
+      "price": "568 € A/R pour 2",
+      "detail": "Janv.→avr. 2027 (ex. 12→25 févr.), objet personnel seul ; + Ouigo Toulouse–Paris ≥ 76 € pour 2 A/R, total ≈ 644 €",
+      "url": "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-new-york-toronto-e284/",
       "best": true
     },
     {
       "cat": "vol",
-      "title": "Toulouse → Marrakech (Ryanair / easyJet)",
-      "price": "124 € A/R pour 2",
-      "detail": "Janvier 2027 (ex. 7→14 ou 16→18 janv.) et 4→5 mars, direct, petit sac seulement (habituel 88-220 €/pers)",
-      "url": "https://www.momondo.fr/vols/toulouse/marrakech",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Paris → Toronto (Aer Lingus via Dublin)",
-      "price": "644 € A/R pour 2",
-      "detail": "Févr.-mars 2027 (ex. 14→23 févr.), bagage non précisé ; Ouigo Toulouse-Paris dès 76 € A/R pour 2 (5 h), total ≈ 720 € pour 2 ; billets séparés, prévoir marge",
-      "url": "https://www.secretflying.com/posts/paris-france-to-toronto-canada-for-only-e232-roundtrip/",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Paris → New York (Condor via Francfort)",
-      "price": "738 € A/R pour 2",
-      "detail": "Mars 2027 (ex. 5→12 mars), dispo limitée, bagage non précisé ; Ouigo dès 76 € A/R pour 2, total ≈ 814 € pour 2 ; billets séparés",
-      "url": "https://www.secretflying.com/posts/paris-france-new-york-usa-e368-roundtrip/",
+      "title": "Paris → Taipei (China Eastern / Air China)",
+      "price": "838 € A/R pour 2",
+      "detail": "Janv.→mars 2027 (ex. 2→16 mars), cabine + soute, escale Chine ; + Ouigo ≥ 76 € pour 2, total ≈ 914 €",
+      "url": "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-taiwan-e419/",
       "best": false
     }
   ]

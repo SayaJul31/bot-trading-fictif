@@ -1,6 +1,6 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 29/12/2026 05:01 UTC
+Mis a jour : 29/12/2026 08:07 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
@@ -14,12 +14,12 @@ Mis a jour : 29/12/2026 05:01 UTC
 | 8 | Cassure de zone (4h) | 958.47 EUR | -4.2 % | 52 | 10/24 | ENA, XRP, SOL, BNB |
 | 9 | Zero Lag 4h (top 60) | 950.37 EUR | -5.0 % | 136 | 27/69 | BTC, NEAR, ENA, UNI, HYPE |
 | 10 | Volume whales (4h) | 931.69 EUR | -6.8 % | 88 | 16/44 | aucune |
-| 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 885.36 EUR | -11.5 % | 12 | 2/6 | aucune |
-| 12 | Volume 4h (achat des chutes) | 841.30 EUR | -15.9 % | 181 | 44/86 | ZRO, LTC, XLM, XRP, TRX, SUI, GRAM, PNUT, FF |
+| 11 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 871.38 EUR | -12.9 % | 14 | 2/7 | aucune |
+| 12 | Volume 4h (achat des chutes) | 831.67 EUR | -16.8 % | 181 | 44/86 | ZRO, LTC, XLM, XRP, TRX, SUI, GRAM, PNUT, FF |
 | 13 | Momentum (4h) | 823.65 EUR | -17.6 % | 196 | 55/105 | ZEC, BTC, STRK, UNI, ETH |
 | 14 | Copy trading Hyperliquid (4h) | 797.68 EUR | -20.2 % | 247 | 44/121 | ENA, PUMP, AAVE, ZEC, HYPE |
 | 15 | Narratifs (4h) | 785.40 EUR | -21.5 % | 458 | 122/243 | HYPE, ENA, BTC, ETH, SOL, HOME |
-| 16 | Memecoins Solana (Pump Fun) | 778.09 EUR | -22.2 % | 32 | 4/17 | aucune |
-| 17 | Memecoins securise (reserve 50 %, frein -20 %) | 776.90 EUR | -22.3 % | 20 | 0/10 | aucune |
+| 16 | Memecoins securise (reserve 50 %, frein -20 %) | 776.90 EUR | -22.3 % | 20 | 0/10 | aucune |
+| 17 | Memecoins Solana (Pump Fun) | 757.25 EUR | -24.3 % | 34 | 4/18 | aucune |
 
 Aucun argent reel. Les trades sont dans l'onglet Issues.

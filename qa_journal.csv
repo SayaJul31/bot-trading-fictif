@@ -573,3 +573,4 @@ date_utc,action,strategie,crypto,valeur,detail
 2026-12-29 11:18:10,REGIME,,,tendance_baissiere,"{""vol_ratio"": 0.8, ""tendance"": -0.45, ""btc_15m"": 0.01, ""btc_1h"": -0.76, ""acheteurs_1h"": 0.416, ""liquidations_x"": 0.6}"
 2026-12-29 12:24:20,REGIME,,,indecis,"{""vol_ratio"": 1.14, ""tendance"": -0.26, ""btc_15m"": 0.23, ""btc_1h"": 0.23, ""acheteurs_1h"": 0.526, ""liquidations_x"": 0.3}"
 2026-12-29 16:16:16,OPPORTUNITE,arbitrage_plateformes,ZECUSDT,0.234 %,ecart Binance/OKX net des couts (fictif)
+2026-12-29 17:24:28,REGIME,,,distribution_potentielle,"{""vol_ratio"": 0.69, ""tendance"": -0.05, ""btc_15m"": 0.27, ""btc_1h"": 0.3, ""acheteurs_1h"": 0.444, ""liquidations_x"": 0.8}"

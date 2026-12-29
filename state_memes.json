@@ -1,27 +1,17 @@
 {
- "cash": 778.0904884733336,
- "pos": {},
+ "cash": 739.185964049667,
+ "pos": {
+  "4DQuaTikwvKPQVm6rnsAz6WuccXS6tLgdhsyNguupump": {
+   "sym": "FIDEL",
+   "entry": 0.000313841,
+   "last": 0.000313841,
+   "peak": 0.000313841,
+   "cost": 38.904524423666686,
+   "t": 1798525950.83303,
+   "url": "https://dexscreener.com/solana/yrbx4c9hthd3balkdlwofu8udg12jjkgqx79e5fkp79"
+  }
+ },
  "history": [
-  {
-   "day": "2026-12-28 09:13",
-   "equity": 778.09,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-28 09:15",
-   "equity": 778.09,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-28 09:18",
-   "equity": 778.09,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-28 09:20",
-   "equity": 778.09,
-   "positions": 0
-  },
   {
    "day": "2026-12-28 09:23",
    "equity": 778.09,
@@ -2501,6 +2491,26 @@
    "day": "2026-12-29 06:22",
    "equity": 778.09,
    "positions": 0
+  },
+  {
+   "day": "2026-12-29 06:25",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-29 06:27",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-29 06:30",
+   "equity": 778.09,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-29 06:32",
+   "equity": 778.09,
+   "positions": 1
   }
  ],
  "trades": [
@@ -2727,13 +2737,19 @@
    "sym": "PCT",
    "pnl": -0.5577,
    "why": "stop -50 %"
+  },
+  {
+   "day": "2026-12-29 06:32",
+   "side": "ACHAT",
+   "sym": "FIDEL",
+   "price": 0.000313841,
+   "amount": 38.9
   }
  ],
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798503242.6330552,
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232272.831702,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403783.8333516,
-  "46pVDLnzU3AjwEEiq4rRHnuLpKGutcrjM4WzxjNypump": 1797921103.1276746,
   "9sZJYfqbSqdEMNNuDqifZK3JCdLwAGjLtqfttqmpump": 1797921421.7491689,
   "2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump": 1797921842.6233923,
   "AWst7vEqQHiF3cZMznkXENnVBsvAZwPfa3xBSQSEpump": 1797921842.6233923,
@@ -6000,6 +6016,31 @@
   "AmqX8w585CHCTMZrrfbrMFi2FGGPneeBWLCQbVss2rA3": 1798524724.237387,
   "AL43pojGxAxMiVb4oZBezvHf5FpSKCP2vosbgNuz1gXh": 1798524724.237387,
   "93NeHnJgSUB8MGpm8sQqVSPYq6drCH4xTaNcN1FUpump": 1798525207.6540148,
-  "GpQfBuzxkQQpyP9MJna3xqY79wyJJkDEmNRnNx11pump": 1798525207.6540148
+  "GpQfBuzxkQQpyP9MJna3xqY79wyJJkDEmNRnNx11pump": 1798525207.6540148,
+  "4DQuaTikwvKPQVm6rnsAz6WuccXS6tLgdhsyNguupump": 1798525950.83303,
+  "7U6DA22JViBirjyeQjq7EUCuEFsnHrSuSVwSHeybpump": 1798525950.83303,
+  "3eSzVvdU9iakqHtABF7DtcPCnsx4LUdHRKxfZbS9pump": 1798525950.83303,
+  "81zdq8GqveEUi4wppUouNmQGTBxjTo8oPQrrigbS3reX": 1798525950.83303,
+  "68VoSBTJNcuuL51uYnTXCRFRitYV1jZTz1ot8oVLvViA": 1798525950.83303,
+  "CgMCYe1ekF4Mx1f82RNW1X8UJQnSzB6VFWtJnpvkFxjA": 1798525950.83303,
+  "AkrPzYw6jGUWSMQtA3kbkL8K4MqB3tAi8r1vytfR9YkL": 1798525950.83303,
+  "F2kwotprrLayfixfghVjuZaUqUPbSNpY32EGLWK3Fp3U": 1798525950.83303,
+  "EaYMTdukCgtRCWrFHbyy5D3fL87a5rzuqH3NH7FZB4Lc": 1798525950.83303,
+  "3ji33oPdLLh8ekHKwVBfmaHngqniQYSmoefK5pjnnahp": 1798525950.83303,
+  "5bB39Ys2E6YuMTLUuswdzE3WAnJwYTY79dS2HQnVpump": 1798525950.83303,
+  "6Vy86ztdEveNp3rs72N2NmQbyyJBKgsq7Si6fHfgpump": 1798525950.83303,
+  "AhDi4d7zz9Hi6R4sLCpGhwTiH3cDYpgqbL9mjXBPJmqF": 1798525950.83303,
+  "2vYdDGTDiRWPn9M4djN619ngsvBfFCbpNnxngYoFpump": 1798525950.83303,
+  "7yNrk3ise6WyPbNHdL7LYJoDp5RKr4Q5wsraoMMepump": 1798525950.83303,
+  "8QjoP1M6hmeqUHiavT8oPh3aLxykN94DNPor4F77pump": 1798525950.83303,
+  "AwL8VnUw5m5CnwTutyT53ey7PviAAfNgH51JwyotF2uD": 1798525950.83303,
+  "G7xXVrThXCX6PHqh3jekRsZkw2pQ7FqXSwBq5ZShAJHL": 1798525950.83303,
+  "H1gasyDZ52pWAAhWrVwoLe6nrejqnLkCfhFbjZBt3H17": 1798525950.83303,
+  "G1Lb31wKZ3xUWfR3KANQcHdVBRofqoqFe6QFysitqns5": 1798525950.83303,
+  "hqKBWWudZ8GCcVeRNAsUZjKrMneBxr8rZYDJNwsGjPk": 1798525950.83303,
+  "7SD3raJ2AJ2uKi8vYgJr65rxY1m333dVzd6BQqkgECxs": 1798525950.83303,
+  "48pt1wgC7FcwU83vrQTCNzkmbCqMWj9wXPhMx8WEpLGC": 1798525950.83303,
+  "134iaUD8cXZMCaTBv8EE9iuMWXkUqWuJtpknuX6o8PW2": 1798525950.83303,
+  "J1bQzsHamCLJzUFth9T5beDNgebm2FBC3RTzS9prpump": 1798525950.83303
  }
 }

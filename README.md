@@ -1,10 +1,10 @@
 # Quantum Alpha - bot adaptatif (argent fictif)
 
-Mis a jour : 30/12/2026 02:20 UTC
+Mis a jour : 30/12/2026 02:50 UTC
 
 **Capital : 1000.00 EUR (+0.00 %)** | liquidites 1000.00 | plus haut 1000.00 | actif
 
-**Regime du marche : indecis** {'vol_ratio': 1.03, 'tendance': 0.06, 'btc_15m': 0.01, 'btc_1h': 0.29, 'acheteurs_1h': 0.534, 'liquidations_x': 0.2}
+**Regime du marche : indecis** {'vol_ratio': 1.36, 'tendance': 0.02, 'btc_15m': -0.06, 'btc_1h': -0.35, 'acheteurs_1h': 0.569, 'liquidations_x': 4.4}
 
 Donnees : comptant OK | derives OK (OKX, secours) | OKX OK | donnees aberrantes rejetees : 0
 
@@ -15,7 +15,7 @@ Une strategie ne trade que si : au moins 30 resultats ET borne basse de l'espera
 | Strategie | Statut | Resultats | Esperance | Borne basse | Gagnants | Profit factor |
 |---|---|---|---|---|---|---|
 | desequilibre_flux | inactive (pas d'avantage) | 204 | -0.34 % | -0.44 % | 34 % | 0.49 |
-| retour_moyenne | inactive (pas d'avantage) | 500 | -0.22 % | -0.29 % | 50 % | 0.63 |
+| retour_moyenne | inactive (pas d'avantage) | 500 | -0.23 % | -0.29 % | 50 % | 0.62 |
 | momentum_adaptatif | observation | 23 | -1.08 % | -1.78 % | 35 % | 0.43 |
 | rebond_liquidations | inactive (pas d'avantage) | 94 | -0.21 % | -0.38 % | 45 % | 0.68 |
 | funding_carry | observation - fictif | 12 | -0.36 % | -0.38 % | 0 % | - |

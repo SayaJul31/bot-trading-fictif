@@ -177,6 +177,7 @@ def sante_page(msg=""):
                      f'<div class=kv><span>Séance d' + chr(39) + f'aujourd' + chr(39) + f'hui</span><span>{"✅ faite" if did_today else form("seance", {}, "Je l" + chr(39) + "ai faite")}</span></div>'
                      f'<div class=kv><span>💊 Créatine 3 g</span><span>{"✅ prise" if crea else form("crea", {}, "Prise")}</span></div>'
                      f'<div class=sub style="margin-top:6px">Priorités : pectoraux, épaules, taille fine, fessiers, bras, quadriceps.</div>'))
+    p.append(semaine_html(today))
     # poids
     pw = d["poids"][-60:]
     vals = [x["kg"] for x in pw]
@@ -511,6 +512,60 @@ PROGRAMME = {   # jour de la semaine (0 = lundi) : (nom, exercices « séries (r
     4: ("Lower B · hypertrophie", ["Presse à cuisses — 3 (10-15)", "Hip thrust — 3 (8-12)", "Split squat bulgare — 3 (8-12)", "Leg extension — 3 (10-15)",
                                    "Leg curl — 3 (10-15)", "Mollets — 3 (10-15)"]),
 }
+# Semaine spéciale, par date : remplace le programme normal du lundi 28/12 au dimanche 03/01, puis il reprend tout seul.
+_ISO_B = ("Isolation B · haut des pecs, épaules, fessiers", [
+    "Pec deck incliné, fesses avancées — 5 (12-15), repos 75 s", "Oiseau pec deck inversé — 3 (15-20), repos 60 s",
+    "Superset : élévations latérales — 3 (15-20) + mollets debout — 3 (15-20), repos 60 s", "Abduction hanche — 3 (15-20), repos 60 s",
+    "Hyperextension — 3 (12-15), léger, jamais à l’échec, repos 75 s", "Superset : leg curl — 3 (12-15) + leg extension — 3 (12-15), repos 60 s",
+    "Superset : curl marteau — 3 (12-15) + extension nuque à la corde — 3 (12-15), repos 60 s"])
+_ISO_A = ("Isolation A · pecs, dos, quadris, fessiers", [
+    "Pec deck, dos bien calé — 5 (12-15), repos 75 s", "Pull-over poulie, bras tendus — 3 (12-15), repos 75 s",
+    "Superset : leg extension — 3 (12-15) + leg curl — 3 (12-15), repos 60 s", "Abduction hanche — 3 (15-20), repos 60 s",
+    "Superset : élévations latérales haltères — 3 (15-20) + mollets assis — 3 (15-20), repos 60 s",
+    "Superset : curl incliné haltères — 3 (10-15) + extension triceps à la corde — 3 (12-15), repos 60 s"])
+SPECIAL_DEBUT, SPECIAL_FIN = datetime.date(2026, 12, 28), datetime.date(2027, 1, 3)
+SPECIAL = {datetime.date(2026, 12, 29): _ISO_B, datetime.date(2026, 12, 30): _ISO_A, datetime.date(2026, 12, 31): _ISO_B, datetime.date(2027, 1, 1): _ISO_A}
+
+
+def semaine_speciale(d):
+    return SPECIAL_DEBUT <= d <= SPECIAL_FIN
+
+
+def seance_du(d):
+    """(nom, exercices) de cette date, ou None si repos."""
+    return SPECIAL.get(d) if semaine_speciale(d) else PROGRAMME.get(d.weekday())
+
+
+def prochaine_seance(d):
+    """(date, nom) de la première séance après cette date."""
+    for i in range(1, 15):
+        n = d + datetime.timedelta(days=i)
+        if seance_du(n):
+            return n, seance_du(n)[0]
+
+
+def consigne(d):
+    if semaine_speciale(d):
+        return "1 à 2 reps en réserve, dernière série de chaque exo à l’échec, descente en 2 à 3 s. Superset : enchaîne les deux, puis repos."
+    if SPECIAL_FIN < d <= SPECIAL_FIN + datetime.timedelta(days=7):
+        return "Semaine de reprise : charges habituelles −5 à 10 %. RIR 1-2, 2-3 min de repos sur les gros mouvements."
+    return "RIR 1-2, 2-3 min de repos sur les gros mouvements."
+
+
+def semaine_html(d):
+    """Les séances de la semaine, à déplier."""
+    lundi = d - datetime.timedelta(days=d.weekday())
+    out = ""
+    for i in range(7):
+        j = lundi + datetime.timedelta(days=i)
+        s = seance_du(j)
+        if s:
+            out += (f'<details{" open" if j == d else ""} style="margin:6px 0"><summary style="cursor:pointer"><b>{JOURS_FR[i]} {j:%d/%m} · {esc(s[0])}</b></summary>'
+                    + "".join(f'<div class=line style="font-size:14px">{k + 1}. {esc(e)}</div>' for k, e in enumerate(s[1])) + '</details>')
+    fin = f'<div class=sub>Semaine isolation. Ton upper/lower reprend lundi {SPECIAL_FIN + datetime.timedelta(days=1):%d/%m}.</div>' if semaine_speciale(d) else ""
+    return qg.card("Mes séances de la semaine", out + f'<div class=sub style="margin-top:6px">{esc(consigne(d))}</div>' + fin)
+
+
 JOURS_FR = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
 
 
@@ -523,18 +578,17 @@ def coup_doeil():
                                f'border-radius:14px;padding:9px 11px">{inner}</div>')
     out = []
     # séance
-    if wd in PROGRAMME:
-        nom, ex = PROGRAMME[wd]
+    if seance_du(today):
+        nom, ex = seance_du(today)
         done = today.isoformat() in d.get("seances", [])
         st = "✅ faite" if done else form("seance", {"back": "today"}, "Je l" + chr(39) + "ai faite")
         out.append(pill(f'<details><summary style="list-style:none;cursor:pointer"><b>🏋️ {JOURS_FR[wd]} · {esc(nom)}</b> <span class=sub>▾ exercices</span></summary>'
                         + "".join(f'<div class=sub style="margin:3px 0">{i + 1}. {esc(e)}</div>' for i, e in enumerate(ex))
-                        + '<div class=sub style="margin-top:4px">RIR 1-2, 2-3 min de repos sur les gros mouvements.</div></details>'
+                        + f'<div class=sub style="margin-top:4px">{esc(consigne(today))}</div></details>'
                         f'<div style="margin-top:6px">{st}</div>', "#2fd08a" if done else "#e0a030"))
     else:
-        nxt = next(((k - wd) % 7 for k in sorted(PROGRAMME, key=lambda k: (k - wd) % 7) if (k - wd) % 7 > 0), None)
-        nk = (wd + nxt) % 7 if nxt else None
-        out.append(pill(f'<b>😴 {JOURS_FR[wd]} · repos</b><div class=sub>Prochaine séance : {JOURS_FR[nk].lower()} ({esc(PROGRAMME[nk][0])})</div>' if nk is not None else '<b>😴 Repos</b>', "#5aa9ff"))
+        nd, nn = prochaine_seance(today)
+        out.append(pill(f'<b>😴 {JOURS_FR[wd]} · repos</b><div class=sub>Prochaine séance : {JOURS_FR[nd.weekday()].lower()} ({esc(nn)})</div>', "#5aa9ff"))
     # calories
     L = d.get("cal", {}).get(today.isoformat(), [])
     kc, pr = sum(x["k"] for x in L), round(sum(x.get("p", 0) for x in L))

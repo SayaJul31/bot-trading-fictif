@@ -179,11 +179,10 @@ def sante():
     txt = f"{_s(n, 'séance')} notée{'s' if n > 1 else ''} sur 4 cette semaine." if n else "Aucune séance notée cette semaine."
     if t.isoformat() in d["seances"]:
         return "g", txt, "Séance du jour faite. Repose-toi."
-    if t.weekday() in qg2.PROGRAMME:
-        return "o", txt, f"Séance du jour : {qg2.PROGRAMME[t.weekday()][0]}."
-    k = next(i for i in range(1, 8) if (t.weekday() + i) % 7 in qg2.PROGRAMME)
-    j = (t.weekday() + k) % 7
-    return "g", txt, f"Repos aujourd’hui. Prochaine séance : {qg2.JOURS_FR[j].lower()}, {qg2.PROGRAMME[j][0]}."
+    if qg2.seance_du(t):
+        return "o", txt, f"Séance du jour : {qg2.seance_du(t)[0]}."
+    n, nom = qg2.prochaine_seance(t)
+    return "g", txt, f"Repos aujourd’hui. Prochaine séance : {qg2.JOURS_FR[n.weekday()].lower()}, {nom}."
 
 
 def perso():

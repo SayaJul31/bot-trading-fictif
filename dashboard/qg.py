@@ -61,7 +61,7 @@ def badges():
 
 
 NAV = [("today", "🏠", "Accueil"), ("marche", "📊", "Marché"), ("pf", "💰", "Argent"), ("memes", "🐸", "Memes"), ("pepites", "🐋", "Radar"), ("plus", "☰", "Plus")]
-SUBS = {"biz", "sante", "perso", "trading", "bp", "avant"}
+SUBS = {"biz", "sante", "perso", "trading", "bp", "avant", "todo"}
 NAVCSS = """<style>.bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:rgba(10,15,22,.94);
 -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.09);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bnav a{position:relative;flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0 4px;color:#8a9bb0;text-decoration:none;font-size:11px;font-weight:700;border-radius:12px}
@@ -383,8 +383,13 @@ def _secs(C, layout):
 def today_page():
     now = datetime.datetime.now()
     C = _blocks({"search", "tape", "plan", "priere", "pourquoi_court", "cycle", "serveur", "marches", "afaire", "pf", "brief"})
+    try:
+        import todo
+        liste = todo.button()
+    except Exception:
+        liste = ""
     parts = [C.get("mood", ""), f'<h1>☀️ Bonjour Julien</h1><div class=sub style="margin:-6px 4px 10px">{JOURS[now.weekday()].capitalize()} {now.day} {MOIS[now.month - 1]} · <span id=clk>{now:%H:%M}</span></div>'
-             '<script>(function(){function t(){var d=new Date(),e=document.getElementById("clk");if(e)e.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}t();setInterval(t,15000)})()</script>', tabs("today")]
+             '<script>(function(){function t(){var d=new Date(),e=document.getElementById("clk");if(e)e.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}t();setInterval(t,15000)})()</script>', tabs("today"), liste]
     try:
         import vie
         parts.append(vie.resume_block())
@@ -425,7 +430,7 @@ def marche_page():
 def plus_page():
     C = _blocks({"meteo", "rdv"})
     b = badges()
-    tiles = [("biz", "🕌", "Business", "#2fd08a"), ("sante", "💪", "Santé", "#e0574c"), ("perso", "🏡", "Perso", "#e0a030"),
+    tiles = [("todo", "✅", "À faire", "#ff5c6c"), ("biz", "🕌", "Business", "#2fd08a"), ("sante", "💪", "Santé", "#e0574c"), ("perso", "🏡", "Perso", "#e0a030"),
              ("trading", "📈", "Trading et bots", "#8b6cff"), ("bp", "🎁", "Bons plans", "#e0574c"), ("avant", "🕵️", "Avant la news", "#4f9bd9")]
     grid = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">' + "".join(
         f'<a href="/?t={k}" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:18px;'

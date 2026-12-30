@@ -567,6 +567,9 @@ def post(form):
     if g("act") == "iaask":
         import ia
         return ia.post(form)
+    if g("act") in ("todotick", "todoadd", "tododel"):
+        import todo
+        return todo.post(form)
     if g("act") == "dcabuy":
         import plan
         return qg.pf_page(plan.buy(form))

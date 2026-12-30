@@ -235,6 +235,16 @@ def bp():
     return ("o" if top else "g"), f"{_s(len(new), 'offre')} depuis hier, dont {len(top)} qui {'sortent' if len(top) > 1 else 'sort'} du lot." if top else f"{_s(len(new), 'offre')} depuis hier, rien d’exceptionnel.", f"{'À voir en premier' if top else 'La dernière'} : {str(x.get('title'))[:80]}{prix}."
 
 
+def todo():
+    import todo as m
+    R = m.reste()
+    if not R:
+        return "g", "Tout est fait.", "Profite, ou ajoute une tâche plus bas."
+    tot = [x for x in R if x["g"] == "tot"]
+    txt = f"{_s(len(tot), 'chose')} à finir pour le 31 décembre, {len(R)} en tout." if tot else f"{_s(len(R), 'chose')} à faire, rien d’urgent."
+    return ("r" if tot else "o"), txt, f"{R[0]['t']}, en premier."
+
+
 NOMS = {"biz": "Business", "sante": "Santé", "perso": "Perso", "trading": "Trading", "bp": "Bons plans", "avant": "Avant la news"}
 
 
@@ -248,7 +258,7 @@ def plus():
 
 
 FN = {"today": today, "marche": marche, "pf": pf, "memes": memes, "pepites": pepites, "avant": avant, "biz": biz, "sante": sante,
-      "perso": perso, "trading": trading, "bp": bp, "plus": plus}
+      "perso": perso, "trading": trading, "bp": bp, "plus": plus, "todo": todo}
 
 
 def get(tab):

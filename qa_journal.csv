@@ -675,3 +675,5 @@ date_utc,action,strategie,crypto,valeur,detail
 2026-12-30 18:29:12,REGIME,,,tendance_baissiere,"{""vol_ratio"": 0.72, ""tendance"": -0.48, ""btc_15m"": 0.53, ""btc_1h"": -0.5, ""acheteurs_1h"": 0.32, ""liquidations_x"": 0.2}"
 2026-12-30 18:59:15,OPPORTUNITE,arbitrage_plateformes,TAOUSDT,0.041 %,ecart Binance/OKX net des couts (fictif)
 2026-12-30 19:30:19,OPPORTUNITE,arbitrage_plateformes,TAOUSDT,0.077 %,ecart Binance/OKX net des couts (fictif)
+2026-12-30 20:24:26,REGIME,,,indecis,"{""vol_ratio"": 0.69, ""tendance"": -0.16, ""btc_15m"": 0.07, ""btc_1h"": 0.33, ""acheteurs_1h"": 0.498, ""liquidations_x"": 0.2}"
+2026-12-30 20:33:56,OPPORTUNITE,arbitrage_plateformes,BANANAUSDT,0.058 %,ecart Binance/OKX net des couts (fictif)

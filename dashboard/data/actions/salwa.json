@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-23T19:50:00+01:00",
+  "updated": "2026-12-30T19:51:00+01:00",
   "actions": [
     {
-      "id": "salwa-2026-S52",
+      "id": "salwa-2026-S53",
       "type": "business",
       "prio": "haute",
-      "title": "Contrôler les échantillons Runtu et répondre à Nerissa",
-      "detail": "Dès réception (attendus d'ici le 26/12) : mesurer les 4 marges (45 ± 3 mm), choisir la couleur SALWA sur TST-016, puis écrire à Nerissa : \"Hi Nerissa, the samples just arrived, thanks! If I confirm the order this week, how many days would you need for the 200 pcs, and what is your last shipping day before Chinese New Year?\"",
-      "due": "2026-12-27"
+      "title": "Demander à Nerissa : aérien DDP avant le Nouvel An chinois",
+      "detail": "Avant de payer la commande 200 pièces, demander production avant fermeture + envoi aérien DDP (prix, date d'arrivée) et ajout des clauses qualité. Brouillon : \"90 days shipping is too late since Ramadan starts on Feb 8. If I pay early next week, could the factory finish before the holiday and send by air DDP like the samples? How much and when would it arrive? Could we add frame 45 ± 3 mm on all 4 sides and photos of 5 random mats before the balance?\"",
+      "due": "2027-01-03"
     },
     {
-      "id": "salwa-2026-S52-1",
+      "id": "salwa-2026-S53-1",
       "type": "business",
       "prio": "normale",
-      "title": "Préparer la commande Trade Assurance (spec cadre + couleur)",
-      "detail": "Mentions à inscrire : frame 45 ± 3 mm from finished edge, all 4 sides ; same as approved sample, except SALWA colour ; expédition aérienne.",
+      "title": "Mesurer les 4 marges de l'AURORE reçu",
+      "detail": "Relever les 4 marges du cadre (45 ± 3 mm) avec la fiche de relevé avant de payer la commande.",
       "due": null
     },
     {
-      "id": "salwa-2026-S52-2",
+      "id": "salwa-2026-S53-2",
       "type": "business",
       "prio": "normale",
-      "title": "Activer les paiements Shopify et monter la fiche produit",
-      "detail": "Boutique prête pour une mise en ligne fin janvier, avant le ramadan (8 février).",
+      "title": "Fiche produit Shopify + Insta/TikTok en pro",
+      "detail": "Préparer la fiche produit du tapis de poche sur Shopify et passer les comptes Instagram et TikTok en compte pro.",
       "due": null
     }
   ]

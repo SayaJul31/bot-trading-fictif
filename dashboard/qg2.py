@@ -39,6 +39,8 @@ def load():
             d[k] = [{"id": f"{k}{i}", "text": t, "done": False} for i, t in enumerate(items)]
     d.setdefault("poids", [])
     d.setdefault("seances", [])
+    if "2026-12-29" not in d["seances"]:
+        d["seances"].append("2026-12-29")      # séance A faite, notée après coup à sa demande
     d.setdefault("perfs", [])
     d.setdefault("creatine", [])
     return d
@@ -524,7 +526,7 @@ _ISO_A = ("Isolation A · pecs, dos, quadris, fessiers", [
     "Superset : élévations latérales haltères — 3 (15-20) + mollets assis — 3 (15-20), repos 60 s",
     "Superset : curl incliné haltères — 3 (10-15) + extension triceps à la corde — 3 (12-15), repos 60 s"])
 SPECIAL_DEBUT, SPECIAL_FIN = datetime.date(2026, 12, 28), datetime.date(2027, 1, 3)
-SPECIAL = {datetime.date(2026, 12, 29): _ISO_B, datetime.date(2026, 12, 30): _ISO_A, datetime.date(2026, 12, 31): _ISO_B, datetime.date(2027, 1, 1): _ISO_A}
+SPECIAL = {datetime.date(2026, 12, 29): _ISO_A, datetime.date(2026, 12, 30): _ISO_B, datetime.date(2026, 12, 31): _ISO_A, datetime.date(2027, 1, 1): _ISO_B}
 
 
 def semaine_speciale(d):
@@ -555,12 +557,12 @@ def consigne(d):
 def semaine_html(d):
     """Les séances de la semaine, à déplier."""
     lundi = d - datetime.timedelta(days=d.weekday())
-    out = ""
+    out, faites = "", load()["seances"]
     for i in range(7):
         j = lundi + datetime.timedelta(days=i)
         s = seance_du(j)
         if s:
-            out += (f'<details{" open" if j == d else ""} style="margin:6px 0"><summary style="cursor:pointer"><b>{JOURS_FR[i]} {j:%d/%m} · {esc(s[0])}</b></summary>'
+            out += (f'<details{" open" if j == d else ""} style="margin:6px 0"><summary style="cursor:pointer"><b>{"✅ " if j.isoformat() in faites else ""}{JOURS_FR[i]} {j:%d/%m} · {esc(s[0])}</b></summary>'
                     + "".join(f'<div class=line style="font-size:14px">{k + 1}. {esc(e)}</div>' for k, e in enumerate(s[1])) + '</details>')
     fin = f'<div class=sub>Semaine isolation. Ton upper/lower reprend lundi {SPECIAL_FIN + datetime.timedelta(days=1):%d/%m}.</div>' if semaine_speciale(d) else ""
     return qg.card("Mes séances de la semaine", out + f'<div class=sub style="margin-top:6px">{esc(consigne(d))}</div>' + fin)

@@ -305,7 +305,12 @@ def page():
 
 
 
+# icônes décoratives devant les titres : retirées partout d'un coup (les ronds de couleur 🟢🟡🔴 restent, ils veulent dire quelque chose)
+DECO = re.compile(r"(<h[12][^>]*>|<div class=(?:t|sec|day)\b[^>]*>)\s*(?:(?![\U0001F534-\U0001F535\U0001F7E0-\U0001F7EB])[\u2300-\u27BF\u2B00-\u2BFF\U0001F000-\U0001FAFF][\uFE0F\u200D\U0001F3FB-\U0001F3FF]*)+\s*")
+
+
 def shell(inner, refresh=60):
+    inner = DECO.sub(r"\1", inner)
     return f"""<!doctype html><html lang=fr><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=refresh content={refresh}>
 <meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Mon QG">

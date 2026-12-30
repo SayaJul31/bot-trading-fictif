@@ -85,7 +85,12 @@ def tabs(cur):
     nav = '<nav class=bnav>' + "".join(
         f'<a href="/?t={k}" class="{"on" if k == act else ""}"><i>{i}</i>{t}{f"<span class=dot>{b[k]}</span>" if b.get(k) and k != act else ""}</a>' for k, i, t in NAV) + "</nav>"
     back = '<a class=back href="/?t=plus">‹ Plus</a>' if cur in SUBS else ""
-    return CSS + NAVCSS + back + nav + SWIPE.replace("__ACT__", act)
+    try:
+        import conclusions
+        fin = conclusions.card(cur)      # la conclusion, en haut de chaque onglet
+    except Exception:
+        fin = ""
+    return CSS + NAVCSS + back + nav + SWIPE.replace("__ACT__", act) + fin
 
 
 # ---------------- petits graphiques ----------------

@@ -7,6 +7,10 @@ esc = lambda s: html.escape(str(s or ""))
 DATA = os.path.expanduser("~/nexus-data")
 FILE = os.path.join(DATA, "price_alerts.json")
 _lock = threading.Lock()
+SEEDED = os.path.join(DATA, "price_alerts_demandees.json")
+# alertes demandées à Claude dans la conversation : posées une seule fois, supprimables sur le site
+DEMANDEES = [{"id": "20261231-btc-haut", "s": "BTC", "k": "c", "px": 51100.0, "dir": "gt"},
+             {"id": "20261231-btc-bas", "s": "BTC", "k": "c", "px": 42500.0, "dir": "lt"}]
 
 
 def load():
@@ -19,6 +23,18 @@ def load():
 def save(L):
     os.makedirs(DATA, exist_ok=True)
     json.dump(L, open(FILE, "w"))
+
+
+def poser_demandees():
+    with _lock:
+        try:
+            deja = json.load(open(SEEDED))
+        except Exception:
+            deja = []
+        new = [a for a in DEMANDEES if a["id"] not in deja]
+        if new:
+            save(load() + [dict(a, at=time.time(), done=None) for a in new])
+            json.dump(deja + [a["id"] for a in new], open(SEEDED, "w"))
 
 
 def price(sym, kind):
@@ -122,6 +138,10 @@ def check_once():
 
 
 def loop():
+    try:
+        poser_demandees()
+    except Exception:
+        pass
     time.sleep(90)
     while True:
         try:

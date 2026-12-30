@@ -1,0 +1,271 @@
+{
+"periode": "du 1er au 29 décembre 2026",
+"bilan": [
+"260 gros portefeuilles Hyperliquid choisis, 80 exploitables, croisés avec 1 290 news datées.",
+"Dans 26 cas, beaucoup d’argent avait bougé dans les 12 h avant. Le prix a suivi 16 fois sur 26 (62 %).",
+"En décalant les news au hasard : 54 % en moyenne, et 1 essai sur 4 fait aussi bien. Ce n’est donc pas une preuve.",
+"Les deux plus grosses secousses, le 3 décembre (chute du Bitcoin) et le 22 décembre (hausse du Zcash) : ces portefeuilles n’avaient rien anticipé."
+],
+"cas": [
+{
+"coin": "BTC",
+"t": 1798299412,
+"title": "Mid Sized Bitcoin Whales Are Down Just 2%. BTC Misses a $50K Close by $93",
+"src": "NewsBTC",
+"url": "",
+"net": 4762873,
+"av": 41812,
+"ch": 1.1
+},
+{
+"coin": "ETH",
+"t": 1798092455,
+"title": "Tom Lee defends $188M BitMine pay package as Ethereum losses hit $11B",
+"src": "crypto.news",
+"url": "",
+"net": 5981014,
+"av": 29255,
+"ch": 1.74
+},
+{
+"coin": "ETH",
+"t": 1798020122,
+"title": "Ethereum’s EIP-8141 sparks fears of wallet lock-in, Vitalik responds",
+"src": "crypto.news",
+"url": "",
+"net": -11510652,
+"av": 42422,
+"ch": 3.33
+},
+{
+"coin": "ZEC",
+"t": 1798005600,
+"title": "Zcash, bitcoin jump after Anthropic publishes cryptography research, Circle bets $300 million on Variational, and more",
+"src": "The Block",
+"url": "",
+"net": -7845318,
+"av": 36900,
+"ch": 1.74
+},
+{
+"coin": "ZEC",
+"t": 1797974707,
+"title": "Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes",
+"src": "The Block",
+"url": "",
+"net": -9563950,
+"av": 26707,
+"ch": -4.29
+},
+{
+"coin": "ETH",
+"t": 1797662083,
+"title": "NFT sales fall 23.57% to $24.03M as Ethereum overtakes Bitcoin",
+"src": "crypto.news",
+"url": "",
+"net": -3340932,
+"av": 35383,
+"ch": -1.11
+},
+{
+"coin": "MARCHÉ",
+"t": 1797631749,
+"title": "SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens",
+"src": "The Block",
+"url": "",
+"net": -4939570,
+"av": 41949,
+"ch": 2.44
+},
+{
+"coin": "ZEC",
+"t": 1797484345,
+"title": "Zcash NU8 Upgrade Goes Live: Private Payments Still Face Quantum Risk",
+"src": "NewsBTC",
+"url": "",
+"net": 5737320,
+"av": 33145,
+"ch": -1.26
+},
+{
+"coin": "MARCHÉ",
+"t": 1797460509,
+"title": "SEC clarifies certain lending pools fall outside securities registration requirements",
+"src": "The Block",
+"url": "",
+"net": -14236469,
+"av": 41709,
+"ch": 3.83
+},
+{
+"coin": "BTC",
+"t": 1797452922,
+"title": "Ducat goes live on Bitcoin, unlocking stablecoin loans without wrapped BTC",
+"src": "crypto.news",
+"url": "",
+"net": -12948651,
+"av": 33222,
+"ch": 5.07
+},
+{
+"coin": "HYPE",
+"t": 1797440408,
+"title": "Hyperliquid rose 5.28% while the market barely moved – $65.58 is the real test",
+"src": "AMBCrypto",
+"url": "",
+"net": -5881592,
+"av": 36908,
+"ch": 6.61
+},
+{
+"coin": "BTC",
+"t": 1797363646,
+"title": "Yield Basis LPs grow Bitcoin and Ethereum holdings by up to 2.17% as crypto falls",
+"src": "crypto.news",
+"url": "",
+"net": -45439353,
+"av": 42946,
+"ch": -4.25
+},
+{
+"coin": "MARCHÉ",
+"t": 1797356249,
+"title": "SEC no-action letter opens the door for WisdomTree’s tokenized 500-company ETF",
+"src": "The Block",
+"url": "",
+"net": -9557621,
+"av": 40049,
+"ch": -4.65
+},
+{
+"coin": "BTC",
+"t": 1797341454,
+"title": "Bitcoin leverage remains elevated despite 25% drop in dollar-denominated open interest",
+"src": "crypto.news",
+"url": "",
+"net": -5581553,
+"av": 20754,
+"ch": -4.47
+},
+{
+"coin": "ETH",
+"t": 1797259151,
+"title": "Tom Lee says risk-asset selloff is ‘largely behind us’ as Bitmine buys another 7,578 ETH, repurchases $121M in shares",
+"src": "The Block",
+"url": "",
+"net": 6414367,
+"av": 26651,
+"ch": -4.4
+},
+{
+"coin": "BTC",
+"t": 1796457829,
+"title": "One $9.91M Bitcoin trade reshaped the NFT market’s week",
+"src": "crypto.news",
+"url": "",
+"net": 63658913,
+"av": 42529,
+"ch": -2.28
+},
+{
+"coin": "ETH",
+"t": 1796436023,
+"title": "Inside Starknet’s rise today: A 2027 post-quantum plan and an exit from Ethereum L2",
+"src": "AMBCrypto",
+"url": "",
+"net": -4117929,
+"av": 22523,
+"ch": -2.91
+},
+{
+"coin": "BTC",
+"t": 1796435310,
+"title": "Bitcoin’s drop forces Trump Media to send $25M to cover Blockchain.com margin call: Reuters",
+"src": "The Block",
+"url": "",
+"net": 28264316,
+"av": 38010,
+"ch": 0.38
+},
+{
+"coin": "BTC",
+"t": 1796411759,
+"title": "Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion",
+"src": "The Block",
+"url": "",
+"net": -56200977,
+"av": 41459,
+"ch": -12.6
+},
+{
+"coin": "BTC",
+"t": 1796360196,
+"title": "Metaplanet opens door to selling 15% of Bitcoin holdings, drops BTC deadlines",
+"src": "crypto.news",
+"url": "",
+"net": -12784112,
+"av": 42096,
+"ch": -13.74
+},
+{
+"coin": "BTC",
+"t": 1796322541,
+"title": "Bitcoin dormancy record falls as $47M in BTC moves after nearly 17 years",
+"src": "crypto.news",
+"url": "",
+"net": -13938202,
+"av": 43141,
+"ch": -4.07
+},
+{
+"coin": "SOL",
+"t": 1796320490,
+"title": "Solana rebounds from $62 as $75 looms over recovery",
+"src": "crypto.news",
+"url": "",
+"net": -3717153,
+"av": 41990,
+"ch": -5.58
+},
+{
+"coin": "BTC",
+"t": 1796300484,
+"title": "Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
+"src": "The Block",
+"url": "",
+"net": -52773533,
+"av": 25584,
+"ch": 0.9
+},
+{
+"coin": "MARCHÉ",
+"t": 1796280860,
+"title": "Trump Media borrowed $450 million from Coinbase and Blockchain.com to pay off $883.5 million in debt: filing",
+"src": "The Block",
+"url": "",
+"net": -31700174,
+"av": 41960,
+"ch": -9.68
+},
+{
+"coin": "BTC",
+"t": 1796122706,
+"title": "Bitcoin risks another sell-off near $60K as buying demand dries up, Wintermute warns",
+"src": "crypto.news",
+"url": "",
+"net": -3099419,
+"av": 38606,
+"ch": -2.71
+},
+{
+"coin": "ZEC",
+"t": 1796106307,
+"title": "Zcash holders back 20-second block times with 98.5% support",
+"src": "crypto.news",
+"url": "",
+"net": -11746158,
+"av": 41107,
+"ch": -4.5
+}
+]
+}

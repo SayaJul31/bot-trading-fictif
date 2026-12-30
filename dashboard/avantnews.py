@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 import nexus, baleines
 
 F = os.path.join(os.path.expanduser("~/nexus-data"), "avantnews.json")
+PASSE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "avantnews_passe.json")
 WF = os.path.join(os.path.expanduser("~/nexus-data"), "infos_monde.json")
 FEEDS = [("France 24", "https://www.france24.com/fr/rss"), ("Le Monde", "https://www.lemonde.fr/international/rss_full.xml"),
          ("Franceinfo", "https://www.francetvinfo.fr/monde.rss"), ("RFI", "https://www.rfi.fr/fr/rss"), ("Euronews", "https://fr.euronews.com/rss"),
@@ -231,6 +232,9 @@ def track(cards, now):
     for e in cards:
         if e["sig"] and not find(hist, e):
             hist.setdefault(f'{e["coin"]}|{e["url"]}', {"coin": e["coin"], "t": e["t"], "sens": 1 if e["sig"]["net"] > 0 else -1})
+        h = find(hist, e) if e["sig"] else None
+        if h and "title" not in h:     # de quoi relire le cas plus tard, quand le journal aura été vidé
+            h.update(title=e["title"], url=e["url"], src=e["src"], net=round(e["sig"]["net"]), av=round(e["t"] - e["sig"]["t0"]))
     todo = [h for h in hist.values() if "ch" not in h and now - h["t"] > 24 * H + 600 and h.get("try", 0) < 5]
     for h in todo[:6]:
         try:
@@ -321,6 +325,45 @@ def _signal_card(e, hist):
             + f'<div class=line>{_after(e, hist)}</div></div>')
 
 
+def passe():
+    """Fouille du passé faite une fois (30/12/2026) : cas retrouvés après coup, avec leur bilan honnête."""
+    try:
+        with open(PASSE, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def _hist_row(h):
+    dot, verb, cls, _ = _sens(h["net"])
+    d = datetime.datetime.fromtimestamp(h["t"]).strftime("%d/%m %Hh%M")
+    lien = f'<a href="{esc(h["url"])}" target=_blank rel=noopener style="color:#e6edf3">{esc(h["title"])}</a>' if h.get("url") else f'<div>{esc(h["title"])}</div>'
+    if "ch" in h:
+        ok = h["ch"] * h["net"] > 0
+        res = f'{"✅" if ok else "❌"} 24 h après : <b>{_pct(h["ch"])}</b>'
+    else:
+        res = "⏳ résultat 24 h après la news"
+    return (f'<div class=hot><div style="width:100%"><div class=sub>{d} · {_nom(h["coin"])}</div>'
+            f'{lien}<div style="font-size:14px">{dot} <b class={cls}>{baleines.money(abs(h["net"]))}</b> {verb}s, {_delay(h["av"])} avant</div>'
+            f'<div style="font-size:14px">{res}</div></div></div>')
+
+
+def historique(hist):
+    """📜 Tout ce qui a été relevé, du plus récent au plus ancien : cas suivis par le site puis fouille du passé."""
+    p = passe()
+    mine = sorted((h for h in hist.values() if h.get("title")), key=lambda h: -h["t"])
+    rows = "".join(_hist_row(h) for h in mine[:60])
+    out = ('<div class=card style="border-left:5px solid #a78bfa"><div class=t>📜 Historique</div>'
+           + (f'<details><summary><b>{len(mine)} cas relevé(s) par le site</b> <span class=more>Voir ▾</span></summary>{rows}</details>' if mine
+              else '<div class=line>Le site garde chaque cas à partir de maintenant.</div>'))
+    if p.get("cas"):
+        out += (f'<div class=line style="margin-top:10px"><b>🔎 Fouille du passé</b> · {esc(p["periode"])}</div>'
+                + "".join(f'<div class=line>{esc(x)}</div>' for x in p["bilan"])
+                + f'<details><summary><b>{len(p["cas"])} cas retrouvés</b> <span class=more>Voir ▾</span></summary>'
+                + "".join(_hist_row(h) for h in p["cas"]) + '</details>')
+    return out + '</div>'
+
+
 def score(hist):
     done = [h for h in hist.values() if "ch" in h]
     ok = sum(1 for h in done if h["ch"] * h["sens"] > 0)
@@ -366,7 +409,7 @@ def page():
               '<div class=line>Une info mondiale est gardée si au moins 3 rédactions en parlent (France 24, Le Monde, Franceinfo, RFI, Euronews, BFM, Le Figaro). Elle est comparée à toutes les baleines ensemble, et le résultat est mesuré sur le Bitcoin.</div>'
               '<div class=line>⚠️ Un mouvement juste avant une news peut être un hasard. Ce n’est pas une preuve que quelqu’un savait.</div></details>')
     lab = lambda t: f'<div class=day>{t}</div>'
-    return qg2.D.shell('<h1>🕵️ Avant la news</h1>' + qg.tabs("avant") + baleines.CSS + top + watch + _suiveur() + monde_card(d["big"]) + lab("🎯 L’argent a bougé avant") + cards + rest
+    return qg2.D.shell('<h1>🕵️ Avant la news</h1>' + qg.tabs("avant") + baleines.CSS + top + watch + _suiveur() + monde_card(d["big"]) + lab("🎯 L’argent a bougé avant") + cards + rest + historique(d["hist"])
                        + f'<div class=card><div class=t>🧪 Est-ce que ça marche vraiment ?</div>{score(d["hist"])}</div>' + method, refresh=600)
 
 

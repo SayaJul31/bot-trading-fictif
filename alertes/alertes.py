@@ -483,8 +483,8 @@ def loop():
                 st["last_digest"] = time.time()
                 pass   # plus d'e-mail horaire : tout est deja sur le site (log.jsonl)
             lp = os.path.join(DATA, "log.jsonl")
-            if os.path.exists(lp) and os.path.getsize(lp) > 400000:
-                keep = open(lp, encoding="utf-8").read().splitlines()[-500:]
+            if os.path.exists(lp) and os.path.getsize(lp) > 6000000:   # environ 2 mois gardes, pour l'historique du site
+                keep = open(lp, encoding="utf-8").read().splitlines()[-9000:]
                 open(lp, "w", encoding="utf-8").write("\n".join(keep) + "\n")
             cut = time.time() - 14 * 86400
             with lock:

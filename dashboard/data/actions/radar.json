@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-29T21:35:00+01:00",
+ "updated": "2026-12-30T21:30:00+01:00",
  "actions": [
   {
    "id": "radar-dell",
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier DELL",
-   "detail": "Zone 297–317 $ (CTO, poche coeur), cours 358,77 $ le 29/12 : loin de la zone, ne pas poursuivre. Déclencheur : deux clôtures > 297 $ et réponse au rapport du WSJ ; invalidation sous 278 $.",
+   "detail": "Zone 297–317 $ (CTO, poche coeur), cours 357,06 $ le 30/12 : loin de la zone, ne pas poursuivre. Déclencheur : deux clôtures > 297 $ et réponse au rapport du WSJ ; invalidation sous 278 $.",
    "due": null
   },
   {
@@ -14,7 +14,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier TSM",
-   "detail": "Zone 350–370 $ (CTO, poche coeur), cours 343,28 $ le 29/12 : déclencheur (clôtures > 353 $) non atteint. Invalidation : clôture sous 330 $, CA de décembre décevant (≈10/01) ou mesure visant directement TSMC.",
+   "detail": "Zone 350–370 $ (CTO, poche coeur), cours 341,25 $ le 30/12 : déclencheur (clôtures > 353 $) non atteint. Invalidation : clôture sous 330 $, CA de décembre décevant (≈10/01) ou mesure visant directement TSMC.",
    "due": null
   },
   {
@@ -22,7 +22,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier VST",
-   "detail": "Zone 137–142 $ (CTO, poche coeur), cours 146,75 $ le 29/12 : pas d'entrée. Déclencheur : retour dans la zone avec clôture ≥ 137 $ puis clôture > 150 $ ; invalidation sous 130 $.",
+   "detail": "Zone 137–142 $ (CTO, poche coeur), cours 142,05 $ le 30/12 (plus bas 141,36 $) : le haut de la zone est touché. Déclencheur : clôture ≥ 137 $ dans la zone puis clôture > 150 $ ; invalidation sous 130 $.",
    "due": null
   },
   {
@@ -30,7 +30,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier SU",
-   "detail": "Zone 227–235 € (PEA, poche coeur) : déclencheur confirmé (clôture 29/12 à 238,50 € > 237,60 €) mais cours au-dessus de la zone, attendre un repli. Invalidation : clôture sous 215,50 € ou objectifs 2026 revus en baisse.",
+   "detail": "Zone 227–235 € (PEA, poche coeur) : déclencheur technique confirmé, mais clôture 30/12 à 237,55 € au-dessus de la zone : attendre un repli. Invalidation : clôture sous 215,50 € ou objectifs 2026 revus en baisse.",
    "due": null
   },
   {
@@ -38,7 +38,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier HYPE",
-   "detail": "Zone 58–62 $ (Crypto, poche spéculative, ligne ≤ 3 %), cours 64,60 $ le 29/12 pendant le déblocage contributeurs (jusqu'au 09/01). Déclencheur : retour dans la zone puis clôture > 62 $ ; invalidation sous 54,9 $.",
+   "detail": "Zone 58–62 $ (Crypto, poche spéculative, ligne ≤ 3 %), cours 64,94 $ le 30/12 pendant le déblocage contributeurs (jusqu'au 09/01). Déclencheur : retour dans la zone puis clôture > 62 $ ; invalidation sous 54,9 $.",
    "due": null
   }
  ]

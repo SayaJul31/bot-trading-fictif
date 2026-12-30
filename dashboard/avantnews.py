@@ -366,8 +366,16 @@ def page():
               '<div class=line>Une info mondiale est gardée si au moins 3 rédactions en parlent (France 24, Le Monde, Franceinfo, RFI, Euronews, BFM, Le Figaro). Elle est comparée à toutes les baleines ensemble, et le résultat est mesuré sur le Bitcoin.</div>'
               '<div class=line>⚠️ Un mouvement juste avant une news peut être un hasard. Ce n’est pas une preuve que quelqu’un savait.</div></details>')
     lab = lambda t: f'<div class=day>{t}</div>'
-    return qg2.D.shell('<h1>🕵️ Avant la news</h1>' + qg.tabs("avant") + baleines.CSS + top + watch + monde_card(d["big"]) + lab("🎯 L’argent a bougé avant") + cards + rest
+    return qg2.D.shell('<h1>🕵️ Avant la news</h1>' + qg.tabs("avant") + baleines.CSS + top + watch + _suiveur() + monde_card(d["big"]) + lab("🎯 L’argent a bougé avant") + cards + rest
                        + f'<div class=card><div class=t>🧪 Est-ce que ça marche vraiment ?</div>{score(d["hist"])}</div>' + method, refresh=600)
+
+
+def _suiveur():
+    try:
+        import suiveur
+        return suiveur.card()
+    except Exception:
+        return ""
 
 
 def button():

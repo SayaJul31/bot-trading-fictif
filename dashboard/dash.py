@@ -206,6 +206,10 @@ def bots():
         elif st is not None:
             rows[name + " ⚡"] = 1000.0
     st = jload(LIVE + "/qa_state.json")
+    sv = jload(H + "/nexus-data/suiveur.json")
+    if sv:
+        import suiveur
+        rows["Le Suiveur ⚡"] = suiveur.equity(sv)
     qa = None
     if st:
         eq = st.get("cash", 1000) + sum(p.get("notional", 0) for p in st.get("pos", {}).values())
@@ -587,6 +591,8 @@ if __name__ == "__main__":
     threading.Thread(target=alertes_prix.loop, daemon=True).start()
     import ia
     threading.Thread(target=ia.loop, daemon=True).start()
+    import suiveur
+    threading.Thread(target=suiveur.loop, daemon=True).start()
     import fast
     threading.Thread(target=fast.loop, daemon=True).start()
     threading.Thread(target=watcher, args=(srv,), daemon=True).start()

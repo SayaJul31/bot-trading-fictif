@@ -269,8 +269,16 @@ def page():
         extra = _qg.radar_extra()
     except Exception:
         extra = ""
-    return qg2.D.shell('<h1>🐋 Radar</h1>' + qg2.tabs("pepites") + narr + head + info + cards + extra
+    return qg2.D.shell('<h1>🐋 Radar</h1>' + qg2.tabs("pepites") + _avant() + narr + head + info + cards + extra
                        + f'<div class=card><div class=t>🧪 Les pépites ont-elles vraiment monté ?</div>{bl}</div>' + method, refresh=900)
+
+
+def _avant():
+    try:
+        import avantnews
+        return avantnews.button()
+    except Exception:
+        return ""
 
 
 def _sh(sym):

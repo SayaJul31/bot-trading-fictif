@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2026-12-31 01:12",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-31 01:14",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-31 01:17",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2026-12-31 01:19",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
    "day": "2026-12-31 01:22",
    "equity": 871.38,
    "reserve": 0.61,
@@ -3001,6 +2977,30 @@
    "equity": 871.38,
    "reserve": 0.61,
    "positions": 0
+  },
+  {
+   "day": "2026-12-31 22:31",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-31 22:33",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-31 22:36",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2026-12-31 22:38",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3107,7 +3107,6 @@
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798732392.632973,
   "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv": 1798232273.3798692,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403784.3564746,
-  "6Lxc97NPKwB2kCKsfB4JrivhBCzq2agxdYStFgNTpump": 1798151311.3279636,
   "5EhMigEPSY8jzWKLwByf89r6xmmb2GgMzYWou2cTpump": 1798151917.532453,
   "rHJwkfjYaTebh46CUGHTy5eop8wzizqcbu1waeHpump": 1798152217.7625988,
   "ADZeMvLJsgRA7ftSRq9nMidcL2QtFMvX2L4ciJ6Dpump": 1798152643.3620193,
@@ -8972,7 +8971,8 @@
   "DYMSLXdrMXRfM7Jx6gGdk8ZFAcoPFTfCdF5Heo8Pqcx6": 1798755470.6273303,
   "9c3HjKr5iUosHtwieT2LyBo7htXLJQk7ZNxCyFfapump": 1798755653.44855,
   "DfxxoThSv6CnoXwetWBp39s6XgcgcAusr2wdJaqvRWsS": 1798755953.4264138,
-  "9fSSM7NMemwDNZghZiMkDUjc2VEeYjsXbFvACiQGNCcp": 1798755953.4264138
+  "9fSSM7NMemwDNZghZiMkDUjc2VEeYjsXbFvACiQGNCcp": 1798755953.4264138,
+  "L8HxNxcHdDNFMTzAkx7KtT3Dd4oD7bjyp3mcw3edSRS": 1798756697.0257802
  },
  "reserve": 0.6127884506672565
 }

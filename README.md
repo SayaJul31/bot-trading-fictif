@@ -1,11 +1,11 @@
 # Classement des bots (argent fictif, depart 1000 EUR chacun)
 
-Mis a jour : 31/12/2026 07:21 UTC
+Mis a jour : 31/12/2026 07:51 UTC
 
 | Rang | Bot | Capital | Perf | Trades | Ventes gagnantes | Positions |
 |---|---|---|---|---|---|---|
 | 1 | 3 indicateurs (4h) | 1085.54 EUR | +8.6 % | 81 | 21/40 | NEAR |
-| 2 | Zero Lag 1h | 1018.46 EUR | +1.8 % | 515 | 102/268 | ZEC, BNB, DOGE, STRK |
+| 2 | Zero Lag 1h | 1019.88 EUR | +2.0 % | 515 | 102/268 | ZEC, BNB, DOGE, STRK |
 | 3 | Zero Lag 4h (top 100) | 1016.64 EUR | +1.7 % | 120 | 21/59 | BTC, NEAR |
 | 4 | Chasseur de pieges (4h, panique generale) | 1000.00 EUR | +0.0 % | 0 | 0/0 | aucune |
 | 5 | EQUIPE 2 (Zero Lag + Cassure) | 992.92 EUR | -0.7 % | 0 | 0/0 | capital partage entre 2 bots |
@@ -18,7 +18,7 @@ Mis a jour : 31/12/2026 07:21 UTC
 | 12 | Momentum (4h) | 919.53 EUR | -8.0 % | 208 | 60/113 | ZEC, STRK, UNI, NEAR, BTC |
 | 13 | Memecoins V2 (anti-arnaque, stop -25 %, reserve 50 %) | 871.38 EUR | -12.9 % | 14 | 2/7 | aucune |
 | 14 | Copy trading Hyperliquid (4h) | 849.93 EUR | -15.0 % | 261 | 48/128 | PUMP, ZEC, LIT, HYPE, BTC |
-| 15 | Volume 4h (achat des chutes) | 835.52 EUR | -16.4 % | 191 | 46/91 | LTC, XLM, XRP, TRX, SUI, GRAM, PNUT, DOGE, FF |
+| 15 | Volume 4h (achat des chutes) | 836.93 EUR | -16.3 % | 191 | 46/91 | LTC, XLM, XRP, TRX, SUI, GRAM, PNUT, DOGE, FF |
 | 16 | Narratifs (4h) | 819.65 EUR | -18.0 % | 478 | 130/255 | HYPE, UNI, ENA, STRK, ARB, POL |
 | 17 | Memecoins securise (reserve 50 %, frein -20 %) | 776.90 EUR | -22.3 % | 20 | 0/10 | aucune |
 | 18 | Memecoins Solana (Pump Fun) | 757.25 EUR | -24.3 % | 34 | 4/18 | aucune |

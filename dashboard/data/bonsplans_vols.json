@@ -1,19 +1,27 @@
 {
-  "updated": "2026-12-30T20:42:00+01:00",
+  "updated": "2026-12-31T20:41:00+01:00",
   "items": [
     {
       "cat": "vol",
       "title": "Toulouse → Fès (Ryanair)",
       "price": "122 € A/R pour 2",
-      "detail": "23 → 30/01/2027, direct, petit sac seulement (moyenne Kayak ~167 €/pers)",
+      "detail": "23→30 janv. 2027, direct, petit sac sous le siège seulement ; moyenne Kayak 183 € (−67 %)",
       "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
       "best": true
     },
     {
       "cat": "vol",
-      "title": "Toulouse → Marrakech (Ryanair)",
-      "price": "154 € A/R pour 2",
-      "detail": "13 → 19/01/2027, direct, petit sac seulement",
+      "title": "Toulouse → Naples (Ryanair)",
+      "price": "130 € A/R pour 2",
+      "detail": "8→15 janv. 2027, direct, petit sac sous le siège seulement ; moyenne Kayak 187 € (−65 %)",
+      "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
+      "best": false
+    },
+    {
+      "cat": "vol",
+      "title": "Toulouse → Séville (Ryanair)",
+      "price": "108 € A/R pour 2",
+      "detail": "23→30 janv. 2027, direct, petit sac sous le siège seulement ; moyenne Kayak 148 € (−64 %)",
       "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
       "best": false
     },
@@ -21,32 +29,8 @@
       "cat": "vol",
       "title": "Toulouse → Malte (Ryanair)",
       "price": "126 € A/R pour 2",
-      "detail": "6 → 10/03/2027, direct, petit sac seulement",
+      "detail": "6→10 mars 2027, direct, petit sac sous le siège seulement ; moyenne Kayak 154 € (−59 %)",
       "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Paris-Orly → Montréal (French Bee)",
-      "price": "700 € A/R pour 2",
-      "detail": "Fin janv.–mars 2027, direct, bagage non précisé ; + Ouigo Toulouse-Paris ~76 € pour 2 A/R → ~776 € total",
-      "url": "https://www.secretflying.com/posts/paris-france-montreal-canada-e375-roundtrip/",
-      "best": true
-    },
-    {
-      "cat": "vol",
-      "title": "Barcelone → Kuala Lumpur (Saudia)",
-      "price": "914 € A/R pour 2",
-      "detail": "Avr.-mai et août-oct. 2027, via Djeddah ; + Flixbus Toulouse-BCN ~92 € pour 2 A/R → ~1 006 € total",
-      "url": "https://www.secretflying.com/posts/barcelona-spain-to-kuala-lumpur-malaysia-for-only-e493-roundtrip/",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Paris → Seattle (Condor)",
-      "price": "912 € A/R pour 2",
-      "detail": "Février 2027, via Francfort ; + Ouigo ~76 € pour 2 A/R → ~988 € total",
-      "url": "https://www.secretflying.com/posts/paris-france-to-seattle-usa-e376-roundtrip/",
       "best": false
     }
   ]

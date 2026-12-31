@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:30:00+01:00",
+ "updated": "2026-12-31T21:50:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -49,7 +49,7 @@
    "catalysts": [
     {
      "date": "2027-01-13",
-     "text": "procès ITC 13/01/2027"
+     "text": "Procès ITC contre Joby"
     }
    ],
    "yahoo": "ACHR"
@@ -380,15 +380,15 @@
    "catalysts": [
     {
      "date": "2027-01-03",
-     "text": "clôture hebdo (seuil ≈50 k$)"
+     "text": "Clôture hebdo (seuil ≈50 k$)"
     },
     {
      "date": "2027-01-06",
-     "text": "ADP décembre 14h15 Paris"
+     "text": "Emploi privé ADP de décembre"
     },
     {
      "date": "2027-01-08",
-     "text": "emploi US de décembre 14h30 Paris"
+     "text": "Emploi US (NFP) de décembre"
     }
    ],
    "yahoo": null
@@ -515,11 +515,11 @@
    "catalysts": [
     {
      "date": "2027-01-01",
-     "text": "entrée en vigueur de la loi export US sur les puces"
+     "text": "Loi export puces en vigueur"
     },
     {
      "date": "2027-02-25",
-     "text": "résultats T4 FY27 (probable)"
+     "text": "Résultats T4 FY27 (probable)"
     }
    ],
    "yahoo": "DELL"
@@ -572,15 +572,15 @@
    "catalysts": [
     {
      "date": "2027-01-03",
-     "text": "clôture hebdo (seuil 1 600 $)"
+     "text": "Clôture hebdo (seuil 1 600 $)"
     },
     {
      "date": "2027-01-06",
-     "text": "ADP décembre 14h15 Paris"
+     "text": "Emploi privé ADP"
     },
     {
      "date": "2027-01-08",
-     "text": "emploi US de décembre 14h30 Paris"
+     "text": "Emploi US (NFP)"
     }
    ],
    "yahoo": null
@@ -739,15 +739,15 @@
    "catalysts": [
     {
      "date": "2027-01-06",
-     "text": "ADP décembre 14h15 Paris"
+     "text": "Emploi privé ADP"
     },
     {
      "date": "2027-01-08",
-     "text": "emploi US de décembre 14h30 Paris"
+     "text": "Emploi US (NFP)"
     },
     {
      "date": "2027-01-09",
-     "text": "fin du déblocage HYPE contributeurs"
+     "text": "Fin du déblocage contributeurs"
     }
    ],
    "yahoo": null
@@ -1350,7 +1350,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Remise en cause du prix plancher du DoD.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "Loi export puces en vigueur (riposte chinoise ?)"
+    }
+   ],
    "yahoo": "MP"
   },
   {
@@ -1664,7 +1669,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Objectifs 2027 décevants ou nouvelle baisse de guide.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-04",
+     "text": "Réouverture Xetra : confirmer > MM50 (≈853-860 €)"
+    }
+   ],
    "yahoo": "RHM.DE"
   },
   {
@@ -1805,11 +1815,11 @@
    "catalysts": [
     {
      "date": "2027-01-06",
-     "text": "ADP déc. 06/01/2027 14h15 Paris"
+     "text": "Emploi privé ADP"
     },
     {
      "date": "2027-01-08",
-     "text": "emploi US de décembre 14h30 Paris"
+     "text": "Emploi US (NFP)"
     }
    ],
    "yahoo": null
@@ -1845,12 +1855,16 @@
    "invalidation": "Clôture sous 215,50 € (plus bas 52 semaines, 25/11) ou objectifs 2026 révisés en baisse. Déclencheur : deux clôtures au-dessus de la MM50 (≈235 €).",
    "catalysts": [
     {
+     "date": "2027-01-04",
+     "text": "Réouverture Euronext"
+    },
+    {
      "date": "2027-02-08",
-     "text": "fin de l'OPA sur Shelly"
+     "text": "Fin de l'OPA sur Shelly"
     },
     {
      "date": "2027-02-18",
-     "text": "résultats annuels"
+     "text": "Résultats annuels 2026"
     }
    ],
    "yahoo": "SU.PA"
@@ -1903,11 +1917,15 @@
    "catalysts": [
     {
      "date": "2027-01-01",
-     "text": "entrée en vigueur de la loi export US sur les puces"
+     "text": "Loi export puces en vigueur"
+    },
+    {
+     "date": "2027-01-10",
+     "text": "CA de décembre (≈)"
     },
     {
      "date": "2027-01-14",
-     "text": "résultats T4 (date estimée)"
+     "text": "Résultats T4 (estimé)"
     }
    ],
    "yahoo": "TSM"
@@ -1998,7 +2016,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Guide T4 sous 60 k livraisons/mois ou marge brute < 18 %.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-01-01",
+     "text": "Livraisons de décembre et T4"
+    }
+   ],
    "yahoo": "XPEV"
   },
   {

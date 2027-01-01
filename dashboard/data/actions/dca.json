@@ -1,4 +1,13 @@
 {
- "updated": "2026-12-31T21:40:00+01:00",
- "actions": []
+ "updated": "2027-01-01T21:45:00+01:00",
+ "actions": [
+  {
+   "id": "dca-2027-01-01-btc",
+   "type": "achat",
+   "prio": "haute",
+   "title": "Tranche DCA BTC à envisager (≈ 50 $)",
+   "detail": "Crypto, poche coeur : BTC ≈48 900 $, −18 % sur 30 j, peur extrême 14, baisse due aux taux/macro. Tranche suivante ≈50 $ après l'emploi US du 08/01 si BTC > 45 k$. Invalidation : clôture hebdo < 45 k$.",
+   "due": "2027-01-04"
+  }
+ ]
 }

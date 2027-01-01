@@ -66,9 +66,14 @@
    "day": "2027-01-01 03:43",
    "equity": 1000.0,
    "positions": 0
+  },
+  {
+   "day": "2027-01-01 11:52",
+   "equity": 1000.0,
+   "positions": 0
   }
  ],
  "trades": [],
- "last_bar": 1798761600,
- "panique": 0.194
+ "last_bar": 1798790400,
+ "panique": 0.0
 }

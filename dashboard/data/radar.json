@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:50:00+01:00",
+ "updated": "2027-01-01T21:40:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -208,7 +208,7 @@
      "text": "déblocage de 353 M d'actions"
     }
    ],
-   "yahoo": "ANT"
+   "yahoo": null
   },
   {
    "id": "app",
@@ -738,16 +738,20 @@
    "invalidation": "Clôture quotidienne sous 54,9 $ (plus bas du 05/12) ou baisse des revenus 30 j sous 70 M$. Déclencheur : retour dans la zone puis clôture au-dessus de 62 $, avec clôture hebdo BTC ≥ 45 k$.",
    "catalysts": [
     {
-     "date": "2027-01-06",
-     "text": "Emploi privé ADP"
+     "date": "2027-01-02",
+     "text": "Début déblocage contributeurs (14 tranches jusqu'au 15/01)"
     },
     {
      "date": "2027-01-08",
      "text": "Emploi US (NFP)"
     },
     {
-     "date": "2027-01-09",
-     "text": "Fin du déblocage contributeurs"
+     "date": "2027-01-13",
+     "text": "Inflation US (CPI)"
+    },
+    {
+     "date": "2027-01-15",
+     "text": "Fin du déblocage contributeurs (3,03 M HYPE)"
     }
    ],
    "yahoo": null
@@ -1139,7 +1143,7 @@
    "pocket": "coeur",
    "sector": "Pharma / obésité",
    "signal": "suivre",
-   "entryZone": "Pas de zone : recul −10,8 % seulement. À revoir vers 1 254-1 264 $ (support repéré par CMC) ou si PER fwd ≤ 25.",
+   "entryZone": "Pas de zone : recul −10 % seulement. À revoir vers 1 254-1 264 $ (support repéré par CMC) ou si PER fwd ≤ 25.",
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a. (suivre)",
@@ -1196,7 +1200,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "n.a.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-02-03",
+     "text": "Résultats annuels Novo Nordisk (1re ligne ≈7,6 %)"
+    }
+   ],
    "yahoo": "HLT.PA"
   },
   {
@@ -1477,7 +1486,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Guide 2027 en baisse de CA ; nouvelle révision baissière des prix US.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-02-03",
+     "text": "Résultats annuels et guide 2027"
+    }
+   ],
    "yahoo": "NVO"
   },
   {
@@ -1943,7 +1957,12 @@
    "entry_lo": null,
    "entry_hi": null,
    "invalidation": "Atteinte le 17/12 : deux clôtures consécutives sous 207 $.",
-   "catalysts": [],
+   "catalysts": [
+    {
+     "date": "2027-02-02",
+     "text": "Résultats T3 FY27 (date probable, non confirmée)"
+    }
+   ],
    "yahoo": "TTWO"
   },
   {
@@ -1978,11 +1997,11 @@
    "catalysts": [
     {
      "date": "2027-01-06",
-     "text": "ADP décembre 14h15 Paris"
+     "text": "Emploi privé ADP"
     },
     {
      "date": "2027-01-08",
-     "text": "emploi US de décembre 14h30 Paris"
+     "text": "Emploi US (NFP)"
     }
    ],
    "yahoo": "VST"

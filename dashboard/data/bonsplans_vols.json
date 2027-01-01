@@ -1,37 +1,29 @@
 {
-  "updated": "2026-12-31T20:41:00+01:00",
-  "items": [
-    {
-      "cat": "vol",
-      "title": "Toulouse → Fès (Ryanair)",
-      "price": "122 € A/R pour 2",
-      "detail": "23→30 janv. 2027, direct, petit sac sous le siège seulement ; moyenne Kayak 183 € (−67 %)",
-      "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
-      "best": true
-    },
-    {
-      "cat": "vol",
-      "title": "Toulouse → Naples (Ryanair)",
-      "price": "130 € A/R pour 2",
-      "detail": "8→15 janv. 2027, direct, petit sac sous le siège seulement ; moyenne Kayak 187 € (−65 %)",
-      "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Toulouse → Séville (Ryanair)",
-      "price": "108 € A/R pour 2",
-      "detail": "23→30 janv. 2027, direct, petit sac sous le siège seulement ; moyenne Kayak 148 € (−64 %)",
-      "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
-      "best": false
-    },
-    {
-      "cat": "vol",
-      "title": "Toulouse → Malte (Ryanair)",
-      "price": "126 € A/R pour 2",
-      "detail": "6→10 mars 2027, direct, petit sac sous le siège seulement ; moyenne Kayak 154 € (−59 %)",
-      "url": "https://www.aeroports-voyages.fr/fr/aeroport/toulouse-blagnac/TLS/promos-vols",
-      "best": false
-    }
-  ]
+ "updated": "2027-01-01T20:41:00+01:00",
+ "items": [
+  {
+   "cat": "vol",
+   "title": "Toulouse → Oujda (Ryanair)",
+   "price": "64 € A/R pour 2",
+   "detail": "18/01 → 08/02 (autres dates 41-55 €/pers jusqu'au 1er mars), petit sac seul ; −61 % vs 83 € habituel",
+   "url": "https://www.skyscanner.net/transport/flights/TLS/OUD/270118/270208/?adults=1&currency=EUR",
+   "best": true
+  },
+  {
+   "cat": "vol",
+   "title": "Toulouse → Palma de Majorque",
+   "price": "82 € A/R pour 2",
+   "detail": "30/03 → 03/04 (Pâques), bagage à vérifier ; −42 % vs 71 € habituel",
+   "url": "https://www.skyscanner.net/transport/flights/TLS/PMI/20270330/20270403/?adultsv2=1&sortby=cheapest&currency=EUR",
+   "best": false
+  },
+  {
+   "cat": "vol",
+   "title": "Barcelone/Madrid → New York (Avianca)",
+   "price": "488 € A/R pour 2",
+   "detail": "Fin janv.–avril, cabine + soute incluses, escale Bogotá au retour ; train TLS-BCN ≈ 196 € A/R pour 2 → total ≈ 684 € ; offre du 06/11 à revérifier",
+   "url": "https://www.fly4free.com/flight-deals/europe/flights-from-spain-to-new-york-e244-4/",
+   "best": false
+  }
+ ]
 }

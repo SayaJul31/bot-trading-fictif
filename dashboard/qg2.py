@@ -526,7 +526,7 @@ _ISO_A = ("Isolation A · pecs, dos, quadris, fessiers", [
     "Superset : élévations latérales haltères — 3 (15-20) + mollets assis — 3 (15-20), repos 60 s",
     "Superset : curl incliné haltères — 3 (10-15) + extension triceps à la corde — 3 (12-15), repos 60 s"])
 SPECIAL_DEBUT, SPECIAL_FIN = datetime.date(2026, 12, 28), datetime.date(2027, 1, 3)
-SPECIAL = {datetime.date(2026, 12, 29): _ISO_A, datetime.date(2026, 12, 30): _ISO_B, datetime.date(2026, 12, 31): _ISO_A, datetime.date(2027, 1, 1): _ISO_B}
+SPECIAL = {datetime.date(2026, 12, 29): _ISO_A, datetime.date(2026, 12, 30): _ISO_B, datetime.date(2027, 1, 1): _ISO_A, datetime.date(2027, 1, 2): _ISO_B}
 
 
 def semaine_speciale(d):

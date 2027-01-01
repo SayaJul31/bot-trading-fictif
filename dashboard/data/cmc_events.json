@@ -1,55 +1,87 @@
 {
- "updated": "2026-12-31T21:50:00+01:00",
+ "updated": "2027-01-01T21:40:00+01:00",
  "events": [
+  {
+   "sym": "HYPE",
+   "date": "2027-01-02",
+   "kind": "unlock",
+   "title": "Début du déblocage contributeurs HYPE (216 580 HYPE/jour)",
+   "source": "CoinMarketCap (calendrier d'événements, 01/01/2027)",
+   "url": "https://coinmarketcap.com/currencies/hyperliquid/"
+  },
   {
    "sym": "BTC",
    "date": "2027-01-06",
    "kind": "autre",
-   "title": "Emploi privé ADP de décembre, 13h15 UTC (consensus 60 K)",
-   "source": "CoinMarketCap (calendrier d'événements, relevé du 26/12)",
+   "title": "Emploi privé ADP de décembre, 13h15 UTC (consensus 45 K)",
+   "source": "CoinMarketCap (calendrier d'événements, 01/01/2027)",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
   {
    "sym": "BTC",
    "date": "2027-01-08",
    "kind": "autre",
-   "title": "Emploi US (NFP) et chômage de décembre, 13h30 UTC",
-   "source": "CoinMarketCap (calendrier d'événements, relevé du 26/12)",
+   "title": "Emploi US (NFP, consensus 70 K) et chômage de décembre, 13h30 UTC",
+   "source": "CoinMarketCap (calendrier d'événements, 01/01/2027)",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2027-01-13",
+   "kind": "autre",
+   "title": "Inflation US (CPI) de décembre, 13h30 UTC",
+   "source": "CoinMarketCap (calendrier d'événements, 01/01/2027)",
+   "url": "https://coinmarketcap.com/currencies/bitcoin/"
+  },
+  {
+   "sym": "BTC",
+   "date": "2027-01-14",
+   "kind": "autre",
+   "title": "Prix à la production US (PPI) de décembre, 13h30 UTC",
+   "source": "CoinMarketCap (calendrier d'événements, 01/01/2027)",
    "url": "https://coinmarketcap.com/currencies/bitcoin/"
   },
   {
    "sym": "HYPE",
-   "date": "2027-01-09",
+   "date": "2027-01-15",
    "kind": "unlock",
-   "title": "Fin du déblocage contributeurs HYPE (3,03 M HYPE au total)",
-   "source": "CoinMarketCap (calendrier d'événements, relevé du 26/12)",
+   "title": "Fin du déblocage contributeurs HYPE (3,03 M HYPE, ≈220 M$)",
+   "source": "CoinMarketCap (calendrier d'événements, 01/01/2027)",
    "url": "https://coinmarketcap.com/currencies/hyperliquid/"
   }
  ],
  "trending": [
   {
-   "sym": "BTC",
-   "narrative": "SEC/CFTC Digital Commodities"
-  },
-  {
    "sym": "ETH",
-   "narrative": "SEC/CFTC Digital Commodities"
-  },
-  {
-   "sym": "XRP",
-   "narrative": "SEC/CFTC Token Taxonomy"
-  },
-  {
-   "sym": "HYPE",
-   "narrative": "Hyperliquid Ecosystem"
+   "narrative": "Ethereum Ecosystem"
   },
   {
    "sym": "LINK",
-   "narrative": "Hyperliquid Ecosystem"
+   "narrative": "Ethereum Ecosystem"
   },
   {
-   "sym": "TAO",
-   "narrative": "Bittensor Ecosystem"
+   "sym": "SUI",
+   "narrative": "SUI Ecosystem"
+  },
+  {
+   "sym": "DEEP",
+   "narrative": "SUI Ecosystem"
+  },
+  {
+   "sym": "HYPE",
+   "narrative": "DeFi"
+  },
+  {
+   "sym": "INJ",
+   "narrative": "DeFi"
+  },
+  {
+   "sym": "UNI",
+   "narrative": "DeFi"
+  },
+  {
+   "sym": "VVV",
+   "narrative": "Binance Alpha"
   }
  ],
  "raises": []

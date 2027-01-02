@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2027-01-01 11:11",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 11:13",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 11:16",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 11:18",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
    "day": "2027-01-01 11:21",
    "equity": 757.25,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2027-01-02 08:17",
    "equity": 757.25,
    "positions": 0
+  },
+  {
+   "day": "2027-01-02 08:20",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 08:22",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 08:25",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 08:27",
+   "equity": 757.25,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2746,14 +2746,6 @@
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798732392.0454302,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403783.8333516,
-  "G1YHssBEgqtFhnx2NwRdevXkLeAsqVtMz88uGaaKpump": 1798273083.8327355,
-  "48HmEx1zwQyG2gvHC1xBUtcVu3SGcB59MpbXxoZrpump": 1798273083.8327355,
-  "5VqXDxz1cSgJJnpi5mBZ1njynXDQ74BuaQFuFfgHPv6h": 1798273083.8327355,
-  "ARbT279EqmKsiALLh8HWz3Y21BfE9qytVKsW5T6gpump": 1798273280.4451485,
-  "95Acs6Yk3BvxHyLsGWgnZX9gbwnVGufp6j4wHxuBsom": 1798273280.4451485,
-  "4CfJWcq3oZAoVy2WCKjhDg6J892ch2VRSuVEzWTrJ9J7": 1798273280.4451485,
-  "3jdyEWPz9M9Da6tEndtabSgPgi2CVYw2jvbeHKVWpump": 1798273280.4451485,
-  "26UWYaWNkH6H2HRLu6ps18CKZYwdwyh4QXdMfEszpump": 1798273402.0519319,
   "H2u3sszKhW6PoM4uK73Q6cTesZFttVZB1fFo6yzipump": 1798274020.1362453,
   "28xZEyvhuDAvW867pvrXmASVM2qJL19EybynGMiAETCH": 1798274637.2352445,
   "CvUcSSchra9LkFjJTAHr6hLdSF92BhtmQJmE8pAKpump": 1798274814.231529,
@@ -10751,6 +10743,8 @@
   "EjaGcRZas5wyCMe9twEQUW4dyv64ZJH19CDQxyRBQ8Vq": 1798877836.8673553,
   "9YZVbiRXjasdZrL5aRRV4Zn66PS1sHyDNnXestNPusEn": 1798877836.8673553,
   "8DXgxaWBwnJX22HcJt12pQWrVjXGSFJccT3Vm3sMgDDh": 1798877836.8673553,
-  "G3ASXoS9SBaaMEJc3B4adrfEM7XEZAYKTAU1VCWTB5ax": 1798877836.8673553
+  "G3ASXoS9SBaaMEJc3B4adrfEM7XEZAYKTAU1VCWTB5ax": 1798877836.8673553,
+  "Abs42cpJ4VQrqjsKc3Hzmhpr59MVu6Xv46F9HYLspump": 1798878323.4446259,
+  "GYUXdLWadatNKd89Q2zj829isaDx7LX5qBDWuLKEWdr7": 1798878323.4446259
  }
 }

@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2027-01-01 18:18",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 18:20",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 18:23",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 18:25",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
    "day": "2027-01-01 18:28",
    "equity": 757.25,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2027-01-02 15:23",
    "equity": 757.25,
    "positions": 0
+  },
+  {
+   "day": "2027-01-02 15:26",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 15:28",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 15:31",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 15:33",
+   "equity": 757.25,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2746,10 +2746,6 @@
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798732392.0454302,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403783.8333516,
-  "G24rZ6Z7PMky31vhrThBZMBxzURaoJduQdCdEogxpump": 1798298995.433144,
-  "CM7AenhqLksXQjYH4ag3HCnQ28crZxDDQS6MQXJ4pump": 1798298995.433144,
-  "6GN3B4CXhUg2r46Nsut62aegcsBPzAkmHJf3jxTo1uGg": 1798298995.433144,
-  "GmkNK11Q9n234FsL46ghAPBJFySBDuYYEjxUwr1ppump": 1798299191.032361,
   "FtqpnxaVRN2BoiCJKWNzpgBiiZZSD1kEcQg6Eer1pump": 1798299312.536903,
   "HB1T6YA4zmpE4sqgKuGSXKZGVn5Asv1VKeL8fFhGpump": 1798299489.0379443,
   "3xXPpFwnU2Hgy5M2U471LfTNjPqbVpEj5xUegEizca1E": 1798299489.0379443,
@@ -11071,6 +11067,9 @@
   "3JqgwkWyc2D2xakJ7KDWkiZMYbsLXZ9PHsimzeyrxSSa": 1798902989.1762686,
   "6hxwh3AwUwSzG7fDZfDh43q8vFAMRSUhDLSBRo88EWpR": 1798902989.1762686,
   "XrNjnbjMmMuFuqZAc25L64agKbCmdb7GUhKaK8wpump": 1798903110.7473567,
-  "9z9oreWw5SVqCZNQX8ftYrHLovuCiPim5A6AmEh3JXJ9": 1798903110.7473567
+  "9z9oreWw5SVqCZNQX8ftYrHLovuCiPim5A6AmEh3JXJ9": 1798903110.7473567,
+  "GzApZWDfVqeFfzvoG5Kw5AsYpevTQdwgT2oCRkLLARP": 1798903597.0392885,
+  "7X27cU7aQRNGN5o2MZugYenqzvAJrDbt7enJLLbqpump": 1798903718.550941,
+  "2fqMuP9XbScdetRbVBnWzrjdKnpyzXwKRHnitrqXgrok": 1798904019.7529538
  }
 }

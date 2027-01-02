@@ -1076,3 +1076,4 @@ date_utc,action,strategie,crypto,valeur,detail
 2027-01-02 10:48:27,REGIME,,,indecis,"{""vol_ratio"": 1.18, ""tendance"": 0.23, ""btc_15m"": -0.18, ""btc_1h"": 0.25, ""acheteurs_1h"": 0.536, ""liquidations_x"": 0.1}"
 2027-01-02 12:58:11,REGIME,,,distribution_potentielle,"{""vol_ratio"": 0.99, ""tendance"": -0.04, ""btc_15m"": 0.06, ""btc_1h"": -0.36, ""acheteurs_1h"": 0.3, ""liquidations_x"": 0.2}"
 2027-01-02 14:47:25,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.55, ""tendance"": -0.31, ""btc_15m"": -0.07, ""btc_1h"": -0.67, ""acheteurs_1h"": 0.437, ""liquidations_x"": 0.1}"
+2027-01-02 15:14:59,OPPORTUNITE,arbitrage_plateformes,BANANAUSDT,0.079 %,ecart Binance/OKX net des couts (fictif)

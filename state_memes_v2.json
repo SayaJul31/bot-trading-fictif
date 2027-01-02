@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2027-01-01 07:36",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 07:38",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 07:41",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 07:43",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
    "day": "2027-01-01 07:46",
    "equity": 871.38,
    "reserve": 0.61,
@@ -3001,6 +2977,30 @@
    "equity": 871.38,
    "reserve": 0.61,
    "positions": 0
+  },
+  {
+   "day": "2027-01-02 04:47",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 04:49",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 04:52",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 04:54",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3106,7 +3106,6 @@
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798732392.632973,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403784.3564746,
-  "DAVX2aAD5hSarp8xntPYq3XfswYHJqhWGWUsgHKvnda3": 1798260637.8256497,
   "CdTFLYrnMkt9Mh5p97EHC6DXq12FzA15ZgN5TFqNpump": 1798261086.068377,
   "CV7xZTRa6RtoxPdmF7ZijjDq9nML84hGXZXTGW97pump": 1798261268.765383,
   "k4LikLqaUkQMFJzMB9oGaKrzgGumqxh4aj9HVdMZBuo": 1798261268.765383,
@@ -10930,7 +10929,9 @@
   "FCwrSzCpWuZF29oJgJZgesV8hbFSwZntGEahd8iKTWQd": 1798864309.3283162,
   "5N2MgRwDbxFMgmZMS86g55pDjzR6U6414CSTgcVtpump": 1798864750.2315817,
   "8dfBttE4ypnwkPqZMVCJ2KqmeaKTjMFPVYeJBYJWpump": 1798865050.2659545,
-  "9p4TRNBvXX3XabUC3okTsSorDeHFGwGnd79UbeSUig2W": 1798865050.2659545
+  "9p4TRNBvXX3XabUC3okTsSorDeHFGwGnd79UbeSUig2W": 1798865050.2659545,
+  "Cdhp1sSpGbEkniLL5NHteXPxppSMj6VK8MS8rKZMbook": 1798865354.9581685,
+  "9VoA4ugybCwT8S4vSxz3Sb5ioC3KijvapzdDxU1Kpump": 1798865656.42995
  },
  "reserve": 0.6127884506672565
 }

@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T21:40:00+01:00",
+ "updated": "2027-01-02T21:30:00+01:00",
  "actions": [
   {
    "id": "radar-dell",
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier DELL",
-   "detail": "Zone 297–317 $ (CTO, coeur), clôture 31/12 à 357,60 $ : loin au-dessus de la zone, pas de déclenchement. Déclencheur : deux clôtures > 297 $ et réponse au rapport du WSJ ; invalidation : clôture sous 278 $.",
+   "detail": "Zone 297–317 $ (CTO, coeur), dernière clôture 31/12 à 357,60 $ : loin au-dessus, pas de déclenchement. Déclencheur : deux clôtures > 297 $ et réponse au rapport du WSJ ; invalidation : clôture sous 278 $.",
    "due": null
   },
   {
@@ -14,7 +14,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier TSM",
-   "detail": "Zone 350–370 $ (CTO, coeur), clôture 31/12 à 339,09 $ sous la zone ; déclencheur : clôtures > 353 $. Invalidation : clôture sous 330 $, CA de décembre (≈10/01) décevant ou mesure visant TSMC.",
+   "detail": "Zone 350–370 $ (CTO, coeur), dernière clôture 31/12 à 339,09 $ sous la zone ; déclencheur : clôtures > 353 $. Invalidation : clôture sous 330 $, CA de décembre (≈10/01) décevant ou mesure visant TSMC.",
    "due": null
   },
   {
@@ -30,7 +30,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier SU",
-   "detail": "Zone 227–235 € (PEA, coeur), clôture 31/12 à 237,75 € juste au-dessus ; déclencheur technique déjà confirmé, attendre un repli dans la zone. Invalidation : clôture sous 215,50 € ou objectifs revus en baisse.",
+   "detail": "Zone 227–235 € (PEA, coeur), clôture 31/12 à 237,75 € juste au-dessus ; déclencheur : deux clôtures > MM50 (≈235 €), réouverture lun. 04/01. Invalidation : clôture sous 215,50 € ou objectifs revus en baisse.",
    "due": null
   },
   {
@@ -38,7 +38,7 @@
    "type": "radar",
    "prio": "normale",
    "title": "Étudier le dossier HYPE",
-   "detail": "Zone 58–62 $ (Crypto, spéculatif, ≤ 3 %), 72,57 $ le 01/01 au-dessus de la zone ; clôture du 31/12 à 69,95 $ sous 71,3 $ (variante non validée), déblocage contributeurs jusqu'au 15/01. Invalidation : clôture sous 54,9 $.",
+   "detail": "Zone 58–62 $ (Crypto, spéculatif, ≤ 3 %), 69,91 $ le 02/01, repassé sous la MM200 ≈71,3 $ ; déclencheur : retour dans la zone puis clôture > 62 $. Invalidation : clôture sous 54,9 $ ou revenus 30 j < 70 M$ (83,4 M$ aujourd'hui).",
    "due": null
   }
  ]

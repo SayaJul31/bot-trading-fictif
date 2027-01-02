@@ -3,30 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2027-01-01 04:21",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 04:23",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 04:26",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 04:28",
-   "equity": 871.38,
-   "reserve": 0.61,
-   "positions": 0
-  },
-  {
    "day": "2027-01-01 04:31",
    "equity": 871.38,
    "reserve": 0.61,
@@ -3001,6 +2977,30 @@
    "equity": 871.38,
    "reserve": 0.61,
    "positions": 0
+  },
+  {
+   "day": "2027-01-02 01:33",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 01:35",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 01:38",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 01:41",
+   "equity": 871.38,
+   "reserve": 0.61,
+   "positions": 0
   }
  ],
  "trades": [
@@ -3106,8 +3106,6 @@
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798732392.632973,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403784.3564746,
-  "4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump": 1798248776.063485,
-  "5Snc3TZUxvWWWEao8oQNMpaLLFwMvN87iT8BY6Fjpump": 1798248954.460225,
   "5LYkrDnByPZ3juJJKnH9WQ2bMy7tMNx45mZGzN8opump": 1798249273.5379643,
   "9UvgiqZ5VB2iXgEij7eVEWdmdXbjAg8TYSWAN5sBpump": 1798249273.5379643,
   "46H2zqDyuEuighmUD1Yzb84iVmNHWDknCPeUijj3pump": 1798249573.6243923,
@@ -10681,7 +10679,8 @@
   "77k84aoYvUhhsmkxyQxG9SJ5RyJ7f7byDF3cUaJJxRmr": 1798853031.556568,
   "Hw3rS5C5pbV6aQfiEHJJDxtwfhKDgA9UA5zvpy2hv9xm": 1798853031.556568,
   "6TNyVnGtcYqpH9mUyrXtcDMJVK5utGeahsBLLArVnDHU": 1798853031.556568,
-  "ChjYMBEs67HHZpo9s6e8CzvBV1LesfBNQgEy1mahzZsG": 1798853031.556568
+  "ChjYMBEs67HHZpo9s6e8CzvBV1LesfBNQgEy1mahzZsG": 1798853031.556568,
+  "5zeUe153uwXYqh6oDSGLcdcWzQjwLQEYeDbi3nXypump": 1798853939.3398836
  },
  "reserve": 0.6127884506672565
 }

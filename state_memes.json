@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2027-01-01 12:33",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 12:35",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 12:38",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 12:40",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
    "day": "2027-01-01 12:43",
    "equity": 757.25,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2027-01-02 09:38",
    "equity": 757.25,
    "positions": 0
+  },
+  {
+   "day": "2027-01-02 09:41",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 09:43",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 09:46",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 09:48",
+   "equity": 757.25,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2746,7 +2746,6 @@
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798732392.0454302,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403783.8333516,
-  "2t3BMqjnqYrkYkRePCStGedE5uZpcf44gmmbr1pepump": 1798278225.6641314,
   "Dmbdo5JHdF3i1KRK9M5RiEZ4NtxaCPKHfqBHYmHppump": 1798278843.5418184,
   "84DiJVezQjUjxnMbMYBBvPMv7khb54anithRpFzMRpw7": 1798278843.5418184,
   "64MWN63e19qaw2HEecX6btUJSSbWwZgrw74bjFVVpump": 1798283156.8358681,
@@ -10795,6 +10794,11 @@
   "DGYPvGzvTvJTsT21qGZuCpHA1tvpJCW3A6Sdbn29QRCf": 1798881179.2305763,
   "EbrppRGUmZ3v5jidrpUM6ZYadZ4XMUq8pXC7v9Uspump": 1798881359.0390878,
   "EUyNhUrnXT149EwC5GHCXi72hTE4r1Bh3SjUehPcWjtK": 1798881359.0390878,
-  "2S4CybFGigERus1kKwiMnT8J77zWWNwN299Kc5aajfSH": 1798881359.0390878
+  "2S4CybFGigERus1kKwiMnT8J77zWWNwN299Kc5aajfSH": 1798881359.0390878,
+  "EVEt75XK4erhocgK6jMEkc6kFz6tHKHmXYtJJ7PJeD9P": 1798882880.5334659,
+  "4xpzBjn6eNJFa3H46wSyQS4XrfM6yDizZ2VUkangpump": 1798882880.5334659,
+  "6PLe9MuCKGsR5vw2B1xwv5khwyLB1wMUHwzxycSU2eQW": 1798882880.5334659,
+  "EQLCUSd5VmJTLpGXHstmhYyW3upmukSvRBpXVUePmAoH": 1798883003.236541,
+  "DhwHA7ffEiB5Fsqdq6GbHbcCK3wJPrMLPu2cg64iJCyx": 1798883003.236541
  }
 }

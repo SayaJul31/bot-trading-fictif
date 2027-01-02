@@ -1,28 +1,44 @@
 {
- "updated": "2027-01-01T20:41:00+01:00",
+ "updated": "2027-01-02T20:43:00+01:00",
  "items": [
   {
    "cat": "vol",
    "title": "Toulouse → Oujda (Ryanair)",
    "price": "64 € A/R pour 2",
-   "detail": "18/01 → 08/02 (autres dates 41-55 €/pers jusqu'au 1er mars), petit sac seul ; −61 % vs 83 € habituel",
-   "url": "https://www.skyscanner.net/transport/flights/TLS/OUD/270118/270208/?adults=1&currency=EUR",
+   "detail": "18/01 → 08/02 (autres dates jusqu'au 8 mars) · petit sac sous le siège seulement · habituel ≈ 83 €/pers",
+   "url": "https://www.vollarie.com/fr/bons-plans/219f9af0d1b9",
    "best": true
   },
   {
    "cat": "vol",
    "title": "Toulouse → Palma de Majorque",
    "price": "82 € A/R pour 2",
-   "detail": "30/03 → 03/04 (Pâques), bagage à vérifier ; −42 % vs 71 € habituel",
-   "url": "https://www.skyscanner.net/transport/flights/TLS/PMI/20270330/20270403/?adultsv2=1&sortby=cheapest&currency=EUR",
+   "detail": "30/03 → 03/04 · compagnie et bagage non précisés · habituel ≈ 71 €/pers",
+   "url": "https://www.vollarie.com/fr/bons-plans/3584df0d4007",
    "best": false
   },
   {
    "cat": "vol",
-   "title": "Barcelone/Madrid → New York (Avianca)",
-   "price": "488 € A/R pour 2",
-   "detail": "Fin janv.–avril, cabine + soute incluses, escale Bogotá au retour ; train TLS-BCN ≈ 196 € A/R pour 2 → total ≈ 684 € ; offre du 06/11 à revérifier",
-   "url": "https://www.fly4free.com/flight-deals/europe/flights-from-spain-to-new-york-e244-4/",
+   "title": "Toulouse → Tenerife",
+   "price": "162 € A/R pour 2",
+   "detail": "26/02 → 07/03 · compagnie et bagage non précisés · habituel ≈ 114 €/pers",
+   "url": "https://www.vollarie.com/fr/bons-plans/3fb974120538",
+   "best": false
+  },
+  {
+   "cat": "vol",
+   "title": "Barcelone → Calgary (WestJet)",
+   "price": "592 € A/R pour 2",
+   "detail": "mai-juin 2027 · direct · bagage cabine · + FlixBus Toulouse-Barcelone ≈ 64 € A/R pour 2 (total ≈ 656 €) · publiée le 21/12, à revérifier",
+   "url": "https://www.fly4free.com/flight-deals/europe/direct-flights-from-barcelona-to-calgary-e296/",
+   "best": true
+  },
+  {
+   "cat": "vol",
+   "title": "Paris → Le Cap (Condor)",
+   "price": "854 € A/R pour 2",
+   "detail": "fin mars-avril + juin 2027 · petit bagage cabine · + OUIGO Toulouse-Paris dès 76 € A/R pour 2 (total ≈ 930 €)",
+   "url": "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-cape-town-e427-2/",
    "best": false
   }
  ]

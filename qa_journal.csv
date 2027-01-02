@@ -1066,3 +1066,8 @@ date_utc,action,strategie,crypto,valeur,detail
 2027-01-02 05:02:17,REGIME,,,distribution_potentielle,"{""vol_ratio"": 0.87, ""tendance"": -0.08, ""btc_15m"": -0.17, ""btc_1h"": -0.61, ""acheteurs_1h"": 0.303, ""liquidations_x"": 0.7}"
 2027-01-02 06:06:24,REGIME,,,tendance_baissiere,"{""vol_ratio"": 1.27, ""tendance"": -0.36, ""btc_15m"": 0.29, ""btc_1h"": -0.13, ""acheteurs_1h"": 0.45, ""liquidations_x"": 0.2}"
 2027-01-02 06:47:29,REGIME,,,indecis,"{""vol_ratio"": 1.1, ""tendance"": -0.25, ""btc_15m"": -0.03, ""btc_1h"": 0.3, ""acheteurs_1h"": 0.392, ""liquidations_x"": 1.8}"
+2027-01-02 08:08:09,OPPORTUNITE,arbitrage_plateformes,BANANAUSDT,0.067 %,ecart Binance/OKX net des couts (fictif)
+2027-01-02 08:23:40,OPPORTUNITE,arbitrage_plateformes,BANANAUSDT,0.021 %,ecart Binance/OKX net des couts (fictif)
+2027-01-02 08:24:40,OPPORTUNITE,arbitrage_plateformes,BANANAUSDT,0.002 %,ecart Binance/OKX net des couts (fictif)
+2027-01-02 08:26:10,OPPORTUNITE,arbitrage_plateformes,BANANAUSDT,0.025 %,ecart Binance/OKX net des couts (fictif)
+2027-01-02 08:27:10,OPPORTUNITE,arbitrage_plateformes,BANANAUSDT,0.176 %,ecart Binance/OKX net des couts (fictif)

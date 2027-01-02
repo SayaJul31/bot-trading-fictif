@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:40:00+01:00",
+ "updated": "2027-01-02T21:30:00+01:00",
  "assets": [
   {
    "id": "aaoi",
@@ -365,6 +365,22 @@
    "yahoo": "BE"
   },
   {
+   "id": "bnb",
+   "ticker": "BNB",
+   "name": "BNB",
+   "type": "crypto",
+   "envelope": "Crypto",
+   "pocket": "speculatif",
+   "sector": "Blockchain de couche 1 / échange",
+   "signal": "suivre",
+   "entryZone": "n.d.",
+   "entry_lo": null,
+   "entry_hi": null,
+   "invalidation": "n.d.",
+   "catalysts": [],
+   "yahoo": null
+  },
+  {
    "id": "btc",
    "ticker": "BTC",
    "name": "Bitcoin",
@@ -380,15 +396,19 @@
    "catalysts": [
     {
      "date": "2027-01-03",
-     "text": "Clôture hebdo (seuil ≈50 k$)"
+     "text": "Clôture hebdo (invalidation sous 45 k$)"
+    },
+    {
+     "date": "2027-01-05",
+     "text": "ISM manufacturier et JOLTS"
     },
     {
      "date": "2027-01-06",
-     "text": "Emploi privé ADP de décembre"
+     "text": "Emploi privé ADP"
     },
     {
      "date": "2027-01-08",
-     "text": "Emploi US (NFP) de décembre"
+     "text": "Emploi US (NFP)"
     }
    ],
    "yahoo": null
@@ -413,6 +433,22 @@
     }
    ],
    "yahoo": "CBRS"
+  },
+  {
+   "id": "ccj",
+   "ticker": "CCJ",
+   "name": "Cameco",
+   "type": "action",
+   "envelope": "CTO",
+   "pocket": "coeur",
+   "sector": "Uranium (mines, combustible, Westinghouse)",
+   "signal": "suivre",
+   "entryZone": "n.d. (signal suivre)",
+   "entry_lo": null,
+   "entry_hi": null,
+   "invalidation": "Perte de contrats Westinghouse ou nouvelle baisse des estimations 2027.",
+   "catalysts": [],
+   "yahoo": "CCJ"
   },
   {
    "id": "ceg",
@@ -572,7 +608,7 @@
    "catalysts": [
     {
      "date": "2027-01-03",
-     "text": "Clôture hebdo (seuil 1 600 $)"
+     "text": "Clôture hebdo (seuil 1 570 $, plus bas 2026)"
     },
     {
      "date": "2027-01-06",
@@ -581,6 +617,10 @@
     {
      "date": "2027-01-08",
      "text": "Emploi US (NFP)"
+    },
+    {
+     "date": "2027-01-13",
+     "text": "Inflation US (CPI)"
     }
    ],
    "yahoo": null
@@ -738,8 +778,12 @@
    "invalidation": "Clôture quotidienne sous 54,9 $ (plus bas du 05/12) ou baisse des revenus 30 j sous 70 M$. Déclencheur : retour dans la zone puis clôture au-dessus de 62 $, avec clôture hebdo BTC ≥ 45 k$.",
    "catalysts": [
     {
-     "date": "2027-01-02",
-     "text": "Début déblocage contributeurs (14 tranches jusqu'au 15/01)"
+     "date": "2027-01-03",
+     "text": "Début déblocage contributeurs (14 tranches jusqu'au 16/01)"
+    },
+    {
+     "date": "2027-01-06",
+     "text": "Emploi privé ADP"
     },
     {
      "date": "2027-01-08",
@@ -750,7 +794,7 @@
      "text": "Inflation US (CPI)"
     },
     {
-     "date": "2027-01-15",
+     "date": "2027-01-16",
      "text": "Fin du déblocage contributeurs (3,03 M HYPE)"
     }
    ],
@@ -1916,6 +1960,22 @@
    "yahoo": "TER"
   },
   {
+   "id": "trx",
+   "ticker": "TRX",
+   "name": "TRON",
+   "type": "crypto",
+   "envelope": "Crypto",
+   "pocket": "speculatif",
+   "sector": "Blockchain de couche 1 / stablecoins",
+   "signal": "suivre",
+   "entryZone": "n.d.",
+   "entry_lo": null,
+   "entry_hi": null,
+   "invalidation": "n.d.",
+   "catalysts": [],
+   "yahoo": null
+  },
+  {
    "id": "tsm",
    "ticker": "TSM",
    "name": "TSMC",
@@ -2084,22 +2144,6 @@
     }
    ],
    "yahoo": null
-  },
-  {
-   "id": "ccj",
-   "ticker": "CCJ",
-   "name": "Cameco",
-   "type": "action",
-   "envelope": "CTO",
-   "pocket": "coeur",
-   "sector": "Uranium (mines, combustible, Westinghouse)",
-   "signal": "suivre",
-   "entryZone": "n.d. (signal suivre)",
-   "entry_lo": null,
-   "entry_hi": null,
-   "invalidation": "Perte de contrats Westinghouse ou nouvelle baisse des estimations 2027.",
-   "catalysts": [],
-   "yahoo": "CCJ"
   }
  ]
 }

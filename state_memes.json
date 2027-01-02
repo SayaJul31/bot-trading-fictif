@@ -3,26 +3,6 @@
  "pos": {},
  "history": [
   {
-   "day": "2027-01-01 22:01",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 22:03",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 22:06",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
-   "day": "2027-01-01 22:08",
-   "equity": 757.25,
-   "positions": 0
-  },
-  {
    "day": "2027-01-01 22:11",
    "equity": 757.25,
    "positions": 0
@@ -2501,6 +2481,26 @@
    "day": "2027-01-02 19:06",
    "equity": 757.25,
    "positions": 0
+  },
+  {
+   "day": "2027-01-02 19:09",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 19:11",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 19:14",
+   "equity": 757.25,
+   "positions": 0
+  },
+  {
+   "day": "2027-01-02 19:16",
+   "equity": 757.25,
+   "positions": 0
   }
  ],
  "trades": [
@@ -2746,11 +2746,6 @@
  "seen": {
   "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz": 1798732392.0454302,
   "J9t6qN3t9ZDh2punTLeBfvR5fnszpEbhepAyLxQBYQTB": 1798403783.8333516,
-  "73KEeEpFnCYME7Jyyw6viR7xodST1U7ovAHcLovypump": 1798312256.128839,
-  "5qd3kDJnssz157q2rLV6DWK8mhZrUaS4ixCfAQWSwDMX": 1798312256.128839,
-  "6ofWvucs6Eg2c4fmjJHR1sq1kiKGW4MupyKWwWeso6G5": 1798312256.128839,
-  "4Afvb3dSMPDCN4dS1CjUndXhvZKSAPeuG6uQ7bLwMQCu": 1798312256.128839,
-  "8Y67fGx18hnQV439YALb3G4TPqDp9GBuZKdiX2t8pump": 1798312553.6310596,
   "Fx3QHv1rM7f94X3p2iumnzbWG9f1v1YmjxS1DVakpump": 1798313661.7306924,
   "2HPcQJ9caBq8F9nbiV729PcD9GX3Dyg5ZvH1Q96aYtYu": 1798313661.7306924,
   "BbPsEEjUMCxMJuKYujPAs9GTC8bmHYvKgqEWjA4sn4uQ": 1798313661.7306924,
@@ -11300,6 +11295,8 @@
   "xihYMfuA9iP77bbyfCD3Kq7PZboEMCQDbvH3B7Jpump": 1798916494.9407554,
   "S1GWpiXPhxHpYVWgiYuC1MyzLGzKtUmwZr1nfmvexxY": 1798916494.9407554,
   "29Yx8rdmBAmHYP717DR8F4rU6ArbDjRezcwEuBZWpump": 1798916797.9399514,
-  "EsgfZi7LMwZkdGvww7gbYM35aK3r3d3DQdeVeL8Upump": 1798916797.9399514
+  "EsgfZi7LMwZkdGvww7gbYM35aK3r3d3DQdeVeL8Upump": 1798916797.9399514,
+  "92mDBKcK4ue6WADRW2oLwentgGvHeZWaLpRAhjqUpump": 1798917405.9596553,
+  "G9bYARCwthuZgMVsk2UUAHZG8kRmquZ8o37iNcU5pump": 1798917405.9596553
  }
 }
